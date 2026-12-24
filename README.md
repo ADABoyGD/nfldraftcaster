@@ -13,7 +13,7 @@ Vercel project: `nfldraftcaster` in How Bout Wow Pro team `how-bout-wow`.
 - Share links are origin-based `/#r=...`.
 - Neutral all-32 default: query team, saved team, How Bout Wow referrer Dallas, otherwise No. 1 pick team.
 
-Run `node tools/validate-data.js` before deploy.
+Run `node tools/validate-data.js` and `node tools/check-seo.js` before deploy. After `npm run build`, `node tools/check-seo-browser.js` checks desktop and mobile pages in headless Chrome.
 
 ## Assets
 JPG assets are stored as `assets/*.jpg.b64` text and decoded to real JPGs

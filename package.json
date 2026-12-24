@@ -3,7 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "check": "node tools/validate-data.js",
+    "check": "node tools/validate-data.js && node tools/check-seo.js",
+    "check:seo": "node tools/check-seo.js",
+    "check:seo-browser": "node tools/check-seo-browser.js",
     "build": "node tools/decode-assets.js"
   }
 }
