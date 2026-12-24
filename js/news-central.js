@@ -190,8 +190,7 @@
   }
 
   function openBoard(){
-    const phoneDraft = window.matchMedia('(max-width:768px)').matches && document.body.classList.contains('phone-draft');
-    if (phoneDraft) {
+    if (window.matchMedia('(max-width:768px)').matches) {
       openBlog = null;
       setHash('');
       setTab('board');
