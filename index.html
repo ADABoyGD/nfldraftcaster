@@ -731,7 +731,40 @@ body.draft-done #speedSeg{display:flex!important}
  .clockstrip #pause,.clockstrip #restartBtn{flex:1 1 140px}
 }
 </style>
-<style>html,body{max-width:100%;overflow-x:clip}*,*::before,*::after{box-sizing:border-box}img,iframe,video,canvas{max-width:100%}.wrap{margin-left:auto;margin-right:auto}.sitefoot{max-width:1600px;margin:0 auto;padding:18px 14px 28px;text-align:center;color:#536578;font-size:13px;line-height:1.6}.sitefoot a{color:#10283e;font-weight:700}@media(max-width:768px){.wrap{width:100%;padding-left:8px;padding-right:8px}.masthead img{max-width:100%}.clockstrip,.toolbar,.settingsheet{max-width:100%}}</style></head><body>
+<style>html,body{max-width:100%;overflow-x:clip}*,*::before,*::after{box-sizing:border-box}img,iframe,video,canvas{max-width:100%}.wrap{margin-left:auto;margin-right:auto}.sitefoot{max-width:1600px;margin:0 auto;padding:18px 14px 28px;text-align:center;color:#536578;font-size:13px;line-height:1.6}.sitefoot a{color:#10283e;font-weight:700}@media(max-width:768px){.wrap{width:100%;padding-left:8px;padding-right:8px}.masthead img{max-width:100%}.clockstrip,.toolbar,.settingsheet{max-width:100%}}</style><style>
+/* Dec 24 2026 Gavin: logo far left, live headlines + first round order ticker */
+.masthead{display:flex;align-items:center;gap:18px;text-align:left;padding:8px 16px 10px}
+.masthead .dc-logo{flex:none;line-height:0}
+.masthead .dc-logo img{margin:0;max-height:76px;max-width:320px;width:auto}
+.dcticker{flex:1 1 auto;min-width:0;display:flex;align-items:stretch;height:56px;background:linear-gradient(90deg,#0a1f3d,#071324);border:1px solid #c8a84b;border-radius:10px;overflow:hidden;line-height:1.25}
+.dcticker-label{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;background:#8f1d22;color:#fff;font-weight:900;font-size:13px;letter-spacing:.12em}
+.dcticker-label::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:dcpulse 1.6s infinite}
+@keyframes dcpulse{70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.dcticker-viewport{flex:1 1 auto;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.dcticker-track{display:flex;width:max-content;will-change:transform;animation:dctick 90s linear infinite}
+.dcticker:hover .dcticker-track,.dcticker:focus-within .dcticker-track{animation-play-state:paused}
+@keyframes dctick{to{transform:translateX(-50%)}}
+.dcticker-seq{display:inline-flex;align-items:center;white-space:nowrap;padding-right:8px}
+.dcticker-seg{color:#071324;background:#d3b56b;font-weight:900;font-size:12px;letter-spacing:.1em;padding:5px 10px;border-radius:5px;margin:0 14px 0 6px}
+.dcticker-item{color:#f4f7fb;font-size:15px;font-weight:700;text-decoration:none}
+a.dcticker-item:hover,a.dcticker-item:focus-visible{color:#e8c766;text-decoration:underline}
+.dcticker-cat{color:#d3b56b;font-size:11px;font-weight:900;letter-spacing:.09em;margin-right:8px}
+.dcticker-via{color:#9fb6cc;font-weight:600}
+.dcticker-sep{color:#c8a84b;margin:0 16px;font-size:11px}
+@media(max-width:900px){
+ .masthead{flex-wrap:wrap;gap:8px;padding:6px 10px 8px}
+ .masthead .dc-logo img{max-width:190px;max-height:52px}
+ .dcticker{flex:1 1 100%;height:44px}
+ .dcticker-label{padding:0 10px;font-size:11px}
+ .dcticker-item{font-size:13.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .dcticker-track{animation:none}
+ .dcticker-label::before{animation:none}
+ .dcticker-viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+ .dcticker-seq[aria-hidden="true"]{display:none}
+}
+</style></head><body>
 <header class="phonehead" id="phoneHead" aria-label="DraftCaster phone header">
 <img src="/assets/draftcaster-card.jpg" alt="DraftCaster" width="1200" height="500">
 <span class="phoneteam" id="phoneTeam">NFL</span>
@@ -772,7 +805,7 @@ body.draft-done #speedSeg{display:flex!important}
 <h2 id="offerSheetTitle"><span id="offerSheetTitleText">Trade offers</span> <button type="button" class="sheetclose" data-close-sheet>Close</button></h2>
 <div class="sheetbody" id="offerSheetBody"></div>
 </section>
-<div class="masthead"><img src="/assets/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
+<div class="masthead"><a class="dc-logo" href="/" aria-label="DraftCaster home"><img src="/assets/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></a><div class="dcticker" aria-label="Live ticker: top NFL draft headlines, then the first round draft order"><span class="dcticker-label">LIVE</span><div class="dcticker-viewport"><div class="dcticker-track" id="dcTickerTrack"><span class="dcticker-seq"><span class="dcticker-seg">TOP NFL DRAFT HEADLINES</span><a class="dcticker-item" href="/news/">Loading the latest draft headlines</a><span class="dcticker-sep">&#9670;</span></span></div></div></div></div>
 <nav class="dc-toptabs" aria-label="DraftCaster sections">
 <button type="button" data-dc-tab="sim" class="sel">Simulator</button>
 <button type="button" data-dc-tab="board">Big Board</button>
@@ -2178,4 +2211,28 @@ enterOrExit();
 </script>
 <script src="/js/embeds.js" defer></script>
 <script src="/js/news-central.js" defer></script>
-<footer class="sitefoot"><nav><a href="/">Simulator</a> · <a href="/#news">Draft News</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></nav><div>DraftCaster is an independent fan simulator, not affiliated with the NFL or any team. Built by <a href="https://howboutwow.com/">How Bout Wow</a>.</div></footer><script src="/js/analytics.js" defer></script></body></html>
+<footer class="sitefoot"><nav><a href="/">Simulator</a> · <a href="/#news">Draft News</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></nav><div>DraftCaster is an independent fan simulator, not affiliated with the NFL or any team. Built by <a href="https://howboutwow.com/">How Bout Wow</a>.</div></footer><script src="/js/analytics.js" defer></script><script>
+/* Live ticker: top headlines from the news feed, then first round order from data.json, looping. */
+(function(){
+ var track=document.getElementById('dcTickerTrack'); if(!track)return;
+ function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function sep(){return '<span class="dcticker-sep">&#9670;</span>'}
+ Promise.all([
+  fetch('/news/news_hub_feed.json?v=2026-12-24b',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null}),
+  fetch('/data.json?v=20261224b',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null})
+ ]).then(function(res){
+  var feed=res[0],data=res[1],html='<span class="dcticker-seg">TOP NFL DRAFT HEADLINES</span>';
+  var briefs=(feed&&feed.briefs)||[];
+  if(briefs.length){html+=briefs.slice(0,6).map(function(b){return '<a class="dcticker-item" href="/news/#story-'+esc(b.id)+'"><span class="dcticker-cat">'+esc(b.category)+'</span>'+esc(b.headline)+'</a>'+sep()}).join('')}
+  else{html+='<a class="dcticker-item" href="/news/">Open NFL Draft News</a>'+sep()}
+  html+='<span class="dcticker-seg">FIRST ROUND DRAFT ORDER</span>';
+  var picks=((data&&data.picks)||[]).filter(function(p){return p.r===1}).sort(function(a,b){return a.o-b.o});
+  if(picks.length){html+=picks.map(function(p){var t=(data.teams&&data.teams[p.team])||{};var via=(p.orig&&p.orig!==p.team)?' <span class="dcticker-via">(via '+esc(p.orig)+')</span>':'';return '<span class="dcticker-item">'+p.o+'. '+esc(p.team)+' '+esc(t.name||p.team)+via+'</span>'+sep()}).join('')}
+  var seq='<span class="dcticker-seq">'+html+'</span>';
+  track.innerHTML=seq+seq.replace('class="dcticker-seq"','class="dcticker-seq" aria-hidden="true"');
+  var w=track.scrollWidth/2, speed=window.innerWidth<=900?55:72;
+  if(w>0)track.style.animationDuration=Math.max(30,Math.round(w/speed))+'s';
+ });
+})();
+</script>
+</body></html>
