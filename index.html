@@ -939,6 +939,7 @@ function renderTeamSnapshot(){let el=$('teamSnapshot');if(!el||!D)return;let cod
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}`}
 $('team').onchange=()=>{localStorage.setItem('nfldraftcasterTeam',$('team').value);if(!D)return;intel();renderTeamSnapshot();renderBoard();renderDraftBoard()};
 function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=boardScroller();if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
+function resumeBoardFollow(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs()}
 function start(){if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
  state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[],seed:(Math.random()*4294967296)>>>0,cpuTrades:[],userTrades:[],offOwner:{},cpuFutureSent:[],userFutureSent:[],counter:null};
@@ -1142,6 +1143,7 @@ function makePick(player,pick,byUser=false,quiet=false){
  state.log.push(rec); if(pick.team==state.team){state.haul.push(rec);state.grades.push(score)}
  state.idx++; lastLitPick=pick.o; window.__lastPickAt=Date.now();
  if(quiet)return;
+ if(byUser)resumeBoardFollow();
  renderAll(); if(pick.team!=state.team&&typeof tickerLine=='function'){let tl=tickerLine(rec,pick);if(tl){let se=$('status');if(se)se.textContent='Pick '+pick.o+': '+tl}} playPickSound(pick.team==state.team); if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o); clearTimeout(litTimer); litTimer=setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;let row=$('draftBoard')?.querySelector(`[data-pick="${pick.o}"]`);if(row)row.classList.remove('lit')}},1250);
 }
 function isFastSpeed(){return +$('speed').value<=0}
