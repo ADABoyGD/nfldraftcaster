@@ -781,6 +781,19 @@ a.dcticker-item:hover,a.dcticker-item:focus-visible{color:#e8c766;text-decoratio
  .rightrail .tradepanel #offers{flex:1 1 auto;min-height:0;max-height:none}
  .rightrail #haul,.rightrail .tradepanel #offers{overflow-x:hidden;overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable;scrollbar-width:thin!important;scrollbar-color:#c8a84b #dbe1e3}
 }
+</style><style>
+/* Dec 24 2026 Gavin live draft clutter: no footer, board tabs never clipped */
+body.draft-started .sitefoot,body.draft-live .sitefoot,body.draft-done .sitefoot{display:none!important}
+body.draft-started .wrap>p.small,body.draft-live .wrap>p.small,body.draft-done .wrap>p.small{display:none!important}
+.draftboard>h2,.draftboard>.boardtabs,.draftboard>.roundtabs,.draftboard>#boardHint{flex:none}
+.draftboard>.boardtabs,.draftboard>.roundtabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.draftboard>.boardtabs button,.draftboard>.roundtabs button{flex:none;white-space:nowrap}
+@media(min-width:901px){
+ body.draft-started .workspace,body.draft-live .workspace,body.draft-done .workspace{height:calc(100dvh - var(--dc-workspace-offset,315px));min-height:520px}
+ .draftboard>.boardtabs{height:auto;min-height:38px;align-items:stretch}
+ .draftboard>.boardtabs button{display:flex;align-items:center}
+ .draftboard>.roundtabs{min-height:38px;align-items:center}
+}
 </style><link rel="preload" as="image" href="/assets/draftcaster-logo.jpg"></head><body>
 <header class="phonehead" id="phoneHead" aria-label="DraftCaster phone header">
 <img src="/assets/draftcaster-logo.jpg" alt="DraftCaster" width="1408" height="394">
