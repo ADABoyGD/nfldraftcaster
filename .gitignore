@@ -1,0 +1,2 @@
+# JPGs are generated at build time from .jpg.b64 sources (see tools/decode-assets.js)
+assets/*.jpg

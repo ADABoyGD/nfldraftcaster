@@ -1,0 +1,9 @@
+{
+  "name": "nfldraftcaster",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "check": "node tools/validate-data.js",
+    "build": "node tools/decode-assets.js"
+  }
+}

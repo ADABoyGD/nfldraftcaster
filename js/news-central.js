@@ -1,0 +1,283 @@
+/* NFL Draft News Central. Written stories only. Lazy-loads news_hub_feed.json when the tab opens. */
+(function(){
+  const FEED_URL = '/news/news_hub_feed.json';
+  const AVATAR = '/assets/newbair-avatar.jpg';
+  let feed = null, loadP = null, filter = 'All', openBlog = null, twitterLoading = false;
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function parentHash(){
+    try { if (window.parent !== window) return window.parent.location.hash || ''; } catch (e) {}
+    return '';
+  }
+  function currentHash(){
+    return (location.hash || parentHash() || '').replace(/^#/, '');
+  }
+  function setHash(h){
+    const next = h ? '#' + h : '';
+    if (location.hash !== next) history.replaceState(null, '', location.pathname + location.search + next);
+    try {
+      if (window.parent !== window) {
+        const p = window.parent;
+        if (p.location.hash !== next) p.history.replaceState(null, '', p.location.pathname + p.location.search + next);
+      }
+    } catch (e) {}
+  }
+
+  function fmtCT(iso){
+    if (!iso) return '';
+    const raw = String(iso);
+    const d = new Date(raw.length === 10 ? raw + 'T12:00:00-06:00' : raw);
+    if (isNaN(d)) return raw;
+    const opts = raw.length === 10
+      ? { timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric' }
+      : { timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' };
+    return d.toLocaleString('en-US', opts) + ' CT';
+  }
+
+  function md(src){
+    return String(src || '').replace(/\r/g, '').split(/\n{2,}/).map(b => {
+      b = b.trim(); if (!b) return '';
+      return '<p>' + esc(b).replace(/\n/g, '<br>') + '</p>';
+    }).join('');
+  }
+
+  function embedsHtml(embeds){
+    return window.HBWEmbeds ? window.HBWEmbeds.html(embeds) : '';
+  }
+
+  function loadTwitter(){
+    const root = document.getElementById('newsCentral');
+    if (window.HBWEmbeds && root) window.HBWEmbeds.bind(root);
+  }
+
+  function prospectHtml(links){
+    if (!links || !links.length) return '';
+    return `<div class="nc-prospects">${links.map(p => {
+      const on = p.on_board !== false && p.consensus_rank;
+      if (on) return `<button type="button" data-rank="${esc(p.consensus_rank)}">${esc(p.name)}</button>`;
+      return `<span class="offboard">${esc(p.name)}: Not on the 300 yet</span>`;
+    }).join('')}</div>`;
+  }
+
+  function matches(item){
+    if (filter === 'All') return true;
+    if (filter === 'On Our Board') return (item.prospect_links || []).some(p => p.on_board && p.consensus_rank);
+    return item.category === filter;
+  }
+
+  function cardHtml(b){
+    return `<article class="nc-card" id="story-${esc(b.id)}" data-id="${esc(b.id)}">
+      <div class="nc-meta"><span class="nc-cat">${esc(b.category)}</span><span class="nc-ai" title="${esc(feed.disclosure || '')}">AI REPORTER</span></div>
+      <h3>${esc(b.headline)}</h3>
+      <div class="nc-meta">${esc(b.byline || feed.byline_format)} · ${esc(b.source)} · ${esc(fmtCT(b.published))}</div>
+      <p class="nc-brief">${esc(b.brief)}</p>
+      <div class="nc-context"><b>NewbAIr Context</b>${esc(b.newbair_context)}</div>
+      ${embedsHtml(b.embeds)}
+      ${prospectHtml(b.prospect_links)}
+      <div><a class="nc-src" href="${esc(b.url)}" target="_blank" rel="noopener">Read at ${esc(b.source)}</a></div>
+    </article>`;
+  }
+
+  function blogListHtml(){
+    const blogs = feed.blogs || [];
+    if (!blogs.length) return '';
+    return `<section class="nc-cols"><h2>NewbAIr Columns</h2>${blogs.map(b => `
+      <button type="button" class="nc-col" data-blog="${esc(b.id)}">
+        <strong>${esc(b.title)}</strong>
+        <span class="nc-meta">${esc(b.byline || feed.byline_format)} · ${esc(fmtCT(b.published))} · ${esc(b.word_count || '')} words</span>
+        <span class="nc-meta">${(b.tags || []).map(t => `<span class="nc-cat">${esc(t)}</span>`).join(' ')}</span>
+      </button>`).join('')}</section>`;
+  }
+
+  function readerHtml(blog){
+    if (!blog) return '';
+    return `<article class="nc-reader open" id="blog-reader">
+      <button type="button" class="nc-back ghost" data-close-blog>Back to News Central</button>
+      <div class="nc-meta"><span class="nc-ai" title="${esc(feed.disclosure || '')}">AI REPORTER</span></div>
+      <h2>${esc(blog.title)}</h2>
+      <p class="nc-meta">${esc(blog.byline || feed.byline_format)} · ${esc(fmtCT(blog.published))} · ${esc(blog.word_count || '')} words</p>
+      <div class="nc-body">${md(blog.body_markdown)}</div>
+      ${embedsHtml(blog.embeds)}
+      ${prospectHtml(blog.prospect_links)}
+      <h3>Sources</h3>
+      <ul>${(blog.sources || []).map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join('')}</ul>
+      <p class="nc-disclosure">${esc(feed.disclosure || '')}</p>
+    </article>`;
+  }
+
+  function bioHtml(){
+    return `<section class="nc-bio">
+      <div class="nc-avatar-wrap">
+        <span class="nc-avatar-frame">
+          <img class="nc-avatar" src="${esc(feed.avatar || AVATAR)}" alt="NewbAIr, AI reporter for NFL Draft News Central" width="88" height="88">
+        </span>
+        <span class="nc-ai" title="${esc(feed.disclosure || '')}">AI REPORTER</span>
+      </div>
+      <div>
+        <h2>${esc(feed.reporter || 'NewbAIr')}</h2>
+        <div class="nc-meta"><span>${esc(feed.hub || 'NFL Draft News Central')}</span><span class="nc-ai">AI REPORTER</span></div>
+        <p>${esc(feed.bio || '')}</p>
+        <p class="nc-disclosure">${esc(feed.disclosure || '')}</p>
+      </div>
+    </section>`;
+  }
+
+  function chipsHtml(){
+    const cats = ['All', ...(feed.categories || []), 'On Our Board'];
+    return `<div class="nc-chips" role="tablist" aria-label="News filters">${cats.map(c =>
+      `<button type="button" data-filter="${esc(c)}" class="${filter === c ? 'sel' : ''}">${esc(c)}</button>`
+    ).join('')}</div>`;
+  }
+
+  function render(){
+    const root = $('newsCentral');
+    if (!root || !feed) return;
+    const items = (feed.briefs || []).filter(matches);
+    const blog = openBlog ? (feed.blogs || []).find(b => b.id === openBlog) : null;
+    root.innerHTML = bioHtml() + chipsHtml()
+      + `<div class="nc-feed">${items.map(cardHtml).join('') || '<p class="nc-status">No stories match this filter.</p>'}</div>`
+      + blogListHtml()
+      + readerHtml(blog)
+      + `<p class="nc-disclosure">${esc(feed.disclosure || '')}</p>`;
+    loadTwitter();
+    if (blog) {
+      const reader = $('blog-reader');
+      if (reader && window.matchMedia('(max-width:700px)').matches) reader.scrollTop = 0;
+      else reader?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function loadNews(){
+    if (feed) return Promise.resolve(feed);
+    if (loadP) return loadP;
+    loadP = fetch(FEED_URL + '?v=2026-12-24', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('news_hub_feed.json HTTP ' + r.status); return r.json(); }).then(f => { feed = f; return feed; }).catch(err => {
+      loadP = null;
+      const root = $('newsCentral');
+      if (root) root.innerHTML = '<p class="nc-status">Draft news failed to load. Refresh and try again.</p>';
+      throw err;
+    });
+    return loadP;
+  }
+
+  function setTab(name){
+    document.querySelectorAll('.dc-toptabs button').forEach(b => b.classList.toggle('sel', b.dataset.dcTab === name));
+    document.body.classList.toggle('news-open', name === 'news');
+    document.body.classList.toggle('board-open', name === 'board');
+    if (name === 'news') {
+      loadNews().then(() => {
+        const h = currentHash();
+        if (h.startsWith('news/')) {
+          const id = decodeURIComponent(h.slice(5));
+          openBlog = (feed.blogs || []).some(b => b.id === id) ? id : null;
+        }
+        render();
+      }).catch(() => {});
+    }
+  }
+
+  function openNews(id){
+    openBlog = null;
+    setHash(id ? 'news/' + id : 'news');
+    setTab('news');
+    window.scrollTo(0, 0);
+    loadNews().then(() => {
+      if (id && (feed.blogs || []).some(b => b.id === id)) openBlog = id;
+      render();
+      if (id && !openBlog) setTimeout(() => $('story-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }).catch(() => {});
+  }
+
+  function openSim(){
+    openBlog = null;
+    setHash('');
+    setTab('sim');
+    if (window.matchMedia('(max-width:768px)').matches) window.scrollTo(0, 0);
+  }
+
+  function openBoard(){
+    const phoneDraft = window.matchMedia('(max-width:768px)').matches && document.body.classList.contains('phone-draft');
+    if (phoneDraft) {
+      openBlog = null;
+      setHash('');
+      setTab('board');
+      window.scrollTo(0, 0);
+      return;
+    }
+    openSim();
+    $('bestPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function bind(){
+    document.querySelector('.dc-toptabs')?.addEventListener('click', e => {
+      const b = e.target.closest('button[data-dc-tab]');
+      if (!b) return;
+      if (b.dataset.dcTab === 'news') openNews();
+      else if (b.dataset.dcTab === 'board') openBoard();
+      else openSim();
+    });
+    $('newsCentral')?.addEventListener('click', e => {
+      const chip = e.target.closest('[data-filter]');
+      if (chip) { filter = chip.dataset.filter; openBlog = null; render(); return; }
+      if (takeBtn) { openTake = openTake === takeBtn.dataset.take ? null : takeBtn.dataset.take; render(); return; }
+      const blogBtn = e.target.closest('[data-blog]');
+      if (blogBtn) { openNews(blogBtn.dataset.blog); return; }
+      if (e.target.closest('[data-close-blog]')) { openNews(); return; }
+      const pr = e.target.closest('[data-rank]');
+      if (pr && typeof window.card === 'function') window.card(+pr.dataset.rank);
+    });
+    window.addEventListener('hashchange', bootFromHash);
+  }
+
+  function bootFromHash(){
+    const h = currentHash();
+    if (h === 'news' || h.startsWith('news/')) openNews(h.startsWith('news/') ? decodeURIComponent(h.slice(5)) : '');
+  }
+
+  function newsForProspect(rank){
+    if (!feed) return [];
+    return (feed.briefs || []).filter(b => (b.prospect_links || []).some(p => +p.consensus_rank === +rank)).slice(0, 3);
+  }
+
+  function hookCard(){
+    if (typeof window.card !== 'function' || window.card.__newbair) return;
+    const prev = window.card;
+    window.card = async function(rank){
+      await prev(rank);
+      if (!feed) return;
+      const hits = newsForProspect(rank);
+      if (!hits.length) return;
+      const box = document.createElement('div');
+      box.className = 'nc-context';
+      box.innerHTML = '<b>In the news</b>' + hits.map(b => `<div><a href="#news/${esc(b.id)}">${esc(b.headline)}</a></div>`).join('');
+      $('card')?.appendChild(box);
+    };
+    window.card.__newbair = true;
+  }
+
+  function addPulseLink(){
+    const el = $('weeklyPulse');
+    if (!el || el.querySelector('[data-nc-pulse]')) return;
+    const a = document.createElement('a');
+    a.href = '#news';
+    a.dataset.ncPulse = '1';
+    a.textContent = 'Latest from NewbAIr';
+    a.style.marginLeft = '8px';
+    a.addEventListener('click', e => { e.preventDefault(); openNews(); });
+    el.appendChild(document.createTextNode(' · '));
+    el.appendChild(a);
+  }
+
+  function init(){
+    bind();
+    hookCard();
+    addPulseLink();
+    const pulseTimer = setInterval(() => { addPulseLink(); hookCard(); }, 800);
+    setTimeout(() => clearInterval(pulseTimer), 12000);
+    bootFromHash();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

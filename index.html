@@ -1,0 +1,2174 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DraftCaster: The Ultimate NFL Draft Simulator</title>
+<meta name="description" content="DraftCaster is the ultimate NFL Draft simulator. Run all seven rounds for any of the 32 teams with trades, scouting, grades and shareable recap cards.">
+<link rel="canonical" href="https://nfldraftcaster.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="NFL DraftCaster"><meta property="og:title" content="DraftCaster: The Ultimate NFL Draft Simulator"><meta property="og:description" content="Run all seven rounds for any of the 32 teams. Trade, draft, grade and share your class."><meta property="og:url" content="https://nfldraftcaster.com/"><meta property="og:image" content="https://nfldraftcaster.com/assets/draftcaster-card.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DraftCaster: The Ultimate NFL Draft Simulator"><meta name="twitter:description" content="Run all seven rounds for any of the 32 teams."><meta name="twitter:image" content="https://nfldraftcaster.com/assets/draftcaster-card.jpg">
+<link rel="icon" href="/assets/draftcaster-card.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#061527;color:#eef4ff}
+header{padding:14px 16px;background:linear-gradient(90deg,#04101f,#0a2a52);border-bottom:3px solid #c8a84b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-family:Oswald,Impact,sans-serif;margin:0;letter-spacing:.5px} .sub{color:#bcd0ea;font-size:13px}
+.wrap{max-width:1280px;margin:auto;padding:12px}.panel{background:#0b213d;border:1px solid #23456e;border-radius:14px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:12px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+label{font-size:12px;color:#bcd0ea;display:block}select,input{width:100%;padding:9px;border-radius:8px;border:1px solid #335b87;background:#071a30;color:#fff}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+button{background:#c8a84b;color:#111;border:0;padding:10px 14px;border-radius:9px;font-weight:800;cursor:pointer}button.ghost{background:#17365c;color:#fff}button:disabled{opacity:.45}
+.clock{font-size:22px;font-weight:900}.gold{color:#e8c766}.small{font-size:12px;color:#bcd0ea}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px;border-bottom:1px solid #1d3d63;text-align:left}tr:hover{background:#102c4e}
+.badge{background:#17365c;color:#fff;font-weight:800;padding:2px 7px;border-radius:99px;font-size:11px;white-space:nowrap}.need{background:#7a1f1f;color:#fff}.crit{background:#a11;color:#fff}
+.scroll{max-height:520px;overflow:auto}.pick{padding:7px;border-bottom:1px solid #1d3d63;font-size:13px}.mine{background:#12325a}
+dialog{max-width:640px;width:92%;background:#0b213d;color:#fff;border:1px solid #c8a84b;border-radius:14px}dialog::backdrop{background:#000a}
+a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;margin:8px 0;background:#102a4a}
+.topgrid{display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,1.15fr);gap:14px;align-items:start}@media(max-width:900px){.topgrid{grid-template-columns:1fr}}
+.draftboard{background:linear-gradient(180deg,#081f3d,#050f1f);border:2px solid #c8a84b;border-radius:14px;padding:10px;box-shadow:0 0 24px #c8a84b33}
+.draftboard h2{margin:2px 0 8px;font-family:Oswald,Impact,sans-serif;letter-spacing:.6px}
+.boardscroll{position:relative;max-height:560px;overflow:auto;overflow-y:auto;scroll-behavior:smooth;padding-right:2px}
+.brow{display:grid;grid-template-columns:44px 58px 1fr auto;gap:8px;align-items:center;padding:8px;border:1px solid #23456e;border-radius:10px;margin:6px 0;background:#0b213d;opacity:.82}
+.brow .num{font-size:20px;font-weight:900;color:#e8c766}.brow .tm{font-weight:900}.brow .pl{font-weight:800}.brow .meta{font-size:11px;color:#bcd0ea}
+.brow.upcoming{opacity:.65}.brow.mine{border-color:#8fc1ff;background:#12325a;opacity:1}.brow.onclock{border-color:#e8c766;box-shadow:0 0 0 2px #e8c76666,0 0 18px #e8c76655;opacity:1;animation:clockPulse 1s infinite alternate}
+.brow.done{opacity:1}.brow.lit{animation:pickLight 1.15s ease-out;border-color:#fff}
+.brow.lit .pl{animation:nameGlow 1.15s ease-out}
+@keyframes pickLight{0%{background:#fff3b0;transform:scale(1.035);box-shadow:0 0 34px #e8c766}45%{background:#8a6d1f}100%{background:#0b213d;transform:scale(1)}}
+@keyframes nameGlow{0%{color:#111;text-shadow:0 0 18px #fff}55%{color:#ffe98a;text-shadow:0 0 16px #e8c766}100%{color:#fff;text-shadow:none}}
+@keyframes clockPulse{from{box-shadow:0 0 0 1px #e8c76655}to{box-shadow:0 0 0 3px #e8c766aa,0 0 24px #e8c76688}}
+.roomhidden{display:none!important}.roomactive{outline:2px solid #e8c766}
+@media(max-width:600px){.brow{grid-template-columns:36px 48px 1fr}.brow .grade{display:none}.boardscroll{max-height:430px}.clock{font-size:19px}}
+
+@media(min-width:901px){
+ html,body{height:100%}body{overflow:hidden}
+ header{padding:7px 14px;align-items:center;height:58px;overflow:hidden}.sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72vw}header button{white-space:nowrap}h1{font-size:26px;line-height:1}.sub{font-size:11px}
+ .wrap{height:calc(100dvh - 58px);overflow:hidden;max-width:1500px;padding:8px;display:flex;flex-direction:column;gap:8px}
+ .panel{padding:9px;margin:0}.controls{gap:7px}select,input{padding:6px}button{padding:7px 11px}
+ .topgrid{grid-template-columns:minmax(340px,.9fr) minmax(420px,1.1fr);gap:10px}
+ .clock{font-size:18px}.boardscroll{max-height:calc(100dvh - 430px);min-height:150px}
+ .brow{padding:5px 7px;margin:4px 0}.brow .num{font-size:17px}
+ #offers{max-height:120px;overflow:auto}.grid{flex:1;min-height:0;grid-template-columns:1fr 360px;gap:8px}
+ .grid>section,.grid aside{min-height:0}.grid aside{display:grid;grid-template-rows:1fr 1fr;gap:8px}
+ .grid h2{margin:2px 0 6px;font-size:19px}.scroll{max-height:none;height:calc(100% - 78px);overflow:auto}
+ aside .scroll{height:calc(100% - 38px)}
+ .wrap>p.small{display:none}
+ #v2{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:min(1100px,94vw);max-height:82dvh;overflow:auto;z-index:50;box-shadow:0 18px 60px #000c}
+}
+
+/* Side-by-side redesign Dec 19 2026: Best Available next to Who's Been Taken */
+.mobiletabs{display:none}
+.mainpair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.bestpanel h2,.draftboard h2{margin:2px 0 8px;font-family:Oswald,Impact,sans-serif;letter-spacing:.6px}
+.bestscroll{max-height:640px}
+.bottomstrip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.bottomstrip h2{margin:2px 0 6px;font-size:17px}
+.stripscroll{max-height:130px;overflow:auto}
+.controlbar .controls{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.controlbar p{margin:8px 0 0}
+@media(min-width:901px){
+ .wrap{max-width:1600px}
+ .controlbar{flex:none}
+ .controlbar .controls{grid-template-columns:repeat(6,1fr)}
+ #intel{max-height:34px;overflow:auto}
+ #offers{max-height:86px}
+ .mainpair{flex:1;min-height:0;gap:10px}
+ .bestpanel,.draftboard{display:flex;flex-direction:column;min-height:0;margin:0}
+ .bestpanel .controls{grid-template-columns:1fr 180px;flex:none}
+ .bestscroll{flex:1;min-height:0;max-height:none;height:auto}
+ .boardscroll{flex:1;min-height:0;max-height:none}
+ .bottomstrip{flex:none;height:118px;gap:10px;margin:0}
+ .bottomstrip .panel{min-height:0;display:flex;flex-direction:column}
+ .stripscroll{flex:1;min-height:0;max-height:none;height:auto}
+ thead th{position:sticky;top:0;background:#0b213d;z-index:2}
+}
+@media(max-width:900px){
+ .mainpair{grid-template-columns:1fr}
+ .mobiletabs{display:flex;gap:8px;position:sticky;top:0;z-index:20;background:#061527;padding:8px 0}
+ .mobiletabs a{flex:1;text-align:center;background:#17365c;color:#fff;font-weight:800;padding:10px;border-radius:9px;text-decoration:none}
+ .bestscroll,.boardscroll{max-height:62dvh}
+ .bottomstrip{grid-template-columns:1fr}
+}
+
+/* War Room dashboard skin Dec 19 2026, per DraftCaster-Skin-Handoff.md */
+body{background:#e7ebeb;color:#10283e;font-family:Inter,system-ui,sans-serif}
+.masthead{position:relative;background:#071324;border-bottom:3px solid #d3b56b;line-height:0;padding:8px 16px 10px;text-align:center}
+.betabadge{position:absolute;right:14px;top:10px;color:#ff1f2d;font-family:Oswald,Impact,sans-serif;font-weight:900;font-size:16px;letter-spacing:1.5px;line-height:1;text-shadow:0 1px 3px #000;white-space:nowrap;z-index:2}
+.masthead img{display:block;width:auto;max-width:100%;max-height:108px;height:auto;margin:0 auto;object-fit:contain;object-position:center;background:#071324}
+.wrap{max-width:1600px;padding:10px 14px}
+.toolbar{background:#f7f5ef;border:1px solid #dbe1e3;border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 8px #10283e14}
+.toolbar button{background:#fffefa;color:#10283e;border:1px solid #dbe1e3;border-radius:8px;padding:8px 12px;font-weight:700}
+.toolbar button:hover,.toolbar button:focus-visible{outline:2px solid #d3b56b;outline-offset:1px}
+.toolbar button.primary{background:#d3b56b;color:#10283e}
+.toolbar .seg{display:flex;border:1px solid #dbe1e3;border-radius:8px;overflow:hidden}
+.toolbar .seg button{border:0;border-radius:0}.toolbar .seg button.sel{background:#102b46;color:#fff}
+.settingsheet{background:#fffefa;border:1px solid #dbe1e3;border-radius:10px;padding:10px;margin-top:8px}
+.settingsheet label{color:#536578}.settingsheet select,.settingsheet input{background:#fff;color:#10283e;border-color:#dbe1e3}
+.clockstrip{margin-top:8px;background:#071c31;color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-bottom:3px solid #d3b56b}
+.clockstrip .clock{font-size:20px}.clockstrip .small{color:#bcd0ea}
+.draftcomplete{margin-top:10px;background:linear-gradient(135deg,#071c31,#102b46);color:#fff;border:3px solid #d3b56b;border-radius:12px;padding:18px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 8px 24px #071c3140}.draftcomplete h2{margin:0;color:#fff;font-size:30px;letter-spacing:.5px}.draftcomplete p{margin:4px 0 0;color:#dbe7f5;font-weight:700}.draftcomplete button{background:#d3b56b;color:#071c31;border:3px solid #fffefa;border-radius:12px;padding:16px 34px;font-size:24px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 0 #8a6d2f}.draftcomplete button:hover,.draftcomplete button:focus-visible{outline:3px solid #fff;outline-offset:2px;background:#e8c766}@media(max-width:760px){.draftcomplete{padding:16px}.draftcomplete h2{font-size:26px}.draftcomplete button{width:100%;font-size:22px;padding:16px 20px}}
+.clockstrip #intel{flex:1;min-width:260px}
+.workspace{display:grid;grid-template-columns:28% 47% 25%;gap:12px;margin-top:10px;align-items:stretch}
+.workspace>*{min-width:0}
+.draftboard{background:#061525;border:1px solid #102b46;border-radius:10px;color:#eef4ff}
+.draftboard h2{color:#fff}
+.boardtabs{display:flex;gap:4px;margin:6px 0}.boardtabs button{background:#102b46;color:#dbe7f5;padding:6px 9px;border-radius:7px;font-size:12px}
+.boardtabs button.sel{background:#fffefa;color:#10283e}
+.brow{background:#102b46;border-color:#163651;border-radius:8px}
+.bestpanel{background:#fffefa;border:1px solid #dbe1e3;border-radius:10px;color:#10283e}
+.bestpanel h2{color:#10283e}
+.bestpanel select,.bestpanel input{background:#fff;color:#10283e;border-color:#dbe1e3}
+.bestpanel label{color:#536578}
+.bestpanel table{font-size:13px;font-variant-numeric:tabular-nums}
+.bestpanel td,.bestpanel th{border-bottom:1px solid #dbe1e3;padding:7px 6px}
+.bestpanel tr:hover{background:#f7f5ef}
+.bestpanel thead th{background:#fffefa;color:#536578;text-transform:uppercase;font-size:11px;letter-spacing:.4px}
+.bestpanel a{color:#10283e}
+.bestpanel .small{color:#536578}
+.bestpanel button{background:#d3b56b;color:#10283e;border-radius:8px;padding:7px 14px}
+.bestpanel button.queuebtn{background:#fff;border:1px solid #dbe1e3;padding:4px 8px;font-weight:700}
+.bestpanel button.queuebtn.on{background:#fae8b6}
+.poschips{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.poschips button{background:#fff;border:1px solid #dbe1e3;color:#10283e;padding:5px 10px;border-radius:99px;font-size:12px}
+.poschips button.sel{background:#102b46;color:#fff}
+.rightrail{display:flex;flex-direction:column;gap:12px;min-width:0}
+.rightrail .panel{background:#fffefa;border:1px solid #dbe1e3;border-radius:10px;color:#10283e;margin:0}
+.rightrail h2{color:#10283e;margin:2px 0 8px;font-size:18px}
+.rightrail .pick{border-bottom:1px solid #dbe1e3}
+.rightrail .mine{background:#fae8b6}
+.rightrail .small{color:#536578}
+.rightrail .offer{background:#f7f5ef;border-color:#d3b56b}
+.gradecard{display:flex;gap:12px;align-items:center}
+.gradecard .big{font-size:40px;font-weight:900;background:#d3b56b;border-radius:10px;padding:4px 16px;color:#10283e}
+.remaining{display:flex;gap:6px;flex-wrap:wrap}.remaining span{border:1px solid #dbe1e3;border-radius:8px;padding:5px 10px;font-weight:800;background:#f7f5ef}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #d3b56b;outline-offset:1px}
+@media(min-width:1151px){
+ body{overflow:hidden}.wrap{height:calc(100dvh - 132px);display:flex;flex-direction:column}
+ .workspace{flex:1;min-height:0}
+ .draftboard,.bestpanel{display:flex;flex-direction:column;min-height:0}
+ .boardscroll,.bestscroll{flex:1;min-height:0;max-height:none}
+ .rightrail{min-height:0;overflow:auto}
+}
+@media(max-width:1150px){.workspace{grid-template-columns:38% 62%}.rightrail{grid-column:1/-1;flex-direction:row}.rightrail .panel{flex:1}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.rightrail{flex-direction:column}.clockstrip .clock{font-size:17px}}
+
+/* Exact War Room skin values */
+.workspace{grid-template-columns:minmax(285px,.86fr) minmax(480px,1.38fr) minmax(235px,.72fr);gap:13px}
+.toolbar{background:transparent;border:0;box-shadow:none;padding:0}
+.toolbar button{background:#fffefa;border-color:#ccd5d9;min-height:36px}
+.toolbar button.primary{background:#071c31;color:#fffefa;border-color:#071c31}
+.clockstrip{background:#071c31;border-left:5px solid #d3b56b;border-bottom:0;border-radius:9px;min-height:84px;box-shadow:0 2px 6px #071c3110}
+.draftboard{position:relative;background:#071c31;border-color:#183b56;border-radius:9px;padding:0;overflow:hidden}
+.draftboard h2{font-size:18px;padding:14px 15px 0}
+.boardtabs{background:#0e2941;padding:0 14px;height:42px;align-items:center;border-bottom:1px solid #345168;margin:8px 0 0}
+.boardtabs button{background:transparent;color:#b7c8d4;border-bottom:3px solid transparent;border-radius:0;padding:10px 2px}
+.boardtabs button.sel{background:transparent;color:#fff;border-bottom-color:#d3b56b}
+#boardHint{padding:8px 14px}
+.brow{grid-template-columns:40px 47px 1fr 38px;gap:7px;padding:9px 12px;min-height:53px;border:0;border-top:1px solid #2b455e;border-radius:0;margin:0;background:transparent}
+.brow:nth-child(even){background:#0d273f}
+.brow .num{font-size:15px;color:#c7d6e1}
+.brow .tm{color:#f3e7c4;font-size:12px;background:#284660;border-radius:4px;text-align:center;padding:5px 0}
+.brow.onclock{background:linear-gradient(90deg,#393b36,#17334a);border-top:1px solid #d3b56b;border-bottom:1px solid #d3b56b;box-shadow:inset 4px 0 #d3b56b}
+.bestpanel{border-color:#cad4d8;border-radius:9px;padding:0;overflow:hidden}
+.bestpanel h2{background:#071c31;color:#f7f5ef;padding:14px 15px;margin:0;font-size:18px}
+.bestpanel .controls{padding:12px 12px 0;background:#f1f3f1}
+.poschips{padding:0 12px 10px;background:#f1f3f1;border-bottom:1px solid #dbe1e3;margin:0}
+.poschips button{min-height:27px;padding:5px 8px;border-color:#ced8da;font-size:11px;color:#344e65;border-radius:6px}
+.poschips button.sel{background:#193a55;color:#fff;border-color:#193a55}
+.bestpanel thead th{background:#edf1f1;color:#5b6c79;font-size:10px}
+.bestpanel tbody tr:nth-child(even){background:#f8f8f4}
+.bestpanel tbody tr:hover{background:#f8edcf}
+.rightrail .panel{border-color:#cad4d8;border-radius:9px;padding:0;overflow:hidden}
+.rightrail h2{background:#071c31;color:#f7f5ef;padding:13px;margin:0;font-size:16px}
+.rightrail .gradecard,.rightrail #remaining,.rightrail #haul,.rightrail #offers,.rightrail #log{margin-left:12px;margin-right:12px}
+.gradecard .big{background:#173952;color:#fae8b6;border:2px solid #d3b56b;border-radius:6px;height:54px;width:54px;display:grid;place-items:center;font-size:27px;padding:0}
+@media(max-width:1150px){.workspace{grid-template-columns:minmax(250px,.85fr) minmax(430px,1.4fr)}.rightrail{grid-column:1/-1}}
+@media(max-width:760px){.workspace{display:flex;flex-direction:column}.bestpanel{order:-1}}
+
+/* Right rail fix Dec 19 2026: trade offers visible, no Draft Log */
+.rightrail{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
+.rightrail .haulpanel{flex:none}
+.rightrail .tradepanel{display:flex;flex-direction:column;min-height:0}
+.rightrail .tradepanel #offers{flex:1;min-height:0;max-height:none;overflow:auto;padding:10px 12px;margin:0;scrollbar-gutter:stable}
+.rightrail .tradepanel #offers h3{margin:2px 0 8px;font-size:14px}
+.rightrail .tradepanel .offer{margin:0 0 10px;padding:11px}
+.rightrail .tradepanel .offer button{margin-top:8px;min-height:36px;padding:8px 18px}
+.rightrail .gradecard{padding:8px 12px 2px}.rightrail .gradecard .big{height:44px;width:44px;font-size:23px}
+.rightrail .haulmeta{padding:0 12px 10px}
+.rightrail #haul{max-height:88px;overflow:auto;margin:6px 0 0}
+.rightrail .remaining span{padding:3px 8px}
+@media(min-width:1151px){.rightrail{overflow:hidden}.workspace{min-height:0}}
+@media(max-width:1150px){.rightrail{display:grid;grid-template-columns:1fr 1.35fr;grid-template-rows:minmax(300px,auto)}.rightrail .tradepanel #offers{max-height:420px}}
+@media(max-width:760px){.rightrail{display:flex;flex-direction:column}.rightrail .tradepanel #offers{max-height:60dvh}}
+
+/* Mobile load/layout fix Dec 20 2026 */
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
+@media(max-width:760px){
+ .wrap{padding:8px;width:100%}
+ .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px}.toolbar button{min-height:42px;padding:8px 6px;font-size:13px}.toolbar .seg{grid-column:span 2}.toolbar .seg button{flex:1}.toolbar label{grid-column:span 2}
+ #start{grid-column:span 2;font-size:16px}
+ .settingsheet .controls{grid-template-columns:1fr 1fr}.settingsheet label:first-child{grid-column:span 2}
+ .clockstrip{display:block;padding:10px}.clockstrip #intel{min-width:0;margin:6px 0}.clockstrip button{width:100%;min-height:42px}
+ .mobiletabs{top:0}
+ .workspace{display:flex;flex-direction:column;gap:10px;width:100%}
+ .bestpanel{order:-1;width:100%}.draftboard,.rightrail{width:100%}
+ .bestpanel .controls{grid-template-columns:1fr 110px;padding:10px 10px 0;gap:8px}
+ .poschips{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;scrollbar-width:none}.poschips::-webkit-scrollbar{display:none}.poschips button{flex:none;min-height:34px}
+ .bestscroll,.boardscroll{max-height:58dvh;overflow:auto;-webkit-overflow-scrolling:touch}
+ .bestpanel table{table-layout:fixed;width:100%;font-size:12px}
+ .bestpanel th:nth-child(4),.bestpanel td:nth-child(4),.bestpanel th:nth-child(5),.bestpanel td:nth-child(5){display:none}
+ .bestpanel th,.bestpanel td{padding:7px 4px;overflow-wrap:anywhere}
+ .bestpanel th:nth-child(1),.bestpanel td:nth-child(1){width:30px}.bestpanel th:nth-child(3),.bestpanel td:nth-child(3){width:48px}.bestpanel th:nth-child(6),.bestpanel td:nth-child(6){width:42px}.bestpanel th:nth-child(7),.bestpanel td:nth-child(7){width:76px}
+ .bestpanel td button{min-height:38px;padding:7px 9px}
+ .brow{grid-template-columns:34px 44px minmax(0,1fr) 34px;padding:8px;gap:6px}.brow .pl,.brow .meta{overflow-wrap:anywhere}
+ .boardtabs{overflow-x:auto;scrollbar-width:none}.boardtabs button{white-space:nowrap;min-height:40px}
+ .rightrail{display:flex;flex-direction:column}.rightrail .tradepanel #offers{max-height:55dvh}
+ dialog{position:fixed;top:12px;left:50%;transform:translateX(-50%);margin:0;width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+ #v2{width:100%;max-height:none}.enh{grid-template-columns:1fr}
+ select,input{font-size:16px}
+}
+
+/* Mobile Best Available card rows Dec 20 2026: no squeezed table */
+.bestcards{display:none}
+@media(max-width:760px){
+ .bestpanel table{display:none}
+ .bestcards{display:block}
+ .bestcard{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 8px;border-bottom:1px solid #dbe1e3;background:#fffefa;color:#10283e}
+ .bestcard:nth-child(even){background:#f8f8f4}
+ .bestcard .rank{font-size:16px;font-weight:900;color:#536578;text-align:center}
+ .bestcard .main{min-width:0}
+ .bestcard .name{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px;font-size:16px;line-height:1.2;font-weight:900;color:#10283e;text-decoration:none;white-space:normal;overflow:visible;overflow-wrap:normal;word-break:normal;hyphens:none}
+ .bestcard .meta{display:block;margin-top:3px;font-size:12px;line-height:1.3;color:#536578;white-space:normal;overflow:visible;overflow-wrap:normal;word-break:normal;hyphens:none}
+ .bestcard .draftbtn{justify-self:end;align-self:center;white-space:nowrap}
+ .bestcard .needchip,.bestcard .queuebtn,.bestcard .actions,.bestcard .needline{display:none}
+}
+
+/* Mobile DraftCaster refine Dec 20 2026: full masthead art, compact War Room controls */
+html,body{overflow-x:hidden;max-width:100%}
+@media(max-width:900px){
+ html,body{overflow-x:hidden}
+ .masthead{background:#071324;padding:8px 10px 10px;line-height:0}
+ .masthead img{width:100%;max-width:460px;max-height:none;height:auto;margin:0 auto;object-fit:contain;display:block;background:#071324}
+ .betabadge{position:static;display:block;padding:0 0 8px;text-align:center;font-size:12px;letter-spacing:1px;line-height:1;background:transparent;text-shadow:none}
+ .wrap{padding:8px 10px;width:100%;max-width:100%}
+ .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#071c31;border:1px solid #183b56;border-radius:10px;padding:8px}
+ .toolbar button{min-height:40px;padding:7px 8px;font-size:12px;border-radius:999px;background:#102b46;color:#eef4ff;border:1px solid #2b4d6d;font-weight:800}
+ .toolbar button.primary{grid-column:span 2;min-height:44px;font-size:15px;border-radius:10px;background:#d3b56b;color:#10283e;border-color:#d3b56b}
+ .toolbar .seg{grid-column:span 2;display:flex;border:1px solid #2b4d6d;border-radius:999px;overflow:hidden;background:#061525}
+ .toolbar .seg button{flex:1;min-height:36px;border:0;border-radius:0;background:transparent;color:#dbe7f5}
+ .toolbar .seg button.sel{background:#d3b56b;color:#10283e}
+ .toolbar .small{grid-column:span 2;color:#bcd0ea!important;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+ .toolbar label{grid-column:span 2;color:#dbe7f5!important;font-size:12px}
+ .toolbar label input{width:auto}
+ .settingsheet{margin-top:8px;padding:8px}
+ .settingsheet .controls{grid-template-columns:1fr 1fr;gap:8px}
+ .clockstrip{margin-top:8px;min-height:0;padding:10px 12px;display:block}
+ .clockstrip .clock{font-size:16px;line-height:1.3}
+ .clockstrip #intel{min-width:0;margin:6px 0}
+ .clockstrip button{width:100%;min-height:40px;margin-top:6px}
+ .mobiletabs{display:flex;gap:6px;position:sticky;top:0;z-index:20;background:#e7ebeb;padding:8px 0}
+ .mobiletabs a{flex:1;text-align:center;background:#071c31;color:#f7f5ef;font-weight:800;padding:10px 8px;border-radius:8px;text-decoration:none;font-size:13px}
+ .workspace{display:flex;flex-direction:column;gap:10px;width:100%}
+ .bestpanel,.draftboard,.rightrail{width:100%;max-width:100%}
+ dialog{position:fixed;top:10px;left:50%;transform:translateX(-50%);margin:0;width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;padding:12px}
+}
+@media(max-width:600px){
+ .toolbar{gap:5px;padding:7px}
+ .toolbar button{min-height:38px;font-size:11px;padding:6px}
+ .toolbar button.primary{min-height:42px;font-size:14px}
+ .toolbar .seg button{min-height:34px;font-size:12px}
+ .clockstrip .clock{font-size:15px}
+ .mobiletabs a{padding:9px 6px;font-size:12px}
+ .bestcard{grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:8px}
+ .bestcard .name{font-size:15px}
+}
+
+/* Laptop full-viewport fill Dec 20 2026: less header/footer waste, taller panels, larger rows */
+@media(min-width:901px){
+ html,body{height:100dvh;overflow:hidden}
+ .masthead{padding:4px 12px 5px}.masthead img{max-height:54px}.betabadge{top:6px;right:10px;font-size:13px}
+ .wrap{max-width:none;height:calc(100dvh - 64px);padding:6px 8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+ .wrap>p.small{display:none}
+ .toolbar{gap:6px;flex:none}.toolbar button{min-height:32px;padding:5px 9px;font-size:13px}
+ .settingsheet{margin-top:0;padding:8px;flex:none}.settingsheet .controls{gap:8px}
+ .clockstrip{margin-top:0;min-height:58px;padding:7px 12px;flex:none}.clockstrip .clock{font-size:19px}
+ .draftcomplete{margin-top:0;padding:10px 14px;flex:none}.draftcomplete h2{font-size:24px}.draftcomplete button{font-size:20px;padding:12px 28px}
+ .workspace{flex:1;min-height:0;margin-top:0;gap:8px;grid-template-columns:minmax(285px,.9fr) minmax(500px,1.45fr) minmax(240px,.75fr)}
+ .draftboard,.bestpanel{display:flex;flex-direction:column;min-height:0}
+ .boardscroll,.bestscroll{flex:1;min-height:0;max-height:none;height:auto;overflow-y:auto}
+ #draftBoard{position:relative;overflow-y:auto}
+ .draftboard h2{padding:10px 12px 0;font-size:17px}.boardtabs{height:36px;margin-top:6px;padding:0 12px}.boardtabs button{padding:7px 2px}
+ #boardHint{padding:5px 12px;font-size:12px}
+ .brow{min-height:58px;padding:10px 12px}.brow .num{font-size:17px}.brow .pl{font-size:16px;line-height:1.25}.brow .meta{font-size:12px;margin-top:2px}.brow .tm{font-size:13px;padding:6px 0}
+ .bestpanel h2{padding:10px 12px;font-size:17px}.bestpanel .controls{padding:8px 10px 0}.poschips{display:flex;flex-wrap:nowrap;gap:3px;padding:6px 8px 7px}.poschips button{flex:1 1 0;min-width:0;min-height:26px;padding:4px 2px;font-size:11px;font-weight:800;white-space:nowrap}
+ .bestpanel table{font-size:14.5px}.bestpanel td,.bestpanel th{padding:10px 7px}.bestpanel td a b{font-size:16px}.bestpanel .small{font-size:12.5px}.bestpanel button{min-height:34px;padding:7px 12px}
+ .rightrail{gap:8px;min-height:0;overflow:hidden}.rightrail h2{padding:10px 12px;font-size:16px}
+ .rightrail #haul{max-height:118px}.rightrail .pick{font-size:14px;padding:8px 0}
+}
+@media(min-width:761px) and (max-width:900px){.poschips{display:flex;flex-wrap:nowrap;gap:3px;padding:6px 8px 7px}.poschips button{flex:1 1 0;min-width:0;min-height:26px;padding:4px 2px;font-size:11px;font-weight:800;white-space:nowrap}}
+.roundtabs{display:flex;gap:4px;padding:6px 12px;background:#0a2138;border-bottom:1px solid #345168;overflow-x:auto;scrollbar-width:none}
+.roundtabs button{background:#102b46;color:#c7d6e1;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid #345168}
+.roundtabs button.sel{background:#d3b56b;color:#10283e;border-color:#d3b56b}
+.brow.clocklit{background:linear-gradient(90deg,#6b5a1e,#17334a);box-shadow:inset 4px 0 #ffd766,0 0 22px #ffd76688}
+.brow.clocklit .pl{color:#ffe9a8}
+.draftboard.fastjump{box-shadow:inset 0 0 0 2px #d3b56b,0 0 22px #d3b56b66}
+.brow.fastland{animation:pickLight .7s ease-out}
+/* Prominent Pause/Unpause Dec 20 2026 */
+#pause{flex:none;min-width:190px;min-height:52px;padding:10px 20px;border:3px solid #ffd766;border-radius:12px;background:#b91c1c;color:#fff;font-size:19px;font-weight:950;letter-spacing:.03em;box-shadow:0 0 0 2px #071c31,0 6px 18px #0008;cursor:pointer}
+#pause:hover:not(:disabled),#pause:focus-visible{outline:3px solid #fff;outline-offset:2px;filter:brightness(1.12)}
+#pause.paused{background:#15803d;border-color:#bbf7d0}
+#pause:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.clockstrip.paused{border-left-color:#22c55e;box-shadow:inset 0 0 0 2px #22c55e}
+@media(max-width:760px){#pause{width:100%;min-height:56px;font-size:20px;margin-top:8px}}
+@media(min-width:901px){#pause{min-height:48px;font-size:18px;padding:8px 18px}}
+/* Always-available prominent Restart Draft Dec 20 2026 */
+#restartBtn{flex:none;min-width:205px;min-height:52px;padding:10px 20px;border:3px solid #fffefa;border-radius:12px;background:#d3b56b;color:#071c31;font-size:19px;font-weight:950;letter-spacing:.03em;box-shadow:0 0 0 2px #071c31,0 6px 18px #0008;cursor:pointer}
+#restartBtn:hover,#restartBtn:focus-visible{outline:3px solid #ffd766;outline-offset:2px;background:#e8c766}
+@media(max-width:760px){#restartBtn{width:100%;min-height:56px;font-size:20px;margin-top:8px}}
+@media(min-width:901px){#restartBtn{min-height:48px;font-size:18px;padding:8px 18px}}
+
+/* Compact needs + controls line Dec 20 2026: no on-clock strip text, no GM profile, Creator hidden */
+.clockstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:0;padding:7px 10px}
+.clockstrip #status{display:none}
+.clockstrip #intel{flex:1 1 auto;min-width:0;margin:0;max-height:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+.clockstrip #cpuTradeNote{flex:1 1 100%;min-width:0;margin:0;color:#ffe9a8;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clockstrip #cpuTradeNote[hidden]{display:none}
+.clockstrip .needslabel{font-weight:900;color:#fff;margin-right:2px}
+.clockstrip #intel .badge{display:inline-block;margin:1px 0}
+.clockstrip #pause,.clockstrip #restartBtn{flex:0 0 auto;width:auto;min-width:172px;min-height:46px;margin:0;padding:8px 14px;font-size:17px}
+.clockstrip #tradeDownBtn{flex:0 0 auto;width:auto;min-height:46px;margin:0;padding:8px 14px;font-weight:900;border-radius:10px;white-space:nowrap}
+@media(max-width:900px){.clockstrip #pause,.clockstrip #restartBtn{min-width:150px;font-size:15px;padding:8px 10px}.clockstrip #tradeDownBtn{padding:8px 10px}}
+@media(max-width:760px){.clockstrip{flex-wrap:wrap}.clockstrip #intel{order:-1;flex:1 1 100%;white-space:normal}.clockstrip #pause,.clockstrip #restartBtn{flex:1 1 0;min-width:0;width:auto;min-height:50px;font-size:15px}.clockstrip #tradeDownBtn{flex:1 1 100%;width:auto;min-height:42px}}
+
+/* Living Weekly Board + Recap Export Dec 20 2026 */
+.weeklypulse{padding:5px 12px;background:#071c31;color:#dbe7f5;font-size:11px;line-height:1.35;border-bottom:1px solid #183b56;white-space:normal}
+.weeklypulse b{color:#e8c766}
+.stockpill{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.02em;vertical-align:middle;line-height:1.45;white-space:nowrap}
+.stockpill.riser{background:#166534;color:#fff}
+.stockpill.faller{background:#991b1b;color:#fff}
+.stockpill.watch{background:#b45309;color:#fff}
+.poschips button.movers{flex:0 0 auto!important;min-width:62px;padding:4px 8px;white-space:nowrap;border-color:#d3b56b;color:#8a6d1f;font-weight:900}
+.poschips button.movers.sel{background:#8a6d1f;color:#fff;border-color:#8a6d1f}
+.buzzbox{margin:10px 0;padding:10px 12px;border:1px solid #c8a84b;border-radius:10px;background:#102a4a}
+.buzzbox h3{margin:0 0 6px;font-size:13px;color:#e8c766;letter-spacing:.06em;text-transform:uppercase}
+.buzzbox p{margin:4px 0;line-height:1.4}
+.draftcomplete{align-items:stretch;flex-direction:column;gap:10px}
+.draftcomplete .dcmain{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%}
+.draftcomplete .dcgrade{display:flex;gap:10px;align-items:center}
+.draftcomplete .dcgrade .lbl{font-size:11px;letter-spacing:.08em;color:#e8c766;font-weight:900}
+.draftcomplete .dcgrade .big{font-size:34px;font-weight:900;background:#d3b56b;color:#071c31;border-radius:8px;padding:2px 14px;min-width:52px;text-align:center;line-height:1.2}
+.verdictbox{width:100%;background:#0a2138;border:1px solid #d3b56b;border-radius:10px;padding:10px 12px}
+.verdictbox .lbl{font-size:11px;letter-spacing:.08em;color:#e8c766;font-weight:900}
+.verdictbox p{margin:4px 0 0;color:#fff;font-weight:700;line-height:1.4}
+.dcactions{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+.dcactions button{font-size:15px;padding:10px 16px;letter-spacing:.02em;text-transform:none;min-height:44px;border-width:2px}
+.dcactions button.restartkeep{font-size:20px;padding:12px 28px;text-transform:uppercase;letter-spacing:1px}
+#recapModal{max-width:980px;width:94%;padding:14px;background:#0b213d;color:#fff;margin:12px auto}
+#recapModal h2{margin:0 0 10px;color:#e8c766}
+#recapModal canvas{width:100%;height:auto;display:block;border:1px solid #c8a84b;border-radius:8px;background:#061527}
+#recapModal .recapbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:760px){
+ .weeklypulse{white-space:normal;padding:7px 10px}
+ .poschips button.movers{min-width:68px;min-height:34px}
+ .bestcard .name{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px}
+ .bestcard .stockpill{margin-left:0}
+ .dcactions button,.dcactions button.restartkeep{width:100%;font-size:16px;padding:12px 16px}
+ .draftcomplete .dcgrade .big{font-size:30px}
+}
+@media(min-width:901px){
+ .weeklypulse{padding:4px 10px;flex:none}
+ .bestpanel .weeklypulse{flex:none}
+ .draftcomplete{padding:10px 14px}
+ .draftcomplete h2{font-size:22px}
+ .dcactions button.restartkeep{font-size:18px;padding:10px 22px}
+}
+
+/* Page-scroll laptop layout Dec 20 2026: scroll site header/masthead/toolbar/needs out of the way,
+   then Live Draft Board + Best Available workspace fills the whole screen. Panels keep internal scroll. */
+@media(min-width:901px){
+ html,body{height:auto;overflow:visible}
+ .wrap{height:auto;overflow:visible}
+ .workspace{flex:none;height:calc(100dvh - var(--dc-workspace-offset,315px));min-height:520px}
+}
+</style><style>/* Gavin Dec 20: hide inner panel scrollbars, panels still scroll by wheel/touch */.boardscroll,.bestscroll,#draftBoard,#offers,#haul,.rightrail,.scroll{scrollbar-width:none!important}.boardscroll::-webkit-scrollbar,.bestscroll::-webkit-scrollbar,#draftBoard::-webkit-scrollbar,#offers::-webkit-scrollbar,#haul::-webkit-scrollbar,.rightrail::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none!important;width:0;height:0}#offers{scrollbar-gutter:auto!important}#draftBoard[data-round="live"]:has(>.brow[data-pick])::after{content:'';display:block;height:45%}</style><style>/* Gavin Dec 20: drafted players in live board open profile */
+#haul .pick[data-player-rank]{cursor:pointer}
+#haul .pick[data-player-rank]:hover{box-shadow:inset 3px 0 #e8c766}
+.brow[data-player-rank]{cursor:pointer}
+.brow[data-player-rank]:hover{box-shadow:inset 3px 0 #e8c766}
+#haul .haulplayer,.brow .pl .boardplayer{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:#e8c76688;text-underline-offset:3px}
+#haul .haulplayer:hover,.brow .pl .boardplayer:hover{color:#ffe9a8;text-decoration-color:#e8c766}
+#haul .haulplayer:focus-visible,.brow .pl .boardplayer:focus-visible{outline:2px solid #e8c766;outline-offset:2px;border-radius:3px}
+</style><style>/* Gavin Dec 20: trade offers visible in right rail on the clock */
+.rightrail.offerslive .haulpanel .gradecard{padding:4px 12px 0}.rightrail.offerslive .gradecard .big{height:34px;width:40px;font-size:19px}
+.rightrail.offerslive .haulmeta{padding-bottom:6px}.rightrail.offerslive #haul{max-height:52px;margin-top:4px}
+.rightrail.offerslive .tradepanel{box-shadow:inset 0 0 0 2px #d3b56b,0 0 18px #d3b56b55}
+.rightrail .tradepanel.flash{animation:deskFlash 1.1s ease-out}
+@keyframes deskFlash{0%{box-shadow:inset 0 0 0 3px #ffd766,0 0 30px #ffd766}100%{box-shadow:inset 0 0 0 2px #d3b56b,0 0 18px #d3b56b55}}
+.rightrail .tradepanel .offer{line-height:1.35;font-size:14px}
+#tradeDesk{scroll-margin-top:8px}
+/* Gavin Dec 20: final Your Haul grade is one compact orange-line strip, players get the height */
+.rightrail .haulpanel h2{padding:8px 12px;font-size:15px}
+.rightrail .haulpanel .gradecard{display:flex;align-items:center;gap:8px;margin:0;padding:5px 12px;border-top:3px solid #e07b24;border-bottom:1px solid #e5d9b8;background:#fff8e6}
+.rightrail .haulpanel .gradecard>div:first-child{display:flex;align-items:center;gap:8px}
+.rightrail .haulpanel .gradecard .small{font-size:11px;font-weight:900;letter-spacing:.08em;color:#8a4b12;white-space:nowrap}
+.rightrail .haulpanel .gradecard .big{height:28px;width:36px;font-size:18px;border-width:1px;border-color:#e07b24}
+.rightrail .haulpanel #grade{font-size:12px;font-weight:800;color:#536578;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rightrail .haulmeta{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 8px;padding:5px 12px 8px}
+.rightrail .haulmeta>.small{margin:0!important;font-size:11px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+.rightrail .haulmeta .remaining{gap:4px}.rightrail .haulmeta .remaining span{padding:2px 7px;font-size:12px;border-radius:6px}
+.rightrail #haul{grid-column:1/-1;max-height:min(44dvh,400px);overflow:auto;margin:2px 0 0}
+.rightrail #haul .pick{font-size:13.5px;line-height:1.3;padding:6px 0}
+.rightrail.offerslive .haulpanel .gradecard{padding:4px 12px}
+.rightrail.offerslive .gradecard .big{height:26px;width:34px;font-size:17px}
+.rightrail.offerslive #haul{max-height:132px;margin-top:2px}
+@media(max-width:760px){.rightrail #haul{max-height:48dvh}.rightrail.offerslive #haul{max-height:132px}}
+</style><style>/* Incoming offer Counter builder, Dec 21 2026 */
+.rightrail .tradepanel .offer .offeracts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rightrail .tradepanel .offer .offeracts button{margin-top:0;min-height:36px;padding:8px 14px}
+.rightrail .tradepanel .offer .offeracts button.ghost{background:#17365c;color:#fff}
+#counterModal{max-width:760px;width:94%;padding:14px;background:#0b213d;color:#eef4ff;border:1px solid #c8a84b;border-radius:14px}
+#counterModal h2{margin:0 0 6px;color:#e8c766;font-family:Oswald,Impact,sans-serif;letter-spacing:.4px}
+#counterModal .small{color:#bcd0ea}
+#counterLead{margin:0 0 10px;line-height:1.4}
+.countergrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.countercol{background:#102a4a;border:1px solid #c8a84b;border-radius:10px;padding:10px;max-height:260px;overflow:auto}
+.countercol h3{margin:0 0 8px;font-size:14px;color:#e8c766}
+.counterpick{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #1d3d63;font-size:13px;line-height:1.3}
+.counterpick input{width:auto;margin-top:2px;flex:none}
+.counterpick.locked{opacity:.92}
+.countermeta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.counterstat{background:#071a30;border:1px solid #23456e;border-radius:8px;padding:8px}
+.counterstat b{color:#e8c766}
+.willrow{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.willbar{height:8px;background:#17365c;border-radius:99px;overflow:hidden}
+.willbar>span{display:block;height:100%;background:#c8a84b}
+#counterMsg{min-height:1.5em;margin:8px 0 0;color:#ffe9a8;font-weight:700;line-height:1.35}
+.counteracts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.counteracts button{min-height:40px}
+.counteracts button.ghost{background:#17365c;color:#fff}
+@media(max-width:760px){
+ #counterModal{width:calc(100vw - 20px);max-width:calc(100vw - 20px);padding:12px}
+ .countergrid,.countermeta{grid-template-columns:1fr}
+ .countercol{max-height:180px}
+ .counteracts button{flex:1 1 140px}
+ .rightrail .tradepanel .offer .offeracts button{flex:1 1 90px}
+}
+</style>
+<link rel="stylesheet" href="/css/embeds.css">
+<link rel="stylesheet" href="/css/news-central.css">
+<style>
+/* Phone draft mode Dec 21 2026: mobile breakpoints only */
+.phonehead,.phonemenu,.phonestatus,.phonetabs,.phoneaction,.phonesheet,.phoneback,.phonesettings{display:none}
+@media(max-width:768px){
+ .dc-toptabs{position:sticky;top:0;z-index:40;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:#e7ebeb}
+ .dc-toptabs::-webkit-scrollbar{display:none}
+ .dc-toptabs button{flex:none;white-space:nowrap}
+ .bestpanel table{display:none}
+ .bestcards{display:block}
+ .bestcard{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:52px;height:auto;padding:7px 8px;border-bottom:1px solid #dbe1e3;background:#fffefa;color:#10283e;cursor:pointer}
+ .bestcard:nth-child(even){background:#f8f8f4}
+ .bestcard .rank{font-size:13px;font-weight:900;color:#536578;text-align:center}
+ .bestcard .main{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+ .bestcard .name{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px;font-size:15px;line-height:1.2;font-weight:900;color:#10283e;text-decoration:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;hyphens:none}
+ .bestcard .name .stockpill{flex:none;margin-left:0}
+ .bestcard .meta{display:block;margin:0;font-size:12px;line-height:1.25;color:#536578;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;hyphens:none}
+ .bestcard .draftbtn{justify-self:end;align-self:center;white-space:nowrap;min-height:32px;padding:0 10px;font-size:12px;border-radius:8px}
+ .bestcard .needchip,.bestcard .queuebtn,.bestcard .actions,.bestcard .needline{display:none}
+ .bestpanel .controls{grid-template-columns:1fr;padding:8px 10px 0}
+ .bestpanel .controls label:nth-child(2){display:none}
+ .poschips{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
+ .poschips::-webkit-scrollbar{display:none}
+ .poschips button{flex:none}
+
+ body.phone-draft{height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#e7ebeb}
+ body.phone-draft .phonehead{order:1}
+ body.phone-draft .dc-toptabs{order:2}
+ body.phone-draft .phonestatus{order:3}
+ body.phone-draft .wrap{order:4}
+ body.phone-draft .phoneaction{order:5}
+ body.phone-draft .phonetabs{order:6}
+ body.phone-draft .masthead,body.phone-draft .phonemenu,body.phone-draft .phoneback,body.phone-draft .phonesheet,body.phone-draft dialog{order:0}
+ body.phone-draft .masthead,
+ body.phone-draft .toolbar,
+ body.phone-draft .clockstrip,
+ body.phone-draft .mobiletabs,
+ body.phone-draft .wrap>p.small,
+ body.phone-draft #start{display:none!important}
+ body.phone-draft .phonehead{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:8px;flex:none;height:40px;padding:0 8px 0 10px;background:#071324;border-bottom:2px solid #d3b56b;color:#fff;overflow:hidden}
+ body.phone-draft .phonehead img{height:26px;width:auto;max-width:96px;object-fit:contain;object-position:left center;background:#071324}
+ body.phone-draft .phonehead .phoneteam{font-weight:900;font-size:13px;letter-spacing:.04em;color:#e8c766}
+ body.phone-draft .phonehead .phonegrow{flex:1}
+ body.phone-draft .phonehead button{min-height:30px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:900}
+ body.phone-draft #phonePause{background:#b91c1c;color:#fff;border:1px solid #ffd766}
+ body.phone-draft #phonePause.paused{background:#15803d;border-color:#bbf7d0}
+ body.phone-draft #phoneHeaderRestart{background:#d3b56b;color:#071c31;border:2px solid #fffefa;min-width:92px;min-height:34px;font-size:13px;letter-spacing:.02em;box-shadow:0 2px 8px #0008}
+ body.phone-draft #phoneHeaderRestart:active{background:#e8c766}
+ body.phone-draft .phonetabs #phoneMenuBtn{color:#e8c766}
+ body.phone-draft .dc-toptabs{display:none}
+ body.phone-draft.news-open .dc-toptabs,
+ body.phone-draft.board-open .dc-toptabs{display:flex;position:sticky;top:0;z-index:40;flex:none;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px 8px;background:#071c31}
+ body.phone-draft.news-open .dc-toptabs button,
+ body.phone-draft.board-open .dc-toptabs button{flex:none;white-space:nowrap;min-height:30px;padding:4px 10px;font-size:12px;border-radius:7px}
+ body.phone-draft .phonestatus{display:flex;align-items:center;flex:none;height:30px;min-height:30px;max-height:30px;background:#071c31;color:#eef4ff;border-bottom:1px solid #183b56;padding:0 10px;cursor:pointer;overflow:hidden}
+ body.phone-draft .phonestatus.cpu-trade{height:auto;min-height:42px;max-height:52px;background:#3b2f0b;border-bottom-color:#e8c766}
+ body.phone-draft .phonestatus-line{font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.phone-draft .phonestatus.cpu-trade .phonestatus-line{white-space:normal;font-size:12.5px}
+ body.phone-draft .phonestatus-line .gold{color:#e8c766}
+ body.phone-draft .phoneticker{display:none}
+ body.phone-draft .wrap{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:0;max-width:none;width:100%}
+ body.phone-draft .workspace{flex:1;min-height:0;margin:0;gap:0;display:flex;flex-direction:column}
+ body.phone-draft .workspace>*{display:none!important;width:100%;max-width:100%;min-height:0}
+ body.phone-draft[data-phone-tab="available"] .bestpanel,
+ body.phone-draft[data-phone-tab="board"] .draftboard{display:flex!important;flex-direction:column;flex:1;min-height:0;border-radius:0;border-left:0;border-right:0}
+ body.phone-draft[data-phone-tab="picks"] .rightrail,
+ body.phone-draft[data-phone-tab="trades"] .rightrail{display:flex!important;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+ body.phone-draft[data-phone-tab="picks"] .tradepanel,
+ body.phone-draft[data-phone-tab="trades"] .haulpanel{display:none!important}
+ body.phone-draft[data-phone-tab="picks"] .haulpanel,
+ body.phone-draft[data-phone-tab="trades"] .tradepanel{display:flex!important;flex-direction:column;flex:1;min-height:0;border-radius:0}
+ body.phone-draft .bestpanel h2,
+ body.phone-draft .weeklypulse{display:none}
+ body.phone-draft .bestpanel .controls,
+ body.phone-draft .poschips{flex:none;position:static;top:auto;z-index:auto}
+ body.phone-draft .bestpanel .controls{padding:6px 8px 2px}
+ body.phone-draft .bestpanel .controls input{height:34px;padding:4px 10px;font-size:13px}
+ body.phone-draft .poschips{padding:4px 8px 6px}
+ body.phone-draft .poschips button{min-height:28px;padding:3px 9px;font-size:12px}
+ body.phone-draft[data-phone-tab="available"] .bestpanel{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ body.phone-draft .bestscroll{flex:none;min-height:0;max-height:none!important;height:auto;overflow:visible}
+ body.phone-draft .rightrail #haul,
+ body.phone-draft .rightrail .tradepanel #offers{flex:1;min-height:0;max-height:none!important;height:auto;overflow:auto;-webkit-overflow-scrolling:touch}
+ body.phone-draft[data-phone-tab="picks"] .haulpanel,
+ body.phone-draft[data-phone-tab="trades"] .tradepanel{overflow:hidden}
+ body.phone-draft[data-phone-tab="picks"] .haulmeta{flex:1;min-height:0;overflow:hidden;align-items:stretch;grid-template-rows:auto minmax(0,1fr)}
+ body.phone-draft[data-phone-tab="picks"] #haul{min-height:0;height:100%;align-self:stretch;overflow:auto}
+ body.phone-draft .rightrail .haulpanel,
+ body.phone-draft .rightrail .tradepanel{background:#fffefa}
+ body.phone-draft .rightrail #haul{max-height:none!important}
+ body.phone-draft[data-phone-tab="board"] .draftboard{overflow-y:auto;-webkit-overflow-scrolling:touch}
+ body.phone-draft .draftboard h2{display:none}
+ body.phone-draft .boardscroll,
+ body.phone-draft #draftBoard{flex:none;overflow:visible;max-height:none!important;height:auto}
+ body.phone-draft .boardtabs{height:32px;margin-top:0}
+ body.phone-draft .boardtabs button{min-height:0;padding:4px 2px;font-size:12px}
+ body.phone-draft .roundtabs{padding:4px 8px}
+ body.phone-draft .roundtabs button{min-height:28px;padding:3px 9px;font-size:12px}
+ body.phone-draft #boardHint{padding:4px 10px;font-size:11px;line-height:1.25;margin:0}
+ body.phone-draft .brow{min-height:44px;padding:6px 8px;gap:6px}
+ body.phone-draft .brow .pl{font-size:14px;line-height:1.2}
+ body.phone-draft .brow .meta{font-size:11px;margin-top:1px}
+ body.phone-draft #draftBoard[data-round="live"]:has(>.brow[data-pick])::after{height:42dvh}
+ body.phone-draft .phoneaction{display:none;flex:none;width:100%;height:34px;min-height:34px;max-height:34px;border:0;border-radius:0;background:#d3b56b;color:#10283e;font-weight:900;font-size:12px;line-height:22px;padding:6px 10px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.phone-draft.phone-action .phoneaction{display:block}
+ body.phone-draft .phonetabs{display:flex;flex:none;height:48px;padding:4px 4px;background:#071324;border-top:2px solid #d3b56b;gap:2px}
+ body.phone-draft .phonetabs button{flex:1;position:relative;background:transparent;color:#dbe7f5;border-radius:8px;font-size:12px;font-weight:800;padding:4px 2px;min-height:40px}
+ body.phone-draft .phonetabs button.sel{background:#102b46;color:#fff}
+ body.phone-draft .phonetabs .badgecount{position:absolute;top:3px;right:10px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#b91c1c;color:#fff;font-size:10px;line-height:16px;font-weight:900}
+ body.phone-draft .phonemenu{display:none;position:fixed;bottom:56px;right:8px;z-index:70;width:min(280px,calc(100vw - 16px));max-height:calc(100dvh - 130px);overflow:auto;background:#fffefa;color:#10283e;border:1px solid #ccd5d9;border-radius:12px;padding:8px;box-shadow:0 12px 32px #0006}
+ body.phone-draft.phone-menu .phonemenu{display:block}
+ body.phone-draft .phonemenu button{display:block;width:100%;text-align:left;background:#f7f5ef;color:#10283e;border:1px solid #dbe1e3;margin:0 0 6px;min-height:40px}
+ body.phone-draft .phonemenu .seg{display:flex;margin:0 0 6px;border:1px solid #dbe1e3;border-radius:8px;overflow:hidden}
+ body.phone-draft .phonemenu .seg button{margin:0;border:0;border-radius:0;text-align:center;background:#fff}
+ body.phone-draft .phonemenu .seg button.sel{background:#102b46;color:#fff}
+ body.phone-draft .phoneback{display:none;position:fixed;inset:0;background:#0006;z-index:60}
+ body.phone-draft.phone-sheet .phoneback,
+ body.phone-draft.phone-menu .phoneback{display:block}
+ body.phone-draft .phonesheet{display:none;position:fixed;left:0;right:0;bottom:48px;z-index:65;max-height:58dvh;background:#fffefa;color:#10283e;border-radius:16px 16px 0 0;border:1px solid #d3b56b;border-bottom:0;box-shadow:0 -10px 30px #0005;overflow:hidden;flex-direction:column}
+ body.phone-draft.phone-recent .phonesheet.recent,
+ body.phone-draft.phone-offers .phonesheet.offers{display:flex}
+ body.phone-draft .phonesheet h2{margin:0;padding:12px 14px 8px;font-size:16px;background:#071c31;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px}
+ body.phone-draft .phonesheet .sheetclose{background:#102b46;color:#fff;border:1px solid #2b4d6d;min-height:32px;padding:4px 10px;border-radius:8px;font-size:12px}
+ body.phone-draft .bestpanel .controls label{font-size:0}
+ body.phone-draft .bestpanel .controls input{margin-top:0}
+ body.phone-draft .phonesheet .sheetbody{overflow:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch}
+ body.phone-draft .phonesheet .offer{background:#f7f5ef;border-color:#d3b56b;color:#10283e;font-size:15px;line-height:1.45;padding:12px}
+ body.phone-draft .phonesheet .offer .offerhead,body.phone-draft .phonesheet .offer .offerpkg{font-size:15px;font-weight:800}
+ body.phone-draft .phonesheet .offer .offerchart,body.phone-draft .phonesheet .offer .offerwhy{font-size:13px;line-height:1.4}
+ body.phone-draft .phonesheet .offeracts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+ body.phone-draft .phonesheet .offeracts button{flex:1 1 90px;min-height:40px}
+ body.phone-draft .phonesheet .recentrow{padding:8px 0;border-bottom:1px solid #dbe1e3;font-size:13px}
+ body.phone-draft .settingsheet{display:none!important}
+ body.phone-draft.phone-settings .phoneback{display:block}
+ body.phone-draft.phone-settings .settingsheet{display:block!important;position:fixed;left:8px;right:8px;top:52px;z-index:72;max-height:calc(100dvh - 120px);overflow:auto;box-shadow:0 12px 32px #0006}
+ body.phone-draft.phone-settings #phoneBackToDraft{display:block}
+ body.phone-draft .draftcomplete{margin:8px;flex:none}
+ body.phone-draft.phone-done[data-phone-tab="available"] .workspace{display:none!important}
+ body.phone-draft.phone-done[data-phone-tab="available"] .draftcomplete:not(.roomhidden){display:block;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:8px}
+ body.phone-draft.phone-done:not([data-phone-tab="available"]) .draftcomplete{display:none!important}
+ body.phone-draft.news-open,
+ body.phone-draft.board-open{height:auto;max-height:none;overflow:auto;display:block}
+ body.phone-draft.news-open .phonehead,
+ body.phone-draft.news-open .phonestatus,
+ body.phone-draft.news-open .phonetabs,
+ body.phone-draft.news-open .phoneaction,
+ body.phone-draft.news-open .phonesheet,
+ body.phone-draft.news-open .phonemenu,
+ body.phone-draft.news-open .phoneback,
+ body.phone-draft.board-open .phonehead,
+ body.phone-draft.board-open .phonestatus,
+ body.phone-draft.board-open .phonetabs,
+ body.phone-draft.board-open .phoneaction,
+ body.phone-draft.board-open .phonesheet,
+ body.phone-draft.board-open .phonemenu,
+ body.phone-draft.board-open .phoneback{display:none!important}
+ body.phone-draft.news-open .wrap,
+ body.phone-draft.board-open .wrap{overflow:visible;display:block;height:auto}
+ body.phone-draft.board-open .workspace{display:flex;height:auto;min-height:0;overflow:visible}
+ body.phone-draft.board-open[data-phone-tab] .workspace>.draftboard,
+ body.phone-draft.board-open[data-phone-tab] .workspace>.rightrail{display:none!important}
+ body.phone-draft.board-open[data-phone-tab] .workspace>.bestpanel{display:flex!important;flex:none;height:auto;max-height:none;overflow:visible}
+ body.phone-draft.board-open .bestpanel h2{display:block}
+ body.phone-draft.board-open .bestscroll{overflow:visible;max-height:none!important;height:auto}
+}
+
+/* Setup box Dec 23 2026: compact dark navy war-room card, Start Draft above the fold */
+#settingsBtn,#speedSeg,#start{display:none!important}
+.dc-toptabs{display:flex;gap:8px;flex-wrap:nowrap;padding:8px 14px;background:#071324;border-bottom:1px solid #1e3b5c}
+.dc-toptabs button{background:#0e2540;color:#dbe7f5;border:1px solid #1e3b5c;border-radius:8px;padding:8px 14px;font-weight:800;min-height:36px;letter-spacing:.04em}
+.dc-toptabs button.sel{background:#d3b56b;color:#071c31;border-color:#d3b56b}
+.dc-toptabs button:focus-visible{outline:2px solid #e8c766;outline-offset:1px}
+.settingsheet{display:block;background:linear-gradient(180deg,#0e2540,#0a1d33);border:1px solid #1e3b5c;border-radius:12px;padding:12px;margin:0 0 8px;color:#fff;box-shadow:0 10px 28px #0005}
+.settingsheet label,.settingsheet label:first-child,.settingsheet .setupteam,.settingsheet .setupchart,.settingsheet .setupfield{grid-column:auto}
+.settingsheet .setuplbl,.settingsheet .setupteam,.settingsheet .setupfield,.settingsheet .setupsliders label,.settingsheet .setupchart{color:#9fb6cf;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.settingsheet .setupteam,.settingsheet .setupfield{display:flex;flex-direction:column;gap:3px;margin:0;min-width:0}
+.settingsheet .setupteam{margin:0 0 8px}
+.settingsheet select{appearance:none;-webkit-appearance:none;width:100%;height:40px;min-height:40px;padding:0 32px 0 10px;border-radius:8px;border:1px solid #244568;background-color:#071526;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23d3b56b' d='M1 1l5 5 5-5'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:12px 8px;color:#fff;font-weight:700;color-scheme:dark}
+.settingsheet select:focus-visible{outline:2px solid #d3b56b;outline-offset:1px}
+.setupgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.setupgrid .setupfield select{margin:0}
+.setupgrid button{width:100%;height:40px;min-height:40px;padding:0 8px;background:#0e2540;color:#fff;border:1px solid #1e3b5c;border-radius:8px;font-weight:800;font-size:13px;align-self:end}
+.setupgrid button:hover,.setupgrid button:focus-visible{border-color:#d3b56b;color:#e8c766}
+.setupsliders{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.setupsliders label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.setupsliders label span{color:#e8c766;font-variant-numeric:tabular-nums}
+.setupsliders input[type=range]{width:100%;height:18px;margin:2px 0 0;accent-color:#d3b56b;background:transparent}
+.setupactions{display:flex;gap:8px;align-items:center;margin-top:8px}
+.setupactions #startSettings{width:100%;min-height:44px;padding:10px 16px;background:#d3b56b;color:#071c31;border:0;border-radius:8px;font-size:16px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.setupactions #startSettings:hover,.setupactions #startSettings:focus-visible{background:#e8c766}
+.setupchart{display:flex;align-items:center;gap:8px;margin-top:8px}
+.setupchart .setuplbl{flex:none;white-space:nowrap}
+.setupchart select{flex:1;height:36px;min-height:36px}
+.setuphelp{display:block;margin:8px 0 0;color:#9fb6cf;font-size:12px;line-height:1.35}
+.setuperror{margin:8px 0 0;color:#ffb4b4;font-size:12px;font-weight:800;line-height:1.35}
+.setuperror[hidden]{display:none}
+#phoneBackToDraft{display:none;width:100%;margin-top:10px;min-height:44px;background:#0e2540;color:#fff;border:1px solid #1e3b5c;border-radius:8px;font-weight:800}
+@media(max-width:900px){
+ .settingsheet{padding:10px;margin-top:0}
+ .setupgrid,.setupsliders{grid-template-columns:1fr 1fr;gap:6px}
+ .setupgrid button{font-size:12px;padding:0 6px}
+}
+@media(max-width:768px){
+ html,body{background:#061527}
+ body:not(.phone-draft):not(.news-open){background:#061527;color:#eef4ff}
+ .settingsheet{padding:10px;margin:0}
+ .settingsheet select{height:38px;min-height:38px;font-size:16px}
+ .setupgrid button{height:38px;min-height:38px}
+ .setupchart select{height:36px;min-height:36px}
+ .setuphelp{display:none}
+ .setupactions{margin-top:8px}
+ .setupactions #startSettings{min-height:44px;font-size:15px}
+ body.phone-draft.phone-settings .settingsheet{background:linear-gradient(180deg,#0e2540,#0a1d33);border-color:#1e3b5c;color:#fff}
+}
+@media(min-width:901px){
+ .settingsheet{max-width:680px}
+}
+@media(max-width:390px){
+ .setupgrid,.setupsliders{gap:6px}
+ .setupgrid button{font-size:12px;padding:0 4px}
+}
+
+/* DraftCaster audit upgrade Dec 23 2026: one Start/Speed, status badges, readable desk, mobile chips */
+body:not(.draft-started) #pause,
+body:not(.draft-started) #restartBtn,
+body:not(.draft-started) #tradeDownBtn{display:none!important}
+body.draft-live #startSettings,
+body.draft-done #startSettings{display:none!important}
+body.draft-live .settingsheet,
+body.draft-done .settingsheet{display:none!important}
+body.draft-live.phone-settings .settingsheet,
+body.draft-done.phone-settings .settingsheet{display:block!important}
+body.draft-live #speedSeg,
+body.draft-done #speedSeg{display:flex!important}
+.statuspill{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.02em;vertical-align:middle;line-height:1.45;white-space:nowrap}
+.statuspill.pending{background:#9a3412;color:#fff}
+.statuspill.out{background:#334155;color:#fff}
+.poschipwrap{position:relative}
+.poschipwrap .chipfade{display:none}
+.rightrail .tradepanel .offer{line-height:1.45;font-size:15px;padding:12px 13px}
+.rightrail .tradepanel .offer .offerhead{font-size:15px;font-weight:900;color:#10283e;margin:0 0 4px}
+.rightrail .tradepanel .offer .offerpkg{font-size:15px;font-weight:800;margin:0 0 4px}
+.rightrail .tradepanel .offer .offerchart{font-size:13px;font-weight:800;color:#1d4e89;margin:0 0 4px}
+.rightrail .tradepanel .offer .offerwhy,.rightrail .tradepanel .offer .offercomp{font-size:13px;line-height:1.4;color:#344e65;margin:0 0 4px}
+.clockstrip #cpuTradeNote{flex:1 1 100%;font-size:14px;line-height:1.35;padding:8px 10px;background:#3b2f0b;border:1px solid #e8c766;border-radius:8px;white-space:normal;color:#ffe9a8}
+#boardHint.cpu-trade{color:#ffe9a8;font-weight:800}
+@media(max-width:900px){
+ .masthead{padding:4px 8px 6px}
+ .masthead img{width:auto;max-width:min(280px,78vw);max-height:64px;height:auto}
+ .betabadge{padding:0 0 4px;font-size:11px}
+ .settingsheet{padding:8px}
+ .setupactions{margin-top:8px}
+}
+@media(max-width:768px){
+ .poschipwrap .chipfade{display:block;position:absolute;right:0;top:0;bottom:0;width:34px;pointer-events:none;background:linear-gradient(90deg,rgba(241,243,241,0),#f1f3f1 78%)}
+ .poschips{padding-right:28px}
+ .bestcard .meta{font-size:13.5px;line-height:1.35;color:#24384c;font-weight:700}
+ .bestcard .name{font-size:16px}
+ body.phone-draft .phonehead{height:36px}
+ body.phone-draft .phonestatus{height:28px;min-height:28px;max-height:28px}
+ body.phone-draft .phonetabs{height:44px;padding:3px}
+ body.phone-draft .phonetabs button{min-height:36px;font-size:12px}
+ body.phone-draft .bestcard .meta{font-size:13.5px;color:#24384c}
+ body.phone-draft .phonestatus-line.cpu-trade{color:#ffe9a8}
+}
+</style>
+<style>
+/* Dec 23 2026 Gavin: no brown info box, Restart never cutoff */
+#cpuTradeNote,.setuphelp{display:none!important}
+.clockstrip{flex-wrap:wrap;overflow:visible}
+.clockstrip #pause,.clockstrip #restartBtn,.clockstrip #tradeDownBtn{flex:1 1 170px;min-width:0;max-width:100%;white-space:normal;line-height:1.15;text-align:center}
+@media(max-width:768px){
+ body.phone-draft .phonehead{height:auto;min-height:46px;padding:5px 8px;overflow:visible;gap:6px}
+ body.phone-draft .phonehead img{max-width:72px;height:24px;flex:none}
+ body.phone-draft .phonehead .phoneteam{flex:none}
+ body.phone-draft .phonehead button{flex:none;white-space:nowrap;min-height:36px}
+ body.phone-draft #phoneHeaderRestart{min-width:0;padding:0 12px}
+ body.phone-draft .phonestatus,body.phone-draft .phonestatus.cpu-trade{height:30px;min-height:30px;max-height:30px;background:#071c31}
+ .clockstrip #pause,.clockstrip #restartBtn{flex:1 1 140px}
+}
+</style>
+<style>html,body{max-width:100%;overflow-x:clip}*,*::before,*::after{box-sizing:border-box}img,iframe,video,canvas{max-width:100%}.wrap{margin-left:auto;margin-right:auto}.sitefoot{max-width:1600px;margin:0 auto;padding:18px 14px 28px;text-align:center;color:#536578;font-size:13px;line-height:1.6}.sitefoot a{color:#10283e;font-weight:700}@media(max-width:768px){.wrap{width:100%;padding-left:8px;padding-right:8px}.masthead img{max-width:100%}.clockstrip,.toolbar,.settingsheet{max-width:100%}}</style></head><body>
+<header class="phonehead" id="phoneHead" aria-label="DraftCaster phone header">
+<img src="/assets/draftcaster-card.jpg" alt="DraftCaster" width="1200" height="500">
+<span class="phoneteam" id="phoneTeam">NFL</span>
+<span class="phonegrow"></span>
+<button type="button" id="phonePause" aria-label="Pause draft">Pause</button>
+<button type="button" id="phoneHeaderRestart" aria-label="Restart draft">&#8635; Restart</button>
+</header>
+<div class="phonemenu" id="phoneMenu" role="menu" aria-label="Draft controls">
+<button type="button" id="phoneBigBoardBtn">Big Board</button>
+<button type="button" id="phoneNewsBtn">News Central</button>
+<button type="button" id="phoneSettingsBtn">Draft settings</button>
+<div class="seg" id="phoneSpeedSeg"><button type="button" data-speed="3100">Slow</button><button type="button" data-speed="1650" class="sel">Medium</button><button type="button" data-speed="0">Fast</button></div>
+<button type="button" id="phoneSoundBtn">Sound: On</button>
+<button type="button" id="phoneJumpBtn">Jump to my pick</button>
+<button type="button" id="phoneProposeBtn">Propose trade</button>
+<button type="button" id="phoneTradeRoomBtn">Trade Room</button>
+<button type="button" id="phoneShareBtn">Share / Recap</button>
+<button type="button" id="phoneRestartBtn">Restart draft</button>
+</div>
+<section class="phonestatus" id="phoneStatus" role="button" tabindex="0" aria-label="Live draft status and recent picks">
+<div class="phonestatus-line" id="phoneStatusLine">Waiting for the draft to start.</div>
+<div class="phoneticker" id="phoneTicker"></div>
+</section>
+<button type="button" class="phoneaction" id="phoneAction"></button>
+<nav class="phonetabs" id="phoneTabs" aria-label="Draft views">
+<button type="button" data-phone-tab="available" class="sel">Available</button>
+<button type="button" data-phone-tab="board">Board</button>
+<button type="button" data-phone-tab="picks">My Picks</button>
+<button type="button" data-phone-tab="trades">Trades <span class="badgecount" id="phoneOfferBadge" hidden></span></button>
+<button type="button" id="phoneMenuBtn" aria-label="Draft menu" aria-expanded="false">Menu</button>
+</nav>
+<div class="phoneback" id="phoneBack" hidden></div>
+<section class="phonesheet recent" id="recentSheet" aria-label="Recent picks" hidden>
+<h2>Recent picks <button type="button" class="sheetclose" data-close-sheet>Close</button></h2>
+<div class="sheetbody" id="recentSheetBody"></div>
+</section>
+<section class="phonesheet offers" id="offerSheet" aria-label="On the clock and trade offers" hidden>
+<h2 id="offerSheetTitle"><span id="offerSheetTitleText">Trade offers</span> <button type="button" class="sheetclose" data-close-sheet>Close</button></h2>
+<div class="sheetbody" id="offerSheetBody"></div>
+</section>
+<div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/assets/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
+<nav class="dc-toptabs" aria-label="DraftCaster sections">
+<button type="button" data-dc-tab="sim" class="sel">Simulator</button>
+<button type="button" data-dc-tab="board">Big Board</button>
+<button type="button" data-dc-tab="news">News Central</button>
+</nav>
+<div class="wrap">
+<section id="newsCentral" aria-label="NFL Draft News Central"></section>
+<section class="settingsheet" id="settingsSheet" aria-label="Draft setup">
+<label class="setupteam"><span class="setuplbl">Your team</span><select id="team" aria-label="Your team"><option value="ARI">Arizona Cardinals</option><option value="ATL">Atlanta Falcons</option><option value="BAL">Baltimore Ravens</option><option value="BUF">Buffalo Bills</option><option value="CAR">Carolina Panthers</option><option value="CHI">Chicago Bears</option><option value="CIN">Cincinnati Bengals</option><option value="CLE">Cleveland Browns</option><option value="DAL">Dallas Cowboys</option><option value="DEN">Denver Broncos</option><option value="DET">Detroit Lions</option><option value="GB">Green Bay Packers</option><option value="HOU">Houston Texans</option><option value="IND">Indianapolis Colts</option><option value="JAX">Jacksonville Jaguars</option><option value="KC">Kansas City Chiefs</option><option value="LV">Las Vegas Raiders</option><option value="LAC">Los Angeles Chargers</option><option value="LAR">Los Angeles Rams</option><option value="MIA">Miami Dolphins</option><option value="MIN">Minnesota Vikings</option><option value="NE">New England Patriots</option><option value="NO">New Orleans Saints</option><option value="NYG">New York Giants</option><option value="NYJ">New York Jets</option><option value="PHI">Philadelphia Eagles</option><option value="PIT">Pittsburgh Steelers</option><option value="SF">San Francisco 49ers</option><option value="SEA">Seattle Seahawks</option><option value="TB">Tampa Bay Buccaneers</option><option value="TEN">Tennessee Titans</option><option value="WAS">Washington Commanders</option></select></label>
+<div class="setupgrid">
+<label class="setupfield"><span class="setuplbl">Rounds</span><select id="rounds" aria-label="Rounds"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label>
+<button type="button" id="proposeBtn">Propose trade</button>
+<label class="setupfield"><span class="setuplbl">Speed</span><select id="speed" aria-label="Speed"><option value="3100">Slow</option><option value="1650" selected>Medium</option><option value="0">Fast</option></select></label>
+<button type="button" id="offersBtn">Trade offers <span id="offerCount"></span></button>
+</div>
+<div class="setupsliders">
+<label>Need vs BPA <span id="needVal">50</span><input id="needW" type="range" min="0" max="100" value="50"></label>
+<label>Chaos <span id="chaosVal">45</span><input id="chaos" type="range" min="0" max="100" value="45"></label>
+</div>
+<div class="setupactions"><button type="button" class="primary" id="startSettings" disabled>Start Draft</button></div>
+<p class="setuperror" id="setupError" hidden></p>
+<label class="setupchart"><span class="setuplbl">Trade chart</span><select id="chart" aria-label="Trade chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
+<button type="button" id="phoneBackToDraft">Back to draft</button>
+</section>
+<section class="toolbar" aria-label="Draft toolbar">
+<button type="button" id="settingsBtn" hidden>Draft settings</button>
+<span class="seg" id="speedSeg" hidden><button type="button" data-speed="3100">Slow</button><button type="button" data-speed="1650" class="sel">Medium</button><button type="button" data-speed="0">Fast</button></span>
+<button class="primary" id="start" disabled>Loading DraftCaster...</button>
+<button type="button" id="jump" disabled>Jump to my pick</button>
+<button type="button" id="share" disabled>Share / Recap</button>
+<button type="button" id="tradeRoomBtn">Trade Room</button>
+<button type="button" id="soundBtn">Sound: On</button>
+</section>
+<section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick any of the 32 teams. The war room is yours.</div><div id="intel" class="small"></div><button type="button" id="pause" hidden disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" hidden aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" hidden style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
+<section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="verdictbox" id="verdictBox"><div class="lbl">OUR VERDICT</div><p id="verdictText">Our verdict lands as soon as the last pick is in.</p></div><div class="dcactions"><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div></section>
+<nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
+<div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
+<div class="weeklypulse" id="weeklyPulse">Loading weekly stock...</div>
+<div class="controls"><label>Search<input id="q" placeholder="Search prospects"></label><label>Position<select id="pos"><option value="">All</option></select></label></div><div class="poschipwrap"><div class="poschips" id="posChips"></div><span class="chipfade" aria-hidden="true"></span></div>
+<div class="scroll bestscroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll">No picks yet.</div></div></section>
+<section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
+<p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: DraftCaster consensus board, team needs, GM tendencies and trade pricing. Built by <a href="https://howboutwow.com/">How Bout Wow</a>.</p>
+</div>
+<dialog id="card"></dialog>
+<dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><canvas id="recapCanvas" width="1200" height="675"></canvas><div class="recapbtns"><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div></dialog>
+<dialog id="counterModal" aria-label="Counter offer builder"><h2>Counter Offer</h2><p id="counterLead" class="small"></p><div class="countergrid"><div class="countercol"><h3>You Receive</h3><div id="counterReceive"></div></div><div class="countercol"><h3>You Give</h3><div id="counterGive"></div></div></div><div class="countermeta"><div class="counterstat"><div class="small">TRADE CHART</div><div id="counterChart">Select picks to price the deal.</div></div><div class="counterstat"><div class="willrow"><span class="small">GM WILLINGNESS</span><b id="counterWillLabel">-</b></div><div class="willbar" aria-hidden="true"><span id="counterWillBar" style="width:0%"></span></div><div class="small" id="counterWillNote">Live chart math updates as you toggle picks.</div></div></div><div id="counterMsg" aria-live="polite"></div><div class="counteracts"><button type="button" id="sendCounterBtn">Send Counter</button><button type="button" id="acceptRevisedBtn" hidden>Accept Revised Offer</button><button type="button" class="ghost" id="backCounterBtn">Back / Cancel</button></div></dialog>
+<script>
+let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null,boardRound='live',boardFollow=true,clockArrivedPick=null,clockTimer=null,litTimer=null,boardAutoScrollUntil=0,boardPaintKey='';
+const $=id=>document.getElementById(id);
+fetch('data.json?v=20261224b',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let msg='DraftCaster data failed to load. Hard refresh the page and try again.';let s=$('status');if(s)s.textContent=msg;let b=$('start');if(b)b.textContent='Data failed to load';let ss=$('startSettings');if(ss){ss.disabled=true;ss.textContent='Data failed to load'}let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}});
+function init(){
+ let _q=new URLSearchParams(location.search).get('team'),_saved=localStorage.getItem('nfldraftcasterTeam'),_ref=/howboutwow\.com/.test(document.referrer||'')?'DAL':null,curTeam=[_q,_saved,_ref,'MIA'].find(x=>x&&D.teams[x])||'MIA';$('team').innerHTML=Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
+ [...new Set(D.prospects.map(p=>p.position))].sort().forEach(p=>$('pos').innerHTML+=`<option>${p}</option>`);
+ ['q','pos'].forEach(id=>$(id).oninput=renderBoard);
+ $('needW').oninput=e=>$('needVal').textContent=e.target.value;$('chaos').oninput=e=>$('chaosVal').textContent=e.target.value;
+ let sb=$('start');sb.disabled=false;sb.textContent='Start Draft';sb.onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('proposeBtn').onclick=proposeTradeUp;$('share').onclick=share;
+ renderWeeklyPulse();renderBoard();intel();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('soundBtn').onclick=toggleSound;
+ bindRecapUi();syncDraftControls();
+}
+function syncDraftControls(){
+ let started=!!state, live=!!(state&&!state.done);
+ document.body.classList.toggle('draft-started',started);
+ document.body.classList.toggle('draft-live',live);
+ document.body.classList.toggle('draft-done',!!(state&&state.done));
+ let ss=$('startSettings');if(ss){ss.hidden=live||!!(state&&state.done);ss.disabled=!D||live||!!(state&&state.done)}
+ ['pause','restartBtn','tradeDownBtn'].forEach(id=>{let el=$(id);if(el)el.hidden=!started});
+}
+function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
+function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}`}
+$('team').onchange=()=>{localStorage.setItem('nfldraftcasterTeam',$('team').value);if(!D)return;intel();renderBoard();renderDraftBoard()};
+function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=boardScroller();if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
+function start(){if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
+ let rounds=+$('rounds').value;
+ state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[],seed:(Math.random()*4294967296)>>>0,cpuTrades:[],userTrades:[],offOwner:{},cpuFutureSent:[],userFutureSent:[],counter:null};
+ closeCounterModal();
+ let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}
+ $('pause').disabled=$('jump').disabled=false;syncPauseBtn();$('share').disabled=true;clearTradeOffers();
+ syncDraftControls();
+ renderAll();run(false);if(window.syncPhoneDraft)syncPhoneDraft();
+}
+function cur(){return state?.picks[state.idx]}
+function draftPool(){return (D&&D.prospects||[]).slice()}
+function avail(){return draftPool().filter(p=>!state?.taken.has(p.consensus_rank))}
+function statusKind(p){
+ let s=String(p&&p.draft_status||'').toLowerCase();
+ if(s.includes('returning to school')||s.includes('transfer portal'))return 'out';
+ if(s.includes('status conflict')||s.includes('not declared'))return 'pending';
+ return '';
+}
+function statusBadge(p){
+ let k=statusKind(p);if(!k)return '';
+ if(k=='out')return `<span class="statuspill out">${String(p.draft_status||'').toLowerCase().includes('portal')?'Portal':'Returning'}</span>`;
+ return '<span class="statuspill pending">Decision Pending</span>';
+}
+function expectedSlot(p){
+ if(!p)return 300;
+ let mock=p.avg_mock, n=p.mocks_counted||0, bb=p.avg_big_board, cr=p.consensus_rank||300;
+ if(mock!=null&&n<=2&&bb!=null&&Math.abs(mock-bb)>25){mock=null;n=0}
+ let slot;
+ if(mock!=null&&n>=3)slot=.62*mock+.28*(bb!=null?bb:cr)+.10*cr;
+ else if(mock!=null&&n>=1)slot=.40*mock+.42*(bb!=null?bb:cr)+.18*cr;
+ else if(bb!=null)slot=.72*bb+.28*cr;
+ else slot=+(p.expected_draft_slot||cr);
+ return slot;
+}
+function posValue(pos){return ({QB:1.18,OT:1.12,EDGE:1.12,CB:1.08,WR:1.05,DT:1.04,IOL:1,S:.98,LB:.96,TE:.96,RB:.90,K:.72,P:.70})[pos]||1}
+function roundWeight(r){return [0,3.2,2.4,1.8,1.2,.8,.55,.4][r]||.4}
+function letterGrade(score){return score>=88?'A':score>=75?'B':score>=62?'C':score>=48?'D':'F'}
+function pickScore(pickNo,player,need){
+ let exp=expectedSlot(player), surplus=pickNo-exp;
+ let score=80+surplus*1.05+Math.min(10,(need||0)*.07)+(posValue(player.position)-1)*8;
+ if((player.position=='K'||player.position=='P')&&pickNo<140)score-=16;
+ return Math.max(20,Math.min(99,score));
+}
+const NEED_MAP=new WeakMap();function needWeight(team,pos){let t=D.teams[team],m=NEED_MAP.get(t);if(!m){m={};for(const x of t.needs)if(!(x.pos in m))m[x.pos]=x.weight??x.w??0;NEED_MAP.set(t,m)}return m[pos]??0}
+// Anti-repetition engine v2 (Dec 20 2026). Per-draft team war rooms, soft selection, QB sanity, blue-chip floor, organic trades.
+const TUNE={blendEds:0.55,affinityRounds:3,valueK:24,needPts:15,trenchPts:3,affCap:4,qbNeedPremium:5,repeatPos:16};
+const TEAM_HASH={};function teamHash(t){if(TEAM_HASH[t]!==undefined)return TEAM_HASH[t];let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return TEAM_HASH[t]=h>>>0}
+function scoutVar(team,rank){let h=(state.seed^Math.imul(teamHash(team),0x9E3779B1)^Math.imul(rank+1,0x85EBCA6B))>>>0;h^=h>>>16;h=Math.imul(h,0x7FEB352D)>>>0;h^=h>>>15;h=Math.imul(h,0x846CA68B)>>>0;h^=h>>>16;return (h>>>0)/4294967296-.5}
+// approx standard normal, fixed per draft for a team and key (a team's war-room opinion does not flip pick to pick)
+function warGauss(team,key){return 2*(scoutVar(team,key*3+1)+scoutVar(team,key*3+2)+scoutVar(team,key*3+3))}
+function chaosVal(){return Math.max(0,Math.min(1,(+$('chaos').value||0)/100))}
+function boardSlot(p){let eds=expectedSlot(p);return TUNE.blendEds*eds+(1-TUNE.blendEds)*p.consensus_rank}
+let BOARD_ORDER=null;function boardOrder(){let src=draftPool();if(!BOARD_ORDER||BOARD_ORDER.src!==src){let o=src.slice().sort((a,b)=>boardSlot(a)-boardSlot(b));BOARD_ORDER={src,list:o,rankOf:new Map(o.map((p,i)=>[p.consensus_rank,i+1]))}}return BOARD_ORDER}
+function blendRank(p){return boardOrder().rankOf.get(p.consensus_rank)||999}
+function affinityBonus(team,pos,round){let a=D.teams[team].pos_affinity;if(!a||!a[pos]||round>TUNE.affinityRounds)return 0;return Math.min(TUNE.affCap,a[pos].bonus||0)}
+const POS_KEYS={QB:11,RB:12,WR:13,TE:14,OT:15,IOL:16,EDGE:17,DT:18,LB:19,CB:20,S:21,K:22,P:23};
+function gmNeedMix(team){let t=D.teams[team],gm=(t.params.bpa_vs_need_bias??50)/100,slider=(+$('needW').value)/100;return .5*slider+.5*gm}
+function teamHasPos(team,pos,round){return state.log.some(x=>x.team==team&&x.player.position==pos&&(round==null||x.round<=round))}
+function qbsTakenR1(){return state.log.filter(x=>x.round==1&&x.player.position=='QB').length}
+function rbsTakenR1(){return state.log.filter(x=>x.round==1&&x.player.position=='RB').length}
+function eliteRb(p){return p&&p.position=='RB'&&(expectedSlot(p)<=28||blendRank(p)<=18)}
+// Live roster helpers: trade targeting must follow completed picks, including trade-up selections.
+function draftedPosCount(team,pos){if(!state||!state.log)return 0;let n=0;for(const x of state.log)if(x.team==team&&(!pos||x.player.position==pos))n++;return n}
+function lastTeamPick(team){if(!state||!state.log)return null;for(let i=state.log.length-1;i>=0;i--)if(state.log[i].team==team)return state.log[i];return null}
+function teamJustSelected(team){let last=state&&state.log&&state.log[state.log.length-1];return !!(last&&last.team==team)}
+function teamTradedUpInRound(team,round){if(!state)return false;if((state.cpuTrades||[]).some(x=>x.buyer==team&&x.round==round))return true;if((state.userTrades||[]).some(x=>x.buyer==team&&x.round==round))return true;return false}
+function liveNeed(team,pos){
+  if(!state)return needWeight(team,pos);
+  if(pos=='QB'&&teamHasPos(team,'QB'))return 0;
+  let base=needWeight(team,pos),n=draftedPosCount(team,pos);
+  if(!n)return base;
+  return Math.max(0,Math.round(base*Math.pow(.28,n)));
+}
+function buyerCanTradeUp(team,round){
+  if(!team||team==state.team)return false;
+  if(teamJustSelected(team))return false;
+  if(teamTradedUpInRound(team,round))return false;
+  return true;
+}
+function validTradeTarget(team,p,round){
+  if(!p||!state)return false;
+  // A team that already drafted a QB never trades up for another QB, in any round.
+  if(p.position=='QB'&&teamHasPos(team,'QB'))return false;
+  let last=lastTeamPick(team);
+  // Do not trade up for the same position just filled, especially on the next pick or later in the same round.
+  if(last&&last.player.position==p.position&&(last.round==round||teamJustSelected(team)))return false;
+  if(round<=3&&draftedPosCount(team,p.position)>0&&liveNeed(team,p.position)<55)return false;
+  return true;
+}
+function scorePick(pick,p,c,ctx){
+  let team=pick.team,t=D.teams[team],slot=boardSlot(p),br=blendRank(p);
+  // 1) war-room board: each team sees each prospect a little differently this draft (multiplicative, so elite tiers stay tight and the middle breathes)
+  let sig=.06+.36*c, tslot=slot*Math.exp(sig*warGauss(team,p.consensus_rank));
+  let value=-TUNE.valueK*Math.log(tslot+2);
+  // 2) need, weighted 50/50 by the user slider and the GM's verified Need vs BPA profile, with per-draft jitter on secondary needs
+  let nw=needWeight(team,p.position),need=0;
+  if(nw>0){let jit=nw>=90?1:Math.max(.5,Math.min(1.6,1+(.12+.33*c)*warGauss(team,900+(POS_KEYS[p.position]||9))));need=nw/100*TUNE.needPts*(.4+1.2*ctx.needMix)*jit}
+  let trench=['OT','IOL','EDGE','DT'].includes(p.position)?t.params.trench_priority/100*TUNE.trenchPts:0;
+  let aff=affinityBonus(team,p.position,pick.r);
+  let ath=(p.ras!=null&&isFinite(+p.ras))?(+p.ras-7)*(t.params.athletic_threshold_weight||50)/100*1.5:0; // activates once 2027 RAS exists (post-Combine)
+  // 3) QB sanity: no urgency bonus stacked on need, a small premium only for true QB-need teams, a hard one-QB-per-team R1 cap, a reach cap and a soft league ceiling
+  let qb=0;
+  if(p.position=='QB'){
+    if(nw>=80)qb+=TUNE.qbNeedPremium;
+    if(teamHasPos(team,'QB'))qb-=(pick.r==1?999:40);
+    let eds=expectedSlot(p),cap=2+13*c,ahead=eds-pick.o;if(ahead>cap)qb-=(ahead-cap)*12;
+    if(pick.r==1){let n=qbsTakenR1();if(n>=3)qb-=(n-2)*9*(1.25-c)}
+  }
+  // RB sanity: elite backs can go in their market range; other RBs wait. League R1 cap stays tight.
+  let rb=0;
+  if(p.position=='RB'){
+    let eds=expectedSlot(p),elite=eliteRb(p);
+    if(pick.r==1&&pick.o<=12&&!elite)rb-=28;
+    if(pick.r==1&&!elite)rb-=10;
+    let ahead=eds-pick.o,cap=elite?(6+10*c):(3+8*c);if(ahead>cap)rb-=(ahead-cap)*(elite?7:11);
+    if(pick.r==1){let n=rbsTakenR1();if(n>=1&&!elite)rb-=14;if(n>=2)rb-=(n-1)*12*(1.2-c)}
+    if(pick.r==2&&!elite&&eds>pick.o+10)rb-=(eds-pick.o-10)*2.4;
+  }
+  // Specialists stay Day 3. CPU teams do not spend early capital on K/P.
+  let spec=0;
+  if(p.position=='K'||p.position=='P'){
+    if(pick.r<5)spec-=80;
+    else if(pick.r==5)spec-=8;
+    if(teamHasPos(team,p.position))spec-=40;
+  }
+  // 4) reach guard: reaches beyond a pick-scaled limit get expensive (wild reaches live behind high Chaos)
+  let ahead=slot-pick.o,lim=(2.5+.3*pick.o)*(.55+1.5*c),reach=ahead>lim?-(ahead-lim)*3:0;
+  // 5) fall pressure: a player sliding past his market slot gets louder every pick, blue chips loudest
+  let fall=Math.max(0,pick.o-slot),press=0;
+  if(br<=5)press=Math.min(30,3*fall)*(1-.6*c);else if(br<=12)press=Math.min(14,1.6*fall)*(1-.5*c);else if(slot<=34)press=Math.min(10,.8*Math.max(0,fall-3))*(1-.5*c);
+  let rep=p.position!='QB'?-(ctx.posCount[p.position]||0)*TUNE.repeatPos:0;
+  let tgt=pick.tradeTarget&&pick.tradeTarget==p.consensus_rank?10:0;
+  return value+need+trench+aff+ath+qb+rb+spec+reach+press+rep+tgt;
+}
+function cpuPick(pick){
+  let c=chaosVal(),order=boardOrder().list,pool=order.filter(p=>!state.taken.has(p.consensus_rank)&&!(pick.r<5&&(p.position=='K'||p.position=='P')&&c<.88)).slice(0,50);
+  if(!pool.length)pool=order.filter(p=>!state.taken.has(p.consensus_rank)).slice(0,50);
+  let posCount={};for(const x of state.log)if(x.team==pick.team)posCount[x.player.position]=(posCount[x.player.position]||0)+1;
+  let ctx={needMix:gmNeedMix(pick.team),posCount};
+  // blue-chip floor (standing rule): at default Chaos and below, a consensus top-5 player does not get past pick ~8; loosens as Chaos rises
+  if(pick.r==1&&c<=.6){let floor=Math.round(4+9*c);if(pick.o>=floor-1){let bc=pool.filter(p=>blendRank(p)<=5&&!(p.position=='QB'&&teamHasPos(pick.team,'QB')));if(bc.length)return bc[0]}}
+  let scored=pool.map(p=>({p,s:scorePick(pick,p,c,ctx)})).sort((a,b)=>b.s-a.s);
+  // soft selection: temperature-controlled draw among close candidates instead of a strict argmax
+  let T=.8+7.5*c,top=scored[0].s,cand=scored.filter(x=>x.s>=top-3.5*T).slice(0,6);
+  let w=cand.map(x=>Math.exp((x.s-top)/T)),sum=w.reduce((a,b)=>a+b,0),r=Math.random()*sum;
+  for(let i=0;i<cand.length;i++){r-=w[i];if(r<=0)return cand[i].p}
+  return cand[0].p;
+}
+// Copy variety pools (league-neutral). Chosen with a per-draft seed so a draft reads the same every time it is shown, while back-to-back drafts read fresh.
+function copySeedPick(pool,key){if(!pool||!pool.length)return '';let s=(state&&state.seed)||0,h=2166136261^s;let k=String(key);for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return pool[(h>>>0)%pool.length]}
+function teamNick(t){let n=(D.teams[t]&&D.teams[t].name)||t;let parts=n.split(' ');return parts[parts.length-1]}
+function fillCopy(tpl,v){return tpl.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m)}
+const COPY={
+ tradeWhy:{
+  qb:['The {B} get in front of the quarterback run','The {B} move up for their quarterback of the future','The {B} refuse to let {P} reach the next QB-needy team','The {B} pay the quarterback tax to land {P}','The {B} jump the line before the QB board thins out','The {B} push their chips in for {P}'],
+  blue:['{P} slid too far for the {B} to sit still','The {B} pounce on a blue-chip faller in {P}','The {B} see {P} still on the board and make the call','The {B} turn a falling top-tier talent into a trade-up','The {B} decide {P} is worth the jump','The {B} move up before anyone else can grab {P}'],
+  need:['The {B} climb to fill their biggest hole with {P}','The {B} do not trust {P} to last and move up','The {B} target {P} at a premium need spot','The {B} jump a few spots to make sure {P} lands in their building','The {B} trade up to beat a rival to {P}'],
+  late:['The {B} jump back into Round 1 for the fifth-year option','The {B} buy a late first to lock in {P} on a longer rookie deal','The {B} grab the last slice of Round 1 with {P} in mind','The {B} climb into the first round before the night ends','The {B} pay to get the fifth-year option on {P}']},
+ sellerTag:['The {S} move back and add capital','The {S} happily collect extra picks','The {S} trade down and stay patient','The {S} slide back and bank the extra pick','The {S} cash out of the slot'],
+ pickTick:{
+  steal:['The {T} get {P} {d} spots after his market slot. Value pick.','{P} falls into the lap of the {T}. That is a gift.','The {T} sit tight and {P} arrives anyway. Strong value.','Board value play: the {T} land {P} well past where he was expected.','The {T} stay disciplined and {P} slides right to them.'],
+  reach:['The {T} go off script with {P}, about {d} spots early.','{P} to the {T} is earlier than the market had him.','The {T} trust their own board on {P}. A reach on paper.','The {T} pounce early on {P}. Bold call.','The {T} war room loves {P} more than the consensus does.'],
+  need:['The {T} check a top need box with {P}.','{P} fills a real hole for the {T}.','The {T} get need and value at once with {P}.','Clean fit: the {T} land {P} at a position they had to address.','The {T} answer a pressing need with {P}.'],
+  run:['That is {n} {pos}s in the last five picks. The run is on.','Another {pos} comes off the board. Teams are reacting to the run.','The {pos} run keeps rolling with {P}.'],
+  traded:['The {T} moved up for this one and get {P}.','The trade pays off: the {T} land {P}.','The {T} came up for {P} and did not waste the pick.'],
+  plain:['The {T} take {P}.','{P} is the pick for the {T}.','The {T} turn in the card: {P}.','The {T} go with {P}.','{P} heads to the {T}.']},
+ offerIntro:['{G} is calling about your pick.','{G} wants to move up and has a package ready.','The phone is ringing: {G} is interested.','{G} likes someone on the board and wants your slot.','{G} is offering to swap spots.'],
+ accept:['Deal. {N} ({G}) takes {give} for {tgt}. Chart ratio {r}.','{G} signs off. You get {tgt}; {N} gets {give}. Chart ratio {r}.','Accepted. {G} sends {tgt} your way for {give}. Chart ratio {r}.'],
+ counterOpen:['{G} is listening. Adjust the package and send a counter.','{G} will hear a counter. Change the picks if you want different terms.','The counter window is open. {G} is waiting on revised terms.'],
+ counterAccept:['Deal. {G} accepts the counter.','{G}: Deal. We will do the revised package.','Accepted. {G} signs off on the counter.'],
+ counterPush:['{G}: That ask is too rich. Trim it and we can keep talking.','{G} pushes back. The chart does not support that package.','{G}: Close, but we need a lighter ask or more from your side.'],
+ counterBack:['{G} counters back with a middle-ground package.','{G}: We can meet in the middle. Here is a revised offer.','{G} will not pay the full ask, but this revised package is on the table.'],
+ counterWalk:['{G} walks away. That counter is too far from the chart.','No deal. {G} is done negotiating on this pick.','{G} hangs up. The ask used up the GM patience.'],
+ counterInvalid:['Send at least one pick each way. Empty counters are not allowed.','A counter needs picks on both sides.','You cannot send a blank counter.'],
+ counterBare:['{G}: A straight one-for-one swap does not work. Keep extra capital in the package.','{G} needs more than a bare pick swap. Add a sweetener or a future pick.'],
+ counterChart:['{G}: That package is light of chart value for this pick. Add capital.','{G} will not trade up below chart value. Improve the offer.'],
+ counterClock:['Keep your on-the-clock pick in the deal. That is the slot they called about.'],
+ reject:['{G} passes. Your offer is {pct}% of chart value for pick {tgt}.','No deal from {G}. You are at {pct}% of the value for pick {tgt}; add more.','{G} wants more than {pct}% of chart value for pick {tgt}.'],
+ vOpen:{A:['This is an {g} class for the {N}, and it is not close.','The {N} came out of this draft with an {g}, and they earned it.','Grade it an {g}: the {N} had a plan and executed it.','Front office of the year candidate: the {N} pull an {g}.','The {N} won the weekend. {g} grade.','Stamp it: {g} for the {N}, with value and fit all over the card.'],B:['Solid {g} for the {N}.','The {N} leave with a {g} class that should hold up.','A {g} haul for the {N}, with real starters in it.','The {N} did good, not great, work: {g}.','Call it a {g} for the {N}; the core picks make sense.','The {N} walk away with a respectable {g}.','{g} for the {N}. The top of the class carries it.'],C:['A middle of the road {g} for the {N}.','The {N} land a {g} class: some wins, some questions.','Call it a {g} for the {N}; the board did not break their way.','The {N} get a {g}, and the summer will decide which way it tilts.','A {g} for the {N}: fine on paper, needs proof on the field.','Average day, average grade: {g} for the {N}.'],D:['A {g} for the {N}, and the value is the problem.','The {N} take a {g} here; too many picks went early.','Tough {g} for the {N}.','The {N} get a {g}; the board was there and they went elsewhere.','{g} for the {N}. Hard to defend the order of operations.'],F:['An {g} for the {N}. The board and this class did not line up.','The {N} get an {g}; the reaches outweigh the hits.','Hard {g} for the {N}.','The {N} take an {g}. This one will be debated all offseason.']},
+ vSteal:['The steal is {P} at No. {k}, {d} spots past his expected slot of {e}.','Best value: {P} at No. {k}, a {pos} the market had going around {e}.','{P} at No. {k} is the pick that ages best, sliding {d} spots past expected slot {e}.','Do not sleep on {P} at No. {k}; that is {d} spots of free value.'],
+ vLead:['The headliner is {P} at No. {k}, the best value on a board that never handed them a clear steal.','{P} at No. {k} leads the class even without a true slide.','It starts with {P} at No. {k}, taken right around where he belonged.'],
+ vReach:['The reach is {P} at No. {k}, {d} spots ahead of expected slot {e}.','{P} at No. {k} came {d} spots early, so he has to play up to it.','The pick that will get debated is {P} at No. {k}, {d} spots ahead of the market.'],
+ vNoReach:['No pick jumped far enough ahead of its slot to count as a reach.','They stayed on the board all draft; no real reaches.','Disciplined board management: nothing taken meaningfully early.'],
+ vHit:['They handled {x} among the top three needs.','They got to {x}, which was the assignment.','Top-three needs covered: {x}.'],
+ vMiss:['Still open: {x}.','Left unaddressed: {x}.','Free agency leftovers will have to cover {x}.','The summer to-do list still includes {x}.'],
+ vHeavy:['The class leans heavy at {pos} with {n} picks.','Spending {n} picks at {pos} tells you exactly what they wanted.'],
+ vSpread:['The class is spread across {n} positions.','They spread the picks over {n} positions.'],
+ vTrade:['They traded, adding {gain} and sending {lost}.','Trade activity: in came {gain}, out went {lost}.','They worked the phones, adding {gain} for {lost}.']
+};
+function tickerLine(rec,pick){
+  if(!state)return '';let T=teamNick(rec.team),P=rec.player.name,pos=rec.player.position,eds=expectedSlot(rec.player),d=Math.round(Math.abs(rec.pick-eds));
+  let recent=state.log.slice(-5),runN=recent.filter(x=>x.player.position==pos).length,key='t'+rec.pick,pools=COPY.pickTick,tpl;
+  if(rec.trade)tpl=copySeedPick(pools.traded,key);else if(runN>=3)tpl=copySeedPick(pools.run,key);else if(rec.pick-eds>=6)tpl=copySeedPick(pools.steal,key);else if(eds-rec.pick>=8)tpl=copySeedPick(pools.reach,key);else if(rec.need>=70)tpl=copySeedPick(pools.need,key);else tpl=copySeedPick(pools.plain,key);
+  return fillCopy(tpl,{T,P,pos,d,n:runN});
+}
+function makePick(player,pick,byUser=false,quiet=false){
+ state.taken.add(player.consensus_rank);
+ let value=Math.round(pick.o-expectedSlot(player)), need=needWeight(pick.team,player.position);
+ let score=pickScore(pick.o,player,need); let grade=letterGrade(score);
+ let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need,score};if(pick.tradeNote)rec.trade=pick.tradeNote;
+ state.log.push(rec); if(pick.team==state.team){state.haul.push(rec);state.grades.push(score)}
+ state.idx++; lastLitPick=pick.o; window.__lastPickAt=Date.now();
+ if(quiet)return;
+ renderAll(); if(pick.team!=state.team&&typeof tickerLine=='function'){let tl=tickerLine(rec,pick);if(tl){let se=$('status');if(se)se.textContent='Pick '+pick.o+': '+tl}} playPickSound(pick.team==state.team); if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o); clearTimeout(litTimer); litTimer=setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;let row=$('draftBoard')?.querySelector(`[data-pick="${pick.o}"]`);if(row)row.classList.remove('lit')}},1250);
+}
+function isFastSpeed(){return +$('speed').value<=0}
+function cpuPaceMs(){let v=+$('speed').value;return v>0?v:0}
+function setDraftSpeed(v){
+ let val=String(v);$('speed').value=val;
+ document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b.dataset.speed==val));
+ initAudio();
+ if(state&&!state.done&&!state.paused){let pick=cur();if(pick&&pick.team!=state.team)run(false)}
+}
+window.__draftSpeeds={slow:3100,medium:1650,fast:0};
+window.setDraftSpeed=setDraftSpeed;
+function flashFastJump(){
+ let board=$('takenPanel')||document.querySelector('.draftboard');
+ if(board){board.classList.add('fastjump');clearTimeout(flashFastJump._t);flashFastJump._t=setTimeout(()=>board.classList.remove('fastjump'),700)}
+ if(lastLitPick){let row=$('draftBoard')?.querySelector(`[data-pick="${lastLitPick}"]`);if(row){row.classList.add('fastland');setTimeout(()=>row.classList.remove('fastland'),700)}}
+}
+function landAfterCpu(){
+ let pick=cur();
+ if(!pick){finish();return}
+ if(pick.team==state.team){if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
+}
+function runFastJump(){
+ clearTimeout(timer); if(!state||state.paused||state.done)return;
+ let jumped=0;
+ while(jumped<500){
+  let pick=cur();
+  if(!pick)break;
+  if(window.maybeCpuTrade)window.maybeCpuTrade(pick);
+  pick=cur();
+  if(!pick||pick.team==state.team)break;
+  makePick(cpuPick(pick),pick,false,true);
+  jumped++;
+ }
+ if(jumped){
+  window.__fastJumpCount=(window.__fastJumpCount||0)+1;
+  renderAll();
+  playTurboSound();
+  flashFastJump();
+  clearTimeout(litTimer); litTimer=setTimeout(()=>{if(lastLitPick){let row=$('draftBoard')?.querySelector(`[data-pick="${lastLitPick}"]`);if(row)row.classList.remove('lit');lastLitPick=null}},1250);
+  if(boardFollow&&boardRound=='live'&&window.__tab=='order'){let p=cur();if(p)scrollBoardToPick(p.o);else if(lastLitPick)scrollBoardToPick(lastLitPick)}
+ }
+ landAfterCpu();
+}
+function run(jump){
+ clearTimeout(timer); if(!state||state.paused)return;
+ if(isFastSpeed()){runFastJump();return}
+ let pick=cur();
+ if(!pick){finish();return}
+ if(pick.team==state.team){if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
+ if(window.maybeCpuTrade)window.maybeCpuTrade(pick);pick=cur();
+ if(!pick){finish();return}
+ if(pick.team==state.team){if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
+ clearTradeOffers();$('status').textContent=`Pick ${pick.o}: ${D.teams[pick.team].name} (${D.teams[pick.team].gm}) is picking...`;
+ if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o);
+ let delay=jump?180:cpuPaceMs();
+ let pre=jump?50:Math.max(80,Math.round(delay*0.58)),post=jump?90:Math.max(160,delay-pre);
+ timer=setTimeout(()=>{if(!state||state.paused||state.done)return;makePick(cpuPick(pick),pick);timer=setTimeout(()=>run(jump),post)},pre);
+}
+function arriveOnClock(pick){
+ clearTimeout(clockTimer);
+ if(clockArrivedPick==pick.o)return;
+ let wait=0;
+ if(boardFollow&&boardRound=='live'&&window.__tab=='order')wait=scrollBoardToPick(pick.o);
+ clockTimer=setTimeout(()=>{
+   if(!state||state.paused||cur()?.o!=pick.o||cur()?.team!=state.team)return;
+   clockArrivedPick=pick.o;if(window.__tab=='order')renderDraftBoard();playClockSound(pick.o);
+ },wait);
+}
+function syncPauseBtn(){let b=$('pause');if(!b)return;let paused=!!state?.paused;b.textContent=paused?'▶ RESUME DRAFT':'❚❚ PAUSE DRAFT';b.classList.toggle('paused',paused);b.setAttribute('aria-pressed',paused?'true':'false');b.setAttribute('aria-label',paused?'Resume draft':'Pause draft');document.querySelector('.clockstrip')?.classList.toggle('paused',paused)}
+function togglePause(){if(!state||state.done)return;state.paused=!state.paused;clearTimeout(timer);clearTimeout(clockTimer);syncPauseBtn();if(state.paused){let pick=cur();$('status').innerHTML=`<span class="gold">PAUSED:</span> Draft stopped${pick?` before Pick ${pick.o} (${D.teams[pick.team].name})`:''}. Hit RESUME DRAFT to keep going.`}else{run(false)}if(window.syncPhoneDraft)syncPhoneDraft()}
+function chartVal(o){let c=D.charts.find(x=>x.pick==o)||D.charts[D.charts.length-1];return c[$('chart').value]}
+function compFor(target){return D.comps.slice().sort((a,b)=>Math.abs(a.target_pick-target)-Math.abs(b.target_pick-target))[0]}
+// Trade-down offer engine (Dec 20 2026): motivated buyers, varied packages.
+// Competitors (PFF/PFN/DraftBuzz) send CPU offers on the clock, often several
+// early. Old engine only checked teams exactly 3/6/10 picks back with one
+// sweetener in a narrow band, so late rounds went silent. Now every team in
+// range can call, priced by need for the board, GM profile, and distance.
+function offerSeedRand(key){let s=(state&&state.seed)||0,h=2166136261^s,k=String(key);for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return (h>>>0)/4294967296}
+function futurePickVal(round){let equiv={1:28,2:55,3:90,4:130,5:170,6:205,7:235}[round]||235;return chartVal(equiv)*.75}
+function offerPackageValue(get,future){return (get||[]).reduce((s,n)=>s+chartVal(n),0)+(future?futurePickVal(future):0)}
+function validTradeUpOffer(o){
+  if(!o||!o.get||!o.get.length||!o.give)return false;
+  // A trade-up must send the later pick plus extra current-year or future capital.
+  if(o.get.length<2&&!o.future)return false;
+  let ratio=offerPackageValue(o.get,o.future)/chartVal(o.give);
+  return ratio>=1;
+}
+function buildTradeOffers(pick){
+ let round=pick.r,span=[20,18,16,14,12,12,12][round-1]||12;
+ let floor=[3,3,2,2,1,1,1][round-1]||1,cap=[5,5,4,4,3,3,2][round-1]||2;
+ let baseProb=[.60,.56,.52,.48,.43,.38,.32][round-1]||.4;
+ let avail=boardOrder().list.filter(p=>!state.taken.has(p.consensus_rank)).slice(0,10);
+ let seen=new Set([state.team]),cands=[];
+ for(let j=state.idx+1;j<state.picks.length&&state.picks[j].o<=pick.o+span;j++){
+  let target=state.picks[j];if(seen.has(target.team))continue;seen.add(target.team);
+  let buyer=target.team,prm=D.teams[buyer].params||{};
+  if(!buyerCanTradeUp(buyer,round))continue;
+  // motive: best remaining fit for this buyer among the top of the board, using live needs after completed picks
+  let fit=null,fitScore=-Infinity;
+  for(let p of avail){if(!validTradeTarget(buyer,p,round))continue;let nw=liveNeed(buyer,p.position);let sc=nw-(blendRank(p)-1)*4+(p.position=='QB'&&nw>=70?35:0);if(sc>fitScore){fitScore=sc;fit=p}}
+  if(!fit)continue;
+  let need=liveNeed(buyer,fit.position);
+  let motive=Math.max(0,Math.min(1.4,(need-35)/70+(fit&&blendRank(fit)<=8?.35:0)+(fit&&fit.position=='QB'&&need>=70?.4:0)));
+  let agg=(prm.trade_aggressiveness??50)/100,bias=Math.max(0,prm.trade_up_vs_down_bias??0)/100;
+  let jump=target.o-pick.o;
+  let prob=Math.max(.05,Math.min(.97,baseProb*(.35+.70*motive)*(.60+.65*agg)*(1+.35*bias)*Math.exp(-jump/(round<=2?22:14))));
+  // package search: later pick plus extra current-year picks and/or a 2028 future pick. Never a bare 1-for-1.
+  let later=state.picks.slice(j+1).filter(p=>p.team==buyer).slice(0,8);
+  let desired=1.02+.14*motive+(pick.o<=10&&fit&&fit.position=='QB'?.12:0);
+  let best=null,fallback=null;
+  let combos=[[]];
+  for(let a of later)combos.push([a]);
+  for(let x=0;x<later.length;x++)for(let y=x+1;y<later.length;y++)combos.push([later[x],later[y]]);
+  for(let combo of combos)for(let fut of [0,1,2,3,4,5,6,7]){
+   if(!combo.length&&!fut)continue;
+   let val=chartVal(target.o)+combo.reduce((s,p)=>s+chartVal(p.o),0)+(fut?futurePickVal(fut):0);
+   let ratio=val/chartVal(pick.o);
+   if(ratio<1)continue;
+   let extra=combo.length+(fut?1:0),score=Math.abs(ratio-desired)+combo.length*.02+(fut?.13:0);
+   if(ratio<=1.28){if(!best||score<best.score)best={combo,fut,ratio,score}}
+   else if(!fallback||val<fallback.val||(val==fallback.val&&extra<fallback.extra))fallback={combo,fut,ratio,score,val,extra};
+  }
+  if(!best)best=fallback;
+  if(!best)continue;
+  let roll=offerSeedRand('offer'+pick.o+buyer);
+  let callScore=motive+agg*.6+bias*.4-jump/40+roll*.8;
+  cands.push({from:buyer,give:pick.o,get:[target.o,...best.combo.map(p=>p.o)],future:best.fut||0,
+   diff:Math.round(chartVal(pick.o)*(best.ratio-1)),ratio:best.ratio,jump,prob,roll,callScore,
+   targetName:fit?fit.name:'',targetPos:fit?fit.position:'',need,
+   bucket:jump<=4?'short':jump<=9?'medium':'long',kind:best.fut?'future':best.combo.length>=2?'bundle':best.combo.length==1?'swap-plus':'swap'});
+ }
+ cands.sort((a,b)=>b.callScore-a.callScore);
+ let chosen=cands.filter(c=>c.roll<c.prob);
+ if(chosen.length<floor)chosen=cands.slice(0,Math.min(floor,cands.length));
+ // diversity: prefer a mix of distances/package types, cap total so it is not spam
+ let picked=[],usedBucket={},usedKind={};
+ for(let c of chosen.slice().sort((a,b)=>(b.callScore-(usedBucket[b.bucket]||0)*.55-(usedKind[b.kind]||0)*.35)-(a.callScore-(usedBucket[a.bucket]||0)*.55-(usedKind[a.kind]||0)*.35))){
+  if(picked.length>=cap)break;
+  picked.push(c);usedBucket[c.bucket]=(usedBucket[c.bucket]||0)+1;usedKind[c.kind]=(usedKind[c.kind]||0)+1;
+ }
+ return picked.filter(validTradeUpOffer).sort((a,b)=>a.jump-b.jump);
+}
+function offerLabel(o){return (o.get||[]).map(n=>'#'+n).join(' + ')+(o.future?' + 2028 R'+o.future:'')+(o.futures&&o.futures.length&&!o.future?' + '+o.futures.map(r=>'2028 R'+r).join(' + '):'')}
+function offerWhy(o){return o.targetName?` Eyeing ${o.targetName} (${o.targetPos}) at a ${o.need>=80?'major':o.need>=60?'real':'possible'} need.`:''}
+function renderOfferDesk(flash){
+ let offers=(state&&state.offers)||[];
+ let pick=cur();
+ if(!offers.length){
+  $('offers').innerHTML='<p class="small">No trade-down offers on this pick. The phone stayed quiet.</p>';
+ }else{
+  $('offers').innerHTML=`<h3>Trade-down offers (${offers.length} calling, ${$('chart').selectedOptions[0].text} chart)</h3>`+offers.map((o,i)=>`<div class="offer"><div class="offerhead">${escHtml(D.teams[o.from].name)} · ${escHtml(D.teams[o.from].gm)}</div><div class="offerpkg">They send ${escHtml(offerLabel(o))} for your pick #${o.give}</div><div class="offerchart">Chart: ${o.diff>=0?'+':''}${o.diff} for you</div><div class="offerwhy">${escHtml(fillCopy(copySeedPick(COPY.offerIntro,'oi'+o.from+o.give),{G:D.teams[o.from].gm}))}${escHtml(offerWhy(o))}</div><div class="offercomp">${escHtml(compFor(o.give)?.on_screen_line||'')}</div><div class="offeracts"><button type="button" onclick="acceptOffer(${i})">Accept</button><button type="button" class="ghost" onclick="counterOffer(${i})">Counter</button><button type="button" class="ghost" onclick="declineOffer(${i})">Decline</button></div></div>`).join('');
+ }
+ $('offers').scrollTop=0;
+ document.querySelector('.rightrail')?.classList.toggle('offerslive',offers.length>0);
+ let db=$('tradeDownBtn');if(db)db.textContent=offers.length?`Trade-down offers (${offers.length})`:'Trade-down offers';
+ let oc=$('offerCount');if(oc)oc.textContent=offers.length?'('+offers.length+')':'';
+ let desk=$('tradeDesk');if(flash&&desk&&offers.length){desk.classList.remove('flash');void desk.offsetWidth;desk.classList.add('flash')}
+ if(pick&&pick.team==state.team){}
+ if(window.syncPhoneDraft)syncPhoneDraft();
+}
+function tradeOffers(){
+ let pick=cur(); if(!pick||pick.team!=state.team)return;
+ let offers=buildTradeOffers(pick).filter(validTradeUpOffer);
+ offers.forEach(o=>{o.negRounds=0;o.walked=false});
+ state.offers=offers;
+ renderOfferDesk(true);
+}
+function clearTradeOffers(){
+ if(state){state.offers=[];state.counter=null}
+ closeCounterModal();
+ document.querySelector('.rightrail')?.classList.remove('offerslive');
+ let db=$('tradeDownBtn');if(db)db.textContent='Trade-down offers';
+ let oc=$('offerCount');if(oc)oc.textContent='';
+ let next=state?state.picks.slice(state.idx).find(p=>p.team==state.team):null;
+ $('offers').innerHTML=`<p class="small">${next?`Trade-down offers land here when you are on the clock at pick #${next.o}. Hit Trade offers and we will bring this desk to you.`:'Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.'}</p>`;
+}
+function packageLabel(picks,futures){let bits=(picks||[]).map(n=>'#'+n);(futures||[]).forEach(r=>bits.push('2028 R'+r));return bits.join(' + ')||'none'}
+function remainingCurrentPicks(team){if(!state)return [];return state.picks.filter((p,i)=>i>=state.idx&&p.team===team)}
+function cpuFutureTaken(team,round){return (state.cpuFutureSent||[]).some(x=>x.team===team&&x.round===round)}
+function userFutureTaken(round){return (state.userFutureSent||[]).includes(round)}
+function packageChartValue(picks,futures){return (picks||[]).reduce((s,n)=>s+chartVal(n),0)+(futures||[]).reduce((s,r)=>s+futurePickVal(r),0)}
+function offerAsDeal(o){return {from:o.from,give:o.give,givePicks:o.givePicks&&o.givePicks.length?o.givePicks.slice():[o.give],giveFutures:(o.giveFutures||[]).slice(),getPicks:(o.get||[]).slice(),getFutures:o.futures&&o.futures.length?o.futures.slice():(o.future?[o.future]:[]),targetName:o.targetName,targetPos:o.targetPos,need:o.need,ratio:o.ratio}}
+function dealToOffer(deal,base){
+ let o=Object.assign({},base||{},deal);
+ o.get=deal.getPicks.slice();
+ o.future=deal.getFutures.length===1?deal.getFutures[0]:0;
+ o.futures=deal.getFutures.slice();
+ o.give=deal.givePicks[0]||deal.give;
+ o.givePicks=deal.givePicks.slice();
+ o.giveFutures=deal.giveFutures.slice();
+ let recv=packageChartValue(o.get,o.futures),give=packageChartValue(o.givePicks,o.giveFutures);
+ o.ratio=give?recv/give:0;
+ o.diff=Math.round(recv-give);
+ return o;
+}
+function validTradeDownDeal(deal){
+ if(!deal||!deal.getPicks||!deal.givePicks)return false;
+ if(!deal.givePicks.length&&!(deal.giveFutures||[]).length)return false;
+ if(!deal.getPicks.length&&!(deal.getFutures||[]).length)return false;
+ if(deal.getPicks.length<2&&!(deal.getFutures||[]).length)return false;
+ let clock=deal.give||deal.givePicks[0];
+ if(!clock)return false;
+ return packageChartValue(deal.getPicks,deal.getFutures)/chartVal(clock)>=1;
+}
+function executeTradeDown(o){
+ let pick=cur();if(!o||!pick||!state)return false;
+ let deal=offerAsDeal(o);
+ if(!validTradeDownDeal(deal)&&!validTradeUpOffer(o))return false;
+ let givePicks=deal.givePicks.length?deal.givePicks:[o.give];
+ let getPicks=deal.getPicks;
+ state.userTrades=state.userTrades||[];
+ let line=`TRADE: ${state.team} sends ${packageLabel(givePicks,deal.giveFutures)} to ${o.from} for ${packageLabel(getPicks,deal.getFutures)}`;
+ state.userTrades.push({round:pick.r,buyer:o.from,seller:state.team,pick:o.give,givePicks,getPicks,giveFutures:deal.giveFutures,getFutures:deal.getFutures,target:o.targetName,targetPos:o.targetPos,line});
+ state.picks.forEach(p=>{if(givePicks.includes(p.o))p.team=o.from;if(getPicks.includes(p.o))p.team=state.team});
+ (deal.getFutures||[]).forEach(r=>{state.futurePicks=state.futurePicks||[];state.futurePicks.push({from:o.from,round:r,forPick:o.give});state.cpuFutureSent=state.cpuFutureSent||[];state.cpuFutureSent.push({team:o.from,round:r})});
+ (deal.giveFutures||[]).forEach(r=>{state.userFutureSent=state.userFutureSent||[];if(!state.userFutureSent.includes(r))state.userFutureSent.push(r)});
+ let tr=document.getElementById('tradeRoom');
+ if(tr)tr.innerHTML=`<b>Trade accepted:</b> ${D.teams[o.from].name} get ${packageLabel(givePicks,deal.giveFutures)}. You get ${packageLabel(getPicks,deal.getFutures)}.`;
+ closeCounterModal();
+ clearTradeOffers();renderAll();run(false);
+ return true;
+}
+window.acceptOffer=function(i){let o=state&&state.offers&&state.offers[i],pick=cur();if(!o||!pick||!validTradeUpOffer(o))return;executeTradeDown(o)}
+window.declineOffer=function(i){
+ if(!state||!state.offers||!state.offers[i])return;
+ state.offers.splice(i,1);
+ if(state.counter&&state.counter.index===i)closeCounterModal();
+ else if(state.counter&&state.counter.index>i)state.counter.index--;
+ renderOfferDesk(false);
+}
+const MAX_COUNTER_ROUNDS=3;
+function closeCounterModal(){
+ let dlg=$('counterModal');if(dlg&&dlg.open)dlg.close();
+ if(state)state.counter=null;
+}
+window.closeCounterModal=closeCounterModal;
+function counterCeiling(o){
+ let prm=D.teams[o.from].params||{};
+ let agg=(prm.trade_aggressiveness??50)/100;
+ let need=Math.max(0,Math.min(1,(o.need||50)/100));
+ let base=Math.max(o.ratio||1.05,1.06);
+ return Math.min(1.46,base+0.05+0.10*agg+0.08*need);
+}
+function gmWillingness(deal,o){
+ let recv=packageChartValue(deal.getPicks,deal.getFutures),give=packageChartValue(deal.givePicks,deal.giveFutures);
+ let ratio=give?recv/give:9,ceil=counterCeiling(o);
+ let valid=validTradeDownDeal(deal);
+ if(!deal.givePicks.length||!(deal.getPicks.length||deal.getFutures.length))return {pct:4,label:'Invalid',note:'Both sides need at least one pick.',ratio,ceil};
+ if(!valid)return {pct:12,label:'Unlikely',note:'Package fails chart or extra-capital rules.',ratio,ceil};
+ if(ratio<=ceil-0.04)return {pct:86,label:'Likely',note:'Inside this GM chart ceiling.',ratio,ceil};
+ if(ratio<=ceil)return {pct:68,label:'Possible',note:'Near the GM ceiling. A small extra ask could stall.',ratio,ceil};
+ if(ratio<=ceil+0.12)return {pct:38,label:'Long shot',note:'Above the GM ceiling. Expect pushback or a counter back.',ratio,ceil};
+ return {pct:14,label:'Walk risk',note:'This ask is well past what the GM will pay.',ratio,ceil};
+}
+function readCounterDeal(){
+ let c=state&&state.counter;if(!c)return null;
+ let getPicks=[...document.querySelectorAll('#counterReceive input[data-pick]:checked')].map(x=>+x.dataset.pick);
+ let getFutures=[...document.querySelectorAll('#counterReceive input[data-future]:checked')].map(x=>+x.dataset.future);
+ let givePicks=[...document.querySelectorAll('#counterGive input[data-pick]:checked')].map(x=>+x.dataset.pick);
+ let giveFutures=[...document.querySelectorAll('#counterGive input[data-future]:checked')].map(x=>+x.dataset.future);
+ if(c.offer.give&&!givePicks.includes(c.offer.give))givePicks.unshift(c.offer.give);
+ return {from:c.offer.from,give:c.offer.give,givePicks,giveFutures,getPicks,getFutures,targetName:c.offer.targetName,targetPos:c.offer.targetPos,need:c.offer.need,ratio:c.offer.ratio};
+}
+function paintCounterMath(){
+ let deal=readCounterDeal(),c=state&&state.counter;if(!deal||!c)return;
+ let recv=packageChartValue(deal.getPicks,deal.getFutures),give=packageChartValue(deal.givePicks,deal.giveFutures);
+ let net=Math.round(recv-give),ratio=give?recv/give:0;
+ let chart=$('counterChart');
+ if(chart)chart.innerHTML=`You receive <b>${Math.round(recv)}</b> · You give <b>${Math.round(give)}</b><br>Net for you: <b>${net>=0?'+':''}${net}</b> · Ratio ${ratio?ratio.toFixed(2):'n/a'} (${$('chart').selectedOptions[0].text})`;
+ let w=gmWillingness(deal,c.offer);
+ let lab=$('counterWillLabel');if(lab)lab.textContent=w.label;
+ let bar=$('counterWillBar');if(bar)bar.style.width=w.pct+'%';
+ let note=$('counterWillNote');if(note)note.textContent=w.note+` Ceiling about ${w.ceil.toFixed(2)}.`;
+ let send=$('sendCounterBtn');
+ if(send)send.disabled=!(deal.givePicks.length||deal.giveFutures.length)||!(deal.getPicks.length||deal.getFutures.length);
+}
+function pickCheckHtml(side,pick,checked,locked){
+ let val=Math.round(chartVal(pick.o));
+ return `<label class="counterpick${locked?' locked':''}"><input type="checkbox" data-pick="${pick.o}" ${checked?'checked':''} ${locked?'disabled':''} onchange="paintCounterMath()"><span><b>#${pick.o}</b> · Round ${pick.r}<br><span class="small">${val} chart pts${locked?' · on the clock':''}</span></span></label>`;
+}
+function futureCheckHtml(round,checked,taken){
+ let val=Math.round(futurePickVal(round));
+ return `<label class="counterpick${taken?' locked':''}"><input type="checkbox" data-future="${round}" ${checked?'checked':''} ${taken?'disabled':''} onchange="paintCounterMath()"><span><b>2028 R${round}</b><br><span class="small">${val} chart pts, discounted 25%${taken?' · already traded':''}</span></span></label>`;
+}
+function fillCounterLists(deal){
+ let o=state.counter.offer,recv=$('counterReceive'),give=$('counterGive');
+ let cpuPicks=remainingCurrentPicks(o.from);
+ let userPicks=remainingCurrentPicks(state.team);
+ recv.innerHTML=cpuPicks.map(p=>pickCheckHtml('get',p,deal.getPicks.includes(p.o),false)).join('')+[1,2,3,4,5,6,7].map(r=>futureCheckHtml(r,deal.getFutures.includes(r),cpuFutureTaken(o.from,r))).join('')||'<p class="small">No remaining picks.</p>';
+ give.innerHTML=userPicks.map(p=>pickCheckHtml('give',p,deal.givePicks.includes(p.o),p.o===o.give)).join('')+[1,2,3,4,5,6,7].map(r=>futureCheckHtml(r,deal.giveFutures.includes(r),userFutureTaken(r))).join('')||'<p class="small">No remaining picks.</p>';
+ paintCounterMath();
+}
+window.counterOffer=function(i){
+ if(!state||!state.offers||!state.offers[i])return;
+ let o=state.offers[i],pick=cur();if(!pick||pick.team!=state.team)return;
+ if(o.walked)return;
+ state.counter={index:i,offer:o,revised:null};
+ let gm=D.teams[o.from];
+ $('counterLead').textContent=`${gm.name} (${gm.gm}) offered ${offerLabel(o)} for pick #${o.give}. ${fillCopy(copySeedPick(COPY.counterOpen,'co'+o.from+o.give),{G:gm.gm})}`;
+ $('counterMsg').textContent='';
+ let acc=$('acceptRevisedBtn');if(acc)acc.hidden=true;
+ fillCounterLists(offerAsDeal(o));
+ let dlg=$('counterModal');if(dlg.open)dlg.close();dlg.showModal();
+}
+function counterTargetStillValid(o){
+ let pick=cur();if(!pick)return false;
+ if(o.targetPos==='QB'&&teamHasPos(o.from,'QB'))return false;
+ if(!buyerCanTradeUp(o.from,pick.r))return false;
+ return true;
+}
+function buildMiddlePackage(o,asked){
+ let deal=offerAsDeal(o);
+ let ceil=counterCeiling(o);
+ let extras=remainingCurrentPicks(o.from).filter(p=>!deal.getPicks.includes(p.o)).sort((a,b)=>chartVal(a.o)-chartVal(b.o));
+ for(let p of extras){
+  let trial=Object.assign({},deal,{getPicks:deal.getPicks.concat([p.o])});
+  let ratio=packageChartValue(trial.getPicks,trial.getFutures)/packageChartValue(trial.givePicks,trial.giveFutures);
+  if(ratio<=ceil&&validTradeDownDeal(trial)){deal=trial;break}
+ }
+ if(asked&&asked.givePicks){
+  asked.givePicks.forEach(n=>{if(!deal.givePicks.includes(n)){
+   let trial=Object.assign({},deal,{givePicks:deal.givePicks.concat([n])});
+   let ratio=packageChartValue(trial.getPicks,trial.getFutures)/packageChartValue(asked.getPicks,asked.getFutures);
+   if(ratio<=ceil)deal.givePicks=trial.givePicks;
+  }});
+ }
+ return deal;
+}
+function walkOffer(i,msg){
+ if(!state||!state.offers||!state.offers[i])return;
+ state.offers.splice(i,1);
+ closeCounterModal();
+ renderOfferDesk(false);
+}
+window.sendCounter=function(){
+ let c=state&&state.counter,pick=cur();if(!c||!pick||pick.team!=state.team)return;
+ let o=state.offers[c.index];if(!o){closeCounterModal();return}
+ let deal=readCounterDeal();
+ let gm=D.teams[o.from];
+ if(!deal.givePicks.length&&!deal.giveFutures.length||!(deal.getPicks.length||deal.getFutures.length)){
+  $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterInvalid,'ci'+o.from+o.negRounds),{G:gm.gm});
+  return;
+ }
+ if(!deal.givePicks.includes(o.give)){
+  $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterClock,'cc'+o.from),{G:gm.gm});
+  return;
+ }
+ o.negRounds=(o.negRounds||0)+1;
+ if(!counterTargetStillValid(o)){
+  walkOffer(c.index,fillCopy(copySeedPick(COPY.counterWalk,'cw'+o.from+pick.o),{G:gm.gm}));
+  return;
+ }
+ if(deal.getPicks.length<2&&!deal.getFutures.length){
+  if(o.negRounds>=MAX_COUNTER_ROUNDS){walkOffer(c.index,fillCopy(copySeedPick(COPY.counterWalk,'cw'+o.from+pick.o+'b'),{G:gm.gm}));return}
+  $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterBare,'cb'+o.from+o.negRounds),{G:gm.gm});
+  return;
+ }
+ if(packageChartValue(deal.getPicks,deal.getFutures)<chartVal(o.give)){
+  if(o.negRounds>=MAX_COUNTER_ROUNDS){walkOffer(c.index,fillCopy(copySeedPick(COPY.counterWalk,'cw'+o.from+pick.o+'c'),{G:gm.gm}));return}
+  $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterChart,'ch'+o.from+o.negRounds),{G:gm.gm});
+  return;
+ }
+ let recv=packageChartValue(deal.getPicks,deal.getFutures),give=packageChartValue(deal.givePicks,deal.giveFutures);
+ let ratio=give?recv/give:9,ceil=counterCeiling(o);
+ if(validTradeDownDeal(deal)&&ratio<=ceil){
+  let accepted=dealToOffer(deal,o);
+  let msg=fillCopy(copySeedPick(COPY.counterAccept,'ca'+o.from+pick.o),{G:gm.gm});
+  $('counterMsg').textContent=msg;
+  executeTradeDown(accepted);
+  return;
+ }
+ if(o.negRounds>=MAX_COUNTER_ROUNDS||ratio>ceil+0.16){
+  walkOffer(c.index,fillCopy(copySeedPick(COPY.counterWalk,'cw'+o.from+pick.o+'d'),{G:gm.gm}));
+  return;
+ }
+ let roll=offerSeedRand('neg'+pick.o+o.from+o.negRounds);
+ if(roll<0.55){
+  let mid=buildMiddlePackage(o,deal);
+  c.revised=dealToOffer(mid,o);
+  fillCounterLists(mid);
+  $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterBack,'ck'+o.from+o.negRounds),{G:gm.gm})+' Revised package: you get '+packageLabel(mid.getPicks,mid.getFutures)+' for '+packageLabel(mid.givePicks,mid.giveFutures)+'.';
+  let acc=$('acceptRevisedBtn');if(acc)acc.hidden=false;
+ }else{
+  $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterPush,'cp'+o.from+o.negRounds),{G:gm.gm});
+  let acc=$('acceptRevisedBtn');if(acc)acc.hidden=true;
+ }
+ paintCounterMath();
+}
+window.acceptRevisedOffer=function(){
+ let c=state&&state.counter;if(!c||!c.revised)return;
+ if(!validTradeDownDeal(offerAsDeal(c.revised)))return;
+ executeTradeDown(c.revised);
+}
+function bindCounterUi(){
+ let send=$('sendCounterBtn');if(send)send.onclick=()=>window.sendCounter();
+ let back=$('backCounterBtn');if(back)back.onclick=()=>closeCounterModal();
+ let acc=$('acceptRevisedBtn');if(acc)acc.onclick=()=>window.acceptRevisedOffer();
+ let dlg=$('counterModal');if(dlg)dlg.addEventListener('cancel',e=>{e.preventDefault();closeCounterModal()});
+}
+bindCounterUi();
+window.paintCounterMath=paintCounterMath;
+window.__dcGetState=()=>state;
+function proposeTradeUp(){
+ if(!state)return; let nextUser=state.picks.slice(state.idx).find(p=>p.team==state.team); if(!nextUser){alert('No picks left to trade up with.');return}
+ let target=cur(); if(!target||target.team==state.team){alert('You are already on the clock. Trade down offers are shown.');return}
+ let need=chartVal(target.o)-chartVal(nextUser.o);
+ let sweet=state.picks.slice(state.idx).filter(p=>p.team==state.team&&p.o!=nextUser.o).sort((a,b)=>Math.abs(chartVal(a.o)-need)-Math.abs(chartVal(b.o)-need))[0];
+ let pay=chartVal(nextUser.o)+(sweet?chartVal(sweet.o):0), ratio=pay/chartVal(target.o);
+ let gm=D.teams[target.team];
+ if(ratio>=1.05){state.picks.forEach(p=>{if(p.o==target.o)p.team=state.team; if(p.o==nextUser.o||(sweet&&p.o==sweet.o))p.team=target.team});
+   alert(fillCopy(copySeedPick(COPY.accept,'ac'+target.o),{N:gm.name,G:gm.gm,give:nextUser.o+(sweet?' + '+sweet.o:''),tgt:target.o,r:ratio.toFixed(2)}));renderAll();run(false);
+ }else alert(fillCopy(copySeedPick(COPY.reject,'rj'+target.o+'_'+Math.round(ratio*100)),{G:gm.gm,pct:(ratio*100).toFixed(0),tgt:target.o})+' Historical comp: '+(compFor(target.o)?.on_screen_line||''));
+}
+function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;window.__movers=false;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',!x.dataset.movers&&x.dataset.pos==($('pos').value||'')));let room=$('v2');if(room){room.classList.add('roomhidden');room.dataset.room=''}$('tradeRoomBtn')?.classList.remove('roomactive');paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}syncDraftControls();renderAll();if(window.syncPhoneDraft)syncPhoneDraft();if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available')}
+function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings';$('status').textContent='Pick any of the 32 teams. The war room is yours.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;syncDraftControls();if(window.__resetFuturePicks)window.__resetFuturePicks();if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st){st.hidden=false;st.disabled=false;st.focus({preventScroll:true})}if(window.syncPhoneDraft)syncPhoneDraft()}
+function classGrade(){if(!state?.haul?.length)return'';let w=0,s=0;for(const x of state.haul){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=(x.score??pickScore(x.pick,x.player,x.need))*wt}let a=w?s/w:0;return a>=88?'A':a>=75?'B':a>=62?'C':a>=48?'D':'F'}
+function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function stockPill(p){if(!p||!p.stock_tag)return'';let tag=p.stock_tag,d=Number(p.stock_delta)||0;if(tag=='Riser')return `<span class="stockpill riser">${d?`▲ +${d}`:'▲ RISER'}</span>`;if(tag=='Faller')return `<span class="stockpill faller">${d?`▼ ${d}`:'▼ FALLER'}</span>`;return `<span class="stockpill watch">WATCH</span>`}
+function renderWeeklyPulse(){let el=$('weeklyPulse');if(!el||!D||!D.board_meta)return;let m=D.board_meta,risers=(m.top_risers||[]).map(x=>x.name).join(', '),fallers=(m.top_fallers||[]).map(x=>x.name).slice(0,2).join(', ');el.innerHTML=`Updated ${escHtml(m.updated_label||'Dec 20, 2026')} · Risers: ${escHtml(risers)} · Fallers: ${escHtml(fallers)}`;el.title=el.textContent}
+function topNeeds(team){return (D.teams[team].needs||[]).slice().sort((a,b)=>(b.weight??b.w??0)-(a.weight??a.w??0)).slice(0,3)}
+function userTradeMoves(st){if(!st)return {gained:[],lost:[],moved:false};let rounds=st.picks.reduce((m,p)=>Math.max(m,p.r),0),orig=D.picks.filter(p=>p.r<=rounds),gained=[],lost=[];for(let p of st.picks){let o=orig.find(x=>x.o===p.o);if(!o)continue;if(p.team===st.team&&o.team!==st.team)gained.push(p.o);if(p.team!==st.team&&o.team===st.team)lost.push(p.o)}return {gained,lost,moved:!!(gained.length||lost.length)}}
+function ourVerdict(st){
+ st=st||state;
+ if(!st||!st.haul||!st.haul.length)return 'We need a finished class on the board before we file our verdict. Make the picks, then come back for the call.';
+ let team=D.teams[st.team],N=team.name,g=classGrade()||'-';
+ let ranked=[...st.haul].sort((a,b)=>b.value-a.value),steal=ranked[0],reach=ranked[ranked.length-1];
+ let slotOf=x=>expectedSlot(x.player);
+ let needs=topNeeds(st.team),got=new Set(st.haul.map(x=>x.player.position));
+ let hit=needs.filter(n=>got.has(n.pos)).map(n=>n.pos),miss=needs.filter(n=>!got.has(n.pos)).map(n=>n.pos);
+ let counts={};st.haul.forEach(x=>counts[x.player.position]=(counts[x.player.position]||0)+1);
+ let topPos=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0],trades=userTradeMoves(st);
+ let band=(g||'C').charAt(0);if(!COPY.vOpen[band])band='C';
+ let out=[fillCopy(copySeedPick(COPY.vOpen[band],'vo'+st.team),{g,N})];
+ if(steal.value>0)out.push(fillCopy(copySeedPick(COPY.vSteal,'vs'+st.team),{P:steal.player.name,k:steal.pick,d:Math.round(steal.value),e:Math.round(slotOf(steal)),pos:steal.player.position}));
+ else out.push(fillCopy(copySeedPick(COPY.vLead,'vl'+st.team),{P:steal.player.name,k:steal.pick}));
+ if(reach.value<=-8&&reach!==steal)out.push(fillCopy(copySeedPick(COPY.vReach,'vr'+st.team),{P:reach.player.name,k:reach.pick,d:Math.abs(Math.round(reach.value)),e:Math.round(slotOf(reach))}));
+ else if(st.haul.length>1)out.push(copySeedPick(COPY.vNoReach,'vn'+st.team));
+ if(hit.length)out.push(fillCopy(copySeedPick(COPY.vHit,'vh'+st.team),{x:hit.length>1?hit.slice(0,-1).join(', ')+' and '+hit[hit.length-1]:hit[0]}));
+ if(miss.length)out.push(fillCopy(copySeedPick(COPY.vMiss,'vm'+st.team),{x:miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0]}));
+ if(topPos&&topPos[1]>=3)out.push(fillCopy(copySeedPick(COPY.vHeavy,'vy'+st.team),{pos:topPos[0],n:topPos[1]}));
+ else if(st.haul.length>=3)out.push(fillCopy(copySeedPick(COPY.vSpread,'vp'+st.team),{n:Object.keys(counts).length}));
+ if(trades.moved)out.push(fillCopy(copySeedPick(COPY.vTrade,'vt'+st.team),{gain:trades.gained.length?'pick'+(trades.gained.length===1?' ':'s ')+trades.gained.join(', '):'no new picks',lost:trades.lost.join(', ')||'nothing'}));
+ return out.join(' ').replace(/\u2014/g,', ');
+}
+function recapText(){
+ if(!state||!state.haul.length)return '';
+ let team=D.teams[state.team].name,lines=[`${team} 2027 DraftCaster Recap`,`Class Grade: ${classGrade()}`,`Our Verdict: ${ourVerdict(state)}`,''];
+ let rounds=[...new Set(state.haul.map(x=>x.round))];
+ rounds.forEach(r=>{lines.push('Round '+r);state.haul.filter(x=>x.round===r).forEach(x=>lines.push(`#${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) ${x.grade}`))});
+ if(state.userTrades?.length){lines.push('','Your trades');state.userTrades.forEach(t=>lines.push(t.line||(`${t.seller} sent pick ${t.pick} to ${t.buyer}`)))}
+ if(state.cpuTrades?.length){lines.push('','CPU trades');state.cpuTrades.forEach(t=>lines.push(t.line+(t.blurb?' ('+t.blurb.replace(/[.]$/,'')+')':'')))}
+ lines.push('','nfldraftcaster.com');
+ return lines.join('\n');
+}
+function recapFileName(){return `draftcaster-${(state?.team||$('team').value||'team').toLowerCase()}-2027-recap.png`}
+function paintDraftComplete(){
+ if(!state)return;
+ let g=$('dcGrade');if(g)g.textContent=classGrade()||'-';
+ let s=$('dcSummary');if(s)s.textContent=`${D.teams[state.team].name} class is in. Grade ${classGrade()||'-'}.`;
+ let v=$('verdictText');if(v)v.textContent=ourVerdict(state);
+}
+function wrapCanvasText(ctx,text,x,y,maxW,lineH,maxLines){
+ let words=String(text||'').split(/\s+/),line='',lines=[];
+ for(let w of words){let test=line?line+' '+w:w;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test}
+ if(line)lines.push(line);
+ if(lines.length>maxLines){lines=lines.slice(0,maxLines);let last=lines[maxLines-1];while(last.length&&ctx.measureText(last+'...').width>maxW)last=last.slice(0,-1);lines[maxLines-1]=last+'...'}
+ lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH));
+ return lines.length;
+}
+function gradeColor(g){return g=='A'?'#22c55e':g=='B'?'#d3b56b':g=='C'?'#f59e0b':g=='D'?'#fb923c':'#ef4444'}
+function drawCard(w,h,name,targetCanvas){
+ let c=targetCanvas||document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');
+ let grd=x.createLinearGradient(0,0,w,h);grd.addColorStop(0,'#04101f');grd.addColorStop(.55,'#0a2344');grd.addColorStop(1,'#061527');
+ x.fillStyle=grd;x.fillRect(0,0,w,h);
+ x.strokeStyle='#d3b56b';x.lineWidth=Math.max(6,w*.008);x.strokeRect(x.lineWidth/2,x.lineWidth/2,w-x.lineWidth,h-x.lineWidth);
+ x.fillStyle='#d3b56b';x.fillRect(0,0,w,h*.09);
+ x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.028)}px Arial`;x.fillText('DRAFTCASTER · 2027 NFL DRAFT RECAP',w*.04,h*.058);
+ let team=state?D.teams[state.team].name:D.teams[document.getElementById('team').value].name;
+ let grade=classGrade()||'-';
+ x.fillStyle='#fff';x.font=`800 ${Math.round(w*.032)}px Arial`;x.fillText(team,w*.04,h*.16);
+ let badgeW=w*.09,badgeH=h*.11,bx=w-w*.04-badgeW,by=h*.105;
+ x.fillStyle=gradeColor(grade);x.fillRect(bx,by,badgeW,badgeH);
+ x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.045)}px Arial`;x.textAlign='center';x.fillText(grade,bx+badgeW/2,by+badgeH*.72);x.textAlign='left';
+ x.fillStyle='#0a2138';x.fillRect(w*.04,h*.20,w*.92,h*.20);
+ x.strokeStyle='#d3b56b';x.lineWidth=2;x.strokeRect(w*.04,h*.20,w*.92,h*.20);
+ x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.016)}px Arial`;x.fillText("OUR VERDICT",w*.055,h*.235);
+ x.fillStyle='#fff';x.font=`600 ${Math.round(w*.0165)}px Arial`;
+ wrapCanvasText(x,state&&state.haul.length?ourVerdict(state):'Start a draft, make picks, then download your recap.',w*.055,h*.265,w*.89,h*.038,4);
+ let haul=state?.haul||[],show=haul.slice(0,10),extra=Math.max(0,haul.length-10);
+ x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.015)}px Arial`;x.fillText('PICK BY PICK',w*.04,h*.44);
+ let colW=w*.45,rowH=h*.085,top=h*.47;
+ show.forEach((p,i)=>{
+  let col=i<5?0:1,row=i%5,px=w*.04+col*(colW+w*.02),py=top+row*rowH;
+  x.fillStyle=i%2?'#0d273f':'#102b46';x.fillRect(px,py,colW,rowH-6);
+  x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.016)}px Arial`;x.fillText('#'+p.pick,px+10,py+rowH*.42);
+  x.fillStyle='#fff';x.font=`800 ${Math.round(w*.016)}px Arial`;
+  let label=p.player.name;if(x.measureText(label).width>colW*.58){while(label.length&&x.measureText(label+'...').width>colW*.58)label=label.slice(0,-1);label+='...'}
+  x.fillText(label,px+58,py+rowH*.40);
+  x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*.013)}px Arial`;x.fillText(`${p.player.position} · ${p.player.school}`,px+58,py+rowH*.68);
+  x.fillStyle=gradeColor(p.grade);x.fillRect(px+colW-36,py+10,26,22);
+  x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.014)}px Arial`;x.textAlign='center';x.fillText(p.grade,px+colW-23,py+26);x.textAlign='left';
+ });
+ if(!show.length){x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*.018)}px Arial`;x.fillText('No picks yet.',w*.04,h*.52)}
+ if(extra){x.fillStyle='#e8c766';x.font=`800 ${Math.round(w*.016)}px Arial`;x.fillText(`+${extra} more picks`,w*.04,h*.90)}
+ x.fillStyle='#e8c766';x.font=`700 ${Math.round(w*.014)}px Arial`;x.fillText('nfldraftcaster.com · Consensus Big Board · Updated Dec 23, 2026',w*.04,h*.955);
+ if(name){let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
+ return c;
+}
+function openRecapModal(){
+ if(!state||!state.haul.length){alert('Finish a draft to open the recap card.');return}
+ paintDraftComplete();
+ let canvas=$('recapCanvas');drawCard(1200,675,null,canvas);
+ let dlg=$('recapModal');if(dlg.open)dlg.close();dlg.showModal();
+}
+async function copyTextRecap(btn){
+ if(!state||!state.haul.length){alert('Finish a draft to copy the recap.');return}
+ let txt=recapText();
+ try{await navigator.clipboard.writeText(txt)}catch(e){let ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+ let b=btn||$('copyRecapBtn');if(b){let old=b.textContent;b.textContent='Copied!';setTimeout(()=>{b.textContent=old},1600)}
+}
+function bindRecapUi(){
+ let view=$('viewRecapBtn');if(view)view.onclick=openRecapModal;
+ let copy=$('copyRecapBtn');if(copy)copy.onclick=()=>copyTextRecap(copy);
+ let dl=$('downloadRecapPng');if(dl)dl.onclick=()=>{let canvas=$('recapCanvas');drawCard(1200,675,null,canvas);let a=document.createElement('a');a.download=recapFileName();a.href=canvas.toDataURL('image/png');a.click()};
+ let close=$('closeRecapModal');if(close)close.onclick=()=>$('recapModal').close();
+}
+
+function syncRoundTabs(){document.querySelectorAll('[data-round]').forEach(b=>b.classList.toggle('sel',String(boardRound)==b.dataset.round))}
+function boardRowOffset(el,row){return row.getBoundingClientRect().top-el.getBoundingClientRect().top+el.scrollTop}
+function nextUserPickNo(){if(!state)return null;let p=state.picks.slice(state.idx).find(x=>x.team==state.team);return p?p.o:null}
+function boardScroller(){
+ if(document.body.classList.contains('phone-draft')){let panel=document.querySelector('.draftboard');if(panel)return panel}
+ return $('draftBoard');
+}
+function scrollBoardToPick(pickNo){
+ let el=boardScroller();if(!el)return 0;
+ if(window.__tab&&window.__tab!='order')return 0;
+ let row=el.querySelector(`[data-pick="${pickNo}"]`);if(!row)return 0;
+ let focusTop=boardRowOffset(el,row),focusH=row.offsetHeight,view=el.clientHeight;
+ // Gavin Dec 20: current pick lights in the middle of the live window, previous picks stay visible above.
+ // Pure centering naturally keeps picks 1-5 at the top (target clamps to 0) and starts centering around pick 5/6.
+ let target=focusTop+focusH/2-view/2;
+ if(pickNo<6&&nextUserPickNo()!=pickNo)target=Math.min(target,0);
+ let maxScroll=Math.max(0,el.scrollHeight-view);
+ target=Math.min(maxScroll,Math.max(0,target));
+ let dist=Math.abs(target-el.scrollTop);
+ if(dist<4)return 0;
+ let wait=Math.min(520,Math.max(180,dist*.55));
+ boardAutoScrollUntil=Date.now()+wait+400;
+ el.scrollTo({top:target,behavior:'smooth'});
+ return wait;
+}
+function boardHintText(picks,shown,idx,team){
+ if(!state)return 'Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.';
+ let tradeBit=state.cpuTrades?.length?` Latest CPU trade: ${state.cpuTrades[state.cpuTrades.length-1].line}.`:'';
+ if(boardRound!='live')return `Round ${boardRound} results: all ${shown.length} picks. Hit Live to follow the board again.${tradeBit}`;
+ if(!boardFollow)return `All ${picks.length} picks. Board paused where you left it. Hit Live to follow again.${tradeBit}`;
+ return `All ${picks.length} picks. Following live. Your next pick is #${(picks.slice(idx).find(p=>p.team==team)||{}).o||'done'}.${tradeBit}`;
+}
+function paintBoardRow(row,p,rec,curPick,team){
+ let title=rec?rec.player.name:(curPick&&p.team==team?'YOU ARE ON THE CLOCK':D.teams[p.team].name);
+ let meta=rec?`${rec.player.position} · ${rec.player.school} · Consensus #${rec.player.consensus_rank}`:(curPick?D.teams[p.team].name:'Round '+p.r);if(rec&&rec.trade)meta+=' · '+rec.trade;else if(!rec&&p.tradeNote)meta+=' · '+p.tradeNote;
+ let wantLit=lastLitPick==p.o,wasLit=row.classList.contains('lit');
+ row.classList.toggle('done',!!rec);
+ row.classList.toggle('mine',p.team==team);
+ row.classList.toggle('onclock',!!curPick);
+ row.classList.toggle('clocklit',!!(curPick&&clockArrivedPick==p.o));
+ row.classList.toggle('upcoming',!rec&&!curPick);
+ if(wantLit&&!wasLit)row.classList.add('lit');
+ if(!wantLit&&wasLit)row.classList.remove('lit');
+ let num=row.querySelector('.num');if(num)num.textContent=p.o;
+ let tm=row.querySelector('.tm');if(tm&&tm.firstChild)tm.firstChild.textContent=p.team;
+ let metas=row.querySelectorAll('.meta');
+ if(metas[0])metas[0].textContent='Round '+p.r;
+ let pl=row.querySelector('.pl');if(pl){if(rec){row.dataset.playerRank=rec.player.consensus_rank;row.title='View '+rec.player.name+' profile';let b=pl.querySelector('button.boardplayer');if(!b||b.dataset.rank!=String(rec.player.consensus_rank)){pl.innerHTML='';b=document.createElement('button');b.type='button';b.className='boardplayer';b.dataset.rank=rec.player.consensus_rank;pl.appendChild(b)}b.textContent=title;b.setAttribute('aria-label','View profile for '+rec.player.name)}else{delete row.dataset.playerRank;row.removeAttribute('title');pl.textContent=title}}
+ if(metas[1])metas[1].textContent=meta;
+ let grade=row.querySelector('.grade');if(grade)grade.innerHTML=rec?`<span class="badge">${rec.grade}</span>`:'';
+}
+function makeBoardRow(p){
+ let row=document.createElement('div');
+ row.className='brow';
+ row.dataset.pick=p.o;
+ row.innerHTML=`<div class="num">${p.o}</div><div class="tm">${p.team}<div class="meta">Round ${p.r}</div></div><div><span class="pl"></span><div class="meta"></div></div><div class="grade"></div>`;
+ return row;
+}
+function renderDraftBoard(){
+ let el=$('draftBoard');if(!el||!D)return;
+ if(window.__tab&&window.__tab!='order')return;
+ let picks=state?state.picks:D.picks,idx=state?state.idx:0,team=state?state.team:$('team').value;
+ let keepScroll=el.scrollTop;
+ let shown=boardRound=='live'?picks:picks.filter(p=>p.r==+boardRound);
+ let log={};(state?.log||[]).forEach(x=>log[x.pick]=x);
+ let key=boardRound+'|'+shown.map(p=>p.o).join(',')+'|'+team;
+ let rows=[...el.querySelectorAll('.brow[data-pick]')];
+ let same=rows.length==shown.length&&rows.every((r,i)=>r.dataset.pick==String(shown[i].o));
+ if(!same){
+  el.innerHTML='';
+  if(!shown.length)el.innerHTML='<p class="small">No picks in this round in the current draft setup.</p>';
+  else shown.forEach(p=>el.appendChild(makeBoardRow(p)));
+  rows=[...el.querySelectorAll('.brow[data-pick]')];
+  boardAutoScrollUntil=Date.now()+120;
+  el.scrollTop=keepScroll;
+ }
+ shown.forEach((p,i)=>{
+  let rec=log[p.o],curPick=!!(state&&cur()&&cur().o==p.o);
+  if(rows[i])paintBoardRow(rows[i],p,rec,curPick,team);
+ });
+ boardPaintKey=key;
+ let hint=$('boardHint');
+ if(hint){hint.textContent=boardHintText(picks,shown,idx,team);hint.classList.toggle('cpu-trade',!!(state&&state.cpuTrades&&state.cpuTrades.length))}
+ el.dataset.round=boardRound;
+ syncRoundTabs();
+}
+function renderAll(){renderBoard();renderHaul();intel();if(!window.__tab||window.__tab=='order')renderDraftBoard();else if(typeof renderTab=='function')renderTab();if(window.syncPhoneDraft)syncPhoneDraft()}
+
+let audioMaster=null;
+function updateSoundBtn(){let b=$('soundBtn');if(b)b.textContent='Sound: '+(soundOn?'On':'Off')}
+updateSoundBtn();
+function toggleSound(){soundOn=!soundOn;localStorage.setItem('draftcasterSound',soundOn?'on':'off');updateSoundBtn();if(soundOn){initAudio();playTone(660,.08,.18)}}
+function initAudio(){if(!soundOn)return;try{if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioMaster=audioCtx.createGain();audioMaster.gain.value=.95;let comp=audioCtx.createDynamicsCompressor();audioMaster.connect(comp).connect(audioCtx.destination)}if(audioCtx.state=='suspended'){let p=audioCtx.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
+function playTurboSound(){
+ window.__turboSoundCount=(window.__turboSoundCount||0)+1;
+ if(!soundOn)return;
+ initAudio();if(!audioCtx)return;
+ try{
+  const ctx=audioCtx,t=ctx.currentTime,dest=audioMaster||ctx.destination,dur=.44;
+  const buffer=ctx.createBuffer(1,Math.max(1,Math.floor(ctx.sampleRate*dur)),ctx.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  const noise=ctx.createBufferSource();noise.buffer=buffer;
+  const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.35;
+  bp.frequency.setValueAtTime(380,t);bp.frequency.exponentialRampToValueAtTime(2600,t+dur*.52);bp.frequency.exponentialRampToValueAtTime(820,t+dur);
+  const ng=ctx.createGain();ng.gain.setValueAtTime(.001,t);ng.gain.exponentialRampToValueAtTime(.26,t+.035);ng.gain.exponentialRampToValueAtTime(.001,t+dur);
+  noise.connect(bp).connect(ng).connect(dest);noise.start(t);noise.stop(t+dur+.02);
+  const turbo=ctx.createOscillator();turbo.type='sawtooth';
+  turbo.frequency.setValueAtTime(130,t);turbo.frequency.exponentialRampToValueAtTime(980,t+.26);turbo.frequency.exponentialRampToValueAtTime(420,t+dur);
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(700,t);lp.frequency.exponentialRampToValueAtTime(2800,t+.26);
+  const tg=ctx.createGain();tg.gain.setValueAtTime(.001,t);tg.gain.exponentialRampToValueAtTime(.15,t+.04);tg.gain.exponentialRampToValueAtTime(.001,t+dur);
+  turbo.connect(lp).connect(tg).connect(dest);turbo.start(t);turbo.stop(t+dur+.03);
+  const sweep=ctx.createOscillator();sweep.type='triangle';
+  sweep.frequency.setValueAtTime(280,t);sweep.frequency.exponentialRampToValueAtTime(1680,t+.22);
+  const sg=ctx.createGain();sg.gain.setValueAtTime(.001,t);sg.gain.exponentialRampToValueAtTime(.11,t+.025);sg.gain.exponentialRampToValueAtTime(.001,t+.3);
+  sweep.connect(sg).connect(dest);sweep.start(t);sweep.stop(t+.32);
+ }catch(e){}
+}
+window.playTurboSound=playTurboSound;
+function playTone(freq,dur=.12,vol=.16,type='sine',when=0){if(!soundOn)return;initAudio();if(!audioCtx)return;let t=audioCtx.currentTime+when,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(Math.max(vol,.002),t+.012);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audioMaster||audioCtx.destination);o.start(t);o.stop(t+dur+.02)}
+function playPickSound(mine){if(mine){[523,659,784,1046].forEach((f,i)=>playTone(f,.16,.18,'triangle',i*.07))}else{playTone(180,.10,.20,'square');playTone(880,.12,.13,'triangle',.03);playTone(1320,.10,.08,'sine',.08)}}
+function playClockSound(pickNo){if(!soundOn)return;if(pickNo!=null&&lastClockChimePick===pickNo)return;lastClockChimePick=pickNo;
+ // Original DraftCaster on-the-clock sting: descending electric-piano style cue.
+ // FM tine-bell synthesis only, no sampled or ripped audio.
+ initAudio();if(!audioCtx)return;
+ const ctx=audioCtx,t0=ctx.currentTime+.18;
+ const master=ctx.createGain();master.gain.value=.9;
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;
+ const verb=ctx.createDelay();verb.delayTime.value=.09;const fb=ctx.createGain();fb.gain.value=.18;const wet=ctx.createGain();wet.gain.value=.12;
+ master.connect(comp).connect(ctx.destination);master.connect(verb);verb.connect(fb).connect(verb);verb.connect(wet).connect(comp);
+ // Ten notes, two descending phrases, done in about 1.6 seconds.
+ const notes=[[1318.5,0],[1174.7,.14],[1046.5,.28],[880,.42],[783.99,.62],[1046.5,.82],[880,.96],[783.99,1.10],[659.25,1.24],[783.99,1.42]];
+ notes.forEach(([f,dt],i)=>{
+  const t=t0+dt,last=i==notes.length-1;
+  const out=ctx.createGain();out.connect(master);
+  const peak=last?.30:.24,dec=last?1.15:.72;
+  out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(peak,t+.004);
+  out.gain.exponentialRampToValueAtTime(peak*.38,t+.09);
+  out.gain.exponentialRampToValueAtTime(.0008,t+dec);
+  // Tine attack: FM partial that dies fast, leaving a clean bell body.
+  const car=ctx.createOscillator();car.type='sine';car.frequency.value=f;
+  const mod=ctx.createOscillator();mod.type='sine';mod.frequency.value=f*3.01;
+  const mg=ctx.createGain();mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(1,t+.16);
+  mod.connect(mg).connect(car.frequency);car.connect(out);
+  [[2,.16,.30],[3,.055,.16],[4.2,.025,.09],[.5,.10,.45]].forEach(([m,a,d])=>{
+   const o=ctx.createOscillator();o.type='sine';o.frequency.value=f*m;
+   const g=ctx.createGain();g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);
+   o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)});
+  car.start(t);mod.start(t);car.stop(t+dec+.05);mod.stop(t+dec+.05);
+ });}
+function roleLabel(p){return p.role_detail||({QB:'pocket passer QB',RB:'early-down RB',WR:'outside WR',TE:'move TE',OT:'tackle',IOL:'guard',EDGE:'speed/bend rusher',DT:'interior DT',LB:'off-ball LB',CB:'outside CB',S:'split-field safety'})[p.position]||p.position}
+function renderBoard(){
+ let moversOn=!!window.__movers;
+ let list=(state?avail():draftPool()).filter(p=>(!moversOn||p.stock_tag)&&(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase())));
+ if(!moversOn)list=list.slice(0,innerWidth<=768?90:80);
+ let myTeam=$('team').value;
+ $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a>${stockPill(p)}${statusBadge(p)}<br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${roleLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('')||`<tr><td colspan="7" class="small">No matching prospects on this filter.</td></tr>`;
+ let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>`<article class="bestcard" data-rank="${p.consensus_rank}"><div class="rank">${p.consensus_rank}</div><div class="main"><span class="name">${escHtml(p.name)}${stockPill(p)}${statusBadge(p)}</span><span class="meta">${p.position} \u00b7 ${escHtml(p.school)}</span></div>${state&&cur()?.team==state.team?`<button type="button" class="draftbtn" onclick="event.stopPropagation();draft(${p.consensus_rank})">Draft</button>`:''}</article>`).join('')||'<p class="small" style="padding:12px">No matching prospects on this filter.</p>';
+}
+let __lastMobile=innerWidth<=768;addEventListener('resize',()=>{let m=innerWidth<=768;if(m!==__lastMobile){__lastMobile=m;if(window.D)renderBoard()}});
+window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(!p)return;clearTradeOffers();makePick(p,cur(),true);run(false)}
+function normPlayerName(n){return String(n||'').toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(x=>x&&!/^(jr|sr|ii|iii|iv|v)$/.test(x)).join(' ')}
+function namesMatch(a,b){return !!normPlayerName(a)&&normPlayerName(a)===normPlayerName(b)}
+function prospectSlug(p){return (p&&(p.slug||p.player_id))||''}
+function scoutingCardFor(p,s){
+ let slug=prospectSlug(p);if(!slug)return {mismatch:true};
+ let card=s[slug];if(!card)return {};
+ if((card.player_name&&!namesMatch(card.player_name,p.name))||(card.slug&&card.slug!==slug)||(card.player_id&&card.player_id!==slug))return {mismatch:true};
+ return card;
+}
+let __scoutP=null;function loadScouting(){return __scoutP||(__scoutP=fetch('scouting.json?v=20261224b',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
+window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(p.has_scouting&&!p.sr){let s=await loadScouting();p.sr=scoutingCardFor(p,s)}let sr=p.sr||{};
+ let links=(sr.media_links||sr.links||[]).map(l=>typeof l=='string'?`<a href="${l}" target="_blank">${l}</a>`:`<a href="${l.url}" target="_blank">${l.label||l.title||l.url}</a>`).join('<br>');
+ let buzz=p.latest_buzz?`<div class="buzzbox"><h3>Weekly Stock &amp; Buzz ${stockPill(p)}</h3><p>${escHtml(p.latest_buzz)}</p><p class="small">${escHtml(p.buzz_date||'')} · ${escHtml(p.source||'')}</p></div>`:'';
+ let bio=sr.mismatch?`<p class="small">Scouting card unavailable: stored profile did not match ${escHtml(p.name)}.</p>`:`${sr.broadcast_hook?`<p><b>${sr.broadcast_hook}</b></p>`:''}${sr.production?`<p>${sr.production}</p>`:''}
+ ${sr.strengths?`<h3>Strengths</h3><ul>${sr.strengths.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ ${sr.weaknesses?`<h3>Weaknesses</h3><ul>${sr.weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ ${sr.scheme_fit?`<p><b>Scheme fit:</b> ${sr.scheme_fit}</p>`:''}${links?`<p>${links}</p>`:''}`;
+ $('card').innerHTML=`<h2>#${p.consensus_rank} ${p.name} · ${p.position_rank} ${statusBadge(p)}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}<br>${p.draft_status||''} · Projected ${p.projected_range||''}${p.realistic_range?' ('+p.realistic_range+')':''}<br><span class="small">Role: ${roleLabel(p)} · Consensus #${p.consensus_rank} · expected slot ${Math.round(expectedSlot(p))}</span></p>
+ ${buzz}${bio}
+ <button onclick="document.getElementById('card').close()">Close</button>`;let dlg=$('card');if(dlg.open)dlg.close();dlg.showModal();dlg.scrollTop=0;requestAnimationFrame(()=>{dlg.scrollTop=0;let h=dlg.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});dlg.scrollTop=0}});
+}
+function renderHaul(){
+ if(!state||!state.haul.length){$('haul').textContent='No picks yet.';$('grade').textContent='';return}
+ $('grade').textContent='Class grade '+classGrade();
+ let next=state.picks.slice(state.idx).find(p=>p.team==state.team);
+ let odds='';
+ if(next){let top=avail().slice(0,5);odds=`<p class="small">Next pick ${next.o}. Availability watch: ${top.map(p=>`${p.name} ${Math.max(5,Math.min(95,Math.round(100-(next.o-expectedSlot(p))*4)))}%`).join(' · ')}</p>`}
+ $('haul').innerHTML=state.haul.map(x=>`<div class="pick" data-player-rank="${x.player.consensus_rank}" title="View ${escHtml(x.player.name)} profile"><b>R${x.round} #${x.pick}</b> <button type="button" class="haulplayer" aria-label="View profile for ${escHtml(x.player.name)}">${escHtml(x.player.name)}</button> (${x.player.position}) <span class="badge">${x.grade}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('')+odds;
+}
+function share(){
+ if(!state||!state.done)return;
+ paintDraftComplete();
+ let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ openRecapModal();
+}
+</script>
+<style>
+.enh{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.vote{display:flex;justify-content:space-between;gap:8px;margin:6px 0}.timer{font-size:34px;font-weight:900;color:#e8c766}body.safe .wrap{padding-left:24%;padding-right:4%}@media(max-width:900px){body.safe .wrap{padding:12px}}
+.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;color:#fff;margin-bottom:8px}
+.ledger{font-size:12px;line-height:1.45}.ledger b{color:#e8c766}
+</style>
+<script>
+// Muse v2 enhancements Dec 19 2026: share links/cards, grading ledger, trade room, media layer, creator room
+(function(){
+const panel=document.createElement('section');panel.className='panel roomhidden';panel.id='v2';
+panel.innerHTML=`<h2>Trade Room</h2><div class="enh">
+<div data-room="always"><h3>Share + Recap</h3><button id="shareLink">Copy Share Link</button> <button class="ghost" id="card169">Download 16:9 Card</button> <button class="ghost" id="card916">Download 9:16 Card</button><div id="sharedRecap" class="small"></div></div>
+<div data-room="trade"><h3>Trade Room</h3><button id="askPrice">Ask Price to Trade Up</button> <button class="ghost" id="counter">Counter With Future Pick</button><div id="tradeRoom" class="small">Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.</div></div>
+<div data-room="creator" class="roomhidden" hidden><h3>Creator Voting + Timer</h3><div class="timer" id="pickTimer">--</div><button id="timerBtn">Start 60s Timer</button> <button class="ghost" id="safeBtn">Webcam Safe Zone</button><div id="votes" class="small">Voting opens when you are on the clock.</div></div>
+<div data-room="creator" class="roomhidden" hidden><h3>Custom Board</h3><label>Import CSV name,rank<input type="file" id="boardCsv" accept=".csv,text/csv"></label><button class="ghost" id="exportCsv">Export Board CSV</button><div class="small">Custom ranks reorder Best Available and CPU value.</div></div>
+</div><div data-room="always"><h3>Grading Ledger + Availability Odds</h3><div id="ledger" class="ledger">Make a pick to see explainable grade math.</div></div>`;
+document.querySelector('.wrap').appendChild(panel);
+let votes={},timerInt=null,futureUsed=new Set();
+window.__resetFuturePicks=()=>futureUsed.clear();
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replaceAll('-','+').replaceAll('_','/')))));
+function payload(){return {t:state?.team||document.getElementById('team').value,g:typeof classGrade=='function'?classGrade():'',h:(state?.haul||[]).map(x=>[x.pick,x.player.consensus_rank,x.grade]),d:new Date().toISOString().slice(0,10)}}
+function shareURL(){return location.origin+'/#r='+enc(payload())}
+document.getElementById('shareLink').onclick=async()=>{await navigator.clipboard.writeText(shareURL());alert('Share link copied. It encodes team, picks and grades in the URL.')};
+if(location.hash.startsWith('#r=')){try{let r=dec(location.hash.slice(3));let names=r.h.map(x=>{let p=D?.prospects.find(y=>y.consensus_rank==x[1]);return `#${x[0]} ${p?p.name+' ('+p.position+', '+p.school+')':'Rank '+x[1]} ${x[2]}`});document.getElementById('sharedRecap').innerHTML='<b>Shared recap:</b> '+r.t+' grade '+(r.g||'-')+'<br>'+names.join('<br>')}catch(e){}}
+document.getElementById('card169').onclick=()=>drawCard(1920,1080,'draftcaster-16x9.png');
+document.getElementById('card916').onclick=()=>drawCard(1080,1920,'draftcaster-9x16.png');
+// Ledger + voting refresh
+setInterval(()=>{
+ if(!state)return;
+ let next=state.picks.slice(state.idx).find(p=>p.team==state.team);
+ let odds=next?avail().slice(0,8).map(p=>{let gap=next.o-expectedSlot(p);let scarcity=draftPool().filter(q=>q.position==p.position&&!state.taken.has(q.consensus_rank)).length;let pct=Math.max(2,Math.min(98,Math.round(88-gap*5-(p.position=='QB'?12:0))));return `${p.name}: ${pct}% to reach #${next.o} (${scarcity} ${p.position} left)`}).join('<br>'):'Draft complete.';
+ document.getElementById('ledger').innerHTML=(state.haul.length?state.haul.map(x=>{let exp=Math.round(expectedSlot(x.player));let surplus=Math.round(exp-x.pick);return `<b>#${x.pick} ${x.player.name} ${x.grade}</b> consensus #${x.player.consensus_rank}, expected slot ${exp}, ${surplus>=0?'steal +'+surplus:'reach '+surplus}, need weight ${x.need}, value ${x.value>=0?'+':''}${x.value}. Grade starts at 80 for an at-slot pick, then adds steal/reach, need, and positional value.`}).join('<br>'):'No user picks yet.')+'<hr><b>Availability odds</b><br>'+odds;
+ let pick=cur();
+ if(pick&&pick.team==state.team){let top=avail().slice(0,5);document.getElementById('votes').innerHTML='<b>Audience vote: who should we draft?</b>'+top.map(p=>`<div class="vote"><span>#${p.consensus_rank} ${p.name} (${p.position})</span><span><button class="ghost" onclick="window.__vote(${p.consensus_rank})">Vote</button> ${votes[p.consensus_rank]||0}</span></div>`).join('')}
+},1200);
+window.__vote=r=>{votes[r]=(votes[r]||0)+1};
+// Timer/safe zone
+document.getElementById('timerBtn').onclick=()=>{let s=60;clearInterval(timerInt);timerInt=setInterval(()=>{document.getElementById('pickTimer').textContent=s+'s';if(--s<0){clearInterval(timerInt);document.getElementById('pickTimer').textContent='TIME'}},1000)};
+document.getElementById('safeBtn').onclick=()=>document.body.classList.toggle('safe');
+// Custom board
+document.getElementById('boardCsv').onchange=async e=>{let txt=await e.target.files[0].text();let map={};txt.split(/\n/).forEach(l=>{let [name,rank]=l.split(',');if(name&&rank)map[name.trim().toLowerCase()]=+rank});D.prospects.forEach(p=>{if(map[p.name.toLowerCase()])p.custom_rank=map[p.name.toLowerCase()]});D.prospects.sort((a,b)=>(a.custom_rank||a.consensus_rank)-(b.custom_rank||b.consensus_rank));renderBoard();alert('Custom board imported. Best Available reordered.')};
+document.getElementById('exportCsv').onclick=()=>{let csv='name,rank,position,school\n'+D.prospects.map(p=>`"${p.name}",${p.custom_rank||p.consensus_rank},${p.position},"${p.school}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='draftcaster-board.csv';a.click()};
+// Trade room
+function futureVal(round){return typeof futurePickVal==='function'?futurePickVal(round):0}
+function qbPremium(target){let best=avail()[0];return target.o<=10&&best?.position=='QB'?1.25:1}
+function unusedFutureRounds(){return [1,2,3,4,5,6,7].filter(r=>!futureUsed.has(r)&&!(state&&state.userFutureSent||[]).includes(r))}
+function cheapestFutureForGap(gap){return unusedFutureRounds().filter(r=>futureVal(r)>=gap).sort((a,b)=>futureVal(a)-futureVal(b)||b-a)[0]||0}
+function sellerWillTradeDown(target,pay){
+ let gm=D.teams[target.team],chart=chartVal(target.o),premium=qbPremium(target);
+ let agg=(gm.params.trade_aggressiveness??50)/100,bias=gm.params.trade_up_vs_down_bias??0;
+ let floor=(1.05+(1-agg)*0.08+Math.max(0,bias)/500)*premium;
+ if(bias<0)floor-=Math.min(.05,Math.abs(bias)/600);
+ let ratio=chart?pay/chart:0;
+ return {ok:ratio+1e-9>=floor,ratio,floor,gm};
+}
+function askPrice(){if(!state){alert('Start draft first.');return}let target=cur();if(!target||target.team==state.team){alert('You are on clock or draft done. Trade-down offers are above.');return}let next=state.picks.slice(state.idx).find(p=>p.team==state.team);let price=Math.round(chartVal(target.o)*1.08*qbPremium(target));let have=next?chartVal(next.o):0;let gap=Math.max(0,price-have);let fut=cheapestFutureForGap(gap);document.getElementById('tradeRoom').innerHTML=`<b>Ask Price:</b> ${D.teams[target.team].gm} wants about ${price} chart points for #${target.o}${qbPremium(target)>1?' including 25% QB premium':''}. Your next pick #${next?.o} is ${have}. Gap ${gap}. ${fut?'Add 2028 R'+fut+' future pick ('+Math.round(futureVal(fut))+' on the '+$('chart').selectedOptions[0].text+' chart, discounted 25%) to get close.':'Future pick alone may not close it.'} GM aggressiveness ${D.teams[target.team].params.trade_aggressiveness}, bias ${D.teams[target.team].params.trade_up_vs_down_bias}.`;return {target,next,price,gap,fut}}
+document.getElementById('askPrice').onclick=askPrice;
+document.getElementById('counter').onclick=()=>{
+ let q=askPrice();if(!q||!q.fut||!q.next)return;
+ let pay=(q.next?chartVal(q.next.o):0)+futureVal(q.fut);
+ let will=sellerWillTradeDown(q.target,pay);
+ if(!will.ok){
+  document.getElementById('tradeRoom').innerHTML+=`<br><b>Counter rejected:</b> ${will.gm.gm} wants a stronger package. Your offer is ${(will.ratio*100).toFixed(0)}% of chart value; this GM's floor is about ${(will.floor*100).toFixed(0)}%.`;
+  return;
+ }
+ futureUsed.add(q.fut);state.userFutureSent=state.userFutureSent||[];if(!state.userFutureSent.includes(q.fut))state.userFutureSent.push(q.fut);
+ state.picks.forEach(p=>{if(p.o==q.target.o)p.team=state.team;if(q.next&&p.o==q.next.o)p.team=q.target.team});
+ document.getElementById('tradeRoom').innerHTML+=`<br><b>Counter accepted:</b> you get #${q.target.o}, send #${q.next.o} + 2028 R${q.fut}. Chart ratio ${will.ratio.toFixed(2)}.`;
+ if(typeof clearTradeOffers==='function')clearTradeOffers();
+ renderAll();run(false);
+};
+// CPU-to-CPU trades v2 (Dec 20 2026): probability rolled at every Round 1 pick, live board motives, weighted buyer draw, no hard cap.
+// Runs inside run() right before a CPU pick, so it never touches a pick owned by the user.
+function offOwner(o){let m=state.offOwner||(state.offOwner={});if(m[o])return m[o];let p=D.picks.find(q=>q.o==o);return p?p.team:null}
+function setOwner(pk,team){if(pk.offBoard){(state.offOwner||(state.offOwner={}))[pk.o]=team}else pk.team=team}
+function laterPicksOf(team,afterO,exclude){
+  let inState=state.picks.filter(p=>p.o>afterO&&p.team==team&&p.team!=state.team&&!exclude.includes(p.o));
+  let maxO=state.picks.length?state.picks[state.picks.length-1].o:0;
+  let off=D.picks.filter(p=>p.o>Math.max(afterO,maxO)&&offOwner(p.o)==team&&team!=state.team&&!exclude.includes(p.o)).map(p=>({o:p.o,team,offBoard:true}));
+  return inState.concat(off);
+}
+function cpuTradePackage(target,buyerPick){
+  // buyer sends its pick plus the cheapest later pick (or two) that makes the deal fair on the selected chart
+  let need=chartVal(target.o),base=chartVal(buyerPick.o),later=laterPicksOf(buyerPick.team,buyerPick.o,[target.o,buyerPick.o]);
+  let best=null;
+  for(const s of later){let ratio=(base+chartVal(s.o))/need;if(ratio>=1.0&&ratio<=1.35&&(!best||chartVal(s.o)<best.v))best={picks:[s],v:chartVal(s.o)}}
+  if(best)return best.picks;
+  for(let i=0;i<later.length;i++)for(let j=i+1;j<later.length;j++){let v=chartVal(later[i].o)+chartVal(later[j].o),ratio=(base+v)/need;if(ratio>=1.0&&ratio<=1.4&&(!best||v<best.v))best={picks:[later[i],later[j]],v}}
+  return best?best.picks:null;
+}
+window.maybeCpuTrade=maybeCpuTrade;
+function maybeCpuTrade(pick){
+  if(!state||pick._cpuTradeChecked)return;pick._cpuTradeChecked=true;
+  if(pick.team==state.team||pick.r>2)return;
+  let c=chaosVal(),idx=state.idx,done=state.cpuTrades.filter(x=>x.round==pick.r).length;
+  let seller=pick.team,sp=D.teams[seller].params;
+  let sellerW=Math.max(.2,Math.min(1.5,.55+sp.trade_aggressiveness/100*.7-sp.trade_up_vs_down_bias/70));
+  let A=boardOrder().list.filter(p=>!state.taken.has(p.consensus_rank)).slice(0,40);
+  // a seller staring at a blue-chip at its own top need is less eager to move back
+  let sellerLoves=A.slice(0,2).some(p=>blendRank(p)<=8&&liveNeed(seller,p.position)>=80&&!(p.position=='QB'&&teamHasPos(seller,'QB')));if(sellerLoves)sellerW*=.45;
+  // buyers: every team picking in the next 2 to 14 slots (late Round 1 can be bought from early Round 2)
+  let span=pick.r==1?14:9,seen=new Set([seller,state.team]),pool=[];
+  for(let j=idx+1;j<state.picks.length&&state.picks[j].o<=pick.o+span;j++){let bp=state.picks[j];if(bp.r!=pick.r&&!(pick.r==1&&pick.o>=21))continue;if(!seen.has(bp.team)){seen.add(bp.team);pool.push(bp)}}
+  if(pick.r==1&&pick.o>=21){let maxO=state.picks[state.picks.length-1].o;D.picks.filter(p=>p.o>maxO&&p.o<=pick.o+span).forEach(p=>{let tm=offOwner(p.o);if(tm&&!seen.has(tm)){seen.add(tm);pool.push({o:p.o,r:p.r,team:tm,offBoard:true})}})}
+  let qbBoard=A.filter(p=>p.position=='QB'),cands=[];
+  for(const bp of pool){
+    let buyer=bp.team,bprm=D.teams[buyer].params;if(!buyerCanTradeUp(buyer,pick.r))continue;
+    let target=null,motive=0,why='';
+    let qb=qbBoard.find(p=>expectedSlot(p)<=pick.o+6&&boardSlot(p)<=pick.o+9);
+    if(qb&&validTradeTarget(buyer,qb,pick.r)&&liveNeed(buyer,'QB')>=70&&!teamHasPos(buyer,'QB')){target=qb;motive=1;why='qb';
+      // urgency rises when another QB-needy team picks between the seller and the buyer
+      if(state.picks.some(q=>q.o>pick.o&&q.o<bp.o&&q.team!=buyer&&liveNeed(q.team,'QB')>=70&&!teamHasPos(q.team,'QB')))motive=1.3}
+    if(!target){let b=A[0];if(b&&blendRank(b)<=12&&boardSlot(b)<pick.o&&liveNeed(buyer,b.position)>=45&&b.position!='QB'&&validTradeTarget(buyer,b,pick.r)){target=b;motive=.8;why='blue'}}
+    if(!target){let n=A.slice(0,5).find(p=>p.position!='QB'&&liveNeed(buyer,p.position)>=70&&validTradeTarget(buyer,p,pick.r)&&boardSlot(p)<=bp.o-2);if(n){target=n;motive=(pick.r==1&&pick.o>=21)?.55:.45;why=(pick.r==1&&pick.o>=21)?'late':'need'}}
+    if(!target)continue;
+    let pk=cpuTradePackage(pick,bp);if(!pk||!pk.length)continue;
+    let jump=bp.o-pick.o;if(jump<2)continue;
+    if(chartVal(bp.o)+pk.reduce((s,x)=>s+chartVal(x.o),0)<chartVal(pick.o))continue;
+    let w=motive*(.45+bprm.trade_aggressiveness/100)*(1+Math.max(0,bprm.trade_up_vs_down_bias)/60)*Math.exp(-jump/(motive>=1?14:7))*(.7+.6*Math.random());
+    cands.push({bp,buyer,pk,target,why,motive,w,jump});
+  }
+  if(!cands.length)return;
+  let bucket=pick.r==2?.035:pick.o<=5?.075:pick.o<=10?.115:pick.o<=20?.125:.13;
+  let motive=Math.max(...cands.map(x=>x.motive));
+  let prob=bucket*sellerW*(.5+.9*motive)*Math.pow(.8,done)*(.75+.6*c);
+  if(Math.random()>=Math.min(.6,prob))return;
+  let sum=cands.reduce((a,x)=>a+x.w,0),r=Math.random()*sum,ch=cands[0];for(const x of cands){r-=x.w;if(r<=0){ch=x;break}}
+  let sellerPickNo=pick.o,buyerPickNo=ch.bp.o,sweet=ch.pk.map(x=>x.o);
+  pick.team=ch.buyer;setOwner(ch.bp,seller);ch.pk.forEach(x=>setOwner(x,seller));pick.tradeTarget=ch.target.consensus_rank;
+  let line='TRADE: '+ch.buyer+' trades #'+buyerPickNo+' + #'+sweet.join(' + #')+' to '+seller+' for #'+sellerPickNo;
+  let vars={B:teamNick(ch.buyer),S:teamNick(seller),P:ch.target.name};
+  let blurb=fillCopy(copySeedPick(COPY.tradeWhy[ch.why],'w'+sellerPickNo),vars)+'. '+fillCopy(copySeedPick(COPY.sellerTag,'s'+sellerPickNo),vars)+'.';
+  pick.tradeNote=line;
+  state.cpuTrades.push({round:pick.r,line,blurb,buyer:ch.buyer,seller,target:ch.target.name,why:ch.why,pick:sellerPickNo,fromPick:buyerPickNo,sweeteners:sweet});
+  let tr=document.getElementById('tradeRoom');if(tr)tr.innerHTML='<b>CPU-to-CPU trade:</b> '+line+'. '+blurb;
+  let statusEl=document.getElementById('status');if(statusEl)statusEl.textContent='CPU trade: '+blurb+' '+D.teams[ch.buyer].name+' is now on the clock at #'+sellerPickNo+'.';
+  renderAll();
+}
+// Media layer override player card
+let oldCard=window.card;
+window.card=async function(rank){await oldCard(rank);let p=D.prospects.find(x=>x.consensus_rank==rank);let initials=p.name.split(' ').map(x=>x[0]).slice(0,2).join('');let hue=[...p.school].reduce((a,c)=>a+c.charCodeAt(0),0)%360;let q=encodeURIComponent(p.name+' '+p.school+' football');let media=`<div class="avatar" style="background:hsl(${hue} 55% 32%)">${initials}</div><p><b>Media layer</b><br><a target="_blank" href="https://www.youtube.com/results?search_query=${q}+highlights">Film / highlights search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+stats">Stats search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+news&tbm=nws">News search</a></p>${p.has_scouting?'':'<p class="small">Full scouting profile pending in data. Profile fill still needed for this rank.</p>'}`;document.getElementById('card').insertAdjacentHTML('afterbegin',media)};
+})();
+</script>
+
+<script>
+// War Room dashboard wiring Dec 19 2026
+window.__queue=new Set();window.__tab='order';window.__movers=false;window.ourVerdict=ourVerdict;window.drawCard=drawCard;
+window.toggleQueue=function(r){window.__queue.has(r)?window.__queue.delete(r):window.__queue.add(r);renderBoard();if(window.__tab=='queue')renderTab()};
+function renderTab(){
+ let el=document.getElementById('draftBoard');if(!el||!window.D&&typeof D=='undefined')return;
+ if(window.__tab=='order'){renderDraftBoard();return}
+ if(window.__tab=='mine'){el.innerHTML=(state?.haul?.length?state.haul.map(x=>`<div class="brow mine" data-player-rank="${x.player.consensus_rank}" title="View ${x.player.name} profile"><div class="num">${x.pick}</div><div class="tm">${x.team}<div class="meta">Round ${x.round}</div></div><div><span class="pl"><button type="button" class="boardplayer" aria-label="View profile for ${x.player.name}">${x.player.name}</button></span><div class="meta">${x.player.position} · ${x.player.school}</div></div><div><span class="badge">${x.grade}</span></div></div>`).join(''):'<p class="small">No picks yet. Your picks will land here.</p>');return}
+ if(window.__tab=='queue'){let qs=[...window.__queue].map(r=>D.prospects.find(p=>p.consensus_rank==r)).filter(Boolean);el.innerHTML=qs.length?qs.map(p=>`<div class="brow"><div class="num">${p.consensus_rank}</div><div class="tm">${p.position}</div><div><span class="pl">${p.name}</span><div class="meta">${p.school} · ${p.projected_range||''}</div></div><div>${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</div></div>`).join(''):'<p class="small">Queue is empty. Tap + next to a prospect in Best Available.</p>';return}
+ if(window.__tab=='depth'){let t=D.teams[document.getElementById('team').value];el.innerHTML='<p class="small"><b>'+t.name+' needs</b></p>'+t.needs.map(n=>`<div class="brow"><div class="num">${n.weight??n.w}</div><div class="tm">${n.pos}</div><div><span class="pl">Need weight</span><div class="meta">${(n.weight??n.w)>75?'Critical need':(n.weight??n.w)>50?'Real need':'Depth'}</div></div><div></div></div>`).join('')+'<p class="small">'+(t.tend||[]).join(' ')+'</p>';return}
+}
+document.addEventListener('click',e=>{
+ let tab=e.target.closest('[data-tab]');if(tab){window.__tab=tab.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b==tab));renderTab()}
+ let rt=e.target.closest('[data-round]');if(rt){boardRound=rt.dataset.round;boardFollow=boardRound=='live';window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));renderDraftBoard();let el=boardScroller();if(boardRound=='live'){let p=state?(lastLitPick?{o:lastLitPick}:cur()):null;if(p)scrollBoardToPick(p.o)}else if(el)el.scrollTop=0}
+ let seg=e.target.closest('#speedSeg button');if(seg){if(typeof setDraftSpeed=='function')setDraftSpeed(seg.dataset.speed);else{document.getElementById('speed').value=seg.dataset.speed;document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b==seg))}}
+});
+document.getElementById('speed').onchange=e=>{if(typeof setDraftSpeed=='function')setDraftSpeed(e.target.value)};
+function pauseBoardFollow(){if(boardRound=='live'&&boardFollow){boardFollow=false;let hint=document.getElementById('boardHint');if(hint&&state)hint.textContent=`All ${state.picks.length} picks. Board paused where you left it. Hit Live to follow again.`}}
+document.getElementById('draftBoard').addEventListener('wheel',pauseBoardFollow,{passive:true});
+document.getElementById('draftBoard').addEventListener('touchmove',pauseBoardFollow,{passive:true});
+document.getElementById('draftBoard').addEventListener('scroll',()=>{if(Date.now()<boardAutoScrollUntil)return;pauseBoardFollow()},{passive:true});
+document.querySelector('.draftboard').addEventListener('scroll',()=>{if(Date.now()<boardAutoScrollUntil)return;pauseBoardFollow()},{passive:true});
+document.getElementById('draftBoard').addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&e.offsetX>e.currentTarget.clientWidth-16)pauseBoardFollow()},{passive:true});
+// Gavin Dec 20: click a drafted player in the live board to open the existing profile (top-anchored dialog).
+// Name is a real button for keyboard; row click is mouse/touch convenience. Does not touch pause or board follow.
+document.getElementById('draftBoard').addEventListener('click',e=>{let row=e.target.closest('.brow[data-player-rank]');if(!row)return;let rank=+row.dataset.playerRank;if(rank&&typeof window.card=='function')window.card(rank)});
+// Gavin Dec 20: same for Your Haul players.
+document.getElementById('haul').addEventListener('click',e=>{let row=e.target.closest('.pick[data-player-rank]');if(!row)return;let rank=+row.dataset.playerRank;if(rank&&typeof window.card=='function')window.card(rank)});
+(function(){let sheet=document.getElementById('settingsSheet');if(sheet)sheet.classList.remove('roomhidden');let btn=document.getElementById('settingsBtn');if(btn&&sheet)btn.onclick=()=>sheet.classList.remove('roomhidden')})();
+document.getElementById('restartBtn').onclick=restartDraft;
+document.getElementById('restartDraftBtn').onclick=restartDraft;
+function scrollToTradeDesk(){let desk=document.getElementById('tradeDesk'),o=document.getElementById('offers');if(!desk)return;
+ if(typeof state!=='undefined'&&state&&!(state.offers&&state.offers.length)&&typeof clearTradeOffers=='function')clearTradeOffers();
+ if(o)o.scrollTop=0;desk.classList.remove('flash');void desk.offsetWidth;desk.classList.add('flash');
+ let y=Math.round(desk.getBoundingClientRect().top+window.scrollY-8);
+ if(window.parent!==window&&window.innerWidth>900){window.parent.postMessage({type:'draftcaster-scroll-to',offset:y},window.location.origin)}
+ else if(window.parent!==window){desk.scrollIntoView({behavior:'smooth',block:'start'})}
+ else{window.scrollTo({top:y,behavior:'smooth'})}
+ setTimeout(()=>{o?.querySelector('button')?.focus({preventScroll:true})},500)}
+document.getElementById('offersBtn').onclick=scrollToTradeDesk;
+document.getElementById('tradeDownBtn').onclick=()=>document.getElementById('offersBtn').click();
+// position chips + right rail sync, once data loads
+let chipTimer=setInterval(()=>{
+ if(typeof D=='undefined'||!D)return;clearInterval(chipTimer);
+ let positions=['',...new Set(D.prospects.map(p=>p.position))].sort((a,b)=>a==''?-1:b==''?1:a.localeCompare(b));
+ document.getElementById('posChips').innerHTML=`<button type="button" class="movers" data-movers="1">Movers</button>`+positions.map(p=>`<button type="button" data-pos="${p}" class="${p==''?'sel':''}">${p||'All'}</button>`).join('');
+ document.querySelectorAll('#posChips button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.movers){window.__movers=!window.__movers;if(window.__movers)document.getElementById('pos').value='';}
+  else{window.__movers=false;document.getElementById('pos').value=b.dataset.pos}
+  document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',window.__movers?x.dataset.movers=='1':(!x.dataset.movers&&x.dataset.pos==document.getElementById('pos').value)));
+  renderBoard();
+ });
+ setInterval(()=>{
+   let oc=document.getElementById('offerCount');let n=state?.offers?.length||0;oc.textContent=n?'('+n+')':'';
+   let gb=document.getElementById('gradeBig');if(gb)gb.textContent=(typeof classGrade=='function'&&classGrade())||'-';
+   let rem=document.getElementById('remaining');
+   if(rem){let picks=state?state.picks.slice(state.idx).filter(p=>p.team==state.team).slice(0,8):D.picks.filter(p=>p.team==document.getElementById('team').value).slice(0,8);rem.innerHTML=picks.map(p=>`<span>#${p.o}</span>`).join('')||'<span>None</span>'}
+   if(window.__tab!='order'&&state&&cur()?.team==state.team&&window.__tab=='queue')renderTab();
+ },900);
+},300);
+</script>
+<script>
+/* Report workspace offset so the site wrapper can size the frame to offset + one full screen. */
+(function(){var last=0;function report(){if(window.innerWidth<=900)return;var w=document.querySelector('.workspace');if(!w)return;var off=Math.round(w.getBoundingClientRect().top+window.scrollY);if(off>0&&off!==last){last=off;document.documentElement.style.setProperty('--dc-workspace-offset',off+'px');if(window.parent!==window)window.parent.postMessage({type:'draftcaster-workspace-offset',offset:off},window.location.origin);}}
+window.addEventListener('resize',report);window.addEventListener('load',report);
+if(window.ResizeObserver){var ro=new ResizeObserver(report);['.masthead','.toolbar','.settingsheet','.clockstrip','.draftcomplete'].forEach(function(sel){var e=document.querySelector(sel);if(e)ro.observe(e);});}
+if(window.MutationObserver){new MutationObserver(report).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','hidden']});}
+report();setTimeout(report,300);setTimeout(report,1200);})();
+</script>
+<script>
+/* Phone draft mode wiring. Desktop layout stays unchanged above 768px. */
+(function(){
+const PHONE_MQ='(max-width:768px)';
+const phoneScroll={available:0,board:0,picks:0,trades:0};
+let phoneTab='available';
+function isPhone(){return window.matchMedia(PHONE_MQ).matches}
+function phoneOn(){return isPhone()&&document.body.classList.contains('phone-draft')}
+function $(id){return document.getElementById(id)}
+function saveScroll(){
+  if(!phoneOn())return;
+  if(phoneTab==='available'){let el=document.querySelector('.bestscroll');if(el)phoneScroll.available=el.scrollTop}
+  else if(phoneTab==='board'){let el=document.querySelector('.draftboard');if(el)phoneScroll.board=el.scrollTop}
+  else if(phoneTab==='picks'){let el=document.querySelector('.haulpanel');if(el)phoneScroll.picks=el.scrollTop}
+  else if(phoneTab==='trades'){let el=document.querySelector('.tradepanel');if(el)phoneScroll.trades=el.scrollTop}
+}
+function restoreScroll(){
+  requestAnimationFrame(()=>{
+    if(phoneTab==='available'){let el=document.querySelector('.bestscroll');if(el)el.scrollTop=phoneScroll.available||0}
+    else if(phoneTab==='board'){let el=document.querySelector('.draftboard');if(el)el.scrollTop=phoneScroll.board||0}
+    else if(phoneTab==='picks'){let el=document.querySelector('.haulpanel');if(el)el.scrollTop=phoneScroll.picks||0}
+    else if(phoneTab==='trades'){let el=document.querySelector('.tradepanel');if(el)el.scrollTop=phoneScroll.trades||0}
+  });
+}
+function closeSheets(){
+  document.body.classList.remove('phone-sheet','phone-recent','phone-offers','phone-menu','phone-settings');
+  let back=$('phoneBack');if(back)back.hidden=true;
+  let menu=$('phoneMenuBtn');if(menu)menu.setAttribute('aria-expanded','false');
+  ['recentSheet','offerSheet'].forEach(id=>{let el=$(id);if(el)el.hidden=true});
+}
+function openSheet(kind){
+  closeSheets();
+  document.body.classList.add('phone-sheet',kind==='recent'?'phone-recent':'phone-offers');
+  let back=$('phoneBack');if(back)back.hidden=false;
+  let sheet=$(kind==='recent'?'recentSheet':'offerSheet');if(sheet)sheet.hidden=false;
+  if(kind==='recent')paintRecentSheet();
+  else paintOfferSheet();
+}
+function setPhoneTab(tab){
+  if(!tab)return;
+  saveScroll();
+  phoneTab=tab;
+  document.body.dataset.phoneTab=tab;
+  document.querySelectorAll('#phoneTabs [data-phone-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.phoneTab===tab));
+  if(tab==='board'){
+    window.__tab='order';
+    document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab==='order'));
+    if(typeof renderDraftBoard==='function')renderDraftBoard();
+    let pick=(typeof cur==='function'&&cur())||null;
+    let n=pick?pick.o:(typeof lastLitPick!=='undefined'?lastLitPick:null);
+    if(n&&typeof scrollBoardToPick==='function'){
+      const go=()=>scrollBoardToPick(n);
+      setTimeout(go,40);setTimeout(go,180);setTimeout(go,420);
+    }
+  }else restoreScroll();
+}
+window.setPhoneTab=setPhoneTab;
+function picksUntilMine(){
+  if(!state)return 0;
+  let n=0;
+  for(let i=state.idx;i<state.picks.length;i++){if(state.picks[i].team===state.team)return n;n++}
+  return n;
+}
+function paintStatus(){
+  let line=$('phoneStatusLine'),tick=$('phoneTicker'),teamEl=$('phoneTeam');
+  if(!line||!tick)return;
+  let team=state?state.team:($('team')&&$('team').value)||'';
+  if(teamEl)teamEl.textContent=team||'NFL';
+  if(!state){line.textContent='Pick your team, then hit Start Draft.';tick.innerHTML='';return}
+  let last=state.log[state.log.length-1];
+  let lastBit=last?('Last: #'+last.pick+' '+last.team+' '+last.player.name+' '+last.player.position):'Draft underway';
+  let pick=typeof cur==='function'?cur():null;
+  let live='';
+  if(state.done)live='Draft complete';
+  else if(state.paused)live='PAUSED'+(pick?' before #'+pick.o:'');
+  else if(pick&&pick.team===state.team)live='ON THE CLOCK #'+pick.o+' '+state.team;
+  else{
+    let next=state.picks.slice(state.idx).find(p=>p.team===state.team);
+    let n=picksUntilMine();
+    if(next)live='Next '+state.team+' #'+next.o+' · '+n+' pick'+(n===1?'':'s')+' away';
+    else if(pick)live=pick.team+' picking #'+pick.o;
+  }
+  line.innerHTML=lastBit+(live?' | <span class="gold">'+live+'</span>':'');
+  let recent=state.log.slice(-5).reverse();
+  tick.innerHTML=recent.length?recent.map(x=>'<span>#'+x.pick+' '+x.team+' '+x.player.name+' '+x.player.position+'</span>').join(''):'<span>No picks yet</span>';
+}
+function paintRecentSheet(){
+  let body=$('recentSheetBody');if(!body)return;
+  if(!state||!state.log.length){body.innerHTML='<p class="small">No picks yet. Recent selections will land here.</p>';return}
+  body.innerHTML=state.log.slice().reverse().slice(0,20).map(x=>'<div class="recentrow" data-player-rank="'+x.player.consensus_rank+'"><b>#'+x.pick+' '+x.team+'</b> '+x.player.name+' · '+x.player.position+' · '+x.player.school+'</div>').join('');
+}
+function offerCount(){return (state&&state.offers&&state.offers.length)||0}
+function onClock(){let pick=typeof cur==='function'?cur():null;return !!(state&&!state.done&&pick&&pick.team===state.team)}
+function paintAction(){
+  let bar=$('phoneAction'),badge=$('phoneOfferBadge');
+  let n=offerCount(),clock=onClock();
+  if(badge){badge.hidden=!n;badge.textContent=n?String(n):''}
+  if(!bar)return;
+  if(!clock&&!n){document.body.classList.remove('phone-action');bar.textContent='';return}
+  document.body.classList.add('phone-action');
+  let pick=typeof cur==='function'?cur():null;
+  let bits=[];
+  if(clock&&pick)bits.push("You're on the clock at #"+pick.o);
+  if(n)bits.push(n+' trade offer'+(n===1?'':'s'));
+  bar.textContent=bits.join(' | ');
+}
+function paintOfferSheet(){
+  let body=$('offerSheetBody');
+  if(!body)return;
+  let n=offerCount(),pick=typeof cur==='function'?cur():null;
+  let titleText=$('offerSheetTitleText');
+  if(titleText)titleText.textContent=onClock()&&pick?("You're on the clock at #"+pick.o):'Trade offers';
+  if(!n){
+    body.innerHTML='<p class="small">'+(onClock()?'No trade-down offers on this pick. Draft a player from Available, or wait for a call.':'Trade-down offers appear here when you are on the clock.')+'</p>';
+    return;
+  }
+  let offers=state.offers;
+  body.innerHTML=offers.map((o,i)=>'<div class="offer"><div class="offerhead"><b>'+D.teams[o.from].name+'</b> · '+D.teams[o.from].gm+'</div><div class="offerpkg">They send '+(typeof offerLabel==='function'?offerLabel(o):'')+' for your pick #'+o.give+'</div><div class="offerchart">Chart: '+(o.diff>=0?'+':'')+o.diff+' for you</div><div class="offerwhy">'+(typeof fillCopy==='function'&&typeof copySeedPick==='function'?fillCopy(copySeedPick(COPY.offerIntro,'oi'+o.from+o.give),{G:D.teams[o.from].gm}):'')+(typeof offerWhy==='function'?offerWhy(o):'')+'</div><div class="offeracts"><button type="button" onclick="acceptOffer('+i+')">Accept</button><button type="button" class="ghost" onclick="counterOffer('+i+')">Counter</button><button type="button" class="ghost" onclick="declineOffer('+i+')">Decline</button></div></div>').join('');
+}
+function syncPause(){
+  let b=$('phonePause');if(!b)return;
+  let paused=!!(state&&state.paused);
+  b.textContent=paused?'Resume':'Pause';
+  b.classList.toggle('paused',paused);
+  b.setAttribute('aria-label',paused?'Resume draft':'Pause draft');
+  b.disabled=!(state&&!state.done);
+}
+function syncMenuBits(){
+  let sound=$('phoneSoundBtn');if(sound)sound.textContent='Sound: '+(typeof soundOn!=='undefined'&&soundOn?'On':'Off');
+  let share=$('phoneShareBtn');if(share)share.disabled=!(state&&state.done);
+  let jump=$('phoneJumpBtn');if(jump)jump.disabled=!(state&&!state.done);
+  let speed=$('speed')&&$('speed').value;
+  document.querySelectorAll('#phoneSpeedSeg button').forEach(b=>b.classList.toggle('sel',b.dataset.speed==String(speed)));
+}
+function enterOrExit(){
+  let live=!!(state&&!state.done)||!!(state&&state.done);
+  let want=isPhone()&&!!state;
+  document.body.classList.toggle('phone-draft',want);
+  document.body.classList.toggle('phone-done',!!(want&&state&&state.done));
+  if(!want){closeSheets();document.body.classList.remove('phone-action','phone-done');delete document.body.dataset.phoneTab;return}
+  if(!document.body.dataset.phoneTab)setPhoneTab(phoneTab||'available');
+  paintStatus();paintAction();syncPause();syncMenuBits();
+  if(document.body.classList.contains('phone-offers'))paintOfferSheet();
+  if(document.body.classList.contains('phone-recent'))paintRecentSheet();
+}
+window.syncPhoneDraft=enterOrExit;
+function bind(){
+  document.querySelectorAll('#phoneTabs [data-phone-tab]').forEach(b=>b.onclick=()=>setPhoneTab(b.dataset.phoneTab));
+  let pause=$('phonePause');if(pause)pause.onclick=()=>{if(typeof togglePause==='function')togglePause();syncPause();paintStatus()};
+  let menuBtn=$('phoneMenuBtn');if(menuBtn)menuBtn.onclick=()=>{
+    let open=!document.body.classList.contains('phone-menu');
+    closeSheets();
+    if(open){document.body.classList.add('phone-menu');let back=$('phoneBack');if(back)back.hidden=false;menuBtn.setAttribute('aria-expanded','true')}
+  };
+  let back=$('phoneBack');if(back)back.onclick=closeSheets;
+  document.querySelectorAll('[data-close-sheet]').forEach(b=>b.onclick=e=>{e.stopPropagation();closeSheets()});
+  let status=$('phoneStatus');if(status){status.onclick=()=>openSheet('recent');status.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet('recent')}}}
+  let action=$('phoneAction');if(action)action.onclick=()=>openSheet('offers');
+  let settings=$('phoneSettingsBtn');if(settings)settings.onclick=()=>{closeSheets();document.body.classList.add('phone-settings');let sheet=$('settingsSheet');if(sheet)sheet.classList.remove('roomhidden');let back=$('phoneBack');if(back)back.hidden=false};
+  let backToDraft=$('phoneBackToDraft');if(backToDraft)backToDraft.onclick=()=>closeSheets();
+  let bigBoard=$('phoneBigBoardBtn');if(bigBoard)bigBoard.onclick=()=>{closeSheets();document.querySelector('.dc-toptabs button[data-dc-tab="board"]')?.click()};
+  let newsBtn=$('phoneNewsBtn');if(newsBtn)newsBtn.onclick=()=>{closeSheets();document.querySelector('.dc-toptabs button[data-dc-tab="news"]')?.click()};
+  document.querySelectorAll('#phoneSpeedSeg button').forEach(b=>b.onclick=()=>{if(typeof setDraftSpeed==='function')setDraftSpeed(b.dataset.speed);syncMenuBits()});
+  let sound=$('phoneSoundBtn');if(sound)sound.onclick=()=>{if(typeof toggleSound==='function')toggleSound();syncMenuBits()};
+  let jump=$('phoneJumpBtn');if(jump)jump.onclick=()=>{closeSheets();if(typeof run==='function')run(true)};
+  let propose=$('phoneProposeBtn');if(propose)propose.onclick=()=>{closeSheets();if(typeof proposeTradeUp==='function')proposeTradeUp()};
+  let room=$('phoneTradeRoomBtn');if(room)room.onclick=()=>{closeSheets();if(typeof showRoom==='function')showRoom('trade')};
+  let share=$('phoneShareBtn');if(share)share.onclick=()=>{closeSheets();if(typeof share==='function')share()};
+  let restart=$('phoneRestartBtn');if(restart)restart.onclick=()=>{closeSheets();if(typeof restartDraft==='function')restartDraft()};
+  let headerRestart=$('phoneHeaderRestart');if(headerRestart)headerRestart.onclick=()=>{closeSheets();if(typeof restartDraft==='function')restartDraft()};
+  let cards=$('boardCards');if(cards)cards.addEventListener('click',e=>{
+    if(e.target.closest('button'))return;
+    let row=e.target.closest('.bestcard[data-rank]');if(!row)return;
+    if(typeof window.card==='function')window.card(+row.dataset.rank);
+  });
+  let recent=$('recentSheetBody');if(recent)recent.addEventListener('click',e=>{
+    let row=e.target.closest('[data-player-rank]');if(!row)return;
+    if(typeof window.card==='function')window.card(+row.dataset.playerRank);
+  });
+  addEventListener('resize',()=>enterOrExit());
+}
+bind();
+enterOrExit();
+})();
+</script>
+<script src="/js/embeds.js" defer></script>
+<script src="/js/news-central.js" defer></script>
+<footer class="sitefoot"><nav><a href="/">Simulator</a> · <a href="/#news">Draft News</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></nav><div>DraftCaster is an independent fan simulator, not affiliated with the NFL or any team. Built by <a href="https://howboutwow.com/">How Bout Wow</a>.</div></footer><script src="/js/analytics.js" defer></script></body></html>

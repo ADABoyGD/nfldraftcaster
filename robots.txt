@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nfldraftcaster.com/sitemap.xml

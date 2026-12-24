@@ -1,0 +1,14 @@
+const fs=require('fs');const d=JSON.parse(fs.readFileSync('data.json','utf8'));const s=JSON.parse(fs.readFileSync('scouting.json','utf8'));
+const fail=m=>{console.error(m);process.exit(1)};
+if(Object.keys(d.teams).length!==32)fail('teams !=32');
+if(d.picks.length!==257)fail('picks !=257');
+if(d.prospects.length!==308)fail('prospects !=308');
+const p11=d.picks.find(p=>p.o===11),p18=d.picks.find(p=>p.o===18);
+if(p11.team!=='NYJ'||p11.orig!=='DAL')fail('pick11 mismatch '+JSON.stringify(p11));
+if(p18.team!=='DAL'||p18.orig!=='GB')fail('pick18 mismatch '+JSON.stringify(p18));
+if(new Set(d.picks.map(p=>p.o)).size!==257)fail('duplicate picks');
+const html=fs.readFileSync('index.html','utf8');
+if((html.match(/<style/g)||[]).length!==(html.match(/<\/style>/g)||[]).length)fail('unbalanced style');
+if(!html.includes('phoneHeaderRestart')||!html.includes('RESTART DRAFT'))fail('restart missing');
+if(/howboutwow\.com\/draftcaster|Cowboys default|Jerry is waiting/.test(html))fail('stale branding');
+console.log('OK 32 teams 257 picks 308 prospects Jets11 Dallas18 scouting keys',Object.keys(s).length);

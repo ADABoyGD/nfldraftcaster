@@ -1,0 +1,23 @@
+/* Shared tweet and highlight video embeds for news stories */
+.hbw-embeds{display:grid;gap:12px;margin:16px 0}
+.hbw-embed-cap{margin:0 0 6px;color:var(--muted, #536578);font-size:.92rem}
+.hbw-video{margin:0;background:#071324;border-radius:12px;overflow:hidden;border:1px solid #183b56}
+.hbw-video iframe,.hbw-yt{display:block;width:100%;aspect-ratio:16/9;border:0;background:#071324}
+.hbw-yt{position:relative;padding:0;cursor:pointer}
+.hbw-yt img{width:100%;height:100%;object-fit:cover}
+.hbw-yt-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:#d3b56bcc}
+.hbw-yt-play:after{content:'';position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #10283e}
+.hbw-video figcaption{padding:8px 10px;color:#dbe7f5;font-size:.9rem}
+.hbw-tweet{background:#071324;border:1px solid #183b56;border-radius:12px;padding:10px}
+.hbw-tweet .twitter-tweet{margin:0 auto!important}
+.hbw-tweet iframe,.twitter-tweet-rendered iframe{width:100%!important;max-width:100%!important}
+.hbw-embeds,.hbw-tweet,.twitter-tweet-rendered{min-width:0;max-width:100%}
+.hbw-tweet-fallback a{display:grid;gap:4px;padding:12px;border-radius:10px;background:#102b46;color:#eef4ff;text-decoration:none}
+.hbw-tweet-fallback span{color:#bcd0ea;font-size:.9rem}
+/* If a tweet cannot fit inside a padded bordered frame, drop the frame. */
+@media (max-width:700px){
+  .hbw-embeds{margin-left:calc(-1 * clamp(14px, 4vw, 32px));margin-right:calc(-1 * clamp(14px, 4vw, 32px));gap:14px;width:auto;max-width:none}
+  .hbw-tweet,.hbw-tweet .twitter-tweet,.hbw-tweet .twitter-tweet-rendered{background:transparent;border:0;border-radius:0;padding:0;width:100%;max-width:none}
+  .hbw-embed-cap{padding:0 14px}
+  .hbw-video{border-radius:0;border-left:0;border-right:0}
+}

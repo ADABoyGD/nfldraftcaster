@@ -1,0 +1,72 @@
+/* NFL Draft News Central: Newbair hub on DraftCaster */
+.dc-toptabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px 0;background:#e7ebeb}
+.dc-toptabs button{background:#fffefa;color:#10283e;border:1px solid #ccd5d9;border-radius:8px;padding:8px 14px;font-weight:800;min-height:40px}
+.dc-toptabs button.sel{background:#071c31;color:#fffefa;border-color:#071c31}
+.dc-toptabs button:focus-visible{outline:2px solid #d3b56b;outline-offset:1px}
+body.news-open .toolbar,body.news-open .settingsheet,body.news-open .clockstrip,body.news-open .draftcomplete,body.news-open .mobiletabs,body.news-open .workspace,body.news-open .wrap>p.small,body.news-open #v2{display:none!important}
+body.news-open .wrap{height:auto;overflow:visible}
+#newsCentral{display:none;padding:12px 0 28px}
+body.news-open #newsCentral{display:block}
+.nc-bio{display:flex;gap:14px;align-items:flex-start;background:#fffefa;border:1px solid #dbe1e3;border-radius:12px;padding:14px;margin-bottom:12px}
+.nc-avatar-wrap{position:relative;flex:none;width:88px;height:88px}
+.nc-avatar-frame{display:block;width:88px;height:88px;border-radius:50%;overflow:hidden;border:3px solid #d3b56b;background:#071c31;box-sizing:border-box}
+.nc-avatar{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.7);transform-origin:center 18%;border:0;border-radius:0}
+.nc-ai{display:inline-block;background:#071c31;color:#e8c766;font-size:10px;font-weight:900;letter-spacing:.06em;padding:2px 7px;border-radius:99px;vertical-align:middle}
+.nc-avatar-wrap .nc-ai{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap}
+.nc-bio h2{margin:0 0 4px;font-family:Oswald,Impact,sans-serif;letter-spacing:.4px;color:#10283e}
+.nc-bio p{margin:6px 0 0;color:#33485c;line-height:1.45}
+.nc-disclosure{font-size:12px;color:#536578}
+.nc-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.nc-chips::-webkit-scrollbar{display:none}
+.nc-chips button{flex:none;background:#fffefa;color:#10283e;border:1px solid #ccd5d9;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;white-space:nowrap}
+.nc-chips button.sel{background:#071c31;color:#fff;border-color:#071c31}
+.nc-feed{display:grid;gap:12px}
+.nc-card{background:#fffefa;border:1px solid #dbe1e3;border-radius:12px;padding:14px}
+.nc-card h3{margin:6px 0;font-size:1.2rem;line-height:1.25;color:#10283e}
+.nc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#536578;font-size:13px}
+.nc-cat{background:#17365c;color:#fff;font-weight:800;padding:2px 8px;border-radius:99px;font-size:11px}
+.nc-brief{margin:8px 0;line-height:1.5;color:#10283e}
+.nc-context{background:#f7f5ef;border-left:4px solid #d3b56b;padding:8px 10px;margin:8px 0;color:#10283e}
+.nc-context b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8a6d1f;margin-bottom:4px}
+.nc-prospects{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nc-prospects button,.nc-prospects span{border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}
+.nc-prospects button{background:#071c31;color:#fff;border:0;cursor:pointer}
+.nc-prospects span.offboard{background:#e7ebeb;color:#536578}
+.nc-takebtn{background:#102b46;color:#e8c766;border:0;border-radius:999px;padding:6px 10px;font-weight:800;cursor:pointer}
+.nc-take{display:none;margin-top:8px;background:#071c31;color:#eef4ff;border-radius:10px;padding:10px}
+.nc-take.open{display:block}
+.nc-take q,.nc-take blockquote{display:block;margin:0 0 8px;font-style:italic}
+.nc-src{display:inline-block;margin-top:8px;font-weight:800}
+.nc-cols{margin-top:18px}
+.nc-cols h2,.nc-reader h2{font-family:Oswald,Impact,sans-serif;color:#10283e}
+.nc-col{display:block;width:100%;text-align:left;background:#fffefa;border:1px solid #dbe1e3;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
+.nc-col strong{display:block;font-size:1.05rem;color:#10283e}
+.nc-reader{display:none;background:#fffefa;border:1px solid #dbe1e3;border-radius:12px;padding:16px;margin-top:12px}
+.nc-reader.open{display:block}
+.nc-reader .nc-body p{line-height:1.55;color:#10283e}
+.nc-reader ul{padding-left:18px}
+.nc-back{margin-bottom:10px}
+.nc-status{color:#536578}
+.nc-embeds{display:grid;gap:10px;margin:10px 0}
+.nc-embed-cap{margin:0 0 6px;color:#536578;font-size:13px}
+.nc-video{margin:0;background:#071324;border-radius:12px;overflow:hidden;border:1px solid #183b56}
+.nc-video iframe,.nc-yt{display:block;width:100%;aspect-ratio:16/9;border:0;background:#071324}
+.nc-yt{position:relative;padding:0;cursor:pointer}
+.nc-yt img{width:100%;height:100%;object-fit:cover}
+.nc-yt-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:#d3b56bcc}
+.nc-yt-play:after{content:'';position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #10283e}
+.nc-video figcaption{padding:8px 10px;color:#dbe7f5;font-size:13px}
+.nc-tweet{background:#071324;border:1px solid #183b56;border-radius:12px;padding:10px}
+.nc-tweet .twitter-tweet{margin:0 auto!important}
+.nc-tweet-fallback a{display:grid;gap:4px;padding:12px;border-radius:10px;background:#102b46;color:#eef4ff;text-decoration:none}
+.nc-tweet-fallback span{color:#bcd0ea;font-size:13px}
+@media(max-width:700px){
+ .nc-bio{flex-direction:column;align-items:center;text-align:center}
+ .nc-reader.open{position:fixed;inset:0;z-index:80;margin:0;border-radius:0;overflow:auto;padding:16px 14px 28px}
+ .nc-card{padding:10px}
+ .nc-tweet{background:transparent;border:0;border-radius:0;padding:0}
+ .nc-embeds{margin-left:-10px;margin-right:-10px}
+ .nc-embed-cap{padding:0 10px}
+ .nc-video{border-radius:0;border-left:0;border-right:0}
+ .nc-tweet iframe,.nc-tweet .twitter-tweet-rendered{max-width:100%!important;width:100%!important}
+}
