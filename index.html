@@ -781,6 +781,8 @@ a.dcticker-item:hover,a.dcticker-item:focus-visible{color:#e8c766;text-decoratio
  .boardscroll::-webkit-scrollbar-track,#draftBoard::-webkit-scrollbar-track{background:#0a2138}
  .bestscroll::-webkit-scrollbar-thumb,.boardscroll::-webkit-scrollbar-thumb,#draftBoard::-webkit-scrollbar-thumb,#haul::-webkit-scrollbar-thumb,#offers::-webkit-scrollbar-thumb{background:#c8a84b;border:2px solid #071c31;border-radius:8px}
  .rightrail{min-height:0;overflow:hidden}
+ .rightrail .tradepanel{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+ .rightrail .tradepanel #offers{flex:1 1 auto;min-height:0;max-height:none}
  .rightrail #haul,.rightrail .tradepanel #offers{overflow-x:hidden;overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable;scrollbar-width:thin!important;scrollbar-color:#c8a84b #dbe1e3}
 }
 </style></head><body>
@@ -872,7 +874,7 @@ a.dcticker-item:hover,a.dcticker-item:focus-visible{color:#e8c766;text-decoratio
 <div class="weeklypulse" id="weeklyPulse">Loading weekly stock...</div>
 <div class="controls"><label>Search<input id="q" placeholder="Search prospects"></label><label>Position<select id="pos"><option value="">All</option></select></label></div><div class="poschipwrap"><div class="poschips" id="posChips"></div><span class="chipfade" aria-hidden="true"></span></div>
 <div class="scroll bestscroll" tabindex="0" aria-label="Best available players, scrollable"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll" tabindex="0" aria-label="Your draft haul, scrollable">No picks yet.</div></div></section>
-<section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
+<section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite" tabindex="0" aria-label="Trade desk offers, scrollable"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
 <p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: DraftCaster consensus board, team needs, GM tendencies and trade pricing. Built by <a href="https://howboutwow.com/">How Bout Wow</a>.</p>
 </div>
 <dialog id="card"></dialog>
