@@ -2,9 +2,9 @@
 <title>DraftCaster: The Ultimate NFL Draft Simulator</title>
 <meta name="description" content="DraftCaster is the ultimate NFL Draft simulator. Run all seven rounds for any of the 32 teams with trades, scouting, grades and shareable recap cards.">
 <link rel="canonical" href="https://nfldraftcaster.com/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="NFL DraftCaster"><meta property="og:title" content="DraftCaster: The Ultimate NFL Draft Simulator"><meta property="og:description" content="Run all seven rounds for any of the 32 teams. Trade, draft, grade and share your class."><meta property="og:url" content="https://nfldraftcaster.com/"><meta property="og:image" content="https://nfldraftcaster.com/assets/draftcaster-card.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DraftCaster: The Ultimate NFL Draft Simulator"><meta name="twitter:description" content="Run all seven rounds for any of the 32 teams."><meta name="twitter:image" content="https://nfldraftcaster.com/assets/draftcaster-card.jpg">
-<link rel="icon" href="/assets/draftcaster-card.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="NFL DraftCaster"><meta property="og:title" content="DraftCaster: The Ultimate NFL Draft Simulator"><meta property="og:description" content="Run all seven rounds for any of the 32 teams. Trade, draft, grade and share your class."><meta property="og:url" content="https://nfldraftcaster.com/"><meta property="og:image" content="https://nfldraftcaster.com/assets/draftcaster-og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DraftCaster: The Ultimate NFL Draft Simulator"><meta name="twitter:description" content="Run all seven rounds for any of the 32 teams."><meta name="twitter:image" content="https://nfldraftcaster.com/assets/draftcaster-og.jpg">
+<link rel="icon" type="image/jpeg" href="/assets/draftcaster-icon.jpg"><link rel="apple-touch-icon" href="/assets/draftcaster-icon.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#061527;color:#eef4ff}
 header{padding:14px 16px;background:linear-gradient(90deg,#04101f,#0a2a52);border-bottom:3px solid #c8a84b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -785,9 +785,9 @@ a.dcticker-item:hover,a.dcticker-item:focus-visible{color:#e8c766;text-decoratio
  .rightrail .tradepanel #offers{flex:1 1 auto;min-height:0;max-height:none}
  .rightrail #haul,.rightrail .tradepanel #offers{overflow-x:hidden;overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable;scrollbar-width:thin!important;scrollbar-color:#c8a84b #dbe1e3}
 }
-</style></head><body>
+</style><link rel="preload" as="image" href="/assets/draftcaster-logo.jpg"></head><body>
 <header class="phonehead" id="phoneHead" aria-label="DraftCaster phone header">
-<img src="/assets/draftcaster-card.jpg" alt="DraftCaster" width="1200" height="500">
+<img src="/assets/draftcaster-logo.jpg" alt="DraftCaster" width="1408" height="394">
 <span class="phoneteam" id="phoneTeam">NFL</span>
 <span class="phonegrow"></span>
 <button type="button" id="phonePause" aria-label="Pause draft">Pause</button>
@@ -826,7 +826,7 @@ a.dcticker-item:hover,a.dcticker-item:focus-visible{color:#e8c766;text-decoratio
 <h2 id="offerSheetTitle"><span id="offerSheetTitleText">Trade offers</span> <button type="button" class="sheetclose" data-close-sheet>Close</button></h2>
 <div class="sheetbody" id="offerSheetBody"></div>
 </section>
-<div class="masthead"><a class="dc-logo" href="/" aria-label="DraftCaster home"><img src="/assets/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></a><div class="dcticker" aria-label="Live ticker: top NFL draft headlines, then the first round draft order"><span class="dcticker-label">LIVE</span><div class="dcticker-viewport"><div class="dcticker-track" id="dcTickerTrack"><span class="dcticker-seq"><span class="dcticker-seg">TOP NFL DRAFT HEADLINES</span><a class="dcticker-item" href="/news/">Loading the latest draft headlines</a><span class="dcticker-sep">&#9670;</span></span></div></div></div></div>
+<div class="masthead"><a class="dc-logo" href="/" aria-label="DraftCaster home"><img src="/assets/draftcaster-logo.jpg" width="1408" height="394" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></a><div class="dcticker" aria-label="Live ticker: top NFL draft headlines, then the first round draft order"><span class="dcticker-label">LIVE</span><div class="dcticker-viewport"><div class="dcticker-track" id="dcTickerTrack"><span class="dcticker-seq"><span class="dcticker-seg">TOP NFL DRAFT HEADLINES</span><a class="dcticker-item" href="/news/">Loading the latest draft headlines</a><span class="dcticker-sep">&#9670;</span></span></div></div></div></div>
 <nav class="dc-toptabs" aria-label="DraftCaster sections">
 <button type="button" data-dc-tab="sim" class="sel">Simulator</button>
 <button type="button" data-dc-tab="board">Big Board</button>
@@ -1579,41 +1579,85 @@ function wrapCanvasText(ctx,text,x,y,maxW,lineH,maxLines){
  return lines.length;
 }
 function gradeColor(g){return g=='A'?'#22c55e':g=='B'?'#d3b56b':g=='C'?'#f59e0b':g=='D'?'#fb923c':'#ef4444'}
-function drawCard(w,h,name,targetCanvas){
+let __dcBrandImg=null,__dcBrandPromise=null;
+function dcBrandImage(){
+ if(__dcBrandImg&&__dcBrandImg.complete&&__dcBrandImg.naturalWidth)return Promise.resolve(__dcBrandImg);
+ if(__dcBrandPromise)return __dcBrandPromise;
+ __dcBrandPromise=new Promise(resolve=>{
+  let img=new Image();
+  img.onload=()=>{__dcBrandImg=img;resolve(img)};
+  img.onerror=()=>resolve(null);
+  img.src='/assets/draftcaster-logo.jpg';
+ });
+ return __dcBrandPromise;
+}
+async function drawCard(w,h,name,targetCanvas){
+ let brand=await dcBrandImage();
  let c=targetCanvas||document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');
+ let portrait=h>w;
  let grd=x.createLinearGradient(0,0,w,h);grd.addColorStop(0,'#04101f');grd.addColorStop(.55,'#0a2344');grd.addColorStop(1,'#061527');
  x.fillStyle=grd;x.fillRect(0,0,w,h);
  x.strokeStyle='#d3b56b';x.lineWidth=Math.max(6,w*.008);x.strokeRect(x.lineWidth/2,x.lineWidth/2,w-x.lineWidth,h-x.lineWidth);
- x.fillStyle='#d3b56b';x.fillRect(0,0,w,h*.09);
- x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.028)}px Arial`;x.fillText('DRAFTCASTER · 2027 NFL DRAFT RECAP',w*.04,h*.058);
  let team=state?D.teams[state.team].name:D.teams[document.getElementById('team').value].name;
  let grade=classGrade()||'-';
- x.fillStyle='#fff';x.font=`800 ${Math.round(w*.032)}px Arial`;x.fillText(team,w*.04,h*.16);
- let badgeW=w*.09,badgeH=h*.11,bx=w-w*.04-badgeW,by=h*.105;
- x.fillStyle=gradeColor(grade);x.fillRect(bx,by,badgeW,badgeH);
- x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.045)}px Arial`;x.textAlign='center';x.fillText(grade,bx+badgeW/2,by+badgeH*.72);x.textAlign='left';
- x.fillStyle='#0a2138';x.fillRect(w*.04,h*.20,w*.92,h*.20);
- x.strokeStyle='#d3b56b';x.lineWidth=2;x.strokeRect(w*.04,h*.20,w*.92,h*.20);
- x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.016)}px Arial`;x.fillText("OUR VERDICT",w*.055,h*.235);
- x.fillStyle='#fff';x.font=`600 ${Math.round(w*.0165)}px Arial`;
- wrapCanvasText(x,state&&state.haul.length?ourVerdict(state):'Start a draft, make picks, then download your recap.',w*.055,h*.265,w*.89,h*.038,4);
+ let pad=w*.04,contentW=w-pad*2;
+ let headerH;
+ if(portrait){
+  let logoW=contentW,logoH=logoW*394/1408;
+  if(brand)x.drawImage(brand,pad,pad*.55,logoW,logoH);
+  else{x.fillStyle='#fff';x.font=`900 ${Math.round(w*.07)}px Arial`;x.fillText('DraftCaster',pad,pad+logoH*.65)}
+  headerH=pad*.55+logoH+h*.018;
+  x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.032)}px Arial`;x.fillText('2027 NFL DRAFT RECAP',pad,headerH+h*.026);
+  let badgeW=w*.16,badgeH=h*.055,bx=w-pad-badgeW,by=headerH-h*.004;
+  x.fillStyle=gradeColor(grade);x.fillRect(bx,by,badgeW,badgeH);
+  x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.055)}px Arial`;x.textAlign='center';x.fillText(grade,bx+badgeW/2,by+badgeH*.72);x.textAlign='left';
+  headerH+=h*.052;
+ }else{
+  let logoW=w*.60,logoH=logoW*394/1408;
+  if(brand)x.drawImage(brand,pad,Math.max(6,h*.012),logoW,logoH);
+  else{x.fillStyle='#fff';x.font=`900 ${Math.round(w*.045)}px Arial`;x.fillText('DraftCaster',pad,h*.16)}
+  let rx=pad+logoW+w*.035;
+  x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.021)}px Arial`;
+  wrapCanvasText(x,'2027 NFL DRAFT RECAP',rx,h*.075,w-rx-pad,h*.045,2);
+  let badgeW=w*.085,badgeH=h*.105,bx=w-pad-badgeW,by=h*.145;
+  x.fillStyle=gradeColor(grade);x.fillRect(bx,by,badgeW,badgeH);
+  x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.042)}px Arial`;x.textAlign='center';x.fillText(grade,bx+badgeW/2,by+badgeH*.72);x.textAlign='left';
+  x.fillStyle='#bcd0ea';x.font=`800 ${Math.round(w*.014)}px Arial`;x.textAlign='center';x.fillText('CLASS GRADE',bx+badgeW/2,by+badgeH+h*.032);x.textAlign='left';
+  headerH=Math.max(h*.012+logoH,h*.30);
+ }
+ let teamY=headerH+h*.045;
+ x.fillStyle='#fff';x.font=`800 ${Math.round(w*(portrait?.042:.030))}px Arial`;x.fillText(team,pad,teamY);
+ let verdictY=teamY+h*.022,verdictH=portrait?h*.105:h*.145;
+ x.fillStyle='#0a2138';x.fillRect(pad,verdictY,contentW,verdictH);
+ x.strokeStyle='#d3b56b';x.lineWidth=2;x.strokeRect(pad,verdictY,contentW,verdictH);
+ x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.015)}px Arial`;x.fillText('OUR VERDICT',pad+w*.015,verdictY+h*.034);
+ x.fillStyle='#fff';x.font=`600 ${Math.round(w*(portrait?.024:.0155))}px Arial`;
+ wrapCanvasText(x,state&&state.haul.length?ourVerdict(state):'Start a draft, make picks, then download your recap.',pad+w*.015,verdictY+h*.066,contentW-w*.03,h*.034,portrait?4:3);
  let haul=state?.haul||[],show=haul.slice(0,10),extra=Math.max(0,haul.length-10);
- x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.015)}px Arial`;x.fillText('PICK BY PICK',w*.04,h*.44);
- let colW=w*.45,rowH=h*.085,top=h*.47;
+ let labelY=verdictY+verdictH+h*.040;
+ x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.015)}px Arial`;x.fillText('PICK BY PICK',pad,labelY);
+ let footerH=h*.075,top=labelY+h*.018,availH=h-footerH-top;
+ let cols=portrait?1:2,rows=portrait?10:5;
+ let colW=portrait?contentW:w*.45,rowH=availH/rows;
  show.forEach((p,i)=>{
-  let col=i<5?0:1,row=i%5,px=w*.04+col*(colW+w*.02),py=top+row*rowH;
-  x.fillStyle=i%2?'#0d273f':'#102b46';x.fillRect(px,py,colW,rowH-6);
-  x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.016)}px Arial`;x.fillText('#'+p.pick,px+10,py+rowH*.42);
-  x.fillStyle='#fff';x.font=`800 ${Math.round(w*.016)}px Arial`;
-  let label=p.player.name;if(x.measureText(label).width>colW*.58){while(label.length&&x.measureText(label+'...').width>colW*.58)label=label.slice(0,-1);label+='...'}
-  x.fillText(label,px+58,py+rowH*.40);
-  x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*.013)}px Arial`;x.fillText(`${p.player.position} · ${p.player.school}`,px+58,py+rowH*.68);
-  x.fillStyle=gradeColor(p.grade);x.fillRect(px+colW-36,py+10,26,22);
-  x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.014)}px Arial`;x.textAlign='center';x.fillText(p.grade,px+colW-23,py+26);x.textAlign='left';
+  let col=portrait?0:(i<5?0:1),row=portrait?i:i%5,px=pad+col*(colW+w*.02),py=top+row*rowH;
+  x.fillStyle=i%2?'#0d273f':'#102b46';x.fillRect(px,py,colW,rowH-5);
+  x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.016)}px Arial`;x.fillText('#'+p.pick,px+10,py+rowH*.46);
+  x.fillStyle='#fff';x.font=`800 ${Math.round(w*(portrait?.026:.0155))}px Arial`;
+  let label=p.player.name;let maxLabel=colW*(portrait?.68:.58);
+  if(x.measureText(label).width>maxLabel){while(label.length&&x.measureText(label+'...').width>maxLabel)label=label.slice(0,-1);label+='...'}
+  x.fillText(label,px+w*.048,py+rowH*.44);
+  x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*(portrait?.021:.0125))}px Arial`;x.fillText(`${p.player.position} · ${p.player.school}`,px+w*.048,py+rowH*.74);
+  x.fillStyle=gradeColor(p.grade);x.fillRect(px+colW-38,py+8,28,24);
+  x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.014)}px Arial`;x.textAlign='center';x.fillText(p.grade,px+colW-24,py+25);x.textAlign='left';
  });
- if(!show.length){x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*.018)}px Arial`;x.fillText('No picks yet.',w*.04,h*.52)}
- if(extra){x.fillStyle='#e8c766';x.font=`800 ${Math.round(w*.016)}px Arial`;x.fillText(`+${extra} more picks`,w*.04,h*.90)}
- x.fillStyle='#e8c766';x.font=`700 ${Math.round(w*.014)}px Arial`;x.fillText('nfldraftcaster.com · Consensus Big Board · Updated Dec 23, 2026',w*.04,h*.955);
+ if(!show.length){x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*.018)}px Arial`;x.fillText('No picks yet.',pad,top+h*.05)}
+ let footY=h-h*.038;
+ x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*(portrait?.027:.017))}px Arial`;x.fillText('NFLDRAFTCASTER.COM',pad,footY);
+ x.fillStyle='#dbe7f5';x.font=`700 ${Math.round(w*(portrait?.020:.013))}px Arial`;
+ let tag='The most powerful seat in the war room.'+(extra?`  +${extra} more picks`:'');
+ if(portrait)x.fillText(tag,pad,footY+h*.030);
+ else{x.textAlign='right';x.fillText(tag,w-pad,footY);x.textAlign='left'}
  if(name){let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
  return c;
 }
@@ -1632,7 +1676,7 @@ async function copyTextRecap(btn){
 function bindRecapUi(){
  let view=$('viewRecapBtn');if(view)view.onclick=openRecapModal;
  let copy=$('copyRecapBtn');if(copy)copy.onclick=()=>copyTextRecap(copy);
- let dl=$('downloadRecapPng');if(dl)dl.onclick=()=>{let canvas=$('recapCanvas');drawCard(1200,675,null,canvas);let a=document.createElement('a');a.download=recapFileName();a.href=canvas.toDataURL('image/png');a.click()};
+ let dl=$('downloadRecapPng');if(dl)dl.onclick=async()=>{let canvas=$('recapCanvas');await drawCard(1200,675,null,canvas);let a=document.createElement('a');a.download=recapFileName();a.href=canvas.toDataURL('image/png');a.click()};
  let close=$('closeRecapModal');if(close)close.onclick=()=>$('recapModal').close();
 }
 

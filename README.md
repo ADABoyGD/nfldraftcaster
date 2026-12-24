@@ -29,3 +29,10 @@ Gavin is pissed off about constant clutter cleanup he has to remind every bot ab
 - Pause and Restart must be fully visible on a phone, never clipped, squeezed off-screen, or pushed past the edge.
 - Before calling mobile work done, verify the actual started-draft phone layout, not just the landing/setup screen. Check for anything sitting above the draft controls that does not help run the draft, and remove it.
 - When in doubt, cut it. A clean draft screen beats another box, banner, paragraph, or link row.
+
+## Branding
+Gavin supplied new DraftCaster art Dec 24, 2026. Canonical variants:
+`assets/draftcaster-brand.jpg` full art, `assets/draftcaster-logo.jpg`
+header/recap logo, `assets/draftcaster-og.jpg` social card,
+`assets/draftcaster-icon.jpg` favicon. Recap/share cards must carry the
+logo prominently plus NFLDRAFTCASTER.COM and the war room tagline.
