@@ -72,6 +72,27 @@ function pngSize(file) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
+function jpegSize(file) {
+  const buf = fs.readFileSync(file);
+  if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+  let i = 2;
+  while (i < buf.length - 8) {
+    if (buf[i] !== 0xff) { i++; continue; }
+    const marker = buf[i + 1];
+    if (marker === 0xd8 || marker === 0xd9) { i += 2; continue; }
+    const len = buf.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xc3) {
+      return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+    }
+    i += 2 + len;
+  }
+  return null;
+}
+
+function imageSize(file) {
+  return pngSize(file) || jpegSize(file);
+}
+
 const titles = new Map();
 const descriptions = new Map();
 
@@ -124,14 +145,14 @@ for (const file of htmlFiles) {
   }
 
   if (ogImage) {
-    if (/\.svg(\?|$)/i.test(ogImage) || /\.webp(\?|$)/i.test(ogImage)) fail(`${rel} og:image must be a local PNG, not SVG or WebP: ${ogImage}`);
-    if (!/\.png(\?|$)/i.test(ogImage)) fail(`${rel} og:image must be a PNG: ${ogImage}`);
+    if (/\.svg(\?|$)/i.test(ogImage) || /\.webp(\?|$)/i.test(ogImage)) fail(`${rel} og:image must be a local PNG or JPG, not SVG or WebP: ${ogImage}`);
+    if (!/\.(png|jpe?g)(\?|$)/i.test(ogImage)) fail(`${rel} og:image must be a PNG or JPG: ${ogImage}`);
     if (ogImage.startsWith(ORIGIN + '/')) {
       const imgPath = path.join(root, ogImage.slice((ORIGIN + '/').length).split('?')[0]);
       if (!fs.existsSync(imgPath)) fail(`${rel} og:image file missing: ${ogImage}`);
       else {
-        const size = pngSize(imgPath);
-        if (!size) fail(`${rel} og:image is not a PNG: ${imgPath}`);
+        const size = imageSize(imgPath);
+        if (!size) fail(`${rel} og:image is not a PNG or JPG: ${imgPath}`);
         else if (size.width !== 1200 || size.height !== 630) fail(`${rel} og:image is ${size.width}x${size.height}, expected 1200x630`);
       }
     } else {
