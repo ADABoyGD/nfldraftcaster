@@ -623,8 +623,8 @@ html,body{overflow-x:hidden;max-width:100%}
 .dc-toptabs button.sel{background:#d3b56b;color:#071c31;border-color:#d3b56b}
 .dc-toptabs button:focus-visible{outline:2px solid #e8c766;outline-offset:1px}
 .settingsheet{display:block;background:linear-gradient(180deg,#0e2540,#0a1d33);border:1px solid #1e3b5c;border-radius:12px;padding:12px;margin:0 0 8px;color:#fff;box-shadow:0 10px 28px #0005}
-.settingsheet label,.settingsheet label:first-child,.settingsheet .setupteam,.settingsheet .setupchart,.settingsheet .setupfield{grid-column:auto}
-.settingsheet .setuplbl,.settingsheet .setupteam,.settingsheet .setupfield,.settingsheet .setupsliders label,.settingsheet .setupchart{color:#9fb6cf;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.settingsheet label,.settingsheet label:first-child,.settingsheet .setupteam,.settingsheet .setupfield{grid-column:auto}
+.settingsheet .setuplbl,.settingsheet .setupteam,.settingsheet .setupfield,.settingsheet .setupsliders label{color:#9fb6cf;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .settingsheet .setupteam,.settingsheet .setupfield{display:flex;flex-direction:column;gap:3px;margin:0;min-width:0}
 .settingsheet .setupteam{margin:0 0 8px}
 .settingsheet select{appearance:none;-webkit-appearance:none;width:100%;height:40px;min-height:40px;padding:0 32px 0 10px;border-radius:8px;border:1px solid #244568;background-color:#071526;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23d3b56b' d='M1 1l5 5 5-5'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:12px 8px;color:#fff;font-weight:700;color-scheme:dark}
@@ -640,9 +640,6 @@ html,body{overflow-x:hidden;max-width:100%}
 .setupactions{display:flex;gap:8px;align-items:center;margin-top:8px}
 .setupactions #startSettings{width:100%;min-height:44px;padding:10px 16px;background:#d3b56b;color:#071c31;border:0;border-radius:8px;font-size:16px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 .setupactions #startSettings:hover,.setupactions #startSettings:focus-visible{background:#e8c766}
-.setupchart{display:flex;align-items:center;gap:8px;margin-top:8px}
-.setupchart .setuplbl{flex:none;white-space:nowrap}
-.setupchart select{flex:1;height:36px;min-height:36px}
 .setuphelp{display:block;margin:8px 0 0;color:#9fb6cf;font-size:12px;line-height:1.35}
 .setuperror{margin:8px 0 0;color:#ffb4b4;font-size:12px;font-weight:800;line-height:1.35}
 .setuperror[hidden]{display:none}
@@ -658,8 +655,7 @@ html,body{overflow-x:hidden;max-width:100%}
  .settingsheet{padding:10px;margin:0}
  .settingsheet select{height:38px;min-height:38px;font-size:16px}
  .setupgrid button{height:38px;min-height:38px}
- .setupchart select{height:36px;min-height:36px}
- .setuphelp{display:none}
+  .setuphelp{display:none}
  .setupactions{margin-top:8px}
  .setupactions #startSettings{min-height:44px;font-size:15px}
  body.phone-draft.phone-settings .settingsheet{background:linear-gradient(180deg,#0e2540,#0a1d33);border-color:#1e3b5c;color:#fff}
@@ -849,7 +845,7 @@ a.dcticker-item:hover,a.dcticker-item:focus-visible{color:#e8c766;text-decoratio
 </div>
 <div class="setupactions"><button type="button" class="primary" id="startSettings" disabled>Start Draft</button></div>
 <p class="setuperror" id="setupError" hidden></p>
-<label class="setupchart"><span class="setuplbl">Trade chart</span><select id="chart" aria-label="Trade chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
+<div class="teamsnap" id="teamSnapshot" aria-live="polite"><div class="teamsnap-head"><span>Team snapshot</span><strong>Loading team</strong></div></div>
 <button type="button" id="phoneBackToDraft">Back to draft</button>
 </section>
 <aside class="draftnewshero" aria-label="NFL Draft News headlines">
@@ -890,7 +886,7 @@ function init(){
  ['q','pos'].forEach(id=>$(id).oninput=renderBoard);
  $('needW').oninput=e=>$('needVal').textContent=e.target.value;$('chaos').oninput=e=>$('chaosVal').textContent=e.target.value;
  let sb=$('start');sb.disabled=false;sb.textContent='Start Draft';sb.onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('proposeBtn').onclick=proposeTradeUp;$('share').onclick=share;
- renderWeeklyPulse();renderBoard();intel();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('soundBtn').onclick=toggleSound;
+ renderWeeklyPulse();renderBoard();intel();renderTeamSnapshot();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('soundBtn').onclick=toggleSound;
  bindRecapUi();syncDraftControls();
 }
 function syncDraftControls(){
@@ -902,8 +898,9 @@ function syncDraftControls(){
  ['pause','restartBtn','tradeDownBtn'].forEach(id=>{let el=$(id);if(el)el.hidden=!started});
 }
 function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
+function renderTeamSnapshot(){let el=$('teamSnapshot');if(!el||!D)return;let code=$('team').value,t=D.teams[code];if(!t)return;let picks=D.picks.filter(x=>x.team==code).slice().sort((a,b)=>a.o-b.o);let first=picks[0];let needs=(t.needs||[]).slice().sort((a,b)=>(b.weight??b.w??0)-(a.weight??a.w??0)).slice(0,4);el.innerHTML=`<div class="teamsnap-head"><span>Team snapshot</span><strong>${t.name}</strong></div><div class="teamsnap-stats"><div><small>First pick</small><b>${first?'#'+first.o:'None'}</b><span>${first?'Round '+first.r+(first.orig&&first.orig!=code?' via '+first.orig:''):'No picks owned'}</span></div><div><small>Picks owned</small><b>${picks.length}</b><span>${picks.filter(x=>x.r==1).length} in Round 1</span></div><div><small>Top need</small><b>${needs[0]?needs[0].pos:'-'}</b><span>${needs[0]?'Need '+(needs[0].weight??needs[0].w):''}</span></div></div><div class="teamsnap-row"><span class="teamsnap-lbl">Picks</span><div class="teamsnap-picks">${picks.map(x=>`<span title="Round ${x.r}${x.orig&&x.orig!=code?' via '+x.orig:''}">#${x.o}</span>`).join('')||'<span>None</span>'}</div></div><div class="teamsnap-row"><span class="teamsnap-lbl">Top needs</span><div class="teamsnap-needs">${needs.map(n=>{let w=n.weight??n.w??0;return `<div class="teamsnap-need"><span>${n.pos}</span><i><em style="width:${Math.min(100,w)}%"></em></i><b>${w}</b></div>`}).join('')}</div></div>`}
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}`}
-$('team').onchange=()=>{localStorage.setItem('nfldraftcasterTeam',$('team').value);if(!D)return;intel();renderBoard();renderDraftBoard()};
+$('team').onchange=()=>{localStorage.setItem('nfldraftcasterTeam',$('team').value);if(!D)return;intel();renderTeamSnapshot();renderBoard();renderDraftBoard()};
 function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=boardScroller();if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
 function start(){if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
@@ -1179,7 +1176,7 @@ function arriveOnClock(pick){
 }
 function syncPauseBtn(){let b=$('pause');if(!b)return;let paused=!!state?.paused;b.textContent=paused?'▶ RESUME DRAFT':'❚❚ PAUSE DRAFT';b.classList.toggle('paused',paused);b.setAttribute('aria-pressed',paused?'true':'false');b.setAttribute('aria-label',paused?'Resume draft':'Pause draft');document.querySelector('.clockstrip')?.classList.toggle('paused',paused)}
 function togglePause(){if(!state||state.done)return;state.paused=!state.paused;clearTimeout(timer);clearTimeout(clockTimer);syncPauseBtn();if(state.paused){let pick=cur();$('status').innerHTML=`<span class="gold">PAUSED:</span> Draft stopped${pick?` before Pick ${pick.o} (${D.teams[pick.team].name})`:''}. Hit RESUME DRAFT to keep going.`}else{run(false)}if(window.syncPhoneDraft)syncPhoneDraft()}
-function chartVal(o){let c=D.charts.find(x=>x.pick==o)||D.charts[D.charts.length-1];return c[$('chart').value]}
+function chartVal(o){let c=D.charts.find(x=>x.pick==o)||D.charts[D.charts.length-1];return c.rich_hill}
 function compFor(target){return D.comps.slice().sort((a,b)=>Math.abs(a.target_pick-target)-Math.abs(b.target_pick-target))[0]}
 // Trade-down offer engine (Dec 20 2026): motivated buyers, varied packages.
 // Competitors (PFF/PFN/DraftBuzz) send CPU offers on the clock, often several
@@ -1259,7 +1256,7 @@ function renderOfferDesk(flash){
  if(!offers.length){
   $('offers').innerHTML='<p class="small">No trade-down offers on this pick. The phone stayed quiet.</p>';
  }else{
-  $('offers').innerHTML=`<h3>Trade-down offers (${offers.length} calling, ${$('chart').selectedOptions[0].text} chart)</h3>`+offers.map((o,i)=>`<div class="offer"><div class="offerhead">${escHtml(D.teams[o.from].name)} · ${escHtml(D.teams[o.from].gm)}</div><div class="offerpkg">They send ${escHtml(offerLabel(o))} for your pick #${o.give}</div><div class="offerchart">Chart: ${o.diff>=0?'+':''}${o.diff} for you</div><div class="offerwhy">${escHtml(fillCopy(copySeedPick(COPY.offerIntro,'oi'+o.from+o.give),{G:D.teams[o.from].gm}))}${escHtml(offerWhy(o))}</div><div class="offercomp">${escHtml(compFor(o.give)?.on_screen_line||'')}</div><div class="offeracts"><button type="button" onclick="acceptOffer(${i})">Accept</button><button type="button" class="ghost" onclick="counterOffer(${i})">Counter</button><button type="button" class="ghost" onclick="declineOffer(${i})">Decline</button></div></div>`).join('');
+  $('offers').innerHTML=`<h3>Trade-down offers (${offers.length} calling, Rich Hill chart)</h3>`+offers.map((o,i)=>`<div class="offer"><div class="offerhead">${escHtml(D.teams[o.from].name)} · ${escHtml(D.teams[o.from].gm)}</div><div class="offerpkg">They send ${escHtml(offerLabel(o))} for your pick #${o.give}</div><div class="offerchart">Chart: ${o.diff>=0?'+':''}${o.diff} for you</div><div class="offerwhy">${escHtml(fillCopy(copySeedPick(COPY.offerIntro,'oi'+o.from+o.give),{G:D.teams[o.from].gm}))}${escHtml(offerWhy(o))}</div><div class="offercomp">${escHtml(compFor(o.give)?.on_screen_line||'')}</div><div class="offeracts"><button type="button" onclick="acceptOffer(${i})">Accept</button><button type="button" class="ghost" onclick="counterOffer(${i})">Counter</button><button type="button" class="ghost" onclick="declineOffer(${i})">Decline</button></div></div>`).join('');
  }
  $('offers').scrollTop=0;
  document.querySelector('.rightrail')?.classList.toggle('offerslive',offers.length>0);
@@ -1377,7 +1374,7 @@ function paintCounterMath(){
  let recv=packageChartValue(deal.getPicks,deal.getFutures),give=packageChartValue(deal.givePicks,deal.giveFutures);
  let net=Math.round(recv-give),ratio=give?recv/give:0;
  let chart=$('counterChart');
- if(chart)chart.innerHTML=`You receive <b>${Math.round(recv)}</b> · You give <b>${Math.round(give)}</b><br>Net for you: <b>${net>=0?'+':''}${net}</b> · Ratio ${ratio?ratio.toFixed(2):'n/a'} (${$('chart').selectedOptions[0].text})`;
+ if(chart)chart.innerHTML=`You receive <b>${Math.round(recv)}</b> · You give <b>${Math.round(give)}</b><br>Net for you: <b>${net>=0?'+':''}${net}</b> · Ratio ${ratio?ratio.toFixed(2):'n/a'} (Rich Hill)`;
  let w=gmWillingness(deal,c.offer);
  let lab=$('counterWillLabel');if(lab)lab.textContent=w.label;
  let bar=$('counterWillBar');if(bar)bar.style.width=w.pct+'%';
@@ -1931,7 +1928,7 @@ function sellerWillTradeDown(target,pay){
  let ratio=chart?pay/chart:0;
  return {ok:ratio+1e-9>=floor,ratio,floor,gm};
 }
-function askPrice(){if(!state){alert('Start draft first.');return}let target=cur();if(!target||target.team==state.team){alert('You are on clock or draft done. Trade-down offers are above.');return}let next=state.picks.slice(state.idx).find(p=>p.team==state.team);let price=Math.round(chartVal(target.o)*1.08*qbPremium(target));let have=next?chartVal(next.o):0;let gap=Math.max(0,price-have);let fut=cheapestFutureForGap(gap);document.getElementById('tradeRoom').innerHTML=`<b>Ask Price:</b> ${D.teams[target.team].gm} wants about ${price} chart points for #${target.o}${qbPremium(target)>1?' including 25% QB premium':''}. Your next pick #${next?.o} is ${have}. Gap ${gap}. ${fut?'Add 2028 R'+fut+' future pick ('+Math.round(futureVal(fut))+' on the '+$('chart').selectedOptions[0].text+' chart, discounted 25%) to get close.':'Future pick alone may not close it.'} GM aggressiveness ${D.teams[target.team].params.trade_aggressiveness}, bias ${D.teams[target.team].params.trade_up_vs_down_bias}.`;return {target,next,price,gap,fut}}
+function askPrice(){if(!state){alert('Start draft first.');return}let target=cur();if(!target||target.team==state.team){alert('You are on clock or draft done. Trade-down offers are above.');return}let next=state.picks.slice(state.idx).find(p=>p.team==state.team);let price=Math.round(chartVal(target.o)*1.08*qbPremium(target));let have=next?chartVal(next.o):0;let gap=Math.max(0,price-have);let fut=cheapestFutureForGap(gap);document.getElementById('tradeRoom').innerHTML=`<b>Ask Price:</b> ${D.teams[target.team].gm} wants about ${price} chart points for #${target.o}${qbPremium(target)>1?' including 25% QB premium':''}. Your next pick #${next?.o} is ${have}. Gap ${gap}. ${fut?'Add 2028 R'+fut+' future pick ('+Math.round(futureVal(fut))+' on the Rich Hill chart, discounted 25%) to get close.':'Future pick alone may not close it.'} GM aggressiveness ${D.teams[target.team].params.trade_aggressiveness}, bias ${D.teams[target.team].params.trade_up_vs_down_bias}.`;return {target,next,price,gap,fut}}
 document.getElementById('askPrice').onclick=askPrice;
 document.getElementById('counter').onclick=()=>{
  let q=askPrice();if(!q||!q.fut||!q.next)return;

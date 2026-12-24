@@ -109,3 +109,25 @@ body.draft-live.phone-settings .draftnewshero,body.draft-done.phone-settings .dr
 @media(max-width:1100px){.setuphero{grid-template-columns:minmax(0,1fr) minmax(320px,.9fr)}}
 @media(max-width:900px){.setuphero{grid-template-columns:1fr}.draftnewshero-art img{height:auto;aspect-ratio:1600/662}}
 @media(max-width:768px){.setuphero{gap:8px}.draftnewshero-body{padding:9px 10px 10px}.draftnewshero-head h2{font-size:18px}.draftnewshero-list strong{font-size:14px}body.phone-draft .draftnewshero{display:none}body.phone-draft:not(.draft-started) .draftnewshero{display:flex}}
+
+/* Team snapshot fills setup panel under Start Draft (Dec 24 2026) */
+.setuphero .settingsheet{display:flex;flex-direction:column}
+.teamsnap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;margin-top:10px;padding:12px;border:1px solid #23456e;border-radius:10px;background:#0b213d;color:#eef4ff;min-width:0}
+.teamsnap-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.teamsnap-head span{color:#e8c766;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.teamsnap-head strong{font-size:17px;line-height:1.2}
+.teamsnap-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.teamsnap-stats>div{padding:8px 10px;border:1px solid #1e3b5c;border-radius:9px;background:#071c31;min-width:0}
+.teamsnap-stats small{display:block;color:#9fb6cf;font-size:10px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+.teamsnap-stats b{display:block;font-size:24px;line-height:1.15;color:#fff}
+.teamsnap-stats span{display:block;color:#9fb6cf;font-size:12px}
+.teamsnap-row{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:start;min-width:0}
+.teamsnap-lbl{color:#9fb6cf;font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding-top:4px}
+.teamsnap-picks{display:flex;flex-wrap:wrap;gap:5px}
+.teamsnap-picks span{padding:3px 8px;border-radius:99px;background:#d3b56b;color:#071c31;font-size:12px;font-weight:900}
+.teamsnap-needs{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;min-width:0}
+.teamsnap-need{display:grid;grid-template-columns:42px 1fr 26px;gap:7px;align-items:center;font-size:12px;font-weight:800}
+.teamsnap-need i{display:block;height:7px;border-radius:99px;background:#1e3b5c;overflow:hidden}
+.teamsnap-need em{display:block;height:100%;border-radius:99px;background:#d3b56b}
+.teamsnap-need b{text-align:right;color:#e8c766}
+@media(max-width:520px){.teamsnap-stats{grid-template-columns:repeat(3,1fr);gap:6px}.teamsnap-stats b{font-size:20px}.teamsnap-row{grid-template-columns:1fr;gap:5px}.teamsnap-needs{grid-template-columns:1fr}}
