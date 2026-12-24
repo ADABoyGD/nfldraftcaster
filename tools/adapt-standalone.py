@@ -31,7 +31,7 @@ p.write_text(s)
 
 # news js clean
 p=root/'js/news-central.js'; s=p.read_text()
-s=s.replace("const FEED_URL = 'news_hub_feed.json';\n  const TAKES_URL = 'newbear_takes.json';\n  const AVATAR = '/mock-draft/newbair-avatar.jpg';","const FEED_URL = '/news/news_hub_feed.json';\n  const AVATAR = '/assets/newbair-avatar.jpg';")
+s=s.replace("const FEED_URL = 'news_hub_feed.json';\n  const TAKES_URL = 'newbear_takes.json';\n  const AVATAR = '/mock-draft/nfl-draft-news-hero.jpg';","const FEED_URL = '/news/news_hub_feed.json';\n  const AVATAR = '/assets/nfl-draft-news-hero.jpg';")
 s=s.replace("let feed = null, takes = {}, loadP = null, filter = 'All', openTake = null, openBlog = null, twitterLoading = false;","let feed = null, loadP = null, filter = 'All', openBlog = null, twitterLoading = false;")
 s=re.sub(r"  function takeById.*?  function prospectHtml", "  function prospectHtml", s, flags=re.S)
 s=s.replace("    if (filter === 'Newbear Take') return !!item.newbear_take_ref;\n","")
@@ -44,20 +44,20 @@ s=s.replace("    } else if (openTake) {\n      $('story-' + openTake)?.scrollInt
 s=re.sub(r"    loadP = Promise\.all\(\[.*?\]\)\.then\(\(\[f, t\]\) => \{\n      feed = f;\n      takes = \{\};\n      \(t\.takes \|\| \[\]\)\.forEach\(x => \{ if \(x && x\.id && x\.confidence === 'confirmed_show_take'\) takes\[x\.id\] = x; \}\);\n      return feed;\n    \}\)", "    loadP = fetch(FEED_URL + '?v=2026-12-24', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('news_hub_feed.json HTTP ' + r.status); return r.json(); }).then(f => { feed = f; return feed; })", s, flags=re.S)
 # remove take click handlers if any
 s=re.sub(r".*data-take.*\n", "", s)
-s=s.replace('Newbair','NewbAIr')
+s=s.replace('Newbair','DraftCaster Staff')
 p.write_text(s)
 
 # feed clean
 p=root/'news/news_hub_feed.json'; d=json.loads(p.read_text())
 d.pop('newbear_db',None); d.pop('newbear_takes',None)
-d['disclosure']='NewbAIr is an AI draft reporter for NFL DraftCaster. It aggregates and summarizes public reporting with links to every original source.'
-d['bio']='NewbAIr is NFL DraftCaster News Central AI draft reporter. It reads the wire, tracks the board, and tells you what the news means for all 32 teams.'
-d['avatar']='/assets/newbair-avatar.jpg'
+d['disclosure']='DraftCaster Staff is an AI draft reporter for NFL DraftCaster. It aggregates and summarizes public reporting with links to every original source.'
+d['bio']='DraftCaster Staff is NFL DraftCaster News Central AI draft reporter. It reads the wire, tracks the board, and tells you what the news means for all 32 teams.'
+d['avatar']='/assets/nfl-draft-news-hero.jpg'
 for b in d.get('briefs',[]):
     b.pop('newbear_take_ref',None)
-    ctx=b.get('newbair_context','')
+    ctx=b.get('draft_context','')
     ctx=re.split(r'\s+(?:Newbear|fact-based / no verified Newbear)',ctx)[0].strip()
-    b['newbair_context']=ctx
+    b['draft_context']=ctx
 for b in d.get('blogs',[]):
     b.pop('newbear_takes_cited',None)
     paras=[x for x in b.get('body_markdown','').split('\n\n') if 'Newbear' not in x and 'How Bout Wow' not in x and 'Noll Road' not in x]

@@ -1,4 +1,4 @@
-/* NFL Draft News Central: Newbair hub on DraftCaster */
+/* NFL Draft News on DraftCaster */
 .dc-toptabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px 0;background:#e7ebeb}
 .dc-toptabs button{background:#fffefa;color:#10283e;border:1px solid #ccd5d9;border-radius:8px;padding:8px 14px;font-weight:800;min-height:40px}
 .dc-toptabs button.sel{background:#071c31;color:#fffefa;border-color:#071c31}
@@ -86,3 +86,26 @@ body.news-page #newsCentral{display:block}
 .news-nav a{color:#e8c766;font-weight:900;text-decoration:none}
 .news-hero h1{font-family:Oswald,Impact,sans-serif;font-size:clamp(32px,6vw,54px);margin:10px 0 4px;color:#071c31}
 .news-static{background:#fffefa;border:1px solid #dbe1e3;border-radius:12px;padding:14px;margin:14px 0}
+
+/* Homepage setup + NFL Draft News hero */
+.setuphero{display:grid;grid-template-columns:minmax(0,680px) minmax(360px,1fr);gap:12px;align-items:stretch;margin:0 0 8px;min-width:0}
+.setuphero .settingsheet{margin:0;max-width:none;min-width:0}
+.draftnewshero{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:linear-gradient(180deg,#0e2540,#071c31);border:1px solid #1e3b5c;border-radius:12px;box-shadow:0 10px 28px #0005;color:#eef4ff}
+.draftnewshero-art{display:block;flex:none;line-height:0;background:#071324}
+.draftnewshero-art img{display:block;width:100%;height:clamp(140px,18vw,190px);object-fit:cover;object-position:center 42%}
+.draftnewshero-body{padding:10px 12px 12px;min-width:0}
+.draftnewshero-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.draftnewshero-head h2{margin:0;font-family:Oswald,Impact,sans-serif;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.draftnewshero-head a{color:#e8c766;font-weight:900;text-decoration:none;white-space:nowrap}
+.draftnewshero-list{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:5px}
+.draftnewshero-list a{display:grid;gap:1px;padding:6px 9px;border:1px solid #23456e;border-radius:9px;background:#0b213d;color:#eef4ff;text-decoration:none;min-width:0}
+.draftnewshero-list a:hover,.draftnewshero-list a:focus-visible{border-color:#d3b56b;outline:none}
+.draftnewshero-list span{color:#e8c766;font-size:10px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+.draftnewshero-list strong{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.draftnewshero-list small{color:#9fb6cf;font-size:12px}
+body.news-open .setuphero,body.draft-live .setuphero,body.draft-done .setuphero{display:none!important}
+body.draft-live.phone-settings .setuphero,body.draft-done.phone-settings .setuphero{display:block!important}
+body.draft-live.phone-settings .draftnewshero,body.draft-done.phone-settings .draftnewshero{display:none!important}
+@media(max-width:1100px){.setuphero{grid-template-columns:minmax(0,1fr) minmax(320px,.9fr)}}
+@media(max-width:900px){.setuphero{grid-template-columns:1fr}.draftnewshero-art img{height:auto;aspect-ratio:1600/662}}
+@media(max-width:768px){.setuphero{gap:8px}.draftnewshero-body{padding:9px 10px 10px}.draftnewshero-head h2{font-size:18px}.draftnewshero-list strong{font-size:14px}body.phone-draft .draftnewshero{display:none}body.phone-draft:not(.draft-started) .draftnewshero{display:flex}}

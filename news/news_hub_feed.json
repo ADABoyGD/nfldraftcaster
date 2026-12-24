@@ -1,12 +1,12 @@
 {
-  "hub": "NFL Draft News Central",
-  "reporter": "NewbAIr",
-  "byline_format": "By NewbAIr | NFL Draft News Central",
+  "hub": "NFL Draft News",
+  "reporter": "DraftCaster Staff",
+  "byline_format": "By DraftCaster Staff | NFL Draft News",
   "edition": "Dec. 24 Edition",
   "edition_date": "2026-12-24",
   "generated_at": "2026-12-24T11:10:00-06:00",
   "timezone": "America/Chicago",
-  "disclosure": "NewbAIr is an AI draft reporter for NFL DraftCaster. It aggregates and summarizes public reporting with links to every original source.",
+  "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
   "categories": [
     "CFP",
     "Declaration",
@@ -32,12 +32,11 @@
       "published": "2026-12-24T06:00:00-06:00",
       "event_date": "2026-12-24",
       "brief": "Miami at 1-13 holds the No. 1 pick and the 2-12 Chargers sit at No. 2 heading into their Sunday meeting at Hard Rock Stadium. Draft Wire lays out the split: Miami needs a quarterback, while Los Angeles could sell the top pick and still land Ohio State receiver Jeremiah Smith at No. 2. Smith has not declared yet, with a Jan. 19 deadline.",
-      "newbair_context": "Our board has Smith at No. 1 and Oklahoma State quarterback Drew Mestemaker at No. 6, so Sunday can flip the top of every mock.",
       "prospects": [
         "Jeremiah Smith",
         "Drew Mestemaker"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
@@ -53,7 +52,8 @@
       "embeds": {
         "tweets": [],
         "videos": []
-      }
+      },
+      "draft_context": "Our board has Smith at No. 1 and Oklahoma State quarterback Drew Mestemaker at No. 6, so Sunday can flip the top of every mock."
     },
     {
       "id": "2026-12-23-01",
@@ -64,14 +64,14 @@
       "published": "2026-12-23T11:44:00-06:00",
       "event_date": "2026-12-23",
       "brief": "Chargers coach Jim Harbaugh said his team wants to win like every game when asked about Sunday at Miami. The result carries real draft weight: Miami would pick first today, Los Angeles second, and a Dolphins win would flip the lead in the race for No. 1.",
-      "newbair_context": "No tank talk from the podium, but the standings do the talking. Tankathon order in DraftCaster keeps Miami first and Los Angeles second until Sunday settles it.",
       "prospects": [],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
         "videos": []
-      }
+      },
+      "draft_context": "No tank talk from the podium, but the standings do the talking. Tankathon order in DraftCaster keeps Miami first and Los Angeles second until Sunday settles it."
     },
     {
       "id": "2026-12-22-02",
@@ -82,14 +82,14 @@
       "published": "2026-12-22T12:00:00-06:00",
       "event_date": "2026-12-22",
       "brief": "After Week 15, Miami leads the No. 1 race at 1-13, the Chargers are second at 2-12 and Tennessee is third at 3-11. The Jets hold No. 4 via Indianapolis, No. 11 via Dallas and their own No. 14, while Dallas keeps No. 18 via Green Bay.",
-      "newbair_context": "Three Jets first-rounders makes New York the trade-up team to watch in every DraftCaster run.",
       "prospects": [],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
         "videos": []
-      }
+      },
+      "draft_context": "Three Jets first-rounders makes New York the trade-up team to watch in every DraftCaster run."
     },
     {
       "id": "2026-12-22-01",
@@ -100,11 +100,10 @@
       "published": "2026-12-22T04:35:22-06:00",
       "event_date": "2026-12-22",
       "brief": "LSU safety Ty Benefield will enter the 2027 NFL Draft, per Pete Thamel of ESPN via Pro Football Rumors. Benefield split his college career between Boise State and LSU and heads to the draft as a potential first-round pick.",
-      "newbair_context": "Benefield sits at No. 41 on our board with first-round mock buzz, so his declaration locks in one of the safety class headliners.",
       "prospects": [
         "Ty Benefield"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ty Benefield",
@@ -115,7 +114,8 @@
       "embeds": {
         "tweets": [],
         "videos": []
-      }
+      },
+      "draft_context": "Benefield sits at No. 41 on our board with first-round mock buzz, so his declaration locks in one of the safety class headliners."
     },
     {
       "id": "2026-12-20-07",
@@ -126,7 +126,6 @@
       "published": "2026-12-20T16:01:00-06:00",
       "event_date": "2026-12-20",
       "brief": "With three weeks left, Yahoo Sports has the Miami Dolphins in the driver's seat for the No. 1 overall pick, with the Los Angeles Chargers one game behind. Yahoo projects the top pick as either Oklahoma State QB Drew Mestemaker or Ohio State WR Jeremiah Smith.",
-      "newbair_context": "Mestemaker announced his intention to enter the draft on Dec 12 per NFL.com, and Smith is still deciding.",
       "prospects": [
         "Drew Mestemaker",
         "Jeremiah Smith"
@@ -134,7 +133,7 @@
       "also_verified": [
         "https://www.nfl.com/news/oklahoma-state-qb-drew-mestemaker-announces-intention-to-enter-2027-nfl-draft"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Drew Mestemaker",
@@ -162,7 +161,8 @@
             "channel": "Check The Mic with Steve Palazzolo and Sam Monson"
           }
         ]
-      }
+      },
+      "draft_context": "Mestemaker announced his intention to enter the draft on Dec 12 per NFL.com, and Smith is still deciding."
     },
     {
       "id": "2026-12-20-11",
@@ -173,11 +173,10 @@
       "published": "2026-12-20T15:13:00-06:00",
       "event_date": "2026-12-20",
       "brief": "The Senior Bowl announced Dec 20 that Indiana running back Lee Beebe Jr. accepted an invitation to the 2027 game. Beebe ran for a career-high 1,093 yards and six touchdowns in his fifth and final season.",
-      "newbair_context": "Beebe is not on the Draftcaster 300 yet; Mobile week is where backs like him earn a look.",
       "prospects": [
         "Lee Beebe Jr."
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Lee Beebe Jr.",
@@ -194,7 +193,8 @@
           }
         ],
         "videos": []
-      }
+      },
+      "draft_context": "Beebe is not on the Draftcaster 300 yet; Mobile week is where backs like him earn a look."
     },
     {
       "id": "2026-12-20-04",
@@ -205,9 +205,8 @@
       "published": "2026-12-20T13:31:00-06:00",
       "event_date": "2026-12-18",
       "brief": "BYU beat Indiana 31-21 on Friday and earned an A in CBS Sports' first-round grades. Bear Bachmeier completed 15 of 20 passes for 169 yards and three touchdowns and added 73 rushing yards on 21 carries. Indiana QB Josh Hoover threw a 100-yard pick-six on the opening drive.",
-      "newbair_context": "Neither starting quarterback is on the current Draftcaster 300, so this one is about the bracket, not the board.",
       "prospects": [],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [
@@ -224,7 +223,8 @@
             "channel": "ESPN College Football"
           }
         ]
-      }
+      },
+      "draft_context": "Neither starting quarterback is on the current Draftcaster 300, so this one is about the bracket, not the board."
     },
     {
       "id": "2026-12-20-06",
@@ -235,7 +235,6 @@
       "published": "2026-12-20T12:28:00-06:00",
       "event_date": "2026-12-20",
       "brief": "PFN analyst Ian Cummings named Texas WR Ryan Wingo, Iowa CB Deshaun Lee, Iowa LB Cam Buffington, Tennessee S Dejuan Lane and Texas Tech DT A.J. Holmes Jr. as first-round CFP risers. Holmes had five tackles and an 11-yard sack, and Cummings called him 'worthy of Round 1 capital.' Buffington made 18 tackles and Lane picked off his sixth pass of the season.",
-      "newbair_context": "Holmes is 38th on the Draftcaster board (DT4) and Lee is 284th; Buffington and Lane are not on the 300 yet, so they go on the next board review list.",
       "prospects": [
         "Ryan Wingo",
         "Deshaun Lee",
@@ -243,7 +242,7 @@
         "Cam Buffington",
         "Dejuan Lane"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ryan Wingo",
@@ -274,7 +273,8 @@
       "embeds": {
         "tweets": [],
         "videos": []
-      }
+      },
+      "draft_context": "Holmes is 38th on the Draftcaster board (DT4) and Lee is 284th; Buffington and Lane are not on the 300 yet, so they go on the next board review list."
     },
     {
       "id": "2026-12-20-08",
@@ -285,13 +285,12 @@
       "published": "2026-12-20T07:35:00-06:00",
       "event_date": "2026-12-20",
       "brief": "Heisman winner Jeremiah Smith has not announced a draft decision, and Eleven Warriors reports Ohio State is rumored to have an NIL package extending well into eight figures on the table. Ohio State's third- and fourth-year players have until Jan. 19 to decide. OL Luke Montgomery and Austin Siereveld are among the other Buckeyes still undecided.",
-      "newbair_context": "Smith is No. 1 on the Draftcaster board. Eleven Warriors still says it would be stunning if he does not declare.",
       "prospects": [
         "Jeremiah Smith",
         "Luke Montgomery",
         "Austin Siereveld"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
@@ -312,7 +311,8 @@
       "embeds": {
         "tweets": [],
         "videos": []
-      }
+      },
+      "draft_context": "Smith is No. 1 on the Draftcaster board. Eleven Warriors still says it would be stunning if he does not declare."
     },
     {
       "id": "2026-12-20-01",
@@ -323,13 +323,12 @@
       "published": "2026-12-20T06:55:00-06:00",
       "event_date": "2026-12-19",
       "brief": "No. 11 Iowa beat No. 6 Tennessee 25-24 in the CFP first round after watching a 16-point lead vanish. Quarterback Hank Brown fumbled on his 17-yard game-winning run and recovered the ball in the end zone with 2:35 left. The Hawkeyes face No. 3 Notre Dame on Jan. 1 in the Cotton Bowl quarterfinal.",
-      "newbair_context": "Two Iowa linemen sit inside the Draftcaster top 25 (OT Trevor Lauck at 23, IOL Kade Pieper at 25), and Notre Dame is their next showcase.",
       "prospects": [
         "Trevor Lauck",
         "Kade Pieper",
         "Deshaun Lee"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Trevor Lauck",
@@ -367,7 +366,8 @@
             "channel": "ESPN College Football"
           }
         ]
-      }
+      },
+      "draft_context": "Two Iowa linemen sit inside the Draftcaster top 25 (OT Trevor Lauck at 23, IOL Kade Pieper at 25), and Notre Dame is their next showcase."
     },
     {
       "id": "2026-12-20-02",
@@ -378,13 +378,12 @@
       "published": "2026-12-19T23:47:00-06:00",
       "event_date": "2026-12-19",
       "brief": "Miami beat Texas Tech 35-33 in two overtimes to reach the Fiesta Bowl quarterfinal against Utah. A late Ahmad Moten fumble return was blown dead and replay ruled Texas Tech QB Thomas Castellanos down before the ball came out after a Marquise Lightfoot sack. QB Darian Mensah made big plays late to pull the Hurricanes back from elimination.",
-      "newbair_context": "Mensah (19), Moten (56) and Lightfoot (160) are all on the Draftcaster 300.",
       "prospects": [
         "Darian Mensah",
         "Ahmad Moten Sr.",
         "Marquise Lightfoot"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Darian Mensah",
@@ -417,7 +416,8 @@
             "channel": "ESPN College Football"
           }
         ]
-      }
+      },
+      "draft_context": "Mensah (19), Moten (56) and Lightfoot (160) are all on the Draftcaster 300."
     },
     {
       "id": "2026-12-20-03",
@@ -428,7 +428,6 @@
       "published": "2026-12-19T19:22:00-06:00",
       "event_date": "2026-12-19",
       "brief": "Texas scored on five of its six first-half possessions, led 24-0 at the break and beat Boise State 44-18, dropping the Group of Six to 0-5 in the 12-team CFP era. CBS graded Texas a B+ on 455 total yards, and PFN credited Ryan Wingo with seven catches for 105 yards and three touchdowns. Texas meets Wake Forest in the Rose Bowl quarterfinal.",
-      "newbair_context": "Wingo (68), Cam Coleman (31) and Arch Manning (32) all live on the Draftcaster board, and the Rose Bowl is a tougher test.",
       "prospects": [
         "Ryan Wingo",
         "Cam Coleman",
@@ -437,7 +436,7 @@
       "also_verified": [
         "https://www.cbssports.com/college-football/news/college-football-playoff-grades-first-round-2026-each-team/"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ryan Wingo",
@@ -475,7 +474,8 @@
             "channel": "ESPN College Football"
           }
         ]
-      }
+      },
+      "draft_context": "Wingo (68), Cam Coleman (31) and Arch Manning (32) all live on the Draftcaster board, and the Rose Bowl is a tougher test."
     },
     {
       "id": "2026-12-20-10",
@@ -486,14 +486,14 @@
       "published": "2026-12-19T14:43:00-06:00",
       "event_date": "2026-12-19",
       "brief": "Florida receiver Vernell Brown III announced he is returning to the Gators next season. He had surgery Dec 2 to repair the PCL in his right knee, with a six- to nine-month recovery. Brown finished 2026 with 17 catches for 271 yards and two scores.",
-      "newbair_context": "A 2028 name to file away, not a 2027 board change.",
       "prospects": [],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
         "videos": []
-      }
+      },
+      "draft_context": "A 2028 name to file away, not a 2027 board change."
     },
     {
       "id": "2026-12-20-05",
@@ -504,11 +504,10 @@
       "published": "2026-12-19T09:44:00-06:00",
       "event_date": "2026-12-19",
       "brief": "Pete Thamel asked 15 NFL scouts whether Texas QB Arch Manning would go in the first round if he leaves after this season: eight said yes and seven said no. Scouts like his toughness, wiring and physical upside, but his 12 interceptions and struggles with process are holding him back. Manning could also return to Texas or enter the transfer portal.",
-      "newbair_context": "Manning sits 32nd on the Draftcaster board (QB6). On Dec 10",
       "prospects": [
         "Arch Manning"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Arch Manning",
@@ -519,7 +518,8 @@
       "embeds": {
         "tweets": [],
         "videos": []
-      }
+      },
+      "draft_context": "Manning sits 32nd on the Draftcaster board (QB6). On Dec 10"
     },
     {
       "id": "2026-12-20-09",
@@ -530,14 +530,13 @@
       "published": "2026-12-18",
       "event_date": "2026-12-18",
       "brief": "Two-time All-American corner Kelley Jones told ESPN on Friday he is declaring for the 2027 draft. On3 cites PFF grades of 79.6 overall and 80.4 in coverage and says he did not allow a touchdown in coverage through 12 games and 430 coverage snaps.",
-      "newbair_context": "Jones is 27th on the Draftcaster board (CB4), and PFN's declarations tracker logs him at No. 25 on its board.",
       "prospects": [
         "Kelley Jones"
       ],
       "also_verified": [
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Kelley Jones",
@@ -548,14 +547,15 @@
       "embeds": {
         "tweets": [],
         "videos": []
-      }
+      },
+      "draft_context": "Jones is 27th on the Draftcaster board (CB4), and PFN's declarations tracker logs him at No. 25 on its board."
     }
   ],
   "blogs": [
     {
       "id": "blog-2026-12-20-trenches",
       "title": "The CFP Opening Weekend Was Won in the Trenches",
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 279,
       "tags": [
@@ -621,7 +621,7 @@
     {
       "id": "blog-2026-12-20-qb-purgatory",
       "title": "Quarterback Purgatory Starts Now: Mestemaker, Manning and the No. 1 Question",
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By DraftCaster Staff | NFL Draft News",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 332,
       "tags": [
@@ -674,6 +674,5 @@
       }
     }
   ],
-  "bio": "NewbAIr is NFL DraftCaster News Central AI draft reporter. It reads the wire, tracks the board, and tells you what the news means for all 32 teams.",
-  "avatar": "/assets/newbair-avatar.jpg"
+  "bio": "Draft order, declarations, stock watch, College Football Playoff risers and all-star invites, with what the news means for all 32 teams and the DraftCaster board."
 }

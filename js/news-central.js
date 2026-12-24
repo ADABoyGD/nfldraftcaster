@@ -1,7 +1,6 @@
-/* NFL Draft News Central. Written stories only. Lazy-loads news_hub_feed.json when the tab opens. */
+/* NFL Draft News. Written stories only. Lazy-loads news_hub_feed.json when the tab opens. */
 (function(){
   const FEED_URL = '/news/news_hub_feed.json';
-  const AVATAR = '/assets/newbair-avatar.jpg';
   let feed = null, loadP = null, filter = 'All', openBlog = null, twitterLoading = false;
 
   const $ = id => document.getElementById(id);
@@ -69,11 +68,11 @@
 
   function cardHtml(b){
     return `<article class="nc-card" id="story-${esc(b.id)}" data-id="${esc(b.id)}">
-      <div class="nc-meta"><span class="nc-cat">${esc(b.category)}</span><span class="nc-ai" title="${esc(feed.disclosure || '')}">AI REPORTER</span></div>
+      <div class="nc-meta"><span class="nc-cat">${esc(b.category)}</span></div>
       <h3>${esc(b.headline)}</h3>
       <div class="nc-meta">${esc(b.byline || feed.byline_format)} · ${esc(b.source)} · ${esc(fmtCT(b.published))}</div>
       <p class="nc-brief">${esc(b.brief)}</p>
-      <div class="nc-context"><b>NewbAIr Context</b>${esc(b.newbair_context)}</div>
+      <div class="nc-context"><b>DraftCaster Context</b>${esc(b.draft_context || b.context || '')}</div>
       ${embedsHtml(b.embeds)}
       ${prospectHtml(b.prospect_links)}
       <div><a class="nc-src" href="${esc(b.url)}" target="_blank" rel="noopener">Read at ${esc(b.source)}</a></div>
@@ -83,7 +82,7 @@
   function blogListHtml(){
     const blogs = feed.blogs || [];
     if (!blogs.length) return '';
-    return `<section class="nc-cols"><h2>NewbAIr Columns</h2>${blogs.map(b => `
+    return `<section class="nc-cols"><h2>DraftCaster Columns</h2>${blogs.map(b => `
       <button type="button" class="nc-col" data-blog="${esc(b.id)}">
         <strong>${esc(b.title)}</strong>
         <span class="nc-meta">${esc(b.byline || feed.byline_format)} · ${esc(fmtCT(b.published))} · ${esc(b.word_count || '')} words</span>
@@ -94,8 +93,8 @@
   function readerHtml(blog){
     if (!blog) return '';
     return `<article class="nc-reader open" id="blog-reader">
-      <button type="button" class="nc-back ghost" data-close-blog>Back to News Central</button>
-      <div class="nc-meta"><span class="nc-ai" title="${esc(feed.disclosure || '')}">AI REPORTER</span></div>
+      <button type="button" class="nc-back ghost" data-close-blog>Back to NFL Draft News</button>
+      <div class="nc-meta"></div>
       <h2>${esc(blog.title)}</h2>
       <p class="nc-meta">${esc(blog.byline || feed.byline_format)} · ${esc(fmtCT(blog.published))} · ${esc(blog.word_count || '')} words</p>
       <div class="nc-body">${md(blog.body_markdown)}</div>
@@ -109,15 +108,9 @@
 
   function bioHtml(){
     return `<section class="nc-bio">
-      <div class="nc-avatar-wrap">
-        <span class="nc-avatar-frame">
-          <img class="nc-avatar" src="${esc(feed.avatar || AVATAR)}" alt="NewbAIr, AI reporter for NFL Draft News Central" width="88" height="88">
-        </span>
-        <span class="nc-ai" title="${esc(feed.disclosure || '')}">AI REPORTER</span>
-      </div>
       <div>
-        <h2>${esc(feed.reporter || 'NewbAIr')}</h2>
-        <div class="nc-meta"><span>${esc(feed.hub || 'NFL Draft News Central')}</span><span class="nc-ai">AI REPORTER</span></div>
+        <h2>${esc(feed.reporter || 'DraftCaster Staff')}</h2>
+        <div class="nc-meta"><span>${esc(feed.hub || 'NFL Draft News')}</span></div>
         <p>${esc(feed.bio || '')}</p>
         <p class="nc-disclosure">${esc(feed.disclosure || '')}</p>
       </div>
@@ -240,7 +233,7 @@
   }
 
   function hookCard(){
-    if (typeof window.card !== 'function' || window.card.__newbair) return;
+    if (typeof window.card !== 'function' || window.card.__draftNews) return;
     const prev = window.card;
     window.card = async function(rank){
       await prev(rank);
@@ -252,7 +245,7 @@
       box.innerHTML = '<b>In the news</b>' + hits.map(b => `<div><a href="#news/${esc(b.id)}">${esc(b.headline)}</a></div>`).join('');
       $('card')?.appendChild(box);
     };
-    window.card.__newbair = true;
+    window.card.__draftNews = true;
   }
 
   function addPulseLink(){
@@ -261,7 +254,7 @@
     const a = document.createElement('a');
     a.href = '#news';
     a.dataset.ncPulse = '1';
-    a.textContent = 'Latest from NewbAIr';
+    a.textContent = 'Latest draft news';
     a.style.marginLeft = '8px';
     a.addEventListener('click', e => { e.preventDefault(); openNews(); });
     el.appendChild(document.createTextNode(' · '));
@@ -272,11 +265,19 @@
     const rail=$('draftNewsRail'); if(!rail) return;
     loadNews().then(()=>{
       const items=[...(feed.briefs||[])].sort((a,b)=>String(b.published).localeCompare(String(a.published))).slice(0,4);
-      rail.innerHTML='<div class="nc-rail-head"><h2>Latest NFL Draft News</h2><a href="/news/">All draft news</a></div><div class="nc-rail-grid">'+items.map(b=>`<article class="nc-rail-card"><span class="nc-cat">${esc(b.category)}</span><h3><a href="/news/#story-${esc(b.id)}">${esc(b.headline)}</a></h3><p class="nc-meta">By NewbAIr · ${esc(b.source)} · ${esc(fmtCT(b.published))}</p><p>${esc(b.brief)}</p></article>`).join('')+'</div>';
+      rail.innerHTML='<div class="nc-rail-head"><h2>Latest NFL Draft News</h2><a href="/news/">All draft news</a></div><div class="nc-rail-grid">'+items.map(b=>`<article class="nc-rail-card"><span class="nc-cat">${esc(b.category)}</span><h3><a href="/news/#story-${esc(b.id)}">${esc(b.headline)}</a></h3><p class="nc-meta">By DraftCaster Staff · ${esc(b.source)} · ${esc(fmtCT(b.published))}</p><p>${esc(b.brief)}</p></article>`).join('')+'</div>';
+    }).catch(()=>{});
+  }
+  function renderHero(){
+    const list=$('draftNewsHeroList'); if(!list) return;
+    loadNews().then(()=>{
+      const items=[...(feed.briefs||[])].sort((a,b)=>String(b.published).localeCompare(String(a.published))).slice(0,4);
+      list.innerHTML=items.map(b=>`<li><a href="/news/#story-${esc(b.id)}"><span>${esc(b.category)}</span><strong>${esc(b.headline)}</strong><small>${esc(b.source)} · ${esc(fmtCT(b.published))}</small></a></li>`).join('');
     }).catch(()=>{});
   }
   function init(){
     bind();
+    renderHero();
     renderRail();
     if(document.body.classList.contains('news-page')){ document.body.classList.add('news-open'); loadNews().then(()=>{render(); const h=currentHash(); if(h.startsWith('story-')) setTimeout(()=>$(h)?.scrollIntoView({block:'start'}),80);}).catch(()=>{}); }
     hookCard();
