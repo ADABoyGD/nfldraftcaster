@@ -1,0 +1,167 @@
+#!/usr/bin/env node
+// SEO verification for the NFL DraftCaster site. npm run build && node tools/check-seo.js
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const ORIGIN = 'https://nfldraftcaster.com';
+const errors = [];
+const fail = m => errors.push(m);
+
+const robotsPath = path.join(root, 'robots.txt');
+const sitemapPath = path.join(root, 'sitemap.xml');
+if (!fs.existsSync(robotsPath)) fail('robots.txt is missing');
+if (!fs.existsSync(sitemapPath)) fail('sitemap.xml is missing');
+
+const robots = fs.existsSync(robotsPath) ? fs.readFileSync(robotsPath, 'utf8') : '';
+if (robots) {
+  if (!/User-agent:\s*\*/i.test(robots)) fail('robots.txt missing User-agent: *');
+  if (!/Allow:\s*\//i.test(robots)) fail('robots.txt missing Allow: /');
+  if (!/Disallow:\s*\/api\//i.test(robots)) fail('robots.txt missing Disallow: /api/');
+  if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail('robots.txt missing Sitemap line for https://nfldraftcaster.com/sitemap.xml');
+}
+
+const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
+if (sitemap) {
+  if (!sitemap.startsWith('<?xml')) fail('sitemap.xml is not XML');
+  if (!sitemap.includes('<urlset')) fail('sitemap.xml missing urlset');
+  if (sitemap.includes('www.nfldraftcaster.com')) fail('sitemap.xml still uses www.nfldraftcaster.com');
+  if (/\/api\//.test(sitemap)) fail('sitemap.xml includes /api/');
+  if (/\/tools\//.test(sitemap)) fail('sitemap.xml includes /tools/');
+  if (/\.json/.test(sitemap)) fail('sitemap.xml includes a JSON data file');
+  if (/game\.html|iframe/i.test(sitemap)) fail('sitemap.xml includes a raw iframe target');
+}
+
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+if (sitemap && !locs.length) fail('sitemap.xml has no loc entries');
+if (sitemap && (!/<lastmod>/.test(sitemap) || !/<changefreq>/.test(sitemap) || !/<priority>/.test(sitemap))) {
+  fail('sitemap.xml missing lastmod, changefreq, or priority');
+}
+
+const required = ['/', '/about/', '/privacy/', '/terms/', '/contact/'];
+for (const p of required) {
+  if (!locs.includes(ORIGIN + p)) fail(`sitemap missing ${p}`);
+}
+
+for (const loc of locs) {
+  if (!loc.startsWith(ORIGIN + '/')) fail(`sitemap loc is not on ${ORIGIN}: ${loc}`);
+  const block = sitemap.split('<url>').find(chunk => chunk.includes(`<loc>${loc}</loc>`)) || '';
+  if (!/<lastmod>[^<]+<\/lastmod>/.test(block)) fail(`sitemap ${loc} missing lastmod`);
+  if (!/<changefreq>[^<]+<\/changefreq>/.test(block)) fail(`sitemap ${loc} missing changefreq`);
+  if (!/<priority>[^<]+<\/priority>/.test(block)) fail(`sitemap ${loc} missing priority`);
+  const urlPath = loc.slice(ORIGIN.length);
+  const file = urlPath === '/' ? path.join(root, 'index.html') : path.join(root, urlPath.replace(/\/$/, ''), 'index.html');
+  if (!fs.existsSync(file)) fail(`sitemap URL has no HTML page: ${loc} -> ${file}`);
+}
+
+const walk = dir => fs.readdirSync(dir).flatMap(name => {
+  if (name === '.git' || name === 'node_modules') return [];
+  const f = path.join(dir, name);
+  return fs.statSync(f).isDirectory() ? walk(f) : [f];
+});
+
+const htmlFiles = walk(root).filter(f => f.endsWith('.html'));
+const attr = (html, re) => {
+  const m = html.match(re);
+  return m ? m[1] : '';
+};
+
+function pngSize(file) {
+  const buf = fs.readFileSync(file);
+  if (buf.length < 24 || buf[0] !== 0x89 || buf.toString('ascii', 1, 4) !== 'PNG') return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+const titles = new Map();
+const descriptions = new Map();
+
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, 'utf8');
+  const rel = path.relative(root, file);
+  const title = attr(html, /<title>([^<]+)<\/title>/i);
+  const desc = attr(html, /<meta name="description" content="([^"]*)"/i);
+  const canonical = attr(html, /<link rel="canonical" href="([^"]+)"/i);
+  const ogTitle = attr(html, /<meta property="og:title" content="([^"]*)"/i);
+  const ogDesc = attr(html, /<meta property="og:description" content="([^"]*)"/i);
+  const ogType = attr(html, /<meta property="og:type" content="([^"]*)"/i);
+  const ogUrl = attr(html, /<meta property="og:url" content="([^"]*)"/i);
+  const ogSite = attr(html, /<meta property="og:site_name" content="([^"]*)"/i);
+  const ogImage = attr(html, /<meta property="og:image" content="([^"]*)"/i);
+  const ogW = attr(html, /<meta property="og:image:width" content="([^"]*)"/i);
+  const ogH = attr(html, /<meta property="og:image:height" content="([^"]*)"/i);
+  const twCard = attr(html, /<meta name="twitter:card" content="([^"]*)"/i);
+  const twTitle = attr(html, /<meta name="twitter:title" content="([^"]*)"/i);
+  const twDesc = attr(html, /<meta name="twitter:description" content="([^"]*)"/i);
+  const twImage = attr(html, /<meta name="twitter:image" content="([^"]*)"/i);
+
+  if (!title) fail(`${rel} missing <title>`);
+  if (!desc) fail(`${rel} missing meta description`);
+  if (!canonical) fail(`${rel} missing canonical`);
+  if (canonical && !canonical.startsWith(ORIGIN)) fail(`${rel} canonical is not ${ORIGIN}: ${canonical}`);
+  if (canonical && canonical.includes('www.nfldraftcaster.com')) fail(`${rel} canonical still uses www`);
+  if (!ogTitle) fail(`${rel} missing og:title`);
+  if (!ogDesc) fail(`${rel} missing og:description`);
+  if (!ogType) fail(`${rel} missing og:type`);
+  if (!ogUrl) fail(`${rel} missing og:url`);
+  if (!ogSite) fail(`${rel} missing og:site_name`);
+  if (!ogImage) fail(`${rel} missing og:image`);
+  if (ogW !== '1200') fail(`${rel} og:image:width must be 1200`);
+  if (ogH !== '630') fail(`${rel} og:image:height must be 630`);
+  if (twCard !== 'summary_large_image') fail(`${rel} twitter:card must be summary_large_image`);
+  if (!twTitle) fail(`${rel} missing twitter:title`);
+  if (!twDesc) fail(`${rel} missing twitter:description`);
+  if (!twImage) fail(`${rel} missing twitter:image`);
+  if (!/<h1[\s>]/i.test(html)) fail(`${rel} missing <h1>`);
+  if (canonical && ogUrl && canonical !== ogUrl) fail(`${rel} og:url does not match canonical`);
+
+  if (title) {
+    if (titles.has(title)) fail(`duplicate title "${title}" on ${rel} and ${titles.get(title)}`);
+    else titles.set(title, rel);
+  }
+  if (desc) {
+    if (descriptions.has(desc)) fail(`duplicate description on ${rel} and ${descriptions.get(desc)}`);
+    else descriptions.set(desc, rel);
+  }
+
+  if (ogImage) {
+    if (/\.svg(\?|$)/i.test(ogImage) || /\.webp(\?|$)/i.test(ogImage)) fail(`${rel} og:image must be a local PNG, not SVG or WebP: ${ogImage}`);
+    if (!/\.png(\?|$)/i.test(ogImage)) fail(`${rel} og:image must be a PNG: ${ogImage}`);
+    if (ogImage.startsWith(ORIGIN + '/')) {
+      const imgPath = path.join(root, ogImage.slice((ORIGIN + '/').length).split('?')[0]);
+      if (!fs.existsSync(imgPath)) fail(`${rel} og:image file missing: ${ogImage}`);
+      else {
+        const size = pngSize(imgPath);
+        if (!size) fail(`${rel} og:image is not a PNG: ${imgPath}`);
+        else if (size.width !== 1200 || size.height !== 630) fail(`${rel} og:image is ${size.width}x${size.height}, expected 1200x630`);
+      }
+    } else {
+      fail(`${rel} og:image is not a local nfldraftcaster.com asset: ${ogImage}`);
+    }
+  }
+
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  if (!blocks.length) fail(`${rel} missing JSON-LD`);
+  for (const b of blocks) {
+    try {
+      const data = JSON.parse(b[1]);
+      const types = JSON.stringify(data);
+      if (rel === 'index.html') {
+        if (!/"@type":"WebSite"/.test(types) && !/"@type": "WebSite"/.test(types)) fail('index.html JSON-LD missing WebSite');
+        if (!/"WebApplication"/.test(types)) fail('index.html JSON-LD missing WebApplication');
+        if (!/"Dataset"/.test(types)) fail('index.html JSON-LD missing Dataset');
+        if (!/"ItemList"/.test(types)) fail('index.html JSON-LD missing ItemList');
+      } else if (!/"BreadcrumbList"/.test(types)) {
+        fail(`${rel} JSON-LD missing BreadcrumbList`);
+      }
+    } catch (e) {
+      fail(`${rel} JSON-LD parse failed: ${e.message}`);
+    }
+  }
+}
+
+if (errors.length) {
+  for (const e of errors) console.log('ERROR seo:', e);
+  console.log(`\n${errors.length} SEO error(s)`);
+  process.exit(1);
+}
+console.log(`ok    seo: robots.txt, sitemap.xml (${locs.length} URLs), ${htmlFiles.length} HTML files`);

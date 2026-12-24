@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /tools/
+Disallow: /AGENTS.md
+
 Sitemap: https://nfldraftcaster.com/sitemap.xml
