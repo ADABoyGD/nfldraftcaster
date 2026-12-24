@@ -884,7 +884,7 @@ body.draft-started .wrap>p.small,body.draft-live .wrap>p.small,body.draft-done .
 <div class="controls"><label>Search<input id="q" placeholder="Search prospects"></label><label>Position<select id="pos"><option value="">All</option></select></label></div><div class="poschipwrap"><div class="poschips" id="posChips"></div><span class="chipfade" aria-hidden="true"></span></div>
 <div class="scroll bestscroll" tabindex="0" aria-label="Best available players, scrollable"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll" tabindex="0" aria-label="Your draft haul, scrollable">No picks yet.</div></div></section>
 <section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite" tabindex="0" aria-label="Trade desk offers, scrollable"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
-<p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: DraftCaster consensus board, team needs, GM tendencies and trade pricing. Built by <a href="https://howboutwow.com/">How Bout Wow</a>.</p>
+<p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: DraftCaster consensus board, team needs, GM tendencies and trade pricing. Built by 32Nation.</p>
 </div>
 <dialog id="card"></dialog>
 <dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><canvas id="recapCanvas" width="1200" height="675"></canvas><div class="recapbtns"><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div></dialog>
@@ -1665,7 +1665,7 @@ async function drawCard(w,h,name,targetCanvas){
  let footY=h-h*.038;
  x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*(portrait?.027:.017))}px Arial`;x.fillText('NFLDRAFTCASTER.COM',pad,footY);
  x.fillStyle='#dbe7f5';x.font=`700 ${Math.round(w*(portrait?.020:.013))}px Arial`;
- let tag='The most powerful seat in the war room.'+(extra?`  +${extra} more picks`:'');
+ let tag='Built by 32Nation. The most powerful seat in the war room.'+(extra?`  +${extra} more picks`:'');
  if(portrait)x.fillText(tag,pad,footY+h*.030);
  else{x.textAlign='right';x.fillText(tag,w-pad,footY);x.textAlign='left'}
  if(name){let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
@@ -2286,7 +2286,7 @@ enterOrExit();
 </script>
 <script src="/js/embeds.js" defer></script>
 <script src="/js/news-central.js" defer></script>
-<footer class="sitefoot"><nav><a href="/">Simulator</a> · <a href="/#news">Draft News</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></nav><div>DraftCaster is an independent fan simulator, not affiliated with the NFL or any team. Built by <a href="https://howboutwow.com/">How Bout Wow</a>.</div></footer><script src="/js/analytics.js" defer></script><script>
+<footer class="sitefoot"><nav><a href="/">Simulator</a> · <a href="/#news">Draft News</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></nav><div>DraftCaster is an independent fan simulator, not affiliated with the NFL or any team. Built by 32Nation.</div></footer><script src="/js/analytics.js" defer></script><script>
 /* Live ticker: top headlines from the news feed, then first round order from data.json, looping. */
 (function(){
  var track=document.getElementById('dcTickerTrack'); if(!track)return;
