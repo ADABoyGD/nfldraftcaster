@@ -757,7 +757,18 @@ a.dcticker-item:hover,a.dcticker-item:focus-visible{color:#e8c766;text-decoratio
  .dcticker-label{padding:0 10px;font-size:11px}
  .dcticker-item{font-size:13.5px}
 }
-.dcticker,.dcticker-viewport{overflow:hidden!important;scrollbar-width:none}.dcticker-viewport::-webkit-scrollbar{display:none}.dcticker-track{animation-play-state:running!important;user-select:none;-webkit-user-select:none} </style></head><body>
+.dcticker,.dcticker-viewport{overflow:hidden!important;scrollbar-width:none}.dcticker-viewport::-webkit-scrollbar{display:none}.dcticker-track{animation-play-state:running!important;user-select:none;-webkit-user-select:none} </style><style>
+/* Dec 24 2026 Gavin mobile clutter rule: draft controls first, no footer above simulator */
+@media(max-width:768px){
+ body.phone-draft .sitefoot{display:none!important;order:7}
+ body.phone-draft .phonehead{width:100%;max-width:100%;min-height:44px;padding:4px 6px;gap:5px;overflow:hidden}
+ body.phone-draft .phonehead img{width:56px;max-width:56px;height:24px;flex:0 1 56px}
+ body.phone-draft .phonehead .phoneteam{font-size:12px;flex:none}
+ body.phone-draft .phonehead .phonegrow{flex:1 1 0;min-width:0}
+ body.phone-draft .phonehead button{flex:none;min-height:34px;padding:0 8px;font-size:12px;line-height:1}
+ body.phone-draft #phoneHeaderRestart{min-width:0;padding:0 9px}
+}
+</style></head><body>
 <header class="phonehead" id="phoneHead" aria-label="DraftCaster phone header">
 <img src="/assets/draftcaster-card.jpg" alt="DraftCaster" width="1200" height="500">
 <span class="phoneteam" id="phoneTeam">NFL</span>

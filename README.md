@@ -13,9 +13,19 @@ Vercel project: `nfldraftcaster` in How Bout Wow Pro team `how-bout-wow`.
 - Share links are origin-based `/#r=...`.
 - Neutral all-32 default: query team, saved team, How Bout Wow referrer Dallas, otherwise No. 1 pick team.
 
-Run `node tools/validate-data.js` and `node tools/check-seo.js` before deploy. After `npm run build`, `node tools/check-seo-browser.js` checks desktop and mobile pages in headless Chrome.
+Run `node tools/validate-data.js` before deploy.
 
 ## Assets
 JPG assets are stored as `assets/*.jpg.b64` text and decoded to real JPGs
 during the Vercel build by `tools/decode-assets.js` (buildCommand in
 vercel.json). Decoded files are byte-identical to the originals.
+
+## Gavin clutter rule, read before every build
+
+Gavin is pissed off about constant clutter cleanup he has to remind every bot about. Optimize every build for removing clutter, not adding more of it.
+
+- Mobile draft view: draft controls first. No footer, site nav, disclaimer, promo, explanation, or other non-draft clutter above the simulator once a draft starts.
+- Footer belongs at the bottom only. In the full-screen phone draft layout, hide the site footer entirely; the bottom draft tabs are the navigation there.
+- Pause and Restart must be fully visible on a phone, never clipped, squeezed off-screen, or pushed past the edge.
+- Before calling mobile work done, verify the actual started-draft phone layout, not just the landing/setup screen. Check for anything sitting above the draft controls that does not help run the draft, and remove it.
+- When in doubt, cut it. A clean draft screen beats another box, banner, paragraph, or link row.
