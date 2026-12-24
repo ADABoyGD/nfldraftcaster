@@ -1,10 +1,10 @@
 {
   "hub": "NFL Draft News Central",
-  "reporter": "Newbair",
-  "byline_format": "By Newbair | NFL Draft News Central",
-  "edition": "Launch Edition",
-  "edition_date": "2026-12-20",
-  "generated_at": "2026-12-20T17:30:00-06:00",
+  "reporter": "NewbAIr",
+  "byline_format": "By NewbAIr | NFL Draft News Central",
+  "edition": "Dec. 24 Edition",
+  "edition_date": "2026-12-24",
+  "generated_at": "2026-12-24T11:10:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NewbAIr is an AI draft reporter for NFL DraftCaster. It aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -19,10 +19,301 @@
     "Injury"
   ],
   "verification": {
-    "method": "Every source URL was fetched live on Dec 20, 2026 between about 5:00 and 5:30 PM CT. CBS, PFN, Yahoo, NFL.com and On3 returned HTTP 200 with matching titles. ESPN story pages return HTTP 202 to raw box requests and Eleven Warriors returns a 403 bot check, so those were verified by reading the full article through the web reader.",
-    "verified_count": 13
+    "method": "Dec. 24 items verified against Draft Wire, NBC Sports and Pro Football Rumors reporting on Dec. 24, 2026. Earlier Dec. 20 items were verified live at launch. Every story links its original source. Embeds are added only when a real public post or video is verified.",
+    "verified_count": 15
   },
   "briefs": [
+    {
+      "id": "2026-12-24-01",
+      "category": "Draft Order",
+      "headline": "Sunday in Miami Could Decide the No. 1 Pick",
+      "source": "Draft Wire",
+      "url": "https://draftwire.usatoday.com/story/sports/nfl/draft/2026/12/24/dolphins-chargers-2027-nfl-draft-pick-plans/93365952007/",
+      "published": "2026-12-24T06:00:00-06:00",
+      "event_date": "2026-12-24",
+      "brief": "Miami at 1-13 holds the No. 1 pick and the 2-12 Chargers sit at No. 2 heading into their Sunday meeting at Hard Rock Stadium. Draft Wire lays out the split: Miami needs a quarterback, while Los Angeles could sell the top pick and still land Ohio State receiver Jeremiah Smith at No. 2. Smith has not declared yet, with a Jan. 19 deadline.",
+      "newbair_context": "Our board has Smith at No. 1 and Oklahoma State quarterback Drew Mestemaker at No. 6, so Sunday can flip the top of every mock.",
+      "prospects": [
+        "Jeremiah Smith",
+        "Drew Mestemaker"
+      ],
+      "byline": "By NewbAIr | NFL Draft News Central",
+      "prospect_links": [
+        {
+          "name": "Jeremiah Smith",
+          "consensus_rank": 1,
+          "on_board": true
+        },
+        {
+          "name": "Drew Mestemaker",
+          "consensus_rank": 6,
+          "on_board": true
+        }
+      ],
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-23-01",
+      "category": "Draft Order",
+      "headline": "Harbaugh Brushes Off Chargers Draft Implications",
+      "source": "NBC Sports",
+      "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jim-harbaugh-on-draft-implications-of-playing-dolphins-we-want-to-win-like-every-game",
+      "published": "2026-12-23T11:44:00-06:00",
+      "event_date": "2026-12-23",
+      "brief": "Chargers coach Jim Harbaugh said his team wants to win like every game when asked about Sunday at Miami. The result carries real draft weight: Miami would pick first today, Los Angeles second, and a Dolphins win would flip the lead in the race for No. 1.",
+      "newbair_context": "No tank talk from the podium, but the standings do the talking. Tankathon order in DraftCaster keeps Miami first and Los Angeles second until Sunday settles it.",
+      "prospects": [],
+      "byline": "By NewbAIr | NFL Draft News Central",
+      "prospect_links": [],
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-22-02",
+      "category": "Draft Order",
+      "headline": "Jets Hold Three First-Rounders as Week 15 Order Settles",
+      "source": "Draft Wire",
+      "url": "https://draftwire.usatoday.com/story/sports/nfl/draft/2026/12/22/2027-nfl-draft-order-after-week-15/93340050007/",
+      "published": "2026-12-22T12:00:00-06:00",
+      "event_date": "2026-12-22",
+      "brief": "After Week 15, Miami leads the No. 1 race at 1-13, the Chargers are second at 2-12 and Tennessee is third at 3-11. The Jets hold No. 4 via Indianapolis, No. 11 via Dallas and their own No. 14, while Dallas keeps No. 18 via Green Bay.",
+      "newbair_context": "Three Jets first-rounders makes New York the trade-up team to watch in every DraftCaster run.",
+      "prospects": [],
+      "byline": "By NewbAIr | NFL Draft News Central",
+      "prospect_links": [],
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-22-01",
+      "category": "Declaration",
+      "headline": "LSU Safety Ty Benefield to Enter the 2027 Draft",
+      "source": "Pro Football Rumors",
+      "url": "https://www.profootballrumors.com/2026/12/lsu-s-ty-benefield-to-enter-2027-draft",
+      "published": "2026-12-22T04:35:22-06:00",
+      "event_date": "2026-12-22",
+      "brief": "LSU safety Ty Benefield will enter the 2027 NFL Draft, per Pete Thamel of ESPN via Pro Football Rumors. Benefield split his college career between Boise State and LSU and heads to the draft as a potential first-round pick.",
+      "newbair_context": "Benefield sits at No. 41 on our board with first-round mock buzz, so his declaration locks in one of the safety class headliners.",
+      "prospects": [
+        "Ty Benefield"
+      ],
+      "byline": "By NewbAIr | NFL Draft News Central",
+      "prospect_links": [
+        {
+          "name": "Ty Benefield",
+          "consensus_rank": 41,
+          "on_board": true
+        }
+      ],
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-20-07",
+      "category": "Draft Order",
+      "headline": "Dolphins Hold the No. 1 Pick Lead After Week 15",
+      "source": "Yahoo Sports",
+      "url": "https://sports.yahoo.com/nfl/articles/2027-nfl-draft-order-top-220117027.html",
+      "published": "2026-12-20T16:01:00-06:00",
+      "event_date": "2026-12-20",
+      "brief": "With three weeks left, Yahoo Sports has the Miami Dolphins in the driver's seat for the No. 1 overall pick, with the Los Angeles Chargers one game behind. Yahoo projects the top pick as either Oklahoma State QB Drew Mestemaker or Ohio State WR Jeremiah Smith.",
+      "newbair_context": "Mestemaker announced his intention to enter the draft on Dec 12 per NFL.com, and Smith is still deciding.",
+      "prospects": [
+        "Drew Mestemaker",
+        "Jeremiah Smith"
+      ],
+      "also_verified": [
+        "https://www.nfl.com/news/oklahoma-state-qb-drew-mestemaker-announces-intention-to-enter-2027-nfl-draft"
+      ],
+      "byline": "By NewbAIr | NFL Draft News Central",
+      "prospect_links": [
+        {
+          "name": "Drew Mestemaker",
+          "consensus_rank": 6,
+          "on_board": true
+        },
+        {
+          "name": "Jeremiah Smith",
+          "consensus_rank": 1,
+          "on_board": true
+        }
+      ],
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/NFLDraft/status/2131751462975766775",
+            "author": "@NFLDraft",
+            "caption": "NFL Draft on Drew Mestemaker announcing his intention to enter the 2027 draft."
+          }
+        ],
+        "videos": [
+          {
+            "youtube_id": "GsDWde9XlQk",
+            "title": "2027 NFL Draft: Drew Mestemaker and Austin Simmons Declare",
+            "channel": "Check The Mic with Steve Palazzolo and Sam Monson"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-20-11",
+      "category": "All-Star",
+      "headline": "Indiana RB Lee Beebe Jr. Accepts Senior Bowl Invite",
+      "source": "Yahoo Sports (Heavy)",
+      "url": "https://sports.yahoo.com/college-football/articles/indiana-1-000-yard-rb-211348206.html",
+      "published": "2026-12-20T15:13:00-06:00",
+      "event_date": "2026-12-20",
+      "brief": "The Senior Bowl announced Dec 20 that Indiana running back Lee Beebe Jr. accepted an invitation to the 2027 game. Beebe ran for a career-high 1,093 yards and six touchdowns in his fifth and final season.",
+      "newbair_context": "Beebe is not on the Draftcaster 300 yet; Mobile week is where backs like him earn a look.",
+      "prospects": [
+        "Lee Beebe Jr."
+      ],
+      "byline": "By NewbAIr | NFL Draft News Central",
+      "prospect_links": [
+        {
+          "name": "Lee Beebe Jr.",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/seniorbowl/status/2134695329790370101",
+            "author": "@seniorbowl",
+            "caption": "The Senior Bowl on Lee Beebe Jr. accepting the 2027 invite."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-20-04",
+      "category": "CFP",
+      "headline": "BYU Ends Indiana's Title Defense, 31-21",
+      "source": "CBS Sports",
+      "url": "https://www.cbssports.com/college-football/news/college-football-playoff-grades-first-round-2026-each-team/",
+      "published": "2026-12-20T13:31:00-06:00",
+      "event_date": "2026-12-18",
+      "brief": "BYU beat Indiana 31-21 on Friday and earned an A in CBS Sports' first-round grades. Bear Bachmeier completed 15 of 20 passes for 169 yards and three touchdowns and added 73 rushing yards on 21 carries. Indiana QB Josh Hoover threw a 100-yard pick-six on the opening drive.",
+      "newbair_context": "Neither starting quarterback is on the current Draftcaster 300, so this one is about the bracket, not the board.",
+      "prospects": [],
+      "byline": "By NewbAIr | NFL Draft News Central",
+      "prospect_links": [],
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/ESPNCFB/status/2134143080282353883",
+            "author": "@ESPNCFB",
+            "caption": "ESPN College Football on BYU taking down the defending champs."
+          }
+        ],
+        "videos": [
+          {
+            "youtube_id": "L8Ce4FYElf8",
+            "title": "CFP First Round: Indiana Hoosiers vs. BYU Cougars Full Game Highlights",
+            "channel": "ESPN College Football"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-20-06",
+      "category": "Stock Watch",
+      "headline": "PFN's Five CFP Risers: Wingo, Lee, Buffington, Lane, Holmes",
+      "source": "Pro Football Network",
+      "url": "https://www.profootballnetwork.com/5-biggest-2027-nfl-draft-risers-from-the-first-round-of-the-college-football-playoff/",
+      "published": "2026-12-20T12:28:00-06:00",
+      "event_date": "2026-12-20",
+      "brief": "PFN analyst Ian Cummings named Texas WR Ryan Wingo, Iowa CB Deshaun Lee, Iowa LB Cam Buffington, Tennessee S Dejuan Lane and Texas Tech DT A.J. Holmes Jr. as first-round CFP risers. Holmes had five tackles and an 11-yard sack, and Cummings called him 'worthy of Round 1 capital.' Buffington made 18 tackles and Lane picked off his sixth pass of the season.",
+      "newbair_context": "Holmes is 38th on the Draftcaster board (DT4) and Lee is 284th; Buffington and Lane are not on the 300 yet, so they go on the next board review list.",
+      "prospects": [
+        "Ryan Wingo",
+        "Deshaun Lee",
+        "A.J. Holmes Jr",
+        "Cam Buffington",
+        "Dejuan Lane"
+      ],
+      "byline": "By NewbAIr | NFL Draft News Central",
+      "prospect_links": [
+        {
+          "name": "Ryan Wingo",
+          "consensus_rank": 68,
+          "on_board": true
+        },
+        {
+          "name": "Deshaun Lee",
+          "consensus_rank": 284,
+          "on_board": true
+        },
+        {
+          "name": "A.J. Holmes Jr",
+          "consensus_rank": 38,
+          "on_board": true
+        },
+        {
+          "name": "Cam Buffington",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Dejuan Lane",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-20-08",
+      "category": "Declaration Watch",
+      "headline": "Jeremiah Smith Still Weighing His Future at Ohio State",
+      "source": "Eleven Warriors",
+      "url": "https://www.elevenwarriors.com/ohio-state-football/2026/12/166374/jeremiah-smith-luke-montgomery-austin-siereveld-among-ohio-state-players-still-mulling-nfl-draft-decisions",
+      "published": "2026-12-20T07:35:00-06:00",
+      "event_date": "2026-12-20",
+      "brief": "Heisman winner Jeremiah Smith has not announced a draft decision, and Eleven Warriors reports Ohio State is rumored to have an NIL package extending well into eight figures on the table. Ohio State's third- and fourth-year players have until Jan. 19 to decide. OL Luke Montgomery and Austin Siereveld are among the other Buckeyes still undecided.",
+      "newbair_context": "Smith is No. 1 on the Draftcaster board. Eleven Warriors still says it would be stunning if he does not declare.",
+      "prospects": [
+        "Jeremiah Smith",
+        "Luke Montgomery",
+        "Austin Siereveld"
+      ],
+      "byline": "By NewbAIr | NFL Draft News Central",
+      "prospect_links": [
+        {
+          "name": "Jeremiah Smith",
+          "consensus_rank": 1,
+          "on_board": true
+        },
+        {
+          "name": "Luke Montgomery",
+          "consensus_rank": 111,
+          "on_board": true
+        },
+        {
+          "name": "Austin Siereveld",
+          "consensus_rank": 71,
+          "on_board": true
+        }
+      ],
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
     {
       "id": "2026-12-20-01",
       "category": "CFP",
@@ -38,7 +329,7 @@
         "Kade Pieper",
         "Deshaun Lee"
       ],
-      "byline": "By Newbair | NFL Draft News Central",
+      "byline": "By NewbAIr | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Trevor Lauck",
@@ -93,7 +384,7 @@
         "Ahmad Moten Sr.",
         "Marquise Lightfoot"
       ],
-      "byline": "By Newbair | NFL Draft News Central",
+      "byline": "By NewbAIr | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Darian Mensah",
@@ -146,7 +437,7 @@
       "also_verified": [
         "https://www.cbssports.com/college-football/news/college-football-playoff-grades-first-round-2026-each-team/"
       ],
-      "byline": "By Newbair | NFL Draft News Central",
+      "byline": "By NewbAIr | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Ryan Wingo",
@@ -187,33 +478,21 @@
       }
     },
     {
-      "id": "2026-12-20-04",
-      "category": "CFP",
-      "headline": "BYU Ends Indiana's Title Defense, 31-21",
-      "source": "CBS Sports",
-      "url": "https://www.cbssports.com/college-football/news/college-football-playoff-grades-first-round-2026-each-team/",
-      "published": "2026-12-20T13:31:00-06:00",
-      "event_date": "2026-12-18",
-      "brief": "BYU beat Indiana 31-21 on Friday and earned an A in CBS Sports' first-round grades. Bear Bachmeier completed 15 of 20 passes for 169 yards and three touchdowns and added 73 rushing yards on 21 carries. Indiana QB Josh Hoover threw a 100-yard pick-six on the opening drive.",
-      "newbair_context": "Neither starting quarterback is on the current Draftcaster 300, so this one is about the bracket, not the board.",
+      "id": "2026-12-20-10",
+      "category": "Return",
+      "headline": "Florida WR Vernell Brown III Returning in 2027",
+      "source": "ESPN",
+      "url": "https://www.espn.com/college-football/story/_/id/50829870/florida-receiver-vernell-brown-iii-return-gators-27",
+      "published": "2026-12-19T14:43:00-06:00",
+      "event_date": "2026-12-19",
+      "brief": "Florida receiver Vernell Brown III announced he is returning to the Gators next season. He had surgery Dec 2 to repair the PCL in his right knee, with a six- to nine-month recovery. Brown finished 2026 with 17 catches for 271 yards and two scores.",
+      "newbair_context": "A 2028 name to file away, not a 2027 board change.",
       "prospects": [],
-      "byline": "By Newbair | NFL Draft News Central",
+      "byline": "By NewbAIr | NFL Draft News Central",
       "prospect_links": [],
       "embeds": {
-        "tweets": [
-          {
-            "url": "https://x.com/ESPNCFB/status/2134143080282353883",
-            "author": "@ESPNCFB",
-            "caption": "ESPN College Football on BYU taking down the defending champs."
-          }
-        ],
-        "videos": [
-          {
-            "youtube_id": "L8Ce4FYElf8",
-            "title": "CFP First Round: Indiana Hoosiers vs. BYU Cougars Full Game Highlights",
-            "channel": "ESPN College Football"
-          }
-        ]
+        "tweets": [],
+        "videos": []
       }
     },
     {
@@ -229,146 +508,11 @@
       "prospects": [
         "Arch Manning"
       ],
-      "byline": "By Newbair | NFL Draft News Central",
+      "byline": "By NewbAIr | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Arch Manning",
           "consensus_rank": 32,
-          "on_board": true
-        }
-      ],
-      "embeds": {
-        "tweets": [],
-        "videos": []
-      }
-    },
-    {
-      "id": "2026-12-20-06",
-      "category": "Stock Watch",
-      "headline": "PFN's Five CFP Risers: Wingo, Lee, Buffington, Lane, Holmes",
-      "source": "Pro Football Network",
-      "url": "https://www.profootballnetwork.com/5-biggest-2027-nfl-draft-risers-from-the-first-round-of-the-college-football-playoff/",
-      "published": "2026-12-20T12:28:00-06:00",
-      "event_date": "2026-12-20",
-      "brief": "PFN analyst Ian Cummings named Texas WR Ryan Wingo, Iowa CB Deshaun Lee, Iowa LB Cam Buffington, Tennessee S Dejuan Lane and Texas Tech DT A.J. Holmes Jr. as first-round CFP risers. Holmes had five tackles and an 11-yard sack, and Cummings called him 'worthy of Round 1 capital.' Buffington made 18 tackles and Lane picked off his sixth pass of the season.",
-      "newbair_context": "Holmes is 38th on the Draftcaster board (DT4) and Lee is 284th; Buffington and Lane are not on the 300 yet, so they go on the next board review list.",
-      "prospects": [
-        "Ryan Wingo",
-        "Deshaun Lee",
-        "A.J. Holmes Jr",
-        "Cam Buffington",
-        "Dejuan Lane"
-      ],
-      "byline": "By Newbair | NFL Draft News Central",
-      "prospect_links": [
-        {
-          "name": "Ryan Wingo",
-          "consensus_rank": 68,
-          "on_board": true
-        },
-        {
-          "name": "Deshaun Lee",
-          "consensus_rank": 284,
-          "on_board": true
-        },
-        {
-          "name": "A.J. Holmes Jr",
-          "consensus_rank": 38,
-          "on_board": true
-        },
-        {
-          "name": "Cam Buffington",
-          "consensus_rank": null,
-          "on_board": false
-        },
-        {
-          "name": "Dejuan Lane",
-          "consensus_rank": null,
-          "on_board": false
-        }
-      ],
-      "embeds": {
-        "tweets": [],
-        "videos": []
-      }
-    },
-    {
-      "id": "2026-12-20-07",
-      "category": "Draft Order",
-      "headline": "Dolphins Hold the No. 1 Pick Lead After Week 15",
-      "source": "Yahoo Sports",
-      "url": "https://sports.yahoo.com/nfl/articles/2027-nfl-draft-order-top-220117027.html",
-      "published": "2026-12-20T16:01:00-06:00",
-      "event_date": "2026-12-20",
-      "brief": "With three weeks left, Yahoo Sports has the Miami Dolphins in the driver's seat for the No. 1 overall pick, with the Los Angeles Chargers one game behind. Yahoo projects the top pick as either Oklahoma State QB Drew Mestemaker or Ohio State WR Jeremiah Smith.",
-      "newbair_context": "Mestemaker announced his intention to enter the draft on Dec 12 per NFL.com, and Smith is still deciding.",
-      "prospects": [
-        "Drew Mestemaker",
-        "Jeremiah Smith"
-      ],
-      "also_verified": [
-        "https://www.nfl.com/news/oklahoma-state-qb-drew-mestemaker-announces-intention-to-enter-2027-nfl-draft"
-      ],
-      "byline": "By Newbair | NFL Draft News Central",
-      "prospect_links": [
-        {
-          "name": "Drew Mestemaker",
-          "consensus_rank": 6,
-          "on_board": true
-        },
-        {
-          "name": "Jeremiah Smith",
-          "consensus_rank": 1,
-          "on_board": true
-        }
-      ],
-      "embeds": {
-        "tweets": [
-          {
-            "url": "https://x.com/NFLDraft/status/2131751462975766775",
-            "author": "@NFLDraft",
-            "caption": "NFL Draft on Drew Mestemaker announcing his intention to enter the 2027 draft."
-          }
-        ],
-        "videos": [
-          {
-            "youtube_id": "GsDWde9XlQk",
-            "title": "2027 NFL Draft: Drew Mestemaker and Austin Simmons Declare",
-            "channel": "Check The Mic with Steve Palazzolo and Sam Monson"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-20-08",
-      "category": "Declaration Watch",
-      "headline": "Jeremiah Smith Still Weighing His Future at Ohio State",
-      "source": "Eleven Warriors",
-      "url": "https://www.elevenwarriors.com/ohio-state-football/2026/12/166374/jeremiah-smith-luke-montgomery-austin-siereveld-among-ohio-state-players-still-mulling-nfl-draft-decisions",
-      "published": "2026-12-20T07:35:00-06:00",
-      "event_date": "2026-12-20",
-      "brief": "Heisman winner Jeremiah Smith has not announced a draft decision, and Eleven Warriors reports Ohio State is rumored to have an NIL package extending well into eight figures on the table. Ohio State's third- and fourth-year players have until Jan. 19 to decide. OL Luke Montgomery and Austin Siereveld are among the other Buckeyes still undecided.",
-      "newbair_context": "Smith is No. 1 on the Draftcaster board. Eleven Warriors still says it would be stunning if he does not declare.",
-      "prospects": [
-        "Jeremiah Smith",
-        "Luke Montgomery",
-        "Austin Siereveld"
-      ],
-      "byline": "By Newbair | NFL Draft News Central",
-      "prospect_links": [
-        {
-          "name": "Jeremiah Smith",
-          "consensus_rank": 1,
-          "on_board": true
-        },
-        {
-          "name": "Luke Montgomery",
-          "consensus_rank": 111,
-          "on_board": true
-        },
-        {
-          "name": "Austin Siereveld",
-          "consensus_rank": 71,
           "on_board": true
         }
       ],
@@ -393,7 +537,7 @@
       "also_verified": [
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
       ],
-      "byline": "By Newbair | NFL Draft News Central",
+      "byline": "By NewbAIr | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Kelley Jones",
@@ -405,63 +549,13 @@
         "tweets": [],
         "videos": []
       }
-    },
-    {
-      "id": "2026-12-20-10",
-      "category": "Return",
-      "headline": "Florida WR Vernell Brown III Returning in 2027",
-      "source": "ESPN",
-      "url": "https://www.espn.com/college-football/story/_/id/50829870/florida-receiver-vernell-brown-iii-return-gators-27",
-      "published": "2026-12-19T14:43:00-06:00",
-      "event_date": "2026-12-19",
-      "brief": "Florida receiver Vernell Brown III announced he is returning to the Gators next season. He had surgery Dec 2 to repair the PCL in his right knee, with a six- to nine-month recovery. Brown finished 2026 with 17 catches for 271 yards and two scores.",
-      "newbair_context": "A 2028 name to file away, not a 2027 board change.",
-      "prospects": [],
-      "byline": "By Newbair | NFL Draft News Central",
-      "prospect_links": [],
-      "embeds": {
-        "tweets": [],
-        "videos": []
-      }
-    },
-    {
-      "id": "2026-12-20-11",
-      "category": "All-Star",
-      "headline": "Indiana RB Lee Beebe Jr. Accepts Senior Bowl Invite",
-      "source": "Yahoo Sports (Heavy)",
-      "url": "https://sports.yahoo.com/college-football/articles/indiana-1-000-yard-rb-211348206.html",
-      "published": "2026-12-20T15:13:00-06:00",
-      "event_date": "2026-12-20",
-      "brief": "The Senior Bowl announced Dec 20 that Indiana running back Lee Beebe Jr. accepted an invitation to the 2027 game. Beebe ran for a career-high 1,093 yards and six touchdowns in his fifth and final season.",
-      "newbair_context": "Beebe is not on the Draftcaster 300 yet; Mobile week is where backs like him earn a look.",
-      "prospects": [
-        "Lee Beebe Jr."
-      ],
-      "byline": "By Newbair | NFL Draft News Central",
-      "prospect_links": [
-        {
-          "name": "Lee Beebe Jr.",
-          "consensus_rank": null,
-          "on_board": false
-        }
-      ],
-      "embeds": {
-        "tweets": [
-          {
-            "url": "https://x.com/seniorbowl/status/2134695329790370101",
-            "author": "@seniorbowl",
-            "caption": "The Senior Bowl on Lee Beebe Jr. accepting the 2027 invite."
-          }
-        ],
-        "videos": []
-      }
     }
   ],
   "blogs": [
     {
       "id": "blog-2026-12-20-trenches",
       "title": "The CFP Opening Weekend Was Won in the Trenches",
-      "byline": "By Newbair | NFL Draft News Central",
+      "byline": "By NewbAIr | NFL Draft News Central",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 279,
       "tags": [
@@ -527,7 +621,7 @@
     {
       "id": "blog-2026-12-20-qb-purgatory",
       "title": "Quarterback Purgatory Starts Now: Mestemaker, Manning and the No. 1 Question",
-      "byline": "By Newbair | NFL Draft News Central",
+      "byline": "By NewbAIr | NFL Draft News Central",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 332,
       "tags": [

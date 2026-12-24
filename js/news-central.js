@@ -134,7 +134,7 @@
   function render(){
     const root = $('newsCentral');
     if (!root || !feed) return;
-    const items = (feed.briefs || []).filter(matches);
+    const items = [...(feed.briefs || [])].sort((a,b)=>String(b.published).localeCompare(String(a.published))).filter(matches);
     const blog = openBlog ? (feed.blogs || []).find(b => b.id === openBlog) : null;
     root.innerHTML = bioHtml() + chipsHtml()
       + `<div class="nc-feed">${items.map(cardHtml).join('') || '<p class="nc-status">No stories match this filter.</p>'}</div>`
@@ -152,7 +152,7 @@
   function loadNews(){
     if (feed) return Promise.resolve(feed);
     if (loadP) return loadP;
-    loadP = fetch(FEED_URL + '?v=2026-12-24', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('news_hub_feed.json HTTP ' + r.status); return r.json(); }).then(f => { feed = f; return feed; }).catch(err => {
+    loadP = fetch(FEED_URL + '?v=2026-12-24b', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('news_hub_feed.json HTTP ' + r.status); return r.json(); }).then(f => { feed = f; return feed; }).catch(err => {
       loadP = null;
       const root = $('newsCentral');
       if (root) root.innerHTML = '<p class="nc-status">Draft news failed to load. Refresh and try again.</p>';
@@ -220,12 +220,11 @@
     $('newsCentral')?.addEventListener('click', e => {
       const chip = e.target.closest('[data-filter]');
       if (chip) { filter = chip.dataset.filter; openBlog = null; render(); return; }
-      if (takeBtn) { openTake = openTake === takeBtn.dataset.take ? null : takeBtn.dataset.take; render(); return; }
       const blogBtn = e.target.closest('[data-blog]');
       if (blogBtn) { openNews(blogBtn.dataset.blog); return; }
       if (e.target.closest('[data-close-blog]')) { openNews(); return; }
       const pr = e.target.closest('[data-rank]');
-      if (pr && typeof window.card === 'function') window.card(+pr.dataset.rank);
+      if (pr && typeof window.card === 'function' && !document.body.classList.contains('news-page')) window.card(+pr.dataset.rank); else if (pr) location.href='/#news';
     });
     window.addEventListener('hashchange', bootFromHash);
   }
@@ -269,8 +268,17 @@
     el.appendChild(a);
   }
 
+  function renderRail(){
+    const rail=$('draftNewsRail'); if(!rail) return;
+    loadNews().then(()=>{
+      const items=[...(feed.briefs||[])].sort((a,b)=>String(b.published).localeCompare(String(a.published))).slice(0,4);
+      rail.innerHTML='<div class="nc-rail-head"><h2>Latest NFL Draft News</h2><a href="/news/">All draft news</a></div><div class="nc-rail-grid">'+items.map(b=>`<article class="nc-rail-card"><span class="nc-cat">${esc(b.category)}</span><h3><a href="/news/#story-${esc(b.id)}">${esc(b.headline)}</a></h3><p class="nc-meta">By NewbAIr · ${esc(b.source)} · ${esc(fmtCT(b.published))}</p><p>${esc(b.brief)}</p></article>`).join('')+'</div>';
+    }).catch(()=>{});
+  }
   function init(){
     bind();
+    renderRail();
+    if(document.body.classList.contains('news-page')){ document.body.classList.add('news-open'); loadNews().then(()=>{render(); const h=currentHash(); if(h.startsWith('story-')) setTimeout(()=>$(h)?.scrollIntoView({block:'start'}),80);}).catch(()=>{}); }
     hookCard();
     addPulseLink();
     const pulseTimer = setInterval(() => { addPulseLink(); hookCard(); }, 800);
