@@ -344,8 +344,6 @@ html,body{overflow-x:hidden;max-width:100%}
 .stockpill.riser{background:#166534;color:#fff}
 .stockpill.faller{background:#991b1b;color:#fff}
 .stockpill.watch{background:#b45309;color:#fff}
-.poschips button.movers{flex:0 0 auto!important;min-width:62px;padding:4px 8px;white-space:nowrap;border-color:#d3b56b;color:#8a6d1f;font-weight:900}
-.poschips button.movers.sel{background:#8a6d1f;color:#fff;border-color:#8a6d1f}
 .buzzbox{margin:10px 0;padding:10px 12px;border:1px solid #c8a84b;border-radius:10px;background:#102a4a}
 .buzzbox h3{margin:0 0 6px;font-size:13px;color:#e8c766;letter-spacing:.06em;text-transform:uppercase}
 .buzzbox p{margin:4px 0;line-height:1.4}
@@ -366,7 +364,6 @@ html,body{overflow-x:hidden;max-width:100%}
 #recapModal .recapbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 @media(max-width:760px){
  .weeklypulse{white-space:normal;padding:7px 10px}
- .poschips button.movers{min-width:68px;min-height:34px}
  .bestcard .name{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px}
  .bestcard .stockpill{margin-left:0}
  .dcactions button,.dcactions button.restartkeep{width:100%;font-size:16px;padding:12px 16px}
@@ -455,7 +452,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <link rel="stylesheet" href="/css/news-central.css">
 <style>
 /* Phone draft mode Dec 21 2026: mobile breakpoints only */
-.phonehead,.phonemenu,.phonestatus,.phonetabs,.phoneaction,.phonesheet,.phoneback,.phonesettings{display:none}
+.phonehead,.phonemenu,.phonestatus,.phonetabs,.phoneaction,.phonesheet,.phoneback,.phonesettings,.phonespeed{display:none}
 @media(max-width:768px){
  .dc-toptabs{position:sticky;top:0;z-index:40;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:#e7ebeb}
  .dc-toptabs::-webkit-scrollbar{display:none}
@@ -479,6 +476,7 @@ html,body{overflow-x:hidden;max-width:100%}
 
  body.phone-draft{height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#e7ebeb}
  body.phone-draft .phonehead{order:1}
+ body.phone-draft .phonespeed{order:2}
  body.phone-draft .dc-toptabs{order:2}
  body.phone-draft .phonestatus{order:3}
  body.phone-draft .wrap{order:4}
@@ -506,6 +504,9 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft.board-open .dc-toptabs{display:flex;position:sticky;top:0;z-index:40;flex:none;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px 8px;background:#071c31}
  body.phone-draft.news-open .dc-toptabs button,
  body.phone-draft.board-open .dc-toptabs button{flex:none;white-space:nowrap;min-height:30px;padding:4px 10px;font-size:12px;border-radius:7px}
+ body.phone-draft .phonespeed{display:flex;align-items:center;flex:none;gap:4px;width:100%;max-width:100%;padding:4px 8px;background:#071324;border-bottom:1px solid #183b56;overflow:hidden}
+ body.phone-draft .phonespeed button{flex:1 1 0;min-width:0;min-height:32px;padding:0 6px;border-radius:8px;border:1px solid #1e3b5c;background:#0e2540;color:#dbe7f5;font-size:12px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+ body.phone-draft .phonespeed button.sel{background:#d3b56b;color:#071c31;border-color:#d3b56b}
  body.phone-draft .phonestatus{display:flex;align-items:center;flex:none;height:30px;min-height:30px;max-height:30px;background:#071c31;color:#eef4ff;border-bottom:1px solid #183b56;padding:0 10px;cursor:pointer;overflow:hidden}
  body.phone-draft .phonestatus.cpu-trade{height:auto;min-height:42px;max-height:52px;background:#3b2f0b;border-bottom-color:#e8c766}
  body.phone-draft .phonestatus-line{font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -595,6 +596,7 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft.news-open,
  body.phone-draft.board-open{height:auto;max-height:none;overflow:auto;display:block}
  body.phone-draft.news-open .phonehead,
+ body.phone-draft.news-open .phonespeed,
  body.phone-draft.news-open .phonestatus,
  body.phone-draft.news-open .phonetabs,
  body.phone-draft.news-open .phoneaction,
@@ -602,6 +604,7 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft.news-open .phonemenu,
  body.phone-draft.news-open .phoneback,
  body.phone-draft.board-open .phonehead,
+ body.phone-draft.board-open .phonespeed,
  body.phone-draft.board-open .phonestatus,
  body.phone-draft.board-open .phonetabs,
  body.phone-draft.board-open .phoneaction,
@@ -826,6 +829,11 @@ body.draft-started .wrap>p.small,body.draft-live .wrap>p.small,body.draft-done .
 <button type="button" id="phonePause" aria-label="Pause draft">Pause</button>
 <button type="button" id="phoneHeaderRestart" aria-label="Restart draft">&#8635; Restart</button>
 </header>
+<div class="phonespeed" id="phoneDraftSpeed" role="group" aria-label="Draft speed">
+<button type="button" data-speed="3100">Slow</button>
+<button type="button" data-speed="1650" class="sel">Med</button>
+<button type="button" data-speed="0">Fast</button>
+</div>
 <div class="phonemenu" id="phoneMenu" role="menu" aria-label="Draft controls">
 <button type="button" id="phoneBigBoardBtn">Big Board</button>
 <button type="button" id="phoneNewsBtn">NFL Draft News</button>
@@ -983,7 +991,7 @@ function applySavedControls(s){
  if($('team')&&s.team)$('team').value=s.team;
  if($('rounds')&&s.rounds)$('rounds').value=String(s.rounds);
  if($('speed')&&s.speed!=null)$('speed').value=String(s.speed);
- document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b.dataset.speed==String($('speed').value)));
+ syncSpeedControls();
  if($('needW')&&s.needW!=null){$('needW').value=s.needW;if($('needVal'))$('needVal').textContent=s.needW}
  if($('chaos')&&s.chaos!=null){$('chaos').value=s.chaos;if($('chaosVal'))$('chaosVal').textContent=s.chaos}
  if(s.team)lsSet('nfldraftcasterTeam',s.team);
@@ -1268,15 +1276,20 @@ function makePick(player,pick,byUser=false,quiet=false){
 }
 function isFastSpeed(){return +$('speed').value<=0}
 function cpuPaceMs(){let v=+$('speed').value;return v>0?v:0}
+function syncSpeedControls(){
+ let val=String($('speed')&&$('speed').value||'1650');
+ document.querySelectorAll('#speedSeg button,#phoneSpeedSeg button,#phoneDraftSpeed button').forEach(b=>b.classList.toggle('sel',b.dataset.speed==val));
+}
 function setDraftSpeed(v){
  let val=String(v);$('speed').value=val;
- document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b.dataset.speed==val));
+ syncSpeedControls();
  initAudio();
  if(state&&!state.done&&!state.paused){let pick=cur();if(pick&&pick.team!=state.team)run(false)}
  if(state)saveDraftState();
 }
 window.__draftSpeeds={slow:3100,medium:1650,fast:0};
 window.setDraftSpeed=setDraftSpeed;
+window.syncSpeedControls=syncSpeedControls;
 function flashFastJump(){
  let board=$('takenPanel')||document.querySelector('.draftboard');
  if(board){board.classList.add('fastjump');clearTimeout(flashFastJump._t);flashFastJump._t=setTimeout(()=>board.classList.remove('fastjump'),700)}
@@ -1683,7 +1696,7 @@ function proposeTradeUp(){
    alert(fillCopy(copySeedPick(COPY.accept,'ac'+target.o),{N:gm.name,G:gm.gm,give:nextUser.o+(sweet?' + '+sweet.o:''),tgt:target.o,r:ratio.toFixed(2)}));saveDraftState();renderAll();run(false);
  }else alert(fillCopy(copySeedPick(COPY.reject,'rj'+target.o+'_'+Math.round(ratio*100)),{G:gm.gm,pct:(ratio*100).toFixed(0),tgt:target.o})+' Historical comp: '+(compFor(target.o)?.on_screen_line||''));
 }
-function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;window.__movers=false;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',!x.dataset.movers&&x.dataset.pos==($('pos').value||'')));let room=$('v2');if(room){room.classList.add('roomhidden');room.dataset.room=''}$('tradeRoomBtn')?.classList.remove('roomactive');paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}syncDraftControls();renderAll();saveDraftState();if(window.syncPhoneDraft)syncPhoneDraft();if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available')}
+function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',x.dataset.pos==($('pos').value||'')));let room=$('v2');if(room){room.classList.add('roomhidden');room.dataset.room=''}$('tradeRoomBtn')?.classList.remove('roomactive');paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}syncDraftControls();renderAll();saveDraftState();if(window.syncPhoneDraft)syncPhoneDraft();if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available')}
 function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;clearDraftState();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings';$('status').textContent='Pick any of the 32 teams. The war room is yours.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;syncDraftControls();if(window.__resetFuturePicks)window.__resetFuturePicks();if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st){st.hidden=false;st.disabled=false;st.focus({preventScroll:true})}if(window.syncPhoneDraft)syncPhoneDraft()}
 function classGrade(){if(!state?.haul?.length)return'';let w=0,s=0;for(const x of state.haul){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=(x.score??pickScore(x.pick,x.player,x.need))*wt}let a=w?s/w:0;return a>=88?'A':a>=75?'B':a>=62?'C':a>=48?'D':'F'}
 function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -2001,9 +2014,8 @@ function playClockSound(pickNo){if(!soundOn)return;if(pickNo!=null&&lastClockChi
  });}
 function roleLabel(p){return p.role_detail||({QB:'pocket passer QB',RB:'early-down RB',WR:'outside WR',TE:'move TE',OT:'tackle',IOL:'guard',EDGE:'speed/bend rusher',DT:'interior DT',LB:'off-ball LB',CB:'outside CB',S:'split-field safety'})[p.position]||p.position}
 function renderBoard(){
- let moversOn=!!window.__movers;
- let list=(state?avail():draftPool()).filter(p=>(!moversOn||p.stock_tag)&&(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase())));
- if(!moversOn)list=list.slice(0,innerWidth<=768?90:80);
+ let list=(state?avail():draftPool()).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase())));
+ list=list.slice(0,innerWidth<=768?90:80);
  let myTeam=$('team').value;
  $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a>${stockPill(p)}${statusBadge(p)}<br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${roleLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('')||`<tr><td colspan="7" class="small">No matching prospects on this filter.</td></tr>`;
  let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>`<article class="bestcard" data-rank="${p.consensus_rank}"><div class="rank">${p.consensus_rank}</div><div class="main"><span class="name">${escHtml(p.name)}${stockPill(p)}${statusBadge(p)}</span><span class="meta">${p.position} \u00b7 ${escHtml(p.school)}</span></div>${state&&cur()?.team==state.team?`<button type="button" class="draftbtn" onclick="event.stopPropagation();draft(${p.consensus_rank})">Draft</button>`:''}</article>`).join('')||'<p class="small" style="padding:12px">No matching prospects on this filter.</p>';
@@ -2194,7 +2206,7 @@ window.card=async function(rank){await oldCard(rank);let p=D.prospects.find(x=>x
 
 <script>
 // War Room dashboard wiring Dec 19 2026
-window.__queue=new Set();window.__tab='order';window.__movers=false;window.ourVerdict=ourVerdict;window.drawCard=drawCard;
+window.__queue=new Set();window.__tab='order';window.ourVerdict=ourVerdict;window.drawCard=drawCard;
 window.toggleQueue=function(r){window.__queue.has(r)?window.__queue.delete(r):window.__queue.add(r);renderBoard();if(window.__tab=='queue')renderTab()};
 function renderTab(){
  let el=document.getElementById('draftBoard');if(!el||!window.D&&typeof D=='undefined')return;
@@ -2206,7 +2218,7 @@ function renderTab(){
 document.addEventListener('click',e=>{
  let tab=e.target.closest('[data-tab]');if(tab){window.__tab=tab.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b==tab));renderTab()}
  let rt=e.target.closest('[data-round]');if(rt){boardRound=rt.dataset.round;boardFollow=boardRound=='live';window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));renderDraftBoard();let el=boardScroller();if(boardRound=='live'){let p=state?(lastLitPick?{o:lastLitPick}:cur()):null;if(p)scrollBoardToPick(p.o)}else if(el)el.scrollTop=0}
- let seg=e.target.closest('#speedSeg button');if(seg){if(typeof setDraftSpeed=='function')setDraftSpeed(seg.dataset.speed);else{document.getElementById('speed').value=seg.dataset.speed;document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b==seg))}}
+ let seg=e.target.closest('#speedSeg button,#phoneDraftSpeed button');if(seg){if(typeof setDraftSpeed=='function')setDraftSpeed(seg.dataset.speed);else{document.getElementById('speed').value=seg.dataset.speed;if(typeof syncSpeedControls=='function')syncSpeedControls()}}
 });
 document.getElementById('speed').onchange=e=>{if(typeof setDraftSpeed=='function')setDraftSpeed(e.target.value)};
 function pauseBoardFollow(){if(boardRound=='live'&&boardFollow){boardFollow=false;let hint=document.getElementById('boardHint');if(hint&&state)hint.textContent=`All ${state.picks.length} picks. Board paused where you left it. Hit Live to follow again.`}}
@@ -2237,11 +2249,10 @@ document.getElementById('tradeDownBtn').onclick=()=>document.getElementById('off
 let chipTimer=setInterval(()=>{
  if(typeof D=='undefined'||!D)return;clearInterval(chipTimer);
  let positions=['',...new Set(D.prospects.map(p=>p.position))].sort((a,b)=>a==''?-1:b==''?1:a.localeCompare(b));
- document.getElementById('posChips').innerHTML=`<button type="button" class="movers" data-movers="1">Movers</button>`+positions.map(p=>`<button type="button" data-pos="${p}" class="${p==''?'sel':''}">${p||'All'}</button>`).join('');
+ document.getElementById('posChips').innerHTML=positions.map(p=>`<button type="button" data-pos="${p}" class="${p==''?'sel':''}">${p||'All'}</button>`).join('');
  document.querySelectorAll('#posChips button').forEach(b=>b.onclick=()=>{
-  if(b.dataset.movers){window.__movers=!window.__movers;if(window.__movers)document.getElementById('pos').value='';}
-  else{window.__movers=false;document.getElementById('pos').value=b.dataset.pos}
-  document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',window.__movers?x.dataset.movers=='1':(!x.dataset.movers&&x.dataset.pos==document.getElementById('pos').value)));
+  document.getElementById('pos').value=b.dataset.pos;
+  document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',x.dataset.pos==document.getElementById('pos').value));
   renderBoard();
  });
  setInterval(()=>{
@@ -2392,8 +2403,7 @@ function syncMenuBits(){
   let sound=$('phoneSoundBtn');if(sound)sound.textContent='Sound: '+(typeof soundOn!=='undefined'&&soundOn?'On':'Off');
   let share=$('phoneShareBtn');if(share)share.disabled=!(state&&state.done);
   let jump=$('phoneJumpBtn');if(jump)jump.disabled=!(state&&!state.done);
-  let speed=$('speed')&&$('speed').value;
-  document.querySelectorAll('#phoneSpeedSeg button').forEach(b=>b.classList.toggle('sel',b.dataset.speed==String(speed)));
+  if(typeof syncSpeedControls==='function')syncSpeedControls();
 }
 function enterOrExit(){
   let live=!!(state&&!state.done)||!!(state&&state.done);
