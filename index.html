@@ -3187,6 +3187,18 @@ window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==ran
  ${p.note?`<p class="small">${escHtml(p.note)}</p>`:''}${buzz}${bio}
  <button onclick="document.getElementById('card').close()">Close</button>`;let dlg=$('card');if(dlg.open)dlg.close();dlg.showModal();dlg.scrollTop=0;requestAnimationFrame(()=>{dlg.scrollTop=0;let h=dlg.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});dlg.scrollTop=0}});
 }
+function closePlayerCard(){let dlg=$('card');if(dlg&&dlg.open)dlg.close()}
+window.closePlayerCard=closePlayerCard;
+(function bindPlayerCardBackdropClose(){
+ let dlg=$('card');if(!dlg||dlg.dataset.backdropCloseBound)return;
+ dlg.dataset.backdropCloseBound='1';
+ dlg.addEventListener('click',e=>{
+  if(!dlg.open)return;
+  if(e.target!==dlg)return;
+  let r=dlg.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePlayerCard();
+ });
+})();
 function renderHaul(){
  if(!state||!state.haul.length){$('haul').textContent='No picks yet.';$('grade').textContent='';return}
  $('grade').textContent='Class grade '+classGrade();
