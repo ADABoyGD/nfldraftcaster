@@ -1,0 +1,11 @@
+{
+  "id": "br-scouting",
+  "source": "B/R Scouting Department 2027 big board",
+  "url": "https://bleacherreport.com/articles/25540915-br-nfl-scouting-depts-updated-2027-nfl-draft-big-board-after-latest-mock-projections",
+  "updated": "2026-12-04",
+  "fetched": "2026-12-25",
+  "coverage": "Top 220 claimed, ranks not extractable",
+  "fetch_status": "unavailable",
+  "fetch_note": "The Dec 4, 2026 B/R article loaded, but the ranked slides never appeared in HTML, WebFetch, or a rendered browser. The MDDB B/R mirror is the stale Sep 22 board and was not used. Weight is re-normalized across available Tier 1 boards.",
+  "players": []
+}

@@ -1,0 +1,312 @@
+{
+  "id": "yahoo-edholm",
+  "source": "Yahoo / Eric Edholm 2027 big board",
+  "url": "https://sports.yahoo.com/nfl/article/2027-nfl-draft-top-50-big-board-features-6-qbs-including-a-pair-in-the-top-10-050911091.html",
+  "updated": "2026-12-18",
+  "fetched": "2026-12-25",
+  "coverage": "Top 50",
+  "fetch_status": "live",
+  "fetch_note": "Fetched live Yahoo board on Dec 25, 2026.",
+  "players": [
+    {
+      "rank": 1,
+      "name": "Jeremiah Smith",
+      "position": "WR",
+      "school": "Ohio State"
+    },
+    {
+      "rank": 2,
+      "name": "Leonard Moore",
+      "position": "CB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 3,
+      "name": "Dylan Stewart",
+      "position": "EDGE",
+      "school": "South Carolina"
+    },
+    {
+      "rank": 4,
+      "name": "Charlie Becker",
+      "position": "WR",
+      "school": "Indiana"
+    },
+    {
+      "rank": 5,
+      "name": "Colin Simmons",
+      "position": "EDGE",
+      "school": "Texas"
+    },
+    {
+      "rank": 6,
+      "name": "Chris Cole",
+      "position": "LB",
+      "school": "Georgia"
+    },
+    {
+      "rank": 7,
+      "name": "Drew Mestemaker",
+      "position": "QB",
+      "school": "Oklahoma State"
+    },
+    {
+      "rank": 8,
+      "name": "Ashton Hampton",
+      "position": "CB",
+      "school": "Clemson"
+    },
+    {
+      "rank": 9,
+      "name": "Austin Simmons",
+      "position": "QB",
+      "school": "Missouri"
+    },
+    {
+      "rank": 10,
+      "name": "Ellis Robinson IV",
+      "position": "CB",
+      "school": "Georgia"
+    },
+    {
+      "rank": 11,
+      "name": "Jordan Seaton",
+      "position": "OT",
+      "school": "LSU"
+    },
+    {
+      "rank": 12,
+      "name": "CJ Carr",
+      "position": "QB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 13,
+      "name": "Xavier Gilliam",
+      "position": "DT",
+      "school": "Tennessee"
+    },
+    {
+      "rank": 14,
+      "name": "Boubacar Traore",
+      "position": "EDGE",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 15,
+      "name": "Zereoue Williams",
+      "position": "OT",
+      "school": "Utah"
+    },
+    {
+      "rank": 16,
+      "name": "Jackson Harris",
+      "position": "WR",
+      "school": "LSU"
+    },
+    {
+      "rank": 17,
+      "name": "Nick Marsh",
+      "position": "WR",
+      "school": "Indiana"
+    },
+    {
+      "rank": 18,
+      "name": "Will Echoles",
+      "position": "DT",
+      "school": "Ole Miss"
+    },
+    {
+      "rank": 19,
+      "name": "Ty Benefield",
+      "position": "S",
+      "school": "LSU"
+    },
+    {
+      "rank": 20,
+      "name": "Kade Pieper",
+      "position": "IOL",
+      "school": "Iowa"
+    },
+    {
+      "rank": 21,
+      "name": "Lance Heard",
+      "position": "OT",
+      "school": "Kentucky"
+    },
+    {
+      "rank": 22,
+      "name": "Darian Mensah",
+      "position": "QB",
+      "school": "Miami"
+    },
+    {
+      "rank": 23,
+      "name": "Trey'Dez Green",
+      "position": "TE",
+      "school": "LSU"
+    },
+    {
+      "rank": 24,
+      "name": "Trevor Lauck",
+      "position": "OT-OG",
+      "school": "Iowa"
+    },
+    {
+      "rank": 25,
+      "name": "Kelley Jones",
+      "position": "CB",
+      "school": "Mississippi State"
+    },
+    {
+      "rank": 26,
+      "name": "Arch Manning",
+      "position": "QB",
+      "school": "Texas"
+    },
+    {
+      "rank": 27,
+      "name": "Greg Johnson",
+      "position": "IOL",
+      "school": "Minnesota"
+    },
+    {
+      "rank": 28,
+      "name": "Jadan Baugh",
+      "position": "RB",
+      "school": "Florida"
+    },
+    {
+      "rank": 29,
+      "name": "Devan Thompkins",
+      "position": "DL",
+      "school": "Alabama"
+    },
+    {
+      "rank": 30,
+      "name": "Reed Harris",
+      "position": "WR",
+      "school": "Arizona State"
+    },
+    {
+      "rank": 31,
+      "name": "A.J. Holmes Jr.",
+      "position": "DT",
+      "school": "Texas Tech"
+    },
+    {
+      "rank": 32,
+      "name": "Jelani McDonald",
+      "position": "S",
+      "school": "Texas"
+    },
+    {
+      "rank": 33,
+      "name": "Kyngstonn Viliamu-Asa",
+      "position": "LB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 34,
+      "name": "KJ Duff",
+      "position": "WR",
+      "school": "Rutgers"
+    },
+    {
+      "rank": 35,
+      "name": "Will Heldt",
+      "position": "EDGE",
+      "school": "Clemson"
+    },
+    {
+      "rank": 36,
+      "name": "Cam Coleman",
+      "position": "WR",
+      "school": "Texas"
+    },
+    {
+      "rank": 37,
+      "name": "Luke Reynolds",
+      "position": "TE",
+      "school": "Virginia Tech"
+    },
+    {
+      "rank": 38,
+      "name": "Elijah Paige",
+      "position": "OT",
+      "school": "USC"
+    },
+    {
+      "rank": 39,
+      "name": "KJ Bolden",
+      "position": "S",
+      "school": "Georgia"
+    },
+    {
+      "rank": 40,
+      "name": "Trinidad Chambliss",
+      "position": "QB",
+      "school": "Ole Miss"
+    },
+    {
+      "rank": 41,
+      "name": "Yhonzae Pierre",
+      "position": "EDGE",
+      "school": "Alabama"
+    },
+    {
+      "rank": 42,
+      "name": "Jamari Johnson",
+      "position": "TE",
+      "school": "Oregon"
+    },
+    {
+      "rank": 43,
+      "name": "David Stone",
+      "position": "DT",
+      "school": "Oklahoma"
+    },
+    {
+      "rank": 44,
+      "name": "Audavion Collins",
+      "position": "CB",
+      "school": "Penn State"
+    },
+    {
+      "rank": 45,
+      "name": "Brauntae Johnson",
+      "position": "S",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 46,
+      "name": "Princewill Umanmielen",
+      "position": "EDGE",
+      "school": "LSU"
+    },
+    {
+      "rank": 47,
+      "name": "Anthonie Knapp",
+      "position": "OG-C",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 48,
+      "name": "Trevor Goosby",
+      "position": "OT",
+      "school": "Texas"
+    },
+    {
+      "rank": 49,
+      "name": "Clev Lubin",
+      "position": "EDGE",
+      "school": "Louisville"
+    },
+    {
+      "rank": 50,
+      "name": "Cayden Green",
+      "position": "OT-OG",
+      "school": "Missouri"
+    }
+  ]
+}

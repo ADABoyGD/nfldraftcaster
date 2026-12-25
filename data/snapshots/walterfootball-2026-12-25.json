@@ -1,0 +1,612 @@
+{
+  "id": "walterfootball",
+  "source": "WalterFootball / Charlie Campbell 2027 big board",
+  "url": "https://walterfootball.com/nfldraftbigboard2027.php",
+  "updated": "2026-12-23",
+  "fetched": "2026-12-25",
+  "coverage": "Top 100",
+  "fetch_status": "live",
+  "fetch_note": "Fetched live WalterFootball board on Dec 25, 2026.",
+  "players": [
+    {
+      "rank": 1,
+      "name": "Jeremiah Smith",
+      "position": "WR",
+      "school": "Ohio State"
+    },
+    {
+      "rank": 2,
+      "name": "Leonard Moore",
+      "position": "CB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 3,
+      "name": "Colin Simmons",
+      "position": "DE",
+      "school": "Texas"
+    },
+    {
+      "rank": 4,
+      "name": "Xavier Gilliam",
+      "position": "DT",
+      "school": "Tennessee"
+    },
+    {
+      "rank": 5,
+      "name": "Charlie Becker",
+      "position": "WR",
+      "school": "Indiana"
+    },
+    {
+      "rank": 6,
+      "name": "Ellis Robinson",
+      "position": "CB",
+      "school": "Georgia"
+    },
+    {
+      "rank": 7,
+      "name": "Dylan Stewart",
+      "position": "DE",
+      "school": "South Carolina"
+    },
+    {
+      "rank": 8,
+      "name": "Darian Mensah",
+      "position": "QB",
+      "school": "Miami"
+    },
+    {
+      "rank": 9,
+      "name": "C.J. Carr",
+      "position": "QB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 10,
+      "name": "Jordan Seaton",
+      "position": "OT",
+      "school": "LSU"
+    },
+    {
+      "rank": 11,
+      "name": "Kelley Jones",
+      "position": "CB",
+      "school": "Mississippi State"
+    },
+    {
+      "rank": 12,
+      "name": "Jadan Baugh",
+      "position": "RB",
+      "school": "Florida"
+    },
+    {
+      "rank": 13,
+      "name": "K.J. Duff",
+      "position": "WR",
+      "school": "Rutgers"
+    },
+    {
+      "rank": 14,
+      "name": "Trey’Dez Green",
+      "position": "TE",
+      "school": "LSU"
+    },
+    {
+      "rank": 15,
+      "name": "Trevor Goosby",
+      "position": "OT",
+      "school": "Texas"
+    },
+    {
+      "rank": 16,
+      "name": "Tae Johnson",
+      "position": "S",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 17,
+      "name": "Reed Harris",
+      "position": "WR",
+      "school": "Arizona State"
+    },
+    {
+      "rank": 18,
+      "name": "Emmanuel Oyebadejo",
+      "position": "DT",
+      "school": "Florida"
+    },
+    {
+      "rank": 19,
+      "name": "Gregory Johnson",
+      "position": "G",
+      "school": "Minnesota"
+    },
+    {
+      "rank": 20,
+      "name": "Ty Benefield",
+      "position": "S",
+      "school": "LSU"
+    },
+    {
+      "rank": 21,
+      "name": "Austin Simmons",
+      "position": "QB",
+      "school": "Missouri"
+    },
+    {
+      "rank": 22,
+      "name": "Yhonzae Pierre",
+      "position": "DE",
+      "school": "Alabama"
+    },
+    {
+      "rank": 23,
+      "name": "K.J. Bolden",
+      "position": "S",
+      "school": "Georgia"
+    },
+    {
+      "rank": 24,
+      "name": "Ashton Hampton",
+      "position": "CB",
+      "school": "Clemson"
+    },
+    {
+      "rank": 25,
+      "name": "Jackson Harris",
+      "position": "WR",
+      "school": "LSU"
+    },
+    {
+      "rank": 26,
+      "name": "A.J. Holmes",
+      "position": "DT",
+      "school": "Texas Tech"
+    },
+    {
+      "rank": 27,
+      "name": "Qua Moss",
+      "position": "CB",
+      "school": "Tennessee"
+    },
+    {
+      "rank": 28,
+      "name": "Drew Mestemaker",
+      "position": "QB",
+      "school": "Oklahoma State"
+    },
+    {
+      "rank": 29,
+      "name": "Nick Marsh",
+      "position": "WR",
+      "school": "Indiana"
+    },
+    {
+      "rank": 30,
+      "name": "Ryan Coleman-Williams",
+      "position": "WR",
+      "school": "Alabama"
+    },
+    {
+      "rank": 31,
+      "name": "Trinidad Chambliss",
+      "position": "QB",
+      "school": "Ole Miss"
+    },
+    {
+      "rank": 32,
+      "name": "Audavion Collins",
+      "position": "CB",
+      "school": "Penn State"
+    },
+    {
+      "rank": 33,
+      "name": "Zereoue Williams",
+      "position": "OT",
+      "school": "Utah"
+    },
+    {
+      "rank": 34,
+      "name": "Will Heldt",
+      "position": "TE",
+      "school": "Clemson"
+    },
+    {
+      "rank": 35,
+      "name": "Jamari Johnson",
+      "position": "TE",
+      "school": "Oregon"
+    },
+    {
+      "rank": 36,
+      "name": "Kyngstonn Viliamu-Asa",
+      "position": "LB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 37,
+      "name": "Boubacar Traore",
+      "position": "DE",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 38,
+      "name": "Will Echoles",
+      "position": "DT",
+      "school": "Ole Miss"
+    },
+    {
+      "rank": 39,
+      "name": "Luke Reynolds",
+      "position": "TE",
+      "school": "Virginia Tech"
+    },
+    {
+      "rank": 40,
+      "name": "Ahmad Moten Sr.",
+      "position": "DT",
+      "school": "Miami"
+    },
+    {
+      "rank": 41,
+      "name": "Kewan Lacy",
+      "position": "RB",
+      "school": "Ole Miss"
+    },
+    {
+      "rank": 42,
+      "name": "Jelani McDonald",
+      "position": "S",
+      "school": "Texas"
+    },
+    {
+      "rank": 43,
+      "name": "Vicari Swain",
+      "position": "CB",
+      "school": "South Carolina"
+    },
+    {
+      "rank": 44,
+      "name": "Ezekiel Berry",
+      "position": "CB",
+      "school": "Michigan"
+    },
+    {
+      "rank": 45,
+      "name": "Carter Smith",
+      "position": "OT",
+      "school": "Indiana"
+    },
+    {
+      "rank": 46,
+      "name": "Luke Talich",
+      "position": "S",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 47,
+      "name": "A'Mauri Washington",
+      "position": "DT",
+      "school": "Oregon"
+    },
+    {
+      "rank": 48,
+      "name": "Cam Coleman",
+      "position": "WR",
+      "school": "Texas"
+    },
+    {
+      "rank": 49,
+      "name": "Andrew Marshall",
+      "position": "CB",
+      "school": "Nebraska"
+    },
+    {
+      "rank": 50,
+      "name": "Kenyatta Jackson",
+      "position": "DE",
+      "school": "Ohio State"
+    },
+    {
+      "rank": 51,
+      "name": "Trevor Lauck",
+      "position": "OT",
+      "school": "Iowa"
+    },
+    {
+      "rank": 52,
+      "name": "Devan Thompkins",
+      "position": "DT",
+      "school": "Alabama"
+    },
+    {
+      "rank": 53,
+      "name": "Fred Johnson",
+      "position": "LB",
+      "school": "South Carolina"
+    },
+    {
+      "rank": 54,
+      "name": "Ja’Bril Rawls",
+      "position": "CB",
+      "school": "Florida State"
+    },
+    {
+      "rank": 55,
+      "name": "David Stone",
+      "position": "DT",
+      "school": "Oklahoma State"
+    },
+    {
+      "rank": 56,
+      "name": "Jett Jefferson",
+      "position": "CB",
+      "school": "Mississippi State"
+    },
+    {
+      "rank": 57,
+      "name": "Tony Rojas",
+      "position": "LB",
+      "school": "Penn State"
+    },
+    {
+      "rank": 58,
+      "name": "Arion Carter",
+      "position": "LB",
+      "school": "Tennessee"
+    },
+    {
+      "rank": 59,
+      "name": "Bo Mascoe",
+      "position": "CB",
+      "school": "Texas"
+    },
+    {
+      "rank": 60,
+      "name": "Duce Robinson",
+      "position": "WR",
+      "school": "Florida State"
+    },
+    {
+      "rank": 61,
+      "name": "Bear Alexander",
+      "position": "DT",
+      "school": "Oregon"
+    },
+    {
+      "rank": 62,
+      "name": "Elliot Washington II",
+      "position": "CB",
+      "school": "Clemson"
+    },
+    {
+      "rank": 63,
+      "name": "Matayo Uiagalelei",
+      "position": "DE",
+      "school": "Oregon"
+    },
+    {
+      "rank": 64,
+      "name": "Damon Wilson",
+      "position": "DE",
+      "school": "Miami"
+    },
+    {
+      "rank": 65,
+      "name": "Mario Craver",
+      "position": "WR",
+      "school": "Texas A&M"
+    },
+    {
+      "rank": 66,
+      "name": "D.J. McKinney",
+      "position": "CB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 67,
+      "name": "Nyck Harbor",
+      "position": "WR",
+      "school": "South Carolina"
+    },
+    {
+      "rank": 68,
+      "name": "John Henry Daley",
+      "position": "DE",
+      "school": "Michigan"
+    },
+    {
+      "rank": 69,
+      "name": "Matt Rose",
+      "position": "LB",
+      "school": "Stanford"
+    },
+    {
+      "rank": 70,
+      "name": "Sammy Brown",
+      "position": "LB",
+      "school": "Clemson"
+    },
+    {
+      "rank": 71,
+      "name": "Rocky Beers",
+      "position": "TE",
+      "school": "Oklahoma"
+    },
+    {
+      "rank": 72,
+      "name": "DeJuan Lane",
+      "position": "S",
+      "school": "Tennessee"
+    },
+    {
+      "rank": 73,
+      "name": "Teitum Tuioti",
+      "position": "OLB",
+      "school": "Oregon"
+    },
+    {
+      "rank": 74,
+      "name": "Kade Pieper",
+      "position": "C",
+      "school": "Iowa"
+    },
+    {
+      "rank": 75,
+      "name": "Chris Bracy",
+      "position": "S",
+      "school": "Michigan"
+    },
+    {
+      "rank": 76,
+      "name": "Zabien Brown",
+      "position": "CB",
+      "school": "Alabama"
+    },
+    {
+      "rank": 77,
+      "name": "Bray Hubbard",
+      "position": "S",
+      "school": "Alabama"
+    },
+    {
+      "rank": 78,
+      "name": "Benjamin Brahmer",
+      "position": "TE",
+      "school": "Penn State"
+    },
+    {
+      "rank": 79,
+      "name": "Sam Leavitt",
+      "position": "QB",
+      "school": "Arizona State"
+    },
+    {
+      "rank": 80,
+      "name": "Jyaire Hill",
+      "position": "CB",
+      "school": "Michigan"
+    },
+    {
+      "rank": 81,
+      "name": "Jordan Faison",
+      "position": "WR",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 82,
+      "name": "Princewill Umanmielen",
+      "position": "DE",
+      "school": "LSU"
+    },
+    {
+      "rank": 83,
+      "name": "Romanas Frederique Jr.",
+      "position": "CB",
+      "school": "Miami"
+    },
+    {
+      "rank": 84,
+      "name": "Amare Farrell",
+      "position": "S",
+      "school": "Indiana"
+    },
+    {
+      "rank": 85,
+      "name": "Luke Montgomery",
+      "position": "G",
+      "school": "Ohio State"
+    },
+    {
+      "rank": 86,
+      "name": "Isaac Brown",
+      "position": "RB",
+      "school": "Louisville"
+    },
+    {
+      "rank": 87,
+      "name": "Jayden Maiava",
+      "position": "QB",
+      "school": "USC"
+    },
+    {
+      "rank": 88,
+      "name": "Caleb Woodson",
+      "position": "LB",
+      "school": "Alabama"
+    },
+    {
+      "rank": 89,
+      "name": "Elija Lofton",
+      "position": "TE",
+      "school": "Miami"
+    },
+    {
+      "rank": 90,
+      "name": "Rasheem Biles",
+      "position": "LB",
+      "school": "Texas"
+    },
+    {
+      "rank": 91,
+      "name": "Austin Siereveld",
+      "position": "OT",
+      "school": "Ohio State"
+    },
+    {
+      "rank": 92,
+      "name": "Dylan Riley",
+      "position": "RB",
+      "school": "Boise State"
+    },
+    {
+      "rank": 93,
+      "name": "Nate Frazier",
+      "position": "RB",
+      "school": "Georgia"
+    },
+    {
+      "rank": 94,
+      "name": "Carlos Hernandez",
+      "position": "WR",
+      "school": "Wake Forest"
+    },
+    {
+      "rank": 95,
+      "name": "D.J. Vonnahme",
+      "position": "TE",
+      "school": "Iowa"
+    },
+    {
+      "rank": 96,
+      "name": "Patrick Overmeyer",
+      "position": "TE",
+      "school": "Houston"
+    },
+    {
+      "rank": 97,
+      "name": "Kendrick Raphael",
+      "position": "RB",
+      "school": "SMU"
+    },
+    {
+      "rank": 98,
+      "name": "Umari Hatcher",
+      "position": "WR",
+      "school": "Syracuse"
+    },
+    {
+      "rank": 99,
+      "name": "Raylen Wilson",
+      "position": "LB",
+      "school": "Georgia"
+    },
+    {
+      "rank": 100,
+      "name": "Enow Etta",
+      "position": "DT",
+      "school": "Michigan"
+    }
+  ]
+}

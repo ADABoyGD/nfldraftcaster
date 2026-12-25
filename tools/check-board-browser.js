@@ -194,8 +194,8 @@ async function main() {
 
     assert(top.tracked === 308, 'tracked prospects != 308');
     assert(top.pool === 296, 'draftPool != 296, got ' + top.pool);
-    assert(top.first === 'Drew Mestemaker', 'top of board is ' + top.first);
-    assert(/Drew Mestemaker/.test(top.rows[0] || ''), 'Best Available first row is not Mestemaker: ' + top.rows[0]);
+    assert(top.first === 'Jeremiah Smith', 'top of board is ' + top.first);
+    assert(/Jeremiah Smith/.test(top.rows[0] || ''), 'Best Available first row is not Jeremiah Smith: ' + top.rows[0]);
     assert(top.pick4.team === 'PHI', 'pick 4 should be PHI, got ' + JSON.stringify(top.pick4));
     assert(top.pick10.team === 'NYJ' && top.pick10.orig === 'DAL', 'pick 10 should be NYJ via DAL');
     assert(!top.quincyInPool && !top.craverInPool, 'returning/portal players leaked into draftPool');
@@ -250,7 +250,7 @@ async function main() {
 
     page.close();
     browser.close();
-    console.log('ok    board browser: Mestemaker top, Tankathon pick 4 PHI, returning players excluded, Anthony Smith kept');
+    console.log('ok    board browser: Jeremiah Smith top, Tankathon pick 4 PHI, returning players excluded, Anthony Smith kept');
   } catch (e) {
     errors.push(String(e.message || e));
   } finally {

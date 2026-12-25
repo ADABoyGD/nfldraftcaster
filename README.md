@@ -12,45 +12,117 @@ Read this section before editing prospects, statuses, notes, or the draft order.
 
 ### What changed on Dec 25, 2026
 
-Commit `897cb47` on Dec 24 updated status notes for 27 players and left `consensus_rank` and `avg_big_board` stale. The Dec 25 rebuild:
+The first Dec 25 rebuild added snapshots and `npm run recalc-rankings`, then set `consensus_rank` to 85% MDDB consensus plus 15% of the old stored averages. That fixed staleness at the top, but it had three problems: MDDB's consensus board blends boards and mocks, Day 3 still fell back to stale October and November averages, and `expected_draft_slot` was not recomputed.
 
-- Added `data/sources.json`, dated snapshots, and `tools/recalculate-rankings.js`.
-- Recalculated `consensus_rank` from the live NFL Mock Draft Database consensus plus damped board and mock averages.
-- Refreshed all 257 picks from live Tankathon after Week 16 Thursday. 137 pick owners changed, including 8 first-round slots.
-- Marked 12 returning or transfer-portal players out of the draftable pool. They stay in `data.json` for history and scouting.
-- Standardized vague declaration strings, marked Sebastian Cheeks, David Olano, and Tyler White declared, and added Isaac Brown's Dec 19 ACL surgery note.
-- Replaced brittle Week 15 pick checks in `tools/validate-data.js` with structural Tankathon snapshot checks.
+This second Dec 25 pass replaces that split with the 4-tier credibility model:
+
+- `consensus_rank` is a talent board from Tier 1 and Tier 2 boards.
+- `expected_draft_slot` is mock-driven and recomputed for every player.
+- Day 3 ranks 101-300 now come from live deep boards: Drafttek 668, PFN 340, CBS 200, Scouting Grade 288, and WalterFootball 100.
+- Tankathon stays the 257-pick order source. The 12 returning or portal exclusions and the declaration or injury notes stay intact.
 
 `gm_need_vs_bpa_2027.json` is still not in this repo. GM need-versus-BPA values live on `teams[].params.bpa_vs_need_bias`.
 
-### Source tiers
+### 4-tier source system
 
-| Tier | Source | Role |
-| --- | --- | --- |
-| Primary | NFL Mock Draft Database consensus, updated daily | Market anchor for `consensus_rank` |
-| Primary | Stored multi-board and mock averages on each prospect | Secondary signal after damping |
-| Order only | Tankathon full 7-round order | Pick order and ownership only |
-| Declarations | PFN declarations tracker plus verified beat reports | Status and eligibility only |
-| Nerfed | Tankathon big board | Background only. Lags about 6 days, about 173 deep, omits Arch Manning |
-| Background | NFL Draft Buzz | Bios and links only. Never a ranking weight |
-| Background | PFF | Stock notes only unless a full PFF rebuild is explicit |
-| Damped | Thin Day 3 samples of 1 or 2 boards | Shrink toward the consensus prior |
+Full source rows, weights, snapshot paths, and `last_updated` dates live in `data/sources.json`. Do not invent a source, weight, or date.
 
-Full source rows, weights, exclude reasons, and `last_updated` dates live in `data/sources.json`.
+#### Tier 1: core trust, 65% of `consensus_rank`
 
-### Ranking and Day 3 damping formula
+| Source | Weight | Depth |
+| --- | ---: | --- |
+| Dane Brugler / The Athletic | 12% | Top 50 |
+| Jordan Reid / ESPN | 12% | Top 50 |
+| CBS / Mike Renner | 10% | Top 200 |
+| Mel Kiper / ESPN | 8% | Top 25 |
+| B/R Scouting Department | 8% | Top 220 when the ranked slides can be extracted |
+| MDDB consensus big board | 8% | Public top 100, daily freshness anchor |
+| WalterFootball / Charlie Campbell | 7% | Top 100 |
 
-1. Look up the MDDB consensus rank from `data/snapshots/mddb-consensus-2026-12-25.json`.
-2. Damp thin samples with prior strength 6:
+Add Daniel Jeremiah and Lance Zierlein once their 2027 boards publish, around late January, at about 10% combined, taken proportionally from the other `consensus_rank` weights.
+
+#### Tier 2: supporting signal, 35% of `consensus_rank`
+
+| Source | Weight | Depth |
+| --- | ---: | --- |
+| PFN board, Cummings and Infante | 10% | 340 |
+| Drafttek | 9% | 600+ |
+| Fox / Rob Rang | 4% | Top 50 |
+| Yahoo / Eric Edholm | 4% | Top 50 |
+| USA Today board or mock | 3% | Latest mock if no fresh board exists |
+| Scouting Grade | 3% | 288 |
+| SI / Gilbert Manzano | 2% | Top 50 |
+
+#### Tier 3: single-job only, 0% ranking weight
+
+- Tankathon: draft order only
+- PFN declarations tracker plus beat reports: eligibility and status only
+- NFL Draft Buzz: scouting bios and links only
+- PFF: stock notes only until a fresh 2027 board updates from Apr 28
+- Senior Bowl Top 300 and invites: watchlist only
+- On3: republisher
+- Stick To The Model: accuracy auditor
+- Betting odds / Covers: spring sanity check on `expected_draft_slot`
+
+#### Tier 4: dropped, do not re-add
+
+- Stale Oct/Nov small-site boards: Last Word on Sports, The Game Haus, Sparq Scouting, RealGM, Ourlads, Fins Faithful, Football Scout 365, Roster Watch, The Devy Royale, Sports Talk, stale DraftCountdown
+- Team-fan mocks: The Jet Press, NFL Spin Zone, NFL Mocks, FanSided
+- Tankathon big board
+
+### Why `consensus_rank` and `expected_draft_slot` are separate
+
+`consensus_rank` answers who the talent boards think is the best player. `expected_draft_slot` answers where mocks think that player will be picked. Those jobs diverge at the top of this class: talent boards have Jeremiah Smith No. 1, while the mock market still has Drew Mestemaker as the most likely No. 1 pick. Mixing mocks into the talent board, or leaving slots stale after a rank change, recreates inversions such as rank 1 with slot 3.1 and rank 2 with slot 1.7.
+
+### Ranking formulas
+
+`consensus_rank`:
+
+1. Load the dated snapshots named in `data/sources.json`.
+2. For each player, take the weighted average of the Tier 1 and Tier 2 boards that actually rank him. Re-normalize over those boards only. A top-25 board does not punish a Day 3 player for being unranked.
+3. Damp thin samples with prior strength 6:
    `shrunk = (n / (n + 6)) * raw + (1 - n / (n + 6)) * prior`
    Prior is the MDDB rank when present, otherwise the previous DraftCaster rank, otherwise 250.
-3. Local average = `0.65 * damped avg_big_board + 0.35 * damped avg_mock`.
-4. If an MDDB rank exists: `score = 0.85 * MDDB rank + 0.15 * local average`.
-   Otherwise `score = local average`.
-5. Sort draftable players by score and assign contiguous `consensus_rank` 1..N.
-6. Returning and transfer-portal players keep a record in `data.json` and receive ranks N+1..308. They never enter `draftPool()`.
+4. Sort draftable players by score and assign contiguous `consensus_rank` 1..N.
+5. Returning and transfer-portal players keep a record in `data.json` and receive ranks N+1..308. They never enter `draftPool()`.
 
-Jesse Perry is the worked example: raw `avg_big_board` 82.5 from 2 of 23 boards cannot keep him near pick 82. The Dec 25 MDDB player page ranks him 140, and damping holds him on Day 3.
+`expected_draft_slot`:
+
+1. 55% MDDB consensus mock until Grinding the Mocks publishes a current public 2027 table, then 45% MDDB consensus mock plus 10% GTM.
+2. 20% MDDB consensus big board.
+3. 25% latest Tier 1 and Tier 2 analyst mocks, latest edition only.
+4. Re-normalize over the slot inputs that exist for that player.
+5. Recompute every player on every run. Do not leave yesterday's slot on today's rank.
+
+If a configured board snapshot is empty, as with the Dec 4 B/R big board on this run, recalc skips it and re-normalizes the remaining boards.
+
+### How to refresh snapshots and rerun ranks
+
+```bash
+# Refresh live free boards when the source is reachable
+npm run fetch-snapshots
+
+# Rebuild consensus_rank, expected_draft_slot, board_meta, JSON-LD top 32, and news rank links
+npm run recalc-rankings
+
+# Optional live order refresh when Tankathon is reachable
+node tools/fetch-tankathon-order.js
+node tools/recalculate-rankings.js --refresh-order
+
+npm run check
+npm test
+npm run build
+npm run check:seo-browser
+npm run check:board
+```
+
+`npm run recalc-rankings -- --check` validates ranks, slot fields, and the draftable-pool filter without writing files.
+
+MDDB and some ESPN pages often block plain curl. If a live fetch fails, keep the dated snapshot, record what could not be fetched, and do not invent ranks. Brugler's Athletic page is paywalled; use the public MDDB mirror and say so.
+
+Late January: add Jeremiah and Zierlein snapshots, give them about 10% combined, and take that weight proportionally from the other talent boards.
+
+Spring: add a current Grinding the Mocks 2027 table at 10% of `expected_draft_slot`, drop MDDB consensus mock from 55% to 45%, and add Wide Left as a Day 3 depth check.
 
 ### Returning and transfer-portal exclusion
 
@@ -73,31 +145,6 @@ Dec 25 excluded players:
 
 Do not remove Anthony Smith of Minnesota EDGE. He is a different player from the 2026 ECU WR.
 
-### Commands every bot must run
-
-When updating prospects, statuses, notes, or draft order:
-
-```bash
-# Optional live order refresh when Tankathon is reachable
-node tools/fetch-tankathon-order.js
-
-# Rebuild consensus_rank, board_meta, JSON-LD top 32, and news rank links
-npm run recalc-rankings
-
-# If the order snapshot changed
-node tools/recalculate-rankings.js --refresh-order
-
-npm run check
-npm test
-npm run build
-npm run check:seo-browser
-npm run check:board
-```
-
-`npm run recalc-rankings -- --check` validates ranks and the draftable-pool filter without writing files.
-
-MDDB often blocks plain curl with Cloudflare. If a live consensus fetch fails, keep the dated snapshot, record what could not be fetched, and do not invent ranks.
-
 ### Rules for other bots
 
 These rules apply to Profiler/Draftcaster, Lil Webby, Muse, and every other bot that touches this repo.
@@ -106,7 +153,8 @@ These rules apply to Profiler/Draftcaster, Lil Webby, Muse, and every other bot 
 - Never re-add returning or transfer-portal players to the active draft pool.
 - Always update `board_meta` and source `last_updated` dates honestly.
 - Tankathon is the draft-order source. Do not hardcode a single week's pick numbers such as Jets No. 11 or Dallas No. 18.
-- Do not use Tankathon's big board, NFL Draft Buzz, or PFF as ranking weights.
+- Do not use Tier 3 or Tier 4 sources as ranking weights. Do not re-add dropped boards.
+- Keep `consensus_rank` as the talent board and `expected_draft_slot` as the mock-driven slot.
 - Keep 32 teams, 257 picks, and 308 tracked prospects unless a documented board rebuild changes those counts.
 - Role details stay in the UI. Never restore mock/thin/count labels. Grading label is Our Verdict.
 - Share links are origin-based `/#r=...`.

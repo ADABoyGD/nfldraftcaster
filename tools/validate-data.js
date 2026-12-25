@@ -51,6 +51,8 @@ if (fs.existsSync(orderSnapPath)) {
 
 if (!d.board_meta || !d.board_meta.updated_label || !d.board_meta.methodology_note) fail('board_meta missing recalc fields');
 if (!sources.ranking_formula || !sources.sources.length) fail('sources.json incomplete');
+if (sources.ranking_formula.tier1_weight !== 0.65 || sources.ranking_formula.tier2_weight !== 0.35) fail('sources.json must keep the 4-tier 65/35 talent split');
+if (!sources.sources.find(s => s.id === 'tier4-dropped' && s.excluded)) fail('Tier 4 dropped sources must stay excluded');
 
 let veterans;
 try {
