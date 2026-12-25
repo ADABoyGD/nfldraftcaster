@@ -945,6 +945,73 @@ body.draft-started .wrap>p.small,body.draft-live .wrap>p.small,body.draft-done .
  body.phone-draft #phoneHeaderRestart{min-width:0;padding:0 6px;font-size:11px;border-width:1px;letter-spacing:0}
 }
 </style>
+<style>
+/* Pre-draft 2027 Consensus Big Board: Setup screen Big Board tab */
+#preDraftBoard{display:none;flex-direction:column;min-width:0;max-width:100%;background:#fffefa;border:1px solid #cad4d8;border-radius:12px;overflow:hidden;color:#10283e}
+body.predraft-board-open #preDraftBoard{display:flex}
+body.predraft-board-open .setuphero,
+body.predraft-board-open .draftnewshero,
+body.predraft-board-open .toolbar,
+body.predraft-board-open .clockstrip,
+body.predraft-board-open .mobiletabs,
+body.predraft-board-open .workspace,
+body.predraft-board-open .wrap>p.small,
+body.predraft-board-open .sitefoot,
+body.predraft-board-open #newsCentral,
+body.news-open #preDraftBoard{display:none!important}
+.predraftboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:12px 14px;background:#071c31;color:#f7f5ef}
+.predraftboard-head h2{margin:0;font-family:Oswald,Impact,sans-serif;font-size:22px;letter-spacing:.04em;color:#fff}
+.predraftboard-head p{margin:4px 0 0;color:#bcd0ea;font-size:12px;line-height:1.35}
+.predraftboard-acts{display:flex;gap:8px;flex-wrap:wrap}
+.predraftboard-acts button{min-height:40px;padding:8px 14px;border-radius:8px;font-weight:800}
+.predraftboard-acts #preDraftBackBtn{background:#0e2540;color:#fff;border:1px solid #1e3b5c}
+.predraftboard-acts #preDraftStartBtn{background:#d3b56b;color:#071c31;border:0}
+.predraftboard-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;padding:10px 12px 0;background:#f1f3f1}
+.predraftboard-tools label{color:#536578;font-size:12px;font-weight:800}
+.predraftboard-tools input{margin-top:4px;background:#fff;color:#10283e;border-color:#dbe1e3}
+.predraftboard-tools .boardsort{margin:0}
+#preDraftPos{padding:8px 12px 10px;background:#f1f3f1;border-bottom:1px solid #dbe1e3}
+#preDraftNeeds{padding:8px 12px;background:#071c31;color:#eef4ff;border-bottom:1px solid #183b56}
+#preDraftNeeds[hidden]{display:none!important}
+#preDraftNeeds .needslabel{display:block;margin:0 0 6px;color:#e8c766;font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+#preDraftNeeds .needteams{display:flex;flex-wrap:wrap;gap:6px}
+#preDraftNeeds .needteams span{padding:3px 8px;border-radius:99px;background:#d3b56b;color:#071c31;font-size:12px;font-weight:900}
+.predraftboard-scroll{flex:1 1 auto;min-height:0;overflow:auto;overflow-x:hidden;background:#fffefa}
+#preDraftBoard table{width:100%;border-collapse:collapse;font-size:14px}
+#preDraftBoard th,#preDraftBoard td{padding:9px 8px;border-bottom:1px solid #dbe1e3;text-align:left;vertical-align:top}
+#preDraftBoard thead th{position:sticky;top:0;background:#edf1f1;color:#5b6c79;font-size:11px;letter-spacing:.04em;text-transform:uppercase;z-index:2}
+#preDraftBoard tbody tr:nth-child(even){background:#f8f8f4}
+#preDraftBoard tbody tr:hover{background:#f8edcf}
+#preDraftBoard a.predraft-name{color:#10283e;font-weight:900;text-decoration:none}
+#preDraftBoard a.predraft-name:hover,#preDraftBoard a.predraft-name:focus-visible{text-decoration:underline}
+#preDraftCards{display:none}
+.predraft-empty{padding:16px;color:#536578;font-weight:700}
+@media(min-width:901px){
+ body.predraft-board-open .wrap{overflow:hidden}
+ body.predraft-board-open #preDraftBoard{flex:1 1 auto;min-height:0;height:100%}
+ body.predraft-board-open .predraftboard-scroll{overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#c8a84b #dbe1e3}
+}
+@media(max-width:900px){
+ .predraftboard-tools{grid-template-columns:1fr}
+ .predraftboard-head h2{font-size:20px}
+ .predraftboard-acts{width:100%}
+ .predraftboard-acts button{flex:1 1 140px}
+ #preDraftPos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ #preDraftPos::-webkit-scrollbar{display:none}
+ #preDraftPos button{flex:none}
+}
+@media(max-width:768px){
+ #preDraftBoard table{display:none}
+ #preDraftCards{display:block}
+ .predraftcard{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:start;padding:10px 10px;border-bottom:1px solid #dbe1e3;background:#fffefa;color:#10283e;cursor:pointer}
+ .predraftcard:nth-child(even){background:#f8f8f4}
+ .predraftcard .rank{font-size:15px;font-weight:900;color:#536578;text-align:center;padding-top:2px}
+ .predraftcard .name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;font-size:15px;font-weight:900;color:#10283e}
+ .predraftcard .meta{display:block;margin-top:3px;font-size:12px;line-height:1.35;color:#536578}
+ body.predraft-board-open{overflow:auto;height:auto}
+ body.predraft-board-open .wrap{overflow:visible;height:auto;display:block}
+}
+</style>
 <link rel="preload" as="image" href="/assets/draftcaster-logo.jpg"></head><body>
 <h1 class="sr-only">DraftCaster: The Ultimate NFL Draft Simulator</h1>
 <p class="sr-only">DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of the 32 teams, run all seven rounds, trade with CPU general managers, scout 296 draftable prospects, grade your class with Our Verdict, and share a recap card.</p>
@@ -1059,6 +1126,35 @@ body.draft-started .wrap>p.small,body.draft-live .wrap>p.small,body.draft-done .
 <ul id="draftNewsHeroList" class="draftnewshero-list"><li><a href="/news/"><strong>Open NFL Draft News</strong><small>Draft order, declarations and stock watch</small></a></li></ul></div>
 </aside>
 </div>
+<section id="preDraftBoard" class="predraftboard" hidden aria-label="2027 Consensus Big Board">
+<div class="predraftboard-head">
+<div>
+<h2>2027 Consensus Big Board</h2>
+<p id="preDraftBoardMeta">Ranked prospects from the DraftCaster consensus board. Open any name for the full scouting report.</p>
+</div>
+<div class="predraftboard-acts">
+<button type="button" id="preDraftBackBtn">Back to Setup</button>
+<button type="button" class="primary" id="preDraftStartBtn">Start Mock Draft</button>
+</div>
+</div>
+<div class="predraftboard-tools">
+<label>Search<input id="preDraftQ" type="search" placeholder="Search player or school" autocomplete="off"></label>
+<div class="boardsort" id="preDraftSort" role="group" aria-label="Sort prospects">
+<span class="setuplbl">Sort</span>
+<button type="button" data-sort="consensus" class="sel">Consensus</button>
+<button type="button" data-sort="adp">Live ADP</button>
+</div>
+</div>
+<div class="poschips" id="preDraftPos" role="group" aria-label="Position filters"></div>
+<div id="preDraftNeeds" hidden></div>
+<div class="predraftboard-scroll" id="preDraftScroll" tabindex="0" aria-label="Consensus big board prospects, scrollable">
+<table>
+<thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Consensus Avg / Range</th><th>Live ADP</th></tr></thead>
+<tbody id="preDraftRows"></tbody>
+</table>
+<div id="preDraftCards"></div>
+</div>
+</section>
 <section class="toolbar" aria-label="Draft toolbar">
 <button type="button" id="settingsBtn" hidden>Draft settings</button>
 <span class="seg" id="speedSeg" hidden><button type="button" data-speed="3100">Slow</button><button type="button" data-speed="1650" class="sel">Medium</button><button type="button" data-speed="0">Fast</button></span>
@@ -1414,7 +1510,7 @@ function intel(){let code=actingTeam()||$('team').value;let t=D.teams[code];if(!
 $('team').onchange=()=>{lsSet('nfldraftcasterTeam',$('team').value);if(!D)return;let box=$('multiTeamBox');if(!box||!box.open)applyUserTeamsUi([$('team').value]);else{let grid=$('multiTeamGrid');if(grid){let inp=grid.querySelector(`input[value="${$('team').value}"]`);if(inp)inp.checked=true}}intel();renderTeamSnapshot();renderBoard();renderDraftBoard();if(typeof renderRemaining==='function')renderRemaining()};
 function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=boardScroller();if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
 function resumeBoardFollow(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs()}
-function start(){if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}if(typeof window.leaveLobbySession==='function'&&!window.__lobbyLive)window.leaveLobbySession(true);clearDraftState();let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
+function start(){if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.leaveLobbySession==='function'&&!window.__lobbyLive)window.leaveLobbySession(true);clearDraftState();let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
  let teams=setupUserTeams();
  state={team:teams[0]||$('team').value,userTeams:teams,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[],seed:(Math.random()*4294967296)>>>0,cpuTrades:[],userTrades:[],offOwner:{},cpuFutureSent:[],userFutureSent:[],futurePicks:[],futureAssets:initFutureAssets(),vetAssets:initVetAssets(),counter:null};
@@ -2552,7 +2648,7 @@ window.__draftDebug=()=>{
  return {team:state.team,userTeams:userTeamsList(),idx:state.idx,paused:!!state.paused,done:!!state.done,rounds:currentRoundCount(),undo:undoStack.length,log:state.log.map(x=>({pick:x.pick,team:x.team,rank:x.player.consensus_rank,name:x.player.name,grade:x.grade})),haul:state.haul.map(x=>({pick:x.pick,rank:x.player.consensus_rank,name:x.player.name,grade:x.grade,team:x.team})),grades:Array.isArray(state.grades)?state.grades.slice():[],taken:[...(state.taken||[])],cur:pick?{o:pick.o,r:pick.r,team:pick.team}:null,picks:state.picks.map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),cpuTrades:(state.cpuTrades||[]).map(t=>t.line),userTrades:(state.userTrades||[]).map(t=>t.line),futureAssets:(state.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(state.vetAssets||[]).map(v=>({id:v.id,name:v.name,position:v.position,value:v.value,orig:v.orig,owner:v.owner}))};
 };
 function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',x.dataset.pos==($('pos').value||'')));if(typeof closeRoom==='function')closeRoom();else{let room=$('v2');if(room){room.classList.add('roomhidden');room.dataset.room=''}$('tradeRoomBtn')?.classList.remove('roomactive')}paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}syncDraftControls();renderAll();saveDraftState();if(window.syncPhoneDraft)syncPhoneDraft();if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available');if(typeof window.submitLiveAdp==='function')window.submitLiveAdp()}
-function restartDraft(){if(typeof window.leaveLobbySession==='function')window.leaveLobbySession(true);clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;clearDraftState();if(typeof closeRoom==='function')closeRoom();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();closeTradeUpModal(false);let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings';$('status').textContent='Pick any of the 32 teams. The war room is yours.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. Veterans can be packaged at full Rich Hill chart value. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;syncDraftControls();if(window.__resetFuturePicks)window.__resetFuturePicks();if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st){st.hidden=false;st.disabled=false;st.focus({preventScroll:true})}if(window.syncPhoneDraft)syncPhoneDraft()}
+function restartDraft(){if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.leaveLobbySession==='function')window.leaveLobbySession(true);clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;clearDraftState();if(typeof closeRoom==='function')closeRoom();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();closeTradeUpModal(false);let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings';$('status').textContent='Pick any of the 32 teams. The war room is yours.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. Veterans can be packaged at full Rich Hill chart value. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;syncDraftControls();if(window.__resetFuturePicks)window.__resetFuturePicks();if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st){st.hidden=false;st.disabled=false;st.focus({preventScroll:true})}if(window.syncPhoneDraft)syncPhoneDraft()}
 function classGrade(){if(!state?.haul?.length)return'';let w=0,s=0;for(const x of state.haul){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=(x.score??pickScore(x.pick,x.player,x.need))*wt}let a=w?s/w:0;return a>=88?'A':a>=75?'B':a>=62?'C':a>=48?'D':'F'}
 function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function stockPill(p){if(!p||!p.stock_tag)return'';let tag=p.stock_tag,d=Number(p.stock_delta)||0;if(tag=='Riser')return `<span class="stockpill riser">${d?`▲ +${d}`:'▲ RISER'}</span>`;if(tag=='Faller')return `<span class="stockpill faller">${d?`▼ ${d}`:'▼ FALLER'}</span>`;return `<span class="stockpill watch">WATCH</span>`}
@@ -3858,6 +3954,167 @@ function bind(){
 }
 bind();
 enterOrExit();
+})();
+</script>
+<script>
+/* Pre-draft Consensus Big Board for the Setup screen */
+(function(){
+const POS_FILTERS=['','QB','RB','WR','TE','OT','IOL','EDGE','DL','LB','CB','S','OFFENSE','DEFENSE'];
+const OFFENSE=new Set(['QB','RB','WR','TE','OT','IOL']);
+const DEFENSE=new Set(['EDGE','DT','DL','LB','CB','S']);
+window.__preDraftSort='consensus';
+window.__preDraftPos='';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function posMatch(p,filter){
+  if(!filter)return true;
+  if(filter==='OFFENSE')return OFFENSE.has(p.position);
+  if(filter==='DEFENSE')return DEFENSE.has(p.position);
+  if(filter==='DL')return p.position==='DT'||p.position==='DL';
+  return p.position===filter;
+}
+function boardList(){
+  if(typeof D==='undefined'||!D||!Array.isArray(D.prospects))return [];
+  let q=(($('preDraftQ')&&$('preDraftQ').value)||'').trim().toLowerCase();
+  let filter=window.__preDraftPos||'';
+  let list=D.prospects.filter(p=>posMatch(p,filter)&&(!q||(p.name+' '+p.school).toLowerCase().includes(q)));
+  if(window.__preDraftSort==='adp'&&window.__liveAdp&&window.__liveAdp.players){
+    let players=window.__liveAdp.players;
+    list=list.slice().sort((a,b)=>{
+      let aa=players[a.name],bb=players[b.name];
+      let aHas=aa&&aa.count>0,bHas=bb&&bb.count>0;
+      if(aHas&&bHas)return (aa.avgPick-bb.avgPick)||(a.consensus_rank-b.consensus_rank);
+      if(aHas)return -1;
+      if(bHas)return 1;
+      return a.consensus_rank-b.consensus_rank;
+    });
+  }else list=list.slice().sort((a,b)=>a.consensus_rank-b.consensus_rank);
+  return list;
+}
+function avgRange(p){
+  let avg=p.avg_big_board!=null&&p.avg_big_board!==''?('Avg '+Number(p.avg_big_board).toFixed(1)):'Avg n/a';
+  let range=p.projected_range||'Range pending';
+  return avg+' · '+range;
+}
+function adpText(p){
+  let row=window.__liveAdp&&window.__liveAdp.players&&window.__liveAdp.players[p.name];
+  if(!row||!(row.count>0))return '';
+  let avg=Number(row.avgPick);
+  if(!Number.isFinite(avg))return '';
+  return avg.toFixed(1);
+}
+function adpHtml(p){
+  if(typeof adpPill==='function')return adpPill(p);
+  let t=adpText(p);
+  return t?('<span class="adppill">ADP '+t+'</span>'):'';
+}
+function statusHtml(p){return typeof statusBadge==='function'?statusBadge(p):''}
+function paintNeeds(){
+  let box=$('preDraftNeeds');if(!box)return;
+  let filter=window.__preDraftPos||'';
+  let pos=filter==='DL'?'DT':filter;
+  if(!pos||pos==='OFFENSE'||pos==='DEFENSE'||typeof D==='undefined'||!D||!D.teams){box.hidden=true;box.innerHTML='';return}
+  let teams=Object.keys(D.teams).map(code=>{
+    let needs=(D.teams[code].needs||[]).slice().sort((a,b)=>(b.weight??b.w??0)-(a.weight??a.w??0)).slice(0,3);
+    return needs.some(n=>n.pos===pos|| (pos==='DT'&&n.pos==='DL'))?{code,name:D.teams[code].name}:null;
+  }).filter(Boolean);
+  box.hidden=false;
+  box.innerHTML='<span class="needslabel">Teams with '+esc(filter==='DL'?'DL':pos)+' as a Top 3 need</span><div class="needteams">'+(teams.length?teams.map(t=>'<span title="'+esc(t.name)+'">'+esc(t.code)+'</span>').join(''):'<span>None listed</span>')+'</div>';
+}
+function paintChips(){
+  let wrap=$('preDraftPos');if(!wrap)return;
+  wrap.innerHTML=POS_FILTERS.map(p=>{
+    let label=p===''?'ALL':(p==='OFFENSE'?'Offense':(p==='DEFENSE'?'Defense':p));
+    let sel=(window.__preDraftPos||'')===p?' sel':'';
+    return '<button type="button" data-predraft-pos="'+p+'" class="'+sel.trim()+'">'+label+'</button>';
+  }).join('');
+}
+function renderPreDraftBoard(){
+  let rows=$('preDraftRows'),cards=$('preDraftCards'),meta=$('preDraftBoardMeta');
+  if(!rows||!cards)return;
+  paintChips();
+  paintNeeds();
+  let list=boardList();
+  if(meta){
+    let total=(typeof D!=='undefined'&&D&&D.prospects)?D.prospects.length:0;
+    meta.textContent=total?(list.length+' of '+total+' ranked prospects. Open any name for the full scouting report.'):'Loading the 2027 consensus board.';
+  }
+  if(!list.length){
+    rows.innerHTML='<tr><td colspan="6" class="predraft-empty">No matching prospects on this filter.</td></tr>';
+    cards.innerHTML='<p class="predraft-empty">No matching prospects on this filter.</p>';
+    return;
+  }
+  rows.innerHTML=list.map(p=>{
+    let adp=adpHtml(p);
+    return '<tr data-rank="'+p.consensus_rank+'"><td>'+p.consensus_rank+'</td><td><a href="#" class="predraft-name" data-rank="'+p.consensus_rank+'">'+esc(p.name)+'</a>'+statusHtml(p)+'<div class="small">'+esc(p.position_rank||'')+'</div></td><td><span class="badge">'+esc(p.position)+'</span></td><td>'+esc(p.school)+'</td><td>'+esc(avgRange(p))+'</td><td>'+(adp||'<span class="small">n/a</span>')+'</td></tr>';
+  }).join('');
+  cards.innerHTML=list.map(p=>{
+    return '<article class="predraftcard" data-rank="'+p.consensus_rank+'"><div class="rank">'+p.consensus_rank+'</div><div><div class="name">'+esc(p.name)+statusHtml(p)+adpHtml(p)+'</div><span class="meta">'+esc(p.position)+' · '+esc(p.school)+' · '+esc(avgRange(p))+'</span></div></article>';
+  }).join('');
+}
+function setSimTab(){
+  document.querySelectorAll('.dc-toptabs button').forEach(b=>b.classList.toggle('sel',b.dataset.dcTab==='sim'));
+  document.body.classList.remove('board-open','news-open');
+}
+window.renderPreDraftBoard=renderPreDraftBoard;
+window.openPreDraftBoard=function(){
+  let panel=$('preDraftBoard');if(!panel)return;
+  panel.hidden=false;
+  document.body.classList.add('predraft-board-open');
+  document.body.classList.remove('news-open');
+  window.__preDraftSort='consensus';
+  window.__preDraftPos='';
+  let q=$('preDraftQ');if(q)q.value='';
+  let sort=$('preDraftSort');if(sort)sort.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x.dataset.sort==='consensus'));
+  renderPreDraftBoard();
+  let scroll=$('preDraftScroll');if(scroll)scroll.scrollTop=0;
+  window.scrollTo(0,0);
+};
+window.closePreDraftBoard=function(){
+  let panel=$('preDraftBoard');
+  if(panel)panel.hidden=true;
+  document.body.classList.remove('predraft-board-open');
+};
+function bind(){
+  paintChips();
+  let q=$('preDraftQ');if(q)q.addEventListener('input',renderPreDraftBoard);
+  let sort=$('preDraftSort');if(sort)sort.addEventListener('click',e=>{
+    let b=e.target.closest('button[data-sort]');if(!b)return;
+    window.__preDraftSort=b.dataset.sort;
+    sort.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
+    renderPreDraftBoard();
+  });
+  let pos=$('preDraftPos');if(pos)pos.addEventListener('click',e=>{
+    let b=e.target.closest('button[data-predraft-pos]');if(!b)return;
+    window.__preDraftPos=b.dataset.predraftPos||'';
+    renderPreDraftBoard();
+  });
+  let board=$('preDraftBoard');if(board)board.addEventListener('click',e=>{
+    let hit=e.target.closest('[data-rank]');if(!hit||!board.contains(hit))return;
+    if(e.target.closest('button'))return;
+    e.preventDefault();
+    let rank=+hit.dataset.rank;
+    if(rank&&typeof window.card==='function')window.card(rank);
+  });
+  let back=$('preDraftBackBtn');if(back)back.onclick=()=>{
+    window.closePreDraftBoard();
+    setSimTab();
+    window.scrollTo(0,0);
+  };
+  let startBtn=$('preDraftStartBtn');if(startBtn)startBtn.onclick=()=>{
+    window.closePreDraftBoard();
+    setSimTab();
+    if(typeof start==='function')start();
+  };
+  let wait=setInterval(()=>{
+    if(typeof D==='undefined'||!D)return;
+    clearInterval(wait);
+    if(document.body.classList.contains('predraft-board-open'))renderPreDraftBoard();
+  },200);
+  setTimeout(()=>clearInterval(wait),15000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);
+else bind();
 })();
 </script>
 <script src="/js/embeds.js" defer></script>
