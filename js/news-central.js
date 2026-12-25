@@ -275,7 +275,7 @@
   function renderHero(){
     const list=$('draftNewsHeroList'); if(!list) return;
     loadNews().then(()=>{
-      const items=[...(feed.briefs||[])].sort((a,b)=>String(b.published).localeCompare(String(a.published))).slice(0,4);
+      const items=[...(feed.briefs||[])].sort((a,b)=>String(b.published).localeCompare(String(a.published))).slice(0,7);
       list.innerHTML=items.map(b=>`<li><a href="/news/#story-${esc(b.id)}"><span>${esc(b.category)}</span><strong>${esc(b.headline)}</strong><small>${esc(b.source)} · ${esc(fmtCT(b.published))}</small></a></li>`).join('');
     }).catch(()=>{});
   }
