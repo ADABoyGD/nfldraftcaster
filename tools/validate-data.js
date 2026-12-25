@@ -12,5 +12,10 @@ if((html.match(/<style/g)||[]).length!==(html.match(/<\/style>/g)||[]).length)fa
 if(!html.includes('phoneHeaderRestart')||!html.includes('RESTART DRAFT'))fail('restart missing');
 if(!/function makePick\([\s\S]*?pushUndoSnapshot\(\);/.test(html))fail('makePick must snapshot every team pick for Undo');
 if(!html.includes('undoBtn')||!html.includes('Undo Pick'))fail('undo missing');
+if(!html.includes('id="groupChips"')||!html.includes('My Needs'))fail('needs filters missing');
+if(!html.includes('Add Rounds / Continue Draft'))fail('add rounds missing');
+if(!html.includes('id="rankModal"')||!html.includes('Ranking Updates'))fail('ranking updates missing');
+if(!html.includes('function isUserTeam('))fail('isUserTeam missing');
+if(html.includes('alert('))fail('alert() remains in index.html');
 if(/howboutwow\.com\/draftcaster|Cowboys default|Jerry is waiting/.test(html))fail('stale branding');
 console.log('OK 32 teams 257 picks 308 prospects Jets11 Dallas18 scouting keys',Object.keys(s).length);

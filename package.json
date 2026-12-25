@@ -7,7 +7,8 @@
     "check:seo": "node tools/check-seo.js",
     "check:seo-browser": "node tools/check-seo-browser.js",
     "check:undo": "node tools/check-undo-browser.js",
-    "test": "node tools/validate-data.js && node tools/check-seo.js && node tools/check-undo-browser.js",
+    "check:tier1": "node tools/check-tier1-browser.js",
+    "test": "node tools/validate-data.js && node tools/check-seo.js && node tools/check-undo-browser.js && node tools/check-tier1-browser.js",
     "build": "node tools/decode-assets.js"
   }
 }
