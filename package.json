@@ -14,11 +14,12 @@
     "check:setup-board": "node tools/check-setup-bigboard-browser.js",
     "check:headshots": "node tools/check-headshots-browser.js",
     "check:card-close": "node tools/check-player-card-close-browser.js",
+    "check:forty": "node tools/check-forty-browser.js",
     "check:pff-analytics": "node tools/check-pff-analytics-browser.js",
     "fetch-snapshots": "node tools/fetch-rankings-snapshots.js",
     "recalc-rankings": "node tools/recalculate-rankings.js",
     "refresh-order": "node tools/fetch-tankathon-order.js && node tools/recalculate-rankings.js --refresh-order",
-    "test": "node tools/validate-data.js && node tools/test-rankings.js && node tools/check-seo.js && node tools/check-undo-browser.js && node tools/check-board-browser.js && node tools/check-tier1-browser.js && node tools/check-veterans-browser.js && node tools/check-wave3-browser.js && node tools/check-setup-bigboard-browser.js && node tools/check-headshots-browser.js && node tools/check-player-card-close-browser.js && node tools/check-pff-analytics-browser.js",
+    "test": "node tools/validate-data.js && node tools/test-rankings.js && node tools/check-seo.js && node tools/check-undo-browser.js && node tools/check-board-browser.js && node tools/check-tier1-browser.js && node tools/check-veterans-browser.js && node tools/check-wave3-browser.js && node tools/check-setup-bigboard-browser.js && node tools/check-headshots-browser.js && node tools/check-player-card-close-browser.js && node tools/check-forty-browser.js && node tools/check-pff-analytics-browser.js",
     "build": "node tools/decode-assets.js"
   },
   "dependencies": {

@@ -1240,7 +1240,7 @@ function recapFocusTeam(){
  return (state&&state.userTeams&&state.userTeams[0])||(state&&state.team)||($('team')&&$('team').value);
 }
 Promise.all([
- fetch('data.json?v=20261225h',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}),
+ fetch('data.json?v=20261225i',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}),
  fetch('veterans.json?v=20261225',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
 ]).then(([d,v])=>{D=d;VETS=Array.isArray(v)?v:[];init()}).catch(e=>{console.error(e);let msg='DraftCaster data failed to load. Hard refresh the page and try again.';let s=$('status');if(s)s.textContent=msg;let b=$('start');if(b)b.textContent='Data failed to load';let ss=$('startSettings');if(ss){ss.disabled=true;ss.textContent='Data failed to load'}let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}});
 function init(){
@@ -3189,6 +3189,9 @@ function prospectInitials(name){return String(name||'').trim().split(/\s+/).filt
 function scoutHeadshotError(img){if(!img)return;img.onerror=null;let wrap=img.closest('.scoutportrait')||img.parentNode;if(!wrap)return;let initials=wrap.getAttribute('data-initials')||'';wrap.classList.add('scoutportrait-fallback');wrap.textContent=initials}
 window.scoutHeadshotError=scoutHeadshotError;
 function scoutPortraitHtml(p){let initials=prospectInitials(p&&p.name);let url=p&&typeof p.headshot==='string'?p.headshot.trim():'';if(!/^https:\/\//.test(url))return `<div class="scoutportrait scoutportrait-fallback" data-initials="${escHtml(initials)}" aria-hidden="true">${escHtml(initials)}</div>`;return `<div class="scoutportrait" data-initials="${escHtml(initials)}"><img class="scoutheadshot" src="${escHtml(url)}" alt="${escHtml((p.name||'Prospect')+' college headshot')}" width="80" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="scoutHeadshotError(this)"></div>`}
+function formatFortyTime(raw){let t=String(raw||'').trim();if(!t)return '';if(/s$/i.test(t)&&!/\d\s*-\s*\d/.test(t))return t;return t.replace(/(\d+(?:\.\d+)?)(?!\s*s\b)/gi,'$1s')}
+function fortyDashLabel(p){if(!p||p.forty_time==null||String(p.forty_time).trim()==='')return '';let status=String(p.forty_status||'estimated');let label=status==='combine'?'Combine 40':status==='pro_day'?'Pro Day 40':'Est. 40';return label+': '+formatFortyTime(p.forty_time)}
+function fortyDashHtml(p){let text=fortyDashLabel(p);if(!text)return '';return '<span class="scoutfortywrap"> · <span class="scoutforty">'+escHtml(text)+'</span></span>'}
 window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(p.has_scouting&&!p.sr){let s=await loadScouting();p.sr=scoutingCardFor(p,s)}let sr=p.sr||{};
  let links=(sr.media_links||sr.links||[]).map(l=>typeof l=='string'?`<a href="${l}" target="_blank">${l}</a>`:`<a href="${l.url}" target="_blank">${l.label||l.title||l.url}</a>`).join('<br>');
  let buzz=p.latest_buzz?`<div class="buzzbox"><h3>Weekly Stock &amp; Buzz ${stockPill(p)}</h3><p>${escHtml(p.latest_buzz)}</p><p class="small">${escHtml(p.buzz_date||'')} · ${escHtml(p.source||'')}</p></div>`:'';
@@ -3196,7 +3199,7 @@ window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==ran
  ${sr.strengths?`<h3>Strengths</h3><ul>${sr.strengths.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.weaknesses?`<h3>Weaknesses</h3><ul>${sr.weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.scheme_fit?`<p><b>Scheme fit:</b> ${sr.scheme_fit}</p>`:''}${links?`<p>${links}</p>`:''}`;
- $('card').innerHTML=`<div class="scouthead">${scoutPortraitHtml(p)}<div class="scoutheadcopy"><h2>#${p.consensus_rank} ${p.name} · ${p.position_rank} ${statusBadge(p)}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}<br>${p.draft_status||''} · Projected ${p.projected_range||''}${p.realistic_range?' ('+p.realistic_range+')':''}<br><span class="small">Role: ${roleLabel(p)} · Consensus #${p.consensus_rank} · expected slot ${Math.round(expectedSlot(p))}</span></p></div></div>
+ $('card').innerHTML=`<div class="scouthead">${scoutPortraitHtml(p)}<div class="scoutheadcopy"><h2>#${p.consensus_rank} ${p.name} · ${p.position_rank} ${statusBadge(p)}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}${fortyDashHtml(p)}<br>${p.draft_status||''} · Projected ${p.projected_range||''}${p.realistic_range?' ('+p.realistic_range+')':''}<br><span class="small">Role: ${roleLabel(p)} · Consensus #${p.consensus_rank} · expected slot ${Math.round(expectedSlot(p))}</span></p></div></div>
  ${p.note?`<p class="small">${escHtml(p.note)}</p>`:''}${buzz}${bio}
  <button onclick="document.getElementById('card').close()">Close</button>`;let dlg=$('card');if(dlg.open)dlg.close();dlg.showModal();dlg.scrollTop=0;requestAnimationFrame(()=>{dlg.scrollTop=0;let h=dlg.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});dlg.scrollTop=0}});
 }
@@ -3584,7 +3587,9 @@ window.bindWave3=function(){
 .scouthead{display:flex;align-items:flex-start;gap:12px;min-width:0;max-width:100%;margin:0 0 8px}
 .scoutheadcopy{min-width:0;flex:1}
 .scoutheadcopy h2{margin:0 0 6px;overflow-wrap:anywhere;line-height:1.2}
-.scoutheadcopy p{margin:0}
+.scoutheadcopy p{margin:0;overflow-wrap:anywhere;word-break:break-word}
+.scoutfortywrap,.scoutforty{display:inline;white-space:nowrap}
+.scoutforty{font-weight:700}
 .scoutportrait{flex:none;width:80px;height:80px;border-radius:12px;overflow:hidden;background:#071a30;border:2px solid #c8a84b;box-shadow:inset 0 0 0 1px #0b213d}
 .scoutportrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#071a30}
 .scoutportrait-fallback{display:grid;place-items:center;background:#102b46;color:#fff;font-size:26px;font-weight:900;letter-spacing:.04em}
@@ -4183,7 +4188,7 @@ else bind();
  function sep(){return '<span class="dcticker-sep">&#9670;</span>'}
  Promise.all([
   fetch('/news/news_hub_feed.json?v=2026-12-24b',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null}),
-  fetch('/data.json?v=20261225h',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null})
+  fetch('/data.json?v=20261225i',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null})
  ]).then(function(res){
   var feed=res[0],data=res[1],html='<span class="dcticker-seg">TOP NFL DRAFT HEADLINES</span>';
   var briefs=(feed&&feed.briefs)||[];
