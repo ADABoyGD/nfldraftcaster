@@ -9,9 +9,10 @@
     "check:undo": "node tools/check-undo-browser.js",
     "check:board": "node tools/check-board-browser.js",
     "check:tier1": "node tools/check-tier1-browser.js",
+    "check:veterans": "node tools/check-veterans-browser.js",
     "recalc-rankings": "node tools/recalculate-rankings.js",
     "refresh-order": "node tools/fetch-tankathon-order.js && node tools/recalculate-rankings.js --refresh-order",
-    "test": "node tools/validate-data.js && node tools/test-rankings.js && node tools/check-seo.js && node tools/check-undo-browser.js && node tools/check-board-browser.js && node tools/check-tier1-browser.js",
+    "test": "node tools/validate-data.js && node tools/test-rankings.js && node tools/check-seo.js && node tools/check-undo-browser.js && node tools/check-board-browser.js && node tools/check-tier1-browser.js && node tools/check-veterans-browser.js",
     "build": "node tools/decode-assets.js"
   }
 }

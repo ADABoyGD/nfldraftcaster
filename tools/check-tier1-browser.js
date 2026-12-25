@@ -413,6 +413,76 @@ async function main() {
     assert(state.userTeams.length === 32, 'All 32 should control every team');
     assert(state.cur && state.cur.o === 1, 'All 32 should put the user on the clock at pick 1');
 
+    // Mobile My Picks: drafted haul on top, remaining picks at the bottom, pane scrolls
+    await evaluate(page, `(() => {
+      const r = document.getElementById('restartBtn');
+      if (r && !r.hidden) r.click();
+      return true;
+    })()`);
+    await waitFor(page, '!window.__draftDebug || !window.__draftDebug()');
+    await evaluate(page, `(() => {
+      localStorage.clear();
+      document.getElementById('team').value = 'MIA';
+      document.getElementById('team').dispatchEvent(new Event('change'));
+      document.getElementById('all32Btn').click();
+      document.getElementById('rounds').value = '7';
+      document.getElementById('speed').value = '0';
+      if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
+      document.getElementById('startSettings').click();
+      return true;
+    })()`);
+    await waitFor(page, 'window.__draftDebug && window.__draftDebug() && window.__draftDebug().userTeams.length === 32');
+    for (let i = 0; i < 12; i++) {
+      await waitUntilClockOrDone(page);
+      state = await debug(page);
+      if (state.done) break;
+      await draftBest(page);
+      await sleep(40);
+    }
+    state = await debug(page);
+    assert(state.haul.length >= 10, 'need several drafted picks before checking mobile My Picks scroll, got ' + state.haul.length);
+    for (const vp of [[390, 720], [360, 720]]) {
+      await setViewport(page, vp[0], vp[1], true);
+      await sleep(200);
+      await evaluate(page, 'document.querySelector(\'[data-phone-tab="picks"]\') && document.querySelector(\'[data-phone-tab="picks"]\').click()');
+      await sleep(150);
+      const picksLayout = await evaluate(page, `(() => {
+        const haul = document.getElementById('haul');
+        const remaining = document.getElementById('remaining');
+        const meta = document.querySelector('.haulmeta');
+        const label = [...document.querySelectorAll('.haulmeta .small')].find(el => /REMAINING PICKS/.test(el.textContent));
+        const hr = haul.getBoundingClientRect();
+        const rr = remaining.getBoundingClientRect();
+        const lr = label && label.getBoundingClientRect();
+        meta.scrollTop = 0;
+        const before = meta.scrollTop;
+        meta.scrollTop = 90;
+        const after = meta.scrollTop;
+        return {
+          haulTop: hr.top,
+          remainingTop: rr.top,
+          labelTop: lr ? lr.top : null,
+          remainingText: remaining.innerText,
+          haulCount: haul.querySelectorAll('.pick').length,
+          haulText: haul.innerText.slice(0, 80),
+          scrollHeight: meta.scrollHeight,
+          clientHeight: meta.clientHeight,
+          before,
+          after,
+          overflowY: getComputedStyle(meta).overflowY
+        };
+      })()`);
+      assert(picksLayout.haulTop < picksLayout.remainingTop, `haul should sit above remaining picks at ${vp[0]}x${vp[1]}: ` + JSON.stringify(picksLayout));
+      assert(picksLayout.labelTop == null || picksLayout.haulTop < picksLayout.labelTop, `REMAINING PICKS should sit below the haul at ${vp[0]}x${vp[1]}`);
+      assert(/#\d+/.test(picksLayout.remainingText) && /2028 R/.test(picksLayout.remainingText), 'remaining picks should still list 2027 and 2028 capital: ' + picksLayout.remainingText);
+      assert(picksLayout.scrollHeight > picksLayout.clientHeight, `My Picks pane should scroll at ${vp[0]}x${vp[1]}: ` + JSON.stringify(picksLayout));
+      assert(picksLayout.after > picksLayout.before, `My Picks scrollTop should advance at ${vp[0]}x${vp[1]}: ` + JSON.stringify(picksLayout));
+      const box = await overflow(page);
+      assert(box.scrollWidth <= box.clientWidth + 1, `horizontal overflow on My Picks at ${vp[0]}x${vp[1]}: ${box.scrollWidth} > ${box.clientWidth}`);
+      assert(box.restart, `Restart should stay visible on My Picks at ${vp[0]}x${vp[1]}`);
+    }
+    await setViewport(page, 1280, 800, false);
+
     // Viewports
     for (const vp of [[1280, 800, false], [390, 720, true], [360, 720, true]]) {
       await setViewport(page, vp[0], vp[1], vp[2]);
