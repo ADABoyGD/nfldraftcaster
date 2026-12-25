@@ -312,6 +312,30 @@ async function main() {
     assert(beforeUndo.log.length >= 3, 'need at least 3 picks before inline Undo');
     const undoBtn = await evaluate(page, `!!document.querySelector('#draftBoard .rowundo[data-pick="2"]')`);
     assert(undoBtn, 'completed pick 2 should show an inline Undo button');
+    const desktopFit = await evaluate(page, `(() => {
+      const row = document.querySelector('#draftBoard .brow[data-pick="2"]');
+      if (!row) return { ok: false, reason: 'missing pick 2 row' };
+      const meta = row.querySelectorAll('.meta')[1];
+      const grade = row.querySelector('.grade');
+      const undo = row.querySelector('.rowundo');
+      const cons = meta && meta.querySelector('.cons');
+      if (!meta || !grade || !undo || !cons) return { ok: false, reason: 'missing meta, consensus, grade, or undo' };
+      const mr = meta.getBoundingClientRect();
+      const cr = cons.getBoundingClientRect();
+      const gr = grade.getBoundingClientRect();
+      const ur = undo.getBoundingClientRect();
+      const rr = row.getBoundingClientRect();
+      return {
+        ok: mr.right <= gr.left + 1 && cr.right <= gr.left + 1 && cr.height <= 20 && ur.right <= rr.right + 1 && /Consensus #\\d+/.test(cons.textContent),
+        meta: meta.textContent,
+        consHeight: cr.height,
+        metaRight: mr.right,
+        gradeLeft: gr.left,
+        undoRight: ur.right,
+        rowRight: rr.right
+      };
+    })()`);
+    assert(desktopFit.ok, 'desktop board meta should stay clear of the grade and Undo controls: ' + JSON.stringify(desktopFit));
     await evaluate(page, `document.querySelector('#draftBoard .rowundo[data-pick="2"]').click()`);
     await waitFor(page, `(() => {
       const s = window.__draftDebug && window.__draftDebug();

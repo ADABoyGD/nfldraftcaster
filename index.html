@@ -161,7 +161,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .boardtabs button{background:transparent;color:#b7c8d4;border-bottom:3px solid transparent;border-radius:0;padding:10px 2px}
 .boardtabs button.sel{background:transparent;color:#fff;border-bottom-color:#d3b56b}
 #boardHint{padding:8px 14px}
-.brow{grid-template-columns:40px 47px 1fr 38px;gap:7px;padding:9px 12px;min-height:53px;border:0;border-top:1px solid #2b455e;border-radius:0;margin:0;background:transparent}
+.brow{grid-template-columns:40px 47px minmax(0,1fr) auto;gap:7px;padding:9px 12px;min-height:53px;border:0;border-top:1px solid #2b455e;border-radius:0;margin:0;background:transparent}
+.brow>div:nth-child(3){min-width:0}
+.brow .meta{overflow-wrap:break-word}
+.brow .meta .cons{white-space:nowrap}
 .brow:nth-child(even){background:#0d273f}
 .brow .num{font-size:15px;color:#c7d6e1}
 .brow .tm{color:#f3e7c4;font-size:12px;background:#284660;border-radius:4px;text-align:center;padding:5px 0}
@@ -217,7 +220,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
  .bestpanel th,.bestpanel td{padding:7px 4px;overflow-wrap:anywhere}
  .bestpanel th:nth-child(1),.bestpanel td:nth-child(1){width:30px}.bestpanel th:nth-child(3),.bestpanel td:nth-child(3){width:48px}.bestpanel th:nth-child(6),.bestpanel td:nth-child(6){width:42px}.bestpanel th:nth-child(7),.bestpanel td:nth-child(7){width:76px}
  .bestpanel td button{min-height:38px;padding:7px 9px}
- .brow{grid-template-columns:34px 44px minmax(0,1fr) 34px;padding:8px;gap:6px}.brow .pl,.brow .meta{overflow-wrap:anywhere}
+ .brow{grid-template-columns:34px 44px minmax(0,1fr) auto;padding:8px;gap:6px}.brow .pl,.brow .meta{overflow-wrap:anywhere}
  .boardtabs{overflow-x:auto;scrollbar-width:none}.boardtabs button{white-space:nowrap;min-height:40px}
  .rightrail{display:flex;flex-direction:column}.rightrail .tradepanel #offers{max-height:55dvh}
  dialog{position:fixed;top:12px;left:50%;transform:translateX(-50%);margin:0;width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
@@ -923,7 +926,7 @@ body.draft-started .wrap>p.small,body.draft-live .wrap>p.small,body.draft-done .
 .lobbylive{margin:8px 0;padding:8px 10px;border:1px solid #d3b56b;border-radius:10px;background:#071c31;color:#fff}
 .lobbylive strong{color:#e8c766}
 #leaveLobbyBtn{background:#17365c;color:#fff}
-.brow .grade{display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0}
+.brow .grade{display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:max-content;flex:none}
 .brow .rowundo{flex:none;background:#17365c;color:#dbe7f5;border:1px solid #3d6288;border-radius:6px;padding:3px 6px;font-size:10px;font-weight:800;line-height:1.1;min-height:22px;white-space:nowrap}
 .brow .rowundo:hover,.brow .rowundo:focus-visible{border-color:#e8c766;color:#fff}
 @media(max-width:600px){
@@ -2912,6 +2915,7 @@ function boardHintText(picks,shown,idx,team){
 function paintBoardRow(row,p,rec,curPick,team){
  let title=rec?rec.player.name:(curPick&&isUserTeam(p.team)?'YOU ARE ON THE CLOCK':D.teams[p.team].name);
  let meta=rec?`${rec.player.position} · ${rec.player.school} · Consensus #${rec.player.consensus_rank}`:(curPick?D.teams[p.team].name:'Round '+p.r);if(rec&&rec.trade)meta+=' · '+rec.trade;else if(!rec&&p.tradeNote)meta+=' · '+p.tradeNote;
+ let metaHtml=rec?`${escHtml(rec.player.position)} · ${escHtml(rec.player.school)} · <span class="cons">Consensus #${escHtml(String(rec.player.consensus_rank))}</span>`+(rec.trade?' · '+escHtml(rec.trade):''):escHtml(meta);
  let needsHtml='';
  if(!rec){let needs=topNeeds(p.team);if(needs.length)needsHtml='<div class="needpills">'+needs.map(n=>`<span>${escHtml(n.pos)}</span>`).join('')+'</div>'}
  let wantLit=lastLitPick==p.o,wasLit=row.classList.contains('lit');
@@ -2927,7 +2931,7 @@ function paintBoardRow(row,p,rec,curPick,team){
  let metas=row.querySelectorAll('.meta');
  if(metas[0])metas[0].textContent='Round '+p.r;
  let pl=row.querySelector('.pl');if(pl){if(rec){row.dataset.playerRank=rec.player.consensus_rank;row.title='View '+rec.player.name+' profile';let b=pl.querySelector('button.boardplayer');if(!b||b.dataset.rank!=String(rec.player.consensus_rank)){pl.innerHTML='';b=document.createElement('button');b.type='button';b.className='boardplayer';b.dataset.rank=rec.player.consensus_rank;pl.appendChild(b)}b.textContent=title;b.setAttribute('aria-label','View profile for '+rec.player.name)}else{delete row.dataset.playerRank;row.removeAttribute('title');pl.textContent=title}}
- if(metas[1])metas[1].innerHTML=escHtml(meta)+needsHtml;
+ if(metas[1])metas[1].innerHTML=metaHtml+needsHtml;
  let grade=row.querySelector('.grade');
  if(grade){
   if(!rec)grade.innerHTML='';
