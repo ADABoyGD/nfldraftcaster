@@ -1240,7 +1240,7 @@ function recapFocusTeam(){
  return (state&&state.userTeams&&state.userTeams[0])||(state&&state.team)||($('team')&&$('team').value);
 }
 Promise.all([
- fetch('data.json?v=20261224c',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}),
+ fetch('data.json?v=20261225h',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}),
  fetch('veterans.json?v=20261225',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
 ]).then(([d,v])=>{D=d;VETS=Array.isArray(v)?v:[];init()}).catch(e=>{console.error(e);let msg='DraftCaster data failed to load. Hard refresh the page and try again.';let s=$('status');if(s)s.textContent=msg;let b=$('start');if(b)b.textContent='Data failed to load';let ss=$('startSettings');if(ss){ss.disabled=true;ss.textContent='Data failed to load'}let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}});
 function init(){
@@ -3172,6 +3172,10 @@ function scoutingCardFor(p,s){
  return card;
 }
 let __scoutP=null;function loadScouting(){return __scoutP||(__scoutP=fetch('scouting.json?v=20261224b',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
+function prospectInitials(name){return String(name||'').trim().split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()}
+function scoutHeadshotError(img){if(!img)return;img.onerror=null;let wrap=img.closest('.scoutportrait')||img.parentNode;if(!wrap)return;let initials=wrap.getAttribute('data-initials')||'';wrap.classList.add('scoutportrait-fallback');wrap.textContent=initials}
+window.scoutHeadshotError=scoutHeadshotError;
+function scoutPortraitHtml(p){let initials=prospectInitials(p&&p.name);let url=p&&typeof p.headshot==='string'?p.headshot.trim():'';if(!/^https:\/\//.test(url))return `<div class="scoutportrait scoutportrait-fallback" data-initials="${escHtml(initials)}" aria-hidden="true">${escHtml(initials)}</div>`;return `<div class="scoutportrait" data-initials="${escHtml(initials)}"><img class="scoutheadshot" src="${escHtml(url)}" alt="${escHtml((p.name||'Prospect')+' college headshot')}" width="80" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="scoutHeadshotError(this)"></div>`}
 window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(p.has_scouting&&!p.sr){let s=await loadScouting();p.sr=scoutingCardFor(p,s)}let sr=p.sr||{};
  let links=(sr.media_links||sr.links||[]).map(l=>typeof l=='string'?`<a href="${l}" target="_blank">${l}</a>`:`<a href="${l.url}" target="_blank">${l.label||l.title||l.url}</a>`).join('<br>');
  let buzz=p.latest_buzz?`<div class="buzzbox"><h3>Weekly Stock &amp; Buzz ${stockPill(p)}</h3><p>${escHtml(p.latest_buzz)}</p><p class="small">${escHtml(p.buzz_date||'')} · ${escHtml(p.source||'')}</p></div>`:'';
@@ -3179,7 +3183,7 @@ window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==ran
  ${sr.strengths?`<h3>Strengths</h3><ul>${sr.strengths.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.weaknesses?`<h3>Weaknesses</h3><ul>${sr.weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.scheme_fit?`<p><b>Scheme fit:</b> ${sr.scheme_fit}</p>`:''}${links?`<p>${links}</p>`:''}`;
- $('card').innerHTML=`<h2>#${p.consensus_rank} ${p.name} · ${p.position_rank} ${statusBadge(p)}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}<br>${p.draft_status||''} · Projected ${p.projected_range||''}${p.realistic_range?' ('+p.realistic_range+')':''}<br><span class="small">Role: ${roleLabel(p)} · Consensus #${p.consensus_rank} · expected slot ${Math.round(expectedSlot(p))}</span></p>
+ $('card').innerHTML=`<div class="scouthead">${scoutPortraitHtml(p)}<div class="scoutheadcopy"><h2>#${p.consensus_rank} ${p.name} · ${p.position_rank} ${statusBadge(p)}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}<br>${p.draft_status||''} · Projected ${p.projected_range||''}${p.realistic_range?' ('+p.realistic_range+')':''}<br><span class="small">Role: ${roleLabel(p)} · Consensus #${p.consensus_rank} · expected slot ${Math.round(expectedSlot(p))}</span></p></div></div>
  ${p.note?`<p class="small">${escHtml(p.note)}</p>`:''}${buzz}${bio}
  <button onclick="document.getElementById('card').close()">Close</button>`;let dlg=$('card');if(dlg.open)dlg.close();dlg.showModal();dlg.scrollTop=0;requestAnimationFrame(()=>{dlg.scrollTop=0;let h=dlg.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});dlg.scrollTop=0}});
 }
@@ -3551,6 +3555,19 @@ window.bindWave3=function(){
 <style>
 .enh{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.vote{display:flex;justify-content:space-between;gap:8px;margin:6px 0}.timer{font-size:34px;font-weight:900;color:#e8c766}body.safe .wrap{padding-left:24%;padding-right:4%}@media(max-width:900px){body.safe .wrap{padding:12px}}
 .avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;color:#fff;margin-bottom:8px}
+#card{overflow-x:hidden}
+.scouthead{display:flex;align-items:flex-start;gap:12px;min-width:0;max-width:100%;margin:0 0 8px}
+.scoutheadcopy{min-width:0;flex:1}
+.scoutheadcopy h2{margin:0 0 6px;overflow-wrap:anywhere;line-height:1.2}
+.scoutheadcopy p{margin:0}
+.scoutportrait{flex:none;width:80px;height:80px;border-radius:12px;overflow:hidden;background:#071a30;border:2px solid #c8a84b;box-shadow:inset 0 0 0 1px #0b213d}
+.scoutportrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#071a30}
+.scoutportrait-fallback{display:grid;place-items:center;background:#102b46;color:#fff;font-size:26px;font-weight:900;letter-spacing:.04em}
+@media(max-width:768px){
+ .scouthead{gap:10px}
+ .scoutportrait{width:64px;height:64px;border-radius:10px}
+ .scoutportrait-fallback{font-size:20px}
+}
 .ledger{font-size:12px;line-height:1.45}.ledger b{color:#e8c766}
 #v2{background:#071c31;color:#eef4ff;border-color:#23456e;overflow-x:hidden;padding-top:0}
 #v2 h2,#v2 h3{color:#fff}
@@ -3695,7 +3712,7 @@ function maybeCpuTrade(pick){
 }
 // Media layer override player card
 let oldCard=window.card;
-window.card=async function(rank){await oldCard(rank);let p=D.prospects.find(x=>x.consensus_rank==rank);let initials=p.name.split(' ').map(x=>x[0]).slice(0,2).join('');let hue=[...p.school].reduce((a,c)=>a+c.charCodeAt(0),0)%360;let q=encodeURIComponent(p.name+' '+p.school+' football');let media=`<div class="avatar" style="background:hsl(${hue} 55% 32%)">${initials}</div><p><b>Media layer</b><br><a target="_blank" href="https://www.youtube.com/results?search_query=${q}+highlights">Film / highlights search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+stats">Stats search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+news&tbm=nws">News search</a></p>${p.has_scouting?'':'<p class="small">Full scouting profile pending in data. Profile fill still needed for this rank.</p>'}`;document.getElementById('card').insertAdjacentHTML('afterbegin',media)};
+window.card=async function(rank){await oldCard(rank);let p=D.prospects.find(x=>x.consensus_rank==rank);let q=encodeURIComponent(p.name+' '+p.school+' football');let media=`<p><b>Media layer</b><br><a target="_blank" href="https://www.youtube.com/results?search_query=${q}+highlights">Film / highlights search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+stats">Stats search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+news&tbm=nws">News search</a></p>${p.has_scouting?'':'<p class="small">Full scouting profile pending in data. Profile fill still needed for this rank.</p>'}`;let cardEl=document.getElementById('card');let head=cardEl.querySelector('.scouthead');if(head)head.insertAdjacentHTML('afterend',media);else cardEl.insertAdjacentHTML('afterbegin',media)};
 })();
 </script>
 
@@ -4127,7 +4144,7 @@ else bind();
  function sep(){return '<span class="dcticker-sep">&#9670;</span>'}
  Promise.all([
   fetch('/news/news_hub_feed.json?v=2026-12-24b',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null}),
-  fetch('/data.json?v=20261224c',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null})
+  fetch('/data.json?v=20261225h',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null})
  ]).then(function(res){
   var feed=res[0],data=res[1],html='<span class="dcticker-seg">TOP NFL DRAFT HEADLINES</span>';
   var briefs=(feed&&feed.briefs)||[];

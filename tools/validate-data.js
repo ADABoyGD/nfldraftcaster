@@ -115,4 +115,12 @@ if (/pick11 mismatch|pick18 mismatch|Jets11 Dallas18/.test(html)) {
 const missingScout = d.prospects.filter(p => p.has_scouting && !s[p.slug]).map(p => p.slug);
 if (missingScout.length) fail('scouting missing for ' + missingScout.slice(0, 5).join(', '));
 
+for (const p of d.prospects) {
+  if (!Object.prototype.hasOwnProperty.call(p, 'headshot')) continue;
+  if (typeof p.headshot !== 'string' || !p.headshot.startsWith('https://')) {
+    fail((p.name || p.slug || 'prospect') + ' headshot must be an https:// URL string');
+  }
+  if (p.headshot.includes('\u2014')) fail((p.name || p.slug || 'prospect') + ' headshot contains an em dash');
+}
+
 console.log('OK 32 teams 257 picks 308 tracked', draftable.length, 'draftable Tankathon order scouting keys', Object.keys(s).length, 'veterans', veterans.length);
