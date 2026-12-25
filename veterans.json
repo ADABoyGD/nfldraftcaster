@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "vet-ari-trey-mcbride",
+    "name": "Trey McBride",
+    "team": "ARI",
+    "position": "TE",
+    "age": 27,
+    "value": 330,
+    "tier": "Star",
+    "note": "Elite receiving tight end, premium trade centerpiece"
+  },
+  {
+    "id": "vet-ari-budda-baker",
+    "name": "Budda Baker",
+    "team": "ARI",
+    "position": "S",
+    "age": 30,
+    "value": 125,
+    "tier": "Starter",
+    "note": "Rangy playmaking safety, proven defensive leader"
+  },
+  {
+    "id": "vet-ari-josh-sweat",
+    "name": "Josh Sweat",
+    "team": "ARI",
+    "position": "EDGE",
+    "age": 29,
+    "value": 115,
+    "tier": "Starter",
+    "note": "Productive edge rusher, fits multiple front schemes"
+  },
+  {
+    "id": "vet-ari-baron-browning",
+    "name": "Baron Browning",
+    "team": "ARI",
+    "position": "LB",
+    "age": 27,
+    "value": 30,
+    "tier": "Depth",
+    "note": "Versatile linebacker on expiring contract, depth add"
+  },
+  {
+    "id": "vet-atl-drake-london",
+    "name": "Drake London",
+    "team": "ATL",
+    "position": "WR",
+    "age": 25,
+    "value": 420,
+    "tier": "Star",
+    "note": "Big bodied WR1, true franchise trade centerpiece"
+  },
+  {
+    "id": "vet-atl-kyle-pitts-sr",
+    "name": "Kyle Pitts Sr.",
+    "team": "ATL",
+    "position": "TE",
+    "age": 26,
+    "value": 105,
+    "tier": "Starter",
+    "note": "Athletic mismatch tight end, red zone receiving threat"
+  },
+  {
+    "id": "vet-atl-aj-terrell-jr",
+    "name": "A.J. Terrell Jr.",
+    "team": "ATL",
+    "position": "CB",
+    "age": 28,
+    "value": 120,
+    "tier": "Starter",
+    "note": "Long press corner, proven outside starter"
+  },
+  {
+    "id": "vet-atl-zadarius-smith",
+    "name": "Za'Darius Smith",
+    "team": "ATL",
+    "position": "EDGE",
+    "age": 34,
+    "value": 30,
+    "tier": "Depth",
+    "note": "Veteran pass rusher on expiring deal, rotational edge"
+  },
+  {
+    "id": "vet-bal-lamar-jackson",
+    "name": "Lamar Jackson",
+    "team": "BAL",
+    "position": "QB",
+    "age": 29,
+    "value": 520,
+    "tier": "Star",
+    "note": "Two time MVP quarterback, elite franchise centerpiece"
+  },
+  {
+    "id": "vet-bal-roquan-smith",
+    "name": "Roquan Smith",
+    "team": "BAL",
+    "position": "LB",
+    "age": 29,
+    "value": 135,
+    "tier": "Starter",
+    "note": "Sideline to sideline linebacker, defensive signal caller"
+  },
+  {
+    "id": "vet-bal-derrick-henry",
+    "name": "Derrick Henry",
+    "team": "BAL",
+    "position": "RB",
+    "age": 32,
+    "value": 100,
+    "tier": "Starter",
+    "note": "Power back with rare size, proven goal line hammer"
+  },
+  {
+    "id": "vet-bal-chidobe-awuzie",
+    "name": "Chidobe Awuzie",
+    "team": "BAL",
+    "position": "CB",
+    "age": 31,
+    "value": 26,
+    "tier": "Depth",
+    "note": "Veteran corner on expiring deal, experienced depth piece"
+  },
+  {
+    "id": "vet-buf-josh-allen",
+    "name": "Josh Allen",
+    "team": "BUF",
+    "position": "QB",
+    "age": 30,
+    "value": 550,
+    "tier": "Star",
+    "note": "Elite dual threat quarterback, top franchise trade chip"
+  },
+  {
+    "id": "vet-buf-dj-moore",
+    "name": "DJ Moore",
+    "team": "BUF",
+    "position": "WR",
+    "age": 29,
+    "value": 140,
+    "tier": "Starter",
+    "note": "Proven WR1 with yards after catch ability"
+  },
+  {
+    "id": "vet-buf-greg-rousseau",
+    "name": "Greg Rousseau",
+    "team": "BUF",
+    "position": "EDGE",
+    "age": 26,
+    "value": 125,
+    "tier": "Starter",
+    "note": "Long edge defender, strong run and pass value"
+  },
+  {
+    "id": "vet-buf-dawson-knox",
+    "name": "Dawson Knox",
+    "team": "BUF",
+    "position": "TE",
+    "age": 30,
+    "value": 34,
+    "tier": "Depth",
+    "note": "Reliable blocking tight end, steady veteran depth option"
+  },
+  {
+    "id": "vet-car-derrick-brown",
+    "name": "Derrick Brown",
+    "team": "CAR",
+    "position": "DL",
+    "age": 28,
+    "value": 210,
+    "tier": "Star",
+    "note": "Dominant interior defender, anchors any defensive front"
+  },
+  {
+    "id": "vet-car-devin-lloyd",
+    "name": "Devin Lloyd",
+    "team": "CAR",
+    "position": "LB",
+    "age": 28,
+    "value": 105,
+    "tier": "Starter",
+    "note": "Athletic off ball linebacker, coverage and blitz range"
+  },
+  {
+    "id": "vet-car-chuba-hubbard",
+    "name": "Chuba Hubbard",
+    "team": "CAR",
+    "position": "RB",
+    "age": 27,
+    "value": 70,
+    "tier": "Starter",
+    "note": "Steady starting running back, reliable between tackles runner"
+  },
+  {
+    "id": "vet-car-kenny-pickett",
+    "name": "Kenny Pickett",
+    "team": "CAR",
+    "position": "QB",
+    "age": 28,
+    "value": 24,
+    "tier": "Depth",
+    "note": "Experienced backup quarterback on expiring contract"
+  },
+  {
+    "id": "vet-chi-jeffery-simmons",
+    "name": "Jeffery Simmons",
+    "team": "CHI",
+    "position": "DL",
+    "age": 29,
+    "value": 300,
+    "tier": "Star",
+    "note": "Disruptive interior defender, acquired for premium picks"
+  },
+  {
+    "id": "vet-chi-montez-sweat",
+    "name": "Montez Sweat",
+    "team": "CHI",
+    "position": "EDGE",
+    "age": 30,
+    "value": 130,
+    "tier": "Starter",
+    "note": "Long productive edge rusher, consistent sack producer"
+  },
+  {
+    "id": "vet-chi-joe-thuney",
+    "name": "Joe Thuney",
+    "team": "CHI",
+    "position": "IOL",
+    "age": 34,
+    "value": 85,
+    "tier": "Starter",
+    "note": "Veteran All Pro guard, polished pass protector"
+  },
+  {
+    "id": "vet-chi-kalif-raymond",
+    "name": "Kalif Raymond",
+    "team": "CHI",
+    "position": "WR",
+    "age": 32,
+    "value": 22,
+    "tier": "Depth",
+    "note": "Veteran return specialist and receiver, expiring contract depth"
+  },
+  {
+    "id": "vet-cin-jamarr-chase",
+    "name": "Ja'Marr Chase",
+    "team": "CIN",
+    "position": "WR",
+    "age": 26,
+    "value": 520,
+    "tier": "Star",
+    "note": "Elite WR1 with contested catch dominance, franchise centerpiece"
+  },
+  {
+    "id": "vet-cin-tee-higgins",
+    "name": "Tee Higgins",
+    "team": "CIN",
+    "position": "WR",
+    "age": 27,
+    "value": 145,
+    "tier": "Starter",
+    "note": "Big outside receiver, proven red zone and boundary threat"
+  },
+  {
+    "id": "vet-cin-dexter-lawrence-ii",
+    "name": "Dexter Lawrence II",
+    "team": "CIN",
+    "position": "DL",
+    "age": 29,
+    "value": 140,
+    "tier": "Starter",
+    "note": "Powerful nose tackle, rare interior pass rush juice"
+  },
+  {
+    "id": "vet-cin-mike-gesicki",
+    "name": "Mike Gesicki",
+    "team": "CIN",
+    "position": "TE",
+    "age": 31,
+    "value": 32,
+    "tier": "Depth",
+    "note": "Receiving tight end, useful move piece and depth option"
+  },
+  {
+    "id": "vet-cle-denzel-ward",
+    "name": "Denzel Ward",
+    "team": "CLE",
+    "position": "CB",
+    "age": 29,
+    "value": 240,
+    "tier": "Star",
+    "note": "Shutdown outside corner, premium coverage trade chip"
+  },
+  {
+    "id": "vet-cle-jerry-jeudy",
+    "name": "Jerry Jeudy",
+    "team": "CLE",
+    "position": "WR",
+    "age": 27,
+    "value": 90,
+    "tier": "Starter",
+    "note": "Polished route runner, solid starting receiver option"
+  },
+  {
+    "id": "vet-cle-tyson-campbell",
+    "name": "Tyson Campbell",
+    "team": "CLE",
+    "position": "CB",
+    "age": 26,
+    "value": 85,
+    "tier": "Starter",
+    "note": "Long outside corner, starting caliber coverage defender"
+  },
+  {
+    "id": "vet-cle-derek-barnett",
+    "name": "Derek Barnett",
+    "team": "CLE",
+    "position": "EDGE",
+    "age": 30,
+    "value": 25,
+    "tier": "Depth",
+    "note": "Veteran rotational edge rusher, experienced depth addition"
+  },
+  {
+    "id": "vet-dal-ceedee-lamb",
+    "name": "CeeDee Lamb",
+    "team": "DAL",
+    "position": "WR",
+    "age": 27,
+    "value": 440,
+    "tier": "Star",
+    "note": "Proven WR1, top tier trade centerpiece"
+  },
+  {
+    "id": "vet-dal-rashan-gary",
+    "name": "Rashan Gary",
+    "team": "DAL",
+    "position": "EDGE",
+    "age": 29,
+    "value": 110,
+    "tier": "Starter",
+    "note": "Powerful edge setter, strong run defender with rush upside"
+  },
+  {
+    "id": "vet-dal-kenny-clark",
+    "name": "Kenny Clark",
+    "team": "DAL",
+    "position": "DL",
+    "age": 31,
+    "value": 85,
+    "tier": "Starter",
+    "note": "Veteran interior anchor, stout run defending lineman"
+  },
+  {
+    "id": "vet-dal-malik-hooker",
+    "name": "Malik Hooker",
+    "team": "DAL",
+    "position": "S",
+    "age": 30,
+    "value": 30,
+    "tier": "Depth",
+    "note": "Ballhawking veteran safety on expiring contract"
+  },
+  {
+    "id": "vet-den-pat-surtain-ii",
+    "name": "Pat Surtain II",
+    "team": "DEN",
+    "position": "CB",
+    "age": 26,
+    "value": 420,
+    "tier": "Star",
+    "note": "Elite lockdown corner, premium defensive trade centerpiece"
+  },
+  {
+    "id": "vet-den-jaylen-waddle",
+    "name": "Jaylen Waddle",
+    "team": "DEN",
+    "position": "WR",
+    "age": 28,
+    "value": 145,
+    "tier": "Starter",
+    "note": "Explosive separator, big play slot and outside receiver"
+  },
+  {
+    "id": "vet-den-courtland-sutton",
+    "name": "Courtland Sutton",
+    "team": "DEN",
+    "position": "WR",
+    "age": 31,
+    "value": 105,
+    "tier": "Starter",
+    "note": "Physical boundary receiver, reliable contested catch target"
+  },
+  {
+    "id": "vet-den-evan-engram",
+    "name": "Evan Engram",
+    "team": "DEN",
+    "position": "TE",
+    "age": 32,
+    "value": 36,
+    "tier": "Depth",
+    "note": "Veteran receiving tight end, useful short area target"
+  },
+  {
+    "id": "vet-det-amon-ra-st-brown",
+    "name": "Amon-Ra St. Brown",
+    "team": "DET",
+    "position": "WR",
+    "age": 27,
+    "value": 470,
+    "tier": "Star",
+    "note": "Elite volume WR1, dependable franchise trade centerpiece"
+  },
+  {
+    "id": "vet-det-jameson-williams",
+    "name": "Jameson Williams",
+    "team": "DET",
+    "position": "WR",
+    "age": 25,
+    "value": 120,
+    "tier": "Starter",
+    "note": "Elite speed receiver, vertical stretch threat"
+  },
+  {
+    "id": "vet-det-dj-reed",
+    "name": "D.J. Reed",
+    "team": "DET",
+    "position": "CB",
+    "age": 30,
+    "value": 80,
+    "tier": "Starter",
+    "note": "Tough starting corner, reliable outside coverage defender"
+  },
+  {
+    "id": "vet-det-dj-wonnum",
+    "name": "DJ Wonnum",
+    "team": "DET",
+    "position": "EDGE",
+    "age": 29,
+    "value": 28,
+    "tier": "Depth",
+    "note": "Rotational edge rusher on expiring deal, depth add"
+  },
+  {
+    "id": "vet-gb-micah-parsons",
+    "name": "Micah Parsons",
+    "team": "GB",
+    "position": "EDGE",
+    "age": 27,
+    "value": 500,
+    "tier": "Star",
+    "note": "Elite edge rusher, game wrecking franchise trade chip"
+  },
+  {
+    "id": "vet-gb-xavier-mckinney",
+    "name": "Xavier McKinney",
+    "team": "GB",
+    "position": "S",
+    "age": 27,
+    "value": 120,
+    "tier": "Starter",
+    "note": "Ballhawking center field safety, proven playmaker"
+  },
+  {
+    "id": "vet-gb-josh-jacobs",
+    "name": "Josh Jacobs",
+    "team": "GB",
+    "position": "RB",
+    "age": 28,
+    "value": 105,
+    "tier": "Starter",
+    "note": "Physical workhorse back, proven between tackles runner"
+  },
+  {
+    "id": "vet-gb-keisean-nixon",
+    "name": "Keisean Nixon",
+    "team": "GB",
+    "position": "CB",
+    "age": 29,
+    "value": 28,
+    "tier": "Depth",
+    "note": "Veteran corner and returner on expiring contract"
+  },
+  {
+    "id": "vet-hou-will-anderson-jr",
+    "name": "Will Anderson Jr.",
+    "team": "HOU",
+    "position": "EDGE",
+    "age": 25,
+    "value": 450,
+    "tier": "Star",
+    "note": "Elite young edge rusher, premium defensive centerpiece"
+  },
+  {
+    "id": "vet-hou-nico-collins",
+    "name": "Nico Collins",
+    "team": "HOU",
+    "position": "WR",
+    "age": 27,
+    "value": 145,
+    "tier": "Starter",
+    "note": "Big play WR1, strong contested catch receiver"
+  },
+  {
+    "id": "vet-hou-danielle-hunter",
+    "name": "Danielle Hunter",
+    "team": "HOU",
+    "position": "EDGE",
+    "age": 32,
+    "value": 125,
+    "tier": "Starter",
+    "note": "Veteran edge rusher, consistent double digit sack threat"
+  },
+  {
+    "id": "vet-hou-jadeveon-clowney",
+    "name": "Jadeveon Clowney",
+    "team": "HOU",
+    "position": "EDGE",
+    "age": 33,
+    "value": 32,
+    "tier": "Depth",
+    "note": "Veteran edge defender on expiring deal, rotational depth"
+  },
+  {
+    "id": "vet-ind-jonathan-taylor",
+    "name": "Jonathan Taylor",
+    "team": "IND",
+    "position": "RB",
+    "age": 27,
+    "value": 280,
+    "tier": "Star",
+    "note": "Explosive workhorse back, top tier running back trade chip"
+  },
+  {
+    "id": "vet-ind-charvarius-ward",
+    "name": "Charvarius Ward",
+    "team": "IND",
+    "position": "CB",
+    "age": 30,
+    "value": 80,
+    "tier": "Starter",
+    "note": "Experienced starting corner, steady outside coverage"
+  },
+  {
+    "id": "vet-ind-cam-bynum",
+    "name": "Cam Bynum",
+    "team": "IND",
+    "position": "S",
+    "age": 28,
+    "value": 75,
+    "tier": "Starter",
+    "note": "Rangy ballhawking safety, reliable starting defensive back"
+  },
+  {
+    "id": "vet-ind-arden-key",
+    "name": "Arden Key",
+    "team": "IND",
+    "position": "EDGE",
+    "age": 30,
+    "value": 30,
+    "tier": "Depth",
+    "note": "Veteran rotational pass rusher, useful edge depth piece"
+  },
+  {
+    "id": "vet-jax-trevor-lawrence",
+    "name": "Trevor Lawrence",
+    "team": "JAX",
+    "position": "QB",
+    "age": 27,
+    "value": 380,
+    "tier": "Star",
+    "note": "Former top pick quarterback, franchise caliber trade chip"
+  },
+  {
+    "id": "vet-jax-josh-hines-allen",
+    "name": "Josh Hines-Allen",
+    "team": "JAX",
+    "position": "EDGE",
+    "age": 29,
+    "value": 140,
+    "tier": "Starter",
+    "note": "Powerful edge rusher, proven double digit sack producer"
+  },
+  {
+    "id": "vet-jax-jessie-bates-iii",
+    "name": "Jessie Bates III",
+    "team": "JAX",
+    "position": "S",
+    "age": 29,
+    "value": 120,
+    "tier": "Starter",
+    "note": "Rangy center field safety, acquired at deadline"
+  },
+  {
+    "id": "vet-jax-arik-armstead",
+    "name": "Arik Armstead",
+    "team": "JAX",
+    "position": "DL",
+    "age": 33,
+    "value": 36,
+    "tier": "Depth",
+    "note": "Veteran defensive lineman, experienced rotational interior piece"
+  },
+  {
+    "id": "vet-kc-patrick-mahomes",
+    "name": "Patrick Mahomes",
+    "team": "KC",
+    "position": "QB",
+    "age": 31,
+    "value": 550,
+    "tier": "Star",
+    "note": "Elite franchise quarterback, highest value veteran chip"
+  },
+  {
+    "id": "vet-kc-chris-jones",
+    "name": "Chris Jones",
+    "team": "KC",
+    "position": "DL",
+    "age": 32,
+    "value": 145,
+    "tier": "Starter",
+    "note": "Dominant interior rusher, proven championship defender"
+  },
+  {
+    "id": "vet-kc-travis-kelce",
+    "name": "Travis Kelce",
+    "team": "KC",
+    "position": "TE",
+    "age": 37,
+    "value": 80,
+    "tier": "Starter",
+    "note": "Future Hall of Fame tight end, savvy veteran receiver"
+  },
+  {
+    "id": "vet-kc-justin-fields",
+    "name": "Justin Fields",
+    "team": "KC",
+    "position": "QB",
+    "age": 27,
+    "value": 36,
+    "tier": "Depth",
+    "note": "Mobile backup quarterback on expiring contract"
+  },
+  {
+    "id": "vet-lac-justin-herbert",
+    "name": "Justin Herbert",
+    "team": "LAC",
+    "position": "QB",
+    "age": 28,
+    "value": 470,
+    "tier": "Star",
+    "note": "Strong armed franchise quarterback, premium trade centerpiece"
+  },
+  {
+    "id": "vet-lac-derwin-james-jr",
+    "name": "Derwin James Jr.",
+    "team": "LAC",
+    "position": "S",
+    "age": 30,
+    "value": 145,
+    "tier": "Starter",
+    "note": "Versatile do it all safety, tone setting defensive leader"
+  },
+  {
+    "id": "vet-lac-khalil-mack",
+    "name": "Khalil Mack",
+    "team": "LAC",
+    "position": "EDGE",
+    "age": 35,
+    "value": 85,
+    "tier": "Starter",
+    "note": "Veteran edge rusher on expiring deal, proven closer"
+  },
+  {
+    "id": "vet-lac-david-njoku",
+    "name": "David Njoku",
+    "team": "LAC",
+    "position": "TE",
+    "age": 30,
+    "value": 30,
+    "tier": "Depth",
+    "note": "Athletic veteran tight end on expiring contract"
+  },
+  {
+    "id": "vet-lar-myles-garrett",
+    "name": "Myles Garrett",
+    "team": "LAR",
+    "position": "EDGE",
+    "age": 30,
+    "value": 520,
+    "tier": "Star",
+    "note": "Elite edge rusher, dominant franchise defensive centerpiece"
+  },
+  {
+    "id": "vet-lar-matthew-stafford",
+    "name": "Matthew Stafford",
+    "team": "LAR",
+    "position": "QB",
+    "age": 38,
+    "value": 135,
+    "tier": "Starter",
+    "note": "Veteran Super Bowl winning quarterback, proven starter"
+  },
+  {
+    "id": "vet-lar-kyren-williams",
+    "name": "Kyren Williams",
+    "team": "LAR",
+    "position": "RB",
+    "age": 26,
+    "value": 100,
+    "tier": "Starter",
+    "note": "Productive starting back, reliable receiver out of backfield"
+  },
+  {
+    "id": "vet-lar-tyler-higbee",
+    "name": "Tyler Higbee",
+    "team": "LAR",
+    "position": "TE",
+    "age": 33,
+    "value": 24,
+    "tier": "Depth",
+    "note": "Veteran tight end, dependable blocker and depth target"
+  },
+  {
+    "id": "vet-lv-maxx-crosby",
+    "name": "Maxx Crosby",
+    "team": "LV",
+    "position": "EDGE",
+    "age": 29,
+    "value": 450,
+    "tier": "Star",
+    "note": "Relentless elite edge rusher, premium defensive centerpiece"
+  },
+  {
+    "id": "vet-lv-tyler-linderbaum",
+    "name": "Tyler Linderbaum",
+    "team": "LV",
+    "position": "IOL",
+    "age": 26,
+    "value": 140,
+    "tier": "Starter",
+    "note": "Athletic Pro Bowl center, anchor of the offensive line"
+  },
+  {
+    "id": "vet-lv-kolton-miller",
+    "name": "Kolton Miller",
+    "team": "LV",
+    "position": "OT",
+    "age": 31,
+    "value": 100,
+    "tier": "Starter",
+    "note": "Long veteran left tackle, steady blindside protector"
+  },
+  {
+    "id": "vet-lv-malcolm-koonce",
+    "name": "Malcolm Koonce",
+    "team": "LV",
+    "position": "EDGE",
+    "age": 28,
+    "value": 32,
+    "tier": "Depth",
+    "note": "Rotational edge rusher on expiring contract, depth piece"
+  },
+  {
+    "id": "vet-mia-devon-achane",
+    "name": "De'Von Achane",
+    "team": "MIA",
+    "position": "RB",
+    "age": 25,
+    "value": 270,
+    "tier": "Star",
+    "note": "Explosive home run back, dynamic receiving weapon"
+  },
+  {
+    "id": "vet-mia-jordyn-brooks",
+    "name": "Jordyn Brooks",
+    "team": "MIA",
+    "position": "LB",
+    "age": 29,
+    "value": 100,
+    "tier": "Starter",
+    "note": "Physical downhill linebacker, productive every down tackler"
+  },
+  {
+    "id": "vet-mia-aaron-brewer",
+    "name": "Aaron Brewer",
+    "team": "MIA",
+    "position": "IOL",
+    "age": 29,
+    "value": 80,
+    "tier": "Starter",
+    "note": "Athletic undersized center, strong movement blocker"
+  },
+  {
+    "id": "vet-mia-austin-jackson",
+    "name": "Austin Jackson",
+    "team": "MIA",
+    "position": "OT",
+    "age": 27,
+    "value": 28,
+    "tier": "Depth",
+    "note": "Experienced tackle on expiring deal, swing depth option"
+  },
+  {
+    "id": "vet-min-justin-jefferson",
+    "name": "Justin Jefferson",
+    "team": "MIN",
+    "position": "WR",
+    "age": 27,
+    "value": 530,
+    "tier": "Star",
+    "note": "Elite route running WR1, franchise defining trade centerpiece"
+  },
+  {
+    "id": "vet-min-brian-oneill",
+    "name": "Brian O'Neill",
+    "team": "MIN",
+    "position": "OT",
+    "age": 31,
+    "value": 120,
+    "tier": "Starter",
+    "note": "Steady veteran right tackle, reliable pass protector"
+  },
+  {
+    "id": "vet-min-tj-hockenson",
+    "name": "T.J. Hockenson",
+    "team": "MIN",
+    "position": "TE",
+    "age": 29,
+    "value": 90,
+    "tier": "Starter",
+    "note": "Proven receiving tight end, reliable middle field target"
+  },
+  {
+    "id": "vet-min-aaron-jones-sr",
+    "name": "Aaron Jones Sr.",
+    "team": "MIN",
+    "position": "RB",
+    "age": 32,
+    "value": 34,
+    "tier": "Depth",
+    "note": "Veteran dual threat back on expiring contract"
+  },
+  {
+    "id": "vet-ne-aj-brown",
+    "name": "A.J. Brown",
+    "team": "NE",
+    "position": "WR",
+    "age": 29,
+    "value": 330,
+    "tier": "Star",
+    "note": "Physical alpha WR1, proven big play trade centerpiece"
+  },
+  {
+    "id": "vet-ne-milton-williams",
+    "name": "Milton Williams",
+    "team": "NE",
+    "position": "DL",
+    "age": 27,
+    "value": 120,
+    "tier": "Starter",
+    "note": "Disruptive interior rusher, versatile defensive lineman"
+  },
+  {
+    "id": "vet-ne-carlton-davis-iii",
+    "name": "Carlton Davis III",
+    "team": "NE",
+    "position": "CB",
+    "age": 29,
+    "value": 80,
+    "tier": "Starter",
+    "note": "Physical press corner, experienced outside starter"
+  },
+  {
+    "id": "vet-ne-kevin-byard",
+    "name": "Kevin Byard",
+    "team": "NE",
+    "position": "S",
+    "age": 33,
+    "value": 32,
+    "tier": "Depth",
+    "note": "Veteran ballhawking safety on expiring contract"
+  },
+  {
+    "id": "vet-no-chris-olave",
+    "name": "Chris Olave",
+    "team": "NO",
+    "position": "WR",
+    "age": 26,
+    "value": 310,
+    "tier": "Star",
+    "note": "Smooth route running WR1, high end trade centerpiece"
+  },
+  {
+    "id": "vet-no-chase-young",
+    "name": "Chase Young",
+    "team": "NO",
+    "position": "EDGE",
+    "age": 27,
+    "value": 100,
+    "tier": "Starter",
+    "note": "Talented former top pick edge rusher, bounce back starter"
+  },
+  {
+    "id": "vet-no-alvin-kamara",
+    "name": "Alvin Kamara",
+    "team": "NO",
+    "position": "RB",
+    "age": 31,
+    "value": 70,
+    "tier": "Starter",
+    "note": "Veteran dual threat back on expiring deal, proven receiver"
+  },
+  {
+    "id": "vet-no-cameron-jordan",
+    "name": "Cameron Jordan",
+    "team": "NO",
+    "position": "EDGE",
+    "age": 37,
+    "value": 28,
+    "tier": "Depth",
+    "note": "Longtime veteran edge defender, experienced rotational piece"
+  },
+  {
+    "id": "vet-nyg-malik-nabers",
+    "name": "Malik Nabers",
+    "team": "NYG",
+    "position": "WR",
+    "age": 23,
+    "value": 380,
+    "tier": "Star",
+    "note": "Dynamic young WR1, high end receiving trade centerpiece"
+  },
+  {
+    "id": "vet-nyg-andrew-thomas",
+    "name": "Andrew Thomas",
+    "team": "NYG",
+    "position": "OT",
+    "age": 27,
+    "value": 140,
+    "tier": "Starter",
+    "note": "Proven starting left tackle, strong pass protector"
+  },
+  {
+    "id": "vet-nyg-kayvon-thibodeaux",
+    "name": "Kayvon Thibodeaux",
+    "team": "NYG",
+    "position": "EDGE",
+    "age": 26,
+    "value": 100,
+    "tier": "Starter",
+    "note": "Athletic edge rusher on expiring deal, former top pick"
+  },
+  {
+    "id": "vet-nyg-darnell-mooney",
+    "name": "Darnell Mooney",
+    "team": "NYG",
+    "position": "WR",
+    "age": 29,
+    "value": 28,
+    "tier": "Depth",
+    "note": "Veteran speed receiver on expiring contract, depth target"
+  },
+  {
+    "id": "vet-nyj-garrett-wilson",
+    "name": "Garrett Wilson",
+    "team": "NYJ",
+    "position": "WR",
+    "age": 26,
+    "value": 350,
+    "tier": "Star",
+    "note": "Polished WR1 with strong hands, premium trade centerpiece"
+  },
+  {
+    "id": "vet-nyj-breece-hall",
+    "name": "Breece Hall",
+    "team": "NYJ",
+    "position": "RB",
+    "age": 25,
+    "value": 130,
+    "tier": "Starter",
+    "note": "Explosive starting back, big play receiving threat"
+  },
+  {
+    "id": "vet-nyj-minkah-fitzpatrick",
+    "name": "Minkah Fitzpatrick",
+    "team": "NYJ",
+    "position": "S",
+    "age": 30,
+    "value": 110,
+    "tier": "Starter",
+    "note": "Versatile playmaking safety, proven ballhawk and leader"
+  },
+  {
+    "id": "vet-nyj-geno-smith",
+    "name": "Geno Smith",
+    "team": "NYJ",
+    "position": "QB",
+    "age": 36,
+    "value": 34,
+    "tier": "Depth",
+    "note": "Veteran starting caliber quarterback on expiring contract"
+  },
+  {
+    "id": "vet-phi-jalen-carter",
+    "name": "Jalen Carter",
+    "team": "PHI",
+    "position": "DL",
+    "age": 25,
+    "value": 400,
+    "tier": "Star",
+    "note": "Dominant young interior defender, premium defensive centerpiece"
+  },
+  {
+    "id": "vet-phi-devonta-smith",
+    "name": "DeVonta Smith",
+    "team": "PHI",
+    "position": "WR",
+    "age": 28,
+    "value": 145,
+    "tier": "Starter",
+    "note": "Smooth route running receiver, proven WR1 caliber starter"
+  },
+  {
+    "id": "vet-phi-jordan-mailata",
+    "name": "Jordan Mailata",
+    "team": "PHI",
+    "position": "OT",
+    "age": 29,
+    "value": 125,
+    "tier": "Starter",
+    "note": "Massive athletic left tackle, strong blindside protector"
+  },
+  {
+    "id": "vet-phi-dallas-goedert",
+    "name": "Dallas Goedert",
+    "team": "PHI",
+    "position": "TE",
+    "age": 31,
+    "value": 42,
+    "tier": "Depth",
+    "note": "Reliable veteran tight end, steady receiving and blocking option"
+  },
+  {
+    "id": "vet-pit-tj-watt",
+    "name": "T.J. Watt",
+    "team": "PIT",
+    "position": "EDGE",
+    "age": 32,
+    "value": 380,
+    "tier": "Star",
+    "note": "Elite edge rusher, perennial Defensive Player of the Year candidate"
+  },
+  {
+    "id": "vet-pit-dk-metcalf",
+    "name": "DK Metcalf",
+    "team": "PIT",
+    "position": "WR",
+    "age": 29,
+    "value": 140,
+    "tier": "Starter",
+    "note": "Powerful big play receiver, physical boundary WR1"
+  },
+  {
+    "id": "vet-pit-jalen-ramsey",
+    "name": "Jalen Ramsey",
+    "team": "PIT",
+    "position": "CB",
+    "age": 32,
+    "value": 105,
+    "tier": "Starter",
+    "note": "Veteran All Pro corner, versatile coverage defender"
+  },
+  {
+    "id": "vet-pit-cameron-heyward",
+    "name": "Cameron Heyward",
+    "team": "PIT",
+    "position": "DL",
+    "age": 37,
+    "value": 36,
+    "tier": "Depth",
+    "note": "Veteran interior leader, experienced run defending lineman"
+  },
+  {
+    "id": "vet-sea-jaxon-smith-njigba",
+    "name": "Jaxon Smith-Njigba",
+    "team": "SEA",
+    "position": "WR",
+    "age": 24,
+    "value": 470,
+    "tier": "Star",
+    "note": "Elite young WR1, explosive franchise trade centerpiece"
+  },
+  {
+    "id": "vet-sea-leonard-williams",
+    "name": "Leonard Williams",
+    "team": "SEA",
+    "position": "DL",
+    "age": 32,
+    "value": 110,
+    "tier": "Starter",
+    "note": "Versatile veteran defensive lineman, strong interior rusher"
+  },
+  {
+    "id": "vet-sea-quenton-nelson",
+    "name": "Quenton Nelson",
+    "team": "SEA",
+    "position": "IOL",
+    "age": 30,
+    "value": 100,
+    "tier": "Starter",
+    "note": "Six time All Pro guard, powerful run blocking force"
+  },
+  {
+    "id": "vet-sea-cooper-kupp",
+    "name": "Cooper Kupp",
+    "team": "SEA",
+    "position": "WR",
+    "age": 33,
+    "value": 40,
+    "tier": "Depth",
+    "note": "Veteran Super Bowl MVP receiver, savvy slot option"
+  },
+  {
+    "id": "vet-sf-nick-bosa",
+    "name": "Nick Bosa",
+    "team": "SF",
+    "position": "EDGE",
+    "age": 29,
+    "value": 380,
+    "tier": "Star",
+    "note": "Elite edge rusher, proven game changing defensive centerpiece"
+  },
+  {
+    "id": "vet-sf-george-kittle",
+    "name": "George Kittle",
+    "team": "SF",
+    "position": "TE",
+    "age": 33,
+    "value": 120,
+    "tier": "Starter",
+    "note": "Elite blocking and receiving tight end, proven playmaker"
+  },
+  {
+    "id": "vet-sf-christian-mccaffrey",
+    "name": "Christian McCaffrey",
+    "team": "SF",
+    "position": "RB",
+    "age": 30,
+    "value": 110,
+    "tier": "Starter",
+    "note": "Versatile dual threat back, elite receiving weapon"
+  },
+  {
+    "id": "vet-sf-deebo-samuel-sr",
+    "name": "Deebo Samuel Sr.",
+    "team": "SF",
+    "position": "WR",
+    "age": 30,
+    "value": 40,
+    "tier": "Depth",
+    "note": "Versatile veteran playmaker on expiring contract"
+  },
+  {
+    "id": "vet-tb-baker-mayfield",
+    "name": "Baker Mayfield",
+    "team": "TB",
+    "position": "QB",
+    "age": 31,
+    "value": 280,
+    "tier": "Star",
+    "note": "Resurgent starting quarterback, proven playoff caliber starter"
+  },
+  {
+    "id": "vet-tb-antoine-winfield-jr",
+    "name": "Antoine Winfield Jr.",
+    "team": "TB",
+    "position": "S",
+    "age": 28,
+    "value": 130,
+    "tier": "Starter",
+    "note": "Versatile playmaking safety, strong blitzer and ballhawk"
+  },
+  {
+    "id": "vet-tb-vita-vea",
+    "name": "Vita Vea",
+    "team": "TB",
+    "position": "DL",
+    "age": 31,
+    "value": 115,
+    "tier": "Starter",
+    "note": "Massive nose tackle, dominant run stuffing anchor"
+  },
+  {
+    "id": "vet-tb-ashawn-robinson",
+    "name": "A'Shawn Robinson",
+    "team": "TB",
+    "position": "DL",
+    "age": 31,
+    "value": 28,
+    "tier": "Depth",
+    "note": "Veteran run stuffing lineman on expiring contract"
+  },
+  {
+    "id": "vet-ten-peter-skoronski",
+    "name": "Peter Skoronski",
+    "team": "TEN",
+    "position": "IOL",
+    "age": 25,
+    "value": 170,
+    "tier": "Star",
+    "note": "Young Pro Bowl caliber guard, long term line anchor"
+  },
+  {
+    "id": "vet-ten-alontae-taylor",
+    "name": "Alontae Taylor",
+    "team": "TEN",
+    "position": "CB",
+    "age": 28,
+    "value": 105,
+    "tier": "Starter",
+    "note": "Physical versatile corner, starting outside defender"
+  },
+  {
+    "id": "vet-ten-john-franklin-myers",
+    "name": "John Franklin-Myers",
+    "team": "TEN",
+    "position": "DL",
+    "age": 30,
+    "value": 95,
+    "tier": "Starter",
+    "note": "Versatile defensive lineman, solid interior pass rusher"
+  },
+  {
+    "id": "vet-ten-tony-pollard",
+    "name": "Tony Pollard",
+    "team": "TEN",
+    "position": "RB",
+    "age": 29,
+    "value": 36,
+    "tier": "Depth",
+    "note": "Veteran starting back on expiring contract, proven producer"
+  },
+  {
+    "id": "vet-was-odafe-oweh",
+    "name": "Odafe Oweh",
+    "team": "WAS",
+    "position": "EDGE",
+    "age": 28,
+    "value": 200,
+    "tier": "Star",
+    "note": "Ascending edge rusher, high upside defensive trade chip"
+  },
+  {
+    "id": "vet-was-sam-cosmi",
+    "name": "Sam Cosmi",
+    "team": "WAS",
+    "position": "IOL",
+    "age": 27,
+    "value": 105,
+    "tier": "Starter",
+    "note": "Athletic starting guard, strong movement and pass blocker"
+  },
+  {
+    "id": "vet-was-chig-okonkwo",
+    "name": "Chig Okonkwo",
+    "team": "WAS",
+    "position": "TE",
+    "age": 27,
+    "value": 70,
+    "tier": "Starter",
+    "note": "Athletic receiving tight end, useful seam stretching target"
+  },
+  {
+    "id": "vet-was-stefon-diggs",
+    "name": "Stefon Diggs",
+    "team": "WAS",
+    "position": "WR",
+    "age": 33,
+    "value": 40,
+    "tier": "Depth",
+    "note": "Veteran route technician on expiring contract, proven producer"
+  }
+]
