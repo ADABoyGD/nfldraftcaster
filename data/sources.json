@@ -1,0 +1,162 @@
+{
+  "updated": "2026-12-25",
+  "cycle": "2027 NFL Draft",
+  "notes": "Every ranking, order, declaration, and scouting input used by DraftCaster. Recalculate with npm run recalc-rankings. Do not invent a source, weight, or last_updated date.",
+  "sources": [
+    {
+      "id": "mddb-consensus",
+      "name": "NFL Mock Draft Database consensus big board",
+      "url": "https://www.nflmockdraftdatabase.com/big-boards/2027/consensus-big-board-2027",
+      "role": "consensus_rankings",
+      "tier": "primary",
+      "weight": 0.85,
+      "last_updated": "2026-12-25",
+      "snapshot": "data/snapshots/mddb-consensus-2026-12-25.json",
+      "used_for": "Daily market anchor for consensus_rank. Public page currently exposes the top 100. Player pages fill verified ranks beyond 100 when fetched.",
+      "nerfed": false,
+      "excluded": false
+    },
+    {
+      "id": "stored-board-mock-averages",
+      "name": "Live multi-board and mock averages stored on each prospect",
+      "url": null,
+      "role": "consensus_rankings",
+      "tier": "primary",
+      "weight": 0.15,
+      "last_updated": "2026-12-25",
+      "fields": ["avg_big_board", "big_boards_counted", "big_boards_total", "avg_mock", "mocks_counted"],
+      "used_for": "Secondary ranking signal after Day 3 sample-size damping. These averages already blend the tracked public boards and mocks on the player card.",
+      "nerfed": false,
+      "excluded": false
+    },
+    {
+      "id": "tankathon-order",
+      "name": "Tankathon full 7-round 2027 draft order",
+      "url": "https://www.tankathon.com/nfl/full-draft",
+      "role": "draft_order",
+      "tier": "order_only",
+      "weight": 1,
+      "last_updated": "2026-12-25",
+      "snapshot": "data/snapshots/tankathon-order-2026-12-25.json",
+      "used_for": "Pick order and ownership for all 257 picks. Not a ranking input.",
+      "nerfed": false,
+      "excluded": false
+    },
+    {
+      "id": "pfn-declarations",
+      "name": "Pro Football Network 2027 declarations tracker",
+      "url": "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
+      "role": "declarations_eligibility",
+      "tier": "declarations",
+      "weight": 0,
+      "last_updated": "2026-12-23",
+      "used_for": "Declared, returning, and transfer-portal status. Status only. Never a ranking weight.",
+      "nerfed": false,
+      "excluded": false
+    },
+    {
+      "id": "verified-beat-trackers",
+      "name": "Verified beat reports and declaration trackers",
+      "url": null,
+      "role": "declarations_eligibility",
+      "tier": "declarations",
+      "weight": 0,
+      "last_updated": "2026-12-25",
+      "examples": [
+        "https://www.si.com/college/arkansas/football/arkansas-de-quincy-rhodes-announces-return-for-2027-with-a-twist",
+        "https://www.wkow.com/sebastian-cheeks-declares-for-2027-nfl-draft/html_45a47443-00e7-46a6-9911-eb19a4a4682a.html",
+        "https://247sports.com/college/louisville/article/louisville-rb-isaac-brown-undergoes-successful-acl-surgery-sets-date-for-nfl-draft-decision-294597024/",
+        "https://draftanomics.com/declarations"
+      ],
+      "used_for": "Confirm returning players, declarations, and injury notes when a tracker lags. Quincy Rhodes Jr. returning as of his Dec 15 post, confirmed Dec 25.",
+      "nerfed": false,
+      "excluded": false
+    },
+    {
+      "id": "tankathon-big-board",
+      "name": "Tankathon big board",
+      "url": "https://www.tankathon.com/nfl/big-board",
+      "role": "consensus_rankings",
+      "tier": "nerfed_background",
+      "weight": 0,
+      "last_updated": "2026-12-25",
+      "used_for": "Background only. Lags about 6 days, only about 173 players deep, and omits Arch Manning. Keep Tankathon for pick order.",
+      "nerfed": true,
+      "excluded": true,
+      "exclude_reason": "Stale and shallow versus the daily MDDB consensus. Using it as a ranking weight pulled the board off the live market."
+    },
+    {
+      "id": "nfl-draft-buzz",
+      "name": "NFL Draft Buzz",
+      "url": "https://www.nfldraftbuzz.com/",
+      "role": "scouting_background",
+      "tier": "nerfed_background",
+      "weight": 0,
+      "last_updated": "2026-12-25",
+      "used_for": "Background scouting bios and outbound links only.",
+      "nerfed": true,
+      "excluded": true,
+      "exclude_reason": "Never a primary ranking weight."
+    },
+    {
+      "id": "pff",
+      "name": "PFF",
+      "url": "https://www.pff.com/",
+      "role": "scouting_background",
+      "tier": "nerfed_background",
+      "weight": 0,
+      "last_updated": "2026-12-25",
+      "used_for": "Stock notes only unless the board is explicitly rebuilt from full PFF data.",
+      "nerfed": true,
+      "excluded": true,
+      "exclude_reason": "No full PFF board rebuild is in this repo."
+    },
+    {
+      "id": "day3-thin-sample",
+      "name": "Thin Day 3 board and mock samples",
+      "url": null,
+      "role": "consensus_rankings",
+      "tier": "damped",
+      "weight": 0,
+      "last_updated": "2026-12-25",
+      "used_for": "When big_boards_counted or mocks_counted is 1 or 2, shrink the raw average toward the consensus prior so one or two outlier boards cannot skew rank. Example: Jesse Perry was 218th with avg_big_board 82.5 from 2 of 23 boards.",
+      "nerfed": true,
+      "excluded": false,
+      "damping": {
+        "prior_strength": 6,
+        "formula": "shrunk = (n / (n + 6)) * raw + (1 - n / (n + 6)) * prior",
+        "prior": "MDDB consensus rank when present, otherwise the previous DraftCaster consensus_rank, otherwise 250"
+      }
+    }
+  ],
+  "ranking_formula": {
+    "mddb_weight": 0.85,
+    "local_weight": 0.15,
+    "local_board_weight": 0.65,
+    "local_mock_weight": 0.35,
+    "prior_strength": 6,
+    "returning_players": "Kept in data.json for history and scouting, ranked after the draftable pool, and excluded from draftPool().",
+    "contiguous_ranks": "Draftable players receive consensus_rank 1..N with no duplicates. Returning and transfer-portal players receive N+1..308."
+  },
+  "draftable_pool": {
+    "exclude_status_substrings": ["returning to school", "transfer portal"],
+    "dec25_excluded": [
+      "Quincy Rhodes Jr.",
+      "Mario Craver",
+      "Omarion Miller",
+      "Bryce Hawthorne",
+      "DJ Vonnahme",
+      "Jayden Jackson",
+      "Wendell Gregory",
+      "Alex McLaughlin",
+      "DJ Hicks",
+      "Ansel Din-Mbuh",
+      "C.J. Fite",
+      "Corey Myrick"
+    ],
+    "keep_note": "Do not remove Anthony Smith of Minnesota EDGE. He is a different player from the 2026 ECU WR."
+  },
+  "missing_files": {
+    "gm_need_vs_bpa_2027.json": "Referenced by data.json gm_need_vs_bpa_note. The table is not in this repo. GM need-versus-BPA values live on teams[].params.bpa_vs_need_bias."
+  }
+}
