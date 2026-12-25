@@ -57,6 +57,11 @@ if ((html.match(/<style/g) || []).length !== (html.match(/<\/style>/g) || []).le
 if (!html.includes('phoneHeaderRestart') || !html.includes('RESTART DRAFT')) fail('restart missing');
 if (!/function makePick\([\s\S]*?pushUndoSnapshot\(\);/.test(html)) fail('makePick must snapshot every team pick for Undo');
 if (!html.includes('undoBtn') || !html.includes('Undo Pick')) fail('undo missing');
+if (!html.includes('id="groupChips"') || !html.includes('My Needs')) fail('needs filters missing');
+if (!html.includes('Add Rounds / Continue Draft')) fail('add rounds missing');
+if (!html.includes('id="rankModal"') || !html.includes('Ranking Updates')) fail('ranking updates missing');
+if (!html.includes('function isUserTeam(')) fail('isUserTeam missing');
+if (html.includes('alert(')) fail('alert() remains in index.html');
 if (/howboutwow\.com\/draftcaster|Cowboys default|Jerry is waiting/.test(html)) fail('stale branding');
 if (!html.includes('function isOutOfDraft(') || !html.includes('filter(p=>!isOutOfDraft(p))')) fail('draftPool must exclude returning and transfer-portal players');
 if (/pick11 mismatch|pick18 mismatch|Jets11 Dallas18/.test(html)) {
