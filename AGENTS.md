@@ -4,9 +4,12 @@ Canonical repo ADABoyGD/nfldraftcaster main for nfldraftcaster.com only. How Bou
 ## Rankings and data refresh
 Read `README.md` section **Rankings, Data Refresh & Bot Operating Rules** and `data/sources.json` before editing prospects, statuses, notes, or picks.
 
-- Primary ranking signal: NFL Mock Draft Database consensus plus damped multi-board and mock averages.
-- Tankathon is order only. Do not use the Tankathon big board for ranks.
-- NFL Draft Buzz and PFF are background notes, never ranking weights.
+- `consensus_rank` is the 4-tier talent board. Tier 1 is 65%: Brugler 12, Reid 12, CBS/Renner 10, Kiper 8, B/R 8, MDDB consensus 8, WalterFootball 7. Tier 2 is 35%: PFN 10, Drafttek 9, Fox/Rang 4, Yahoo/Edholm 4, USA Today 3, Scouting Grade 3, SI/Manzano 2.
+- `expected_draft_slot` is mock-driven and separate: MDDB consensus mock 55% until a current Grinding the Mocks 2027 table exists, then 45% plus 10% GTM; MDDB consensus board 20%; latest Tier 1 and Tier 2 analyst mocks 25%.
+- Tier 3 is single-job only: Tankathon order, PFN declarations, NFL Draft Buzz bios, PFF stock notes, Senior Bowl watchlist, On3 republisher, Stick To The Model auditor, betting odds sanity check.
+- Tier 4 is dropped. Do not re-add stale Oct/Nov small-site boards, team-fan mocks, or the Tankathon big board.
+- Add Jeremiah and Zierlein in late January at about 10% combined, taken proportionally. Add GTM and Wide Left in spring.
 - After any status, note, prospect, or order edit, run `npm run recalc-rankings`, `npm run check`, `npm test`, and `npm run build`.
 - Never put returning or transfer-portal players back into `draftPool()`.
 - Update `board_meta` and source dates honestly. Do not hardcode stale Week 15 pick numbers.
+- Refresh snapshots with `npm run fetch-snapshots`. If a live fetch fails, keep the dated snapshot and do not invent ranks.

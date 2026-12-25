@@ -1,0 +1,312 @@
+{
+  "id": "fox-rang",
+  "source": "Fox Sports / Rob Rang 2027 big board",
+  "url": "https://www.foxsports.com/stories/nfl/2027-nfl-draft-big-board-2-0-major-shakeup-among-top-qbs-ahead-bowl-season",
+  "updated": "2026-12-17",
+  "fetched": "2026-12-25",
+  "coverage": "Top 50",
+  "fetch_status": "live",
+  "fetch_note": "Fetched live Fox Sports board on Dec 25, 2026.",
+  "players": [
+    {
+      "rank": 1,
+      "name": "Jeremiah Smith",
+      "position": "WR",
+      "school": null
+    },
+    {
+      "rank": 2,
+      "name": "Colin Simmons",
+      "position": "DE",
+      "school": null
+    },
+    {
+      "rank": 3,
+      "name": "Leonard Moore",
+      "position": "DB",
+      "school": null
+    },
+    {
+      "rank": 4,
+      "name": "Chris Cole",
+      "position": "LB",
+      "school": null
+    },
+    {
+      "rank": 5,
+      "name": "Austin Simmons",
+      "position": "QB",
+      "school": null
+    },
+    {
+      "rank": 6,
+      "name": "Charlie Becker",
+      "position": "WR",
+      "school": null
+    },
+    {
+      "rank": 7,
+      "name": "Dylan Stewart",
+      "position": "DE",
+      "school": null
+    },
+    {
+      "rank": 8,
+      "name": "Drew Mestemaker",
+      "position": "QB",
+      "school": null
+    },
+    {
+      "rank": 9,
+      "name": "Ashton Hampton",
+      "position": "DB",
+      "school": null
+    },
+    {
+      "rank": 10,
+      "name": "Zereoue Williams",
+      "position": "OT",
+      "school": null
+    },
+    {
+      "rank": 11,
+      "name": "CJ Carr",
+      "position": "QB",
+      "school": null
+    },
+    {
+      "rank": 12,
+      "name": "Greg Johnson",
+      "position": "OG",
+      "school": null
+    },
+    {
+      "rank": 13,
+      "name": "Ellis Robinson IV",
+      "position": "DB",
+      "school": null
+    },
+    {
+      "rank": 14,
+      "name": "Trevor Lauck",
+      "position": "OT",
+      "school": null
+    },
+    {
+      "rank": 15,
+      "name": "Nick Marsh",
+      "position": "WR",
+      "school": null
+    },
+    {
+      "rank": 16,
+      "name": "Kade Pieper",
+      "position": "C",
+      "school": null
+    },
+    {
+      "rank": 17,
+      "name": "Arch Manning",
+      "position": "QB",
+      "school": null
+    },
+    {
+      "rank": 18,
+      "name": "Elijah Paige",
+      "position": "OT",
+      "school": null
+    },
+    {
+      "rank": 19,
+      "name": "Jadan Baugh",
+      "position": "RB",
+      "school": null
+    },
+    {
+      "rank": 20,
+      "name": "Trinidad Chambliss",
+      "position": "QB",
+      "school": null
+    },
+    {
+      "rank": 21,
+      "name": "Xavier Gilliam",
+      "position": "DT",
+      "school": null
+    },
+    {
+      "rank": 22,
+      "name": "Ryan Coleman-Williams",
+      "position": "WR",
+      "school": null
+    },
+    {
+      "rank": 23,
+      "name": "A.J. Holmes",
+      "position": "DT",
+      "school": null
+    },
+    {
+      "rank": 24,
+      "name": "Jordan Seaton",
+      "position": "OT",
+      "school": null
+    },
+    {
+      "rank": 25,
+      "name": "Yhonzae Pierre",
+      "position": "DE",
+      "school": null
+    },
+    {
+      "rank": 26,
+      "name": "Trey'Dez Green",
+      "position": "TE",
+      "school": null
+    },
+    {
+      "rank": 27,
+      "name": "Boubacar Traore",
+      "position": "DE",
+      "school": null
+    },
+    {
+      "rank": 28,
+      "name": "Princewill Umanmielen",
+      "position": "DE",
+      "school": null
+    },
+    {
+      "rank": 29,
+      "name": "Darian Mensah",
+      "position": "QB",
+      "school": null
+    },
+    {
+      "rank": 30,
+      "name": "Will Echoles",
+      "position": "DT",
+      "school": null
+    },
+    {
+      "rank": 31,
+      "name": "Jamari Johnson",
+      "position": "TE",
+      "school": null
+    },
+    {
+      "rank": 32,
+      "name": "Will Heldt",
+      "position": "DE",
+      "school": null
+    },
+    {
+      "rank": 33,
+      "name": "Carter Smith",
+      "position": "OL",
+      "school": null
+    },
+    {
+      "rank": 34,
+      "name": "Reed Harris",
+      "position": "WR",
+      "school": null
+    },
+    {
+      "rank": 35,
+      "name": "Jaylen McClain",
+      "position": "S",
+      "school": null
+    },
+    {
+      "rank": 36,
+      "name": "Cayden Green",
+      "position": "OL",
+      "school": null
+    },
+    {
+      "rank": 37,
+      "name": "Mi'Quise Humphrey-Grace",
+      "position": "DE",
+      "school": null
+    },
+    {
+      "rank": 38,
+      "name": "Devan Thompkins",
+      "position": "DE",
+      "school": null
+    },
+    {
+      "rank": 39,
+      "name": "Jelani McDonald",
+      "position": "S",
+      "school": null
+    },
+    {
+      "rank": 40,
+      "name": "KJ Bolden",
+      "position": "S",
+      "school": null
+    },
+    {
+      "rank": 41,
+      "name": "A'Mauri Washington",
+      "position": "DT",
+      "school": null
+    },
+    {
+      "rank": 42,
+      "name": "Clev Lubin",
+      "position": "DE",
+      "school": null
+    },
+    {
+      "rank": 43,
+      "name": "Sammy Omosigho",
+      "position": "LB",
+      "school": null
+    },
+    {
+      "rank": 44,
+      "name": "Matayo Uiagalelei",
+      "position": "DE",
+      "school": null
+    },
+    {
+      "rank": 45,
+      "name": "Kelley Jones",
+      "position": "DB",
+      "school": null
+    },
+    {
+      "rank": 46,
+      "name": "Deuce Alexander",
+      "position": "WR",
+      "school": null
+    },
+    {
+      "rank": 47,
+      "name": "Ty Benefield",
+      "position": "S",
+      "school": null
+    },
+    {
+      "rank": 48,
+      "name": "Niki Prongos",
+      "position": "OT",
+      "school": null
+    },
+    {
+      "rank": 49,
+      "name": "Rabbit Evans",
+      "position": "S",
+      "school": null
+    },
+    {
+      "rank": 50,
+      "name": "Kewan Lacy",
+      "position": "RB",
+      "school": null
+    }
+  ]
+}

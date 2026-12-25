@@ -1,0 +1,204 @@
+{
+  "id": "mock-edholm",
+  "source": "Yahoo / Eric Edholm mock",
+  "url": "https://www.nflmockdraftdatabase.com/mock-drafts/2027/yahoo-2027-eric-edholm",
+  "updated": "2026-12-02",
+  "fetched": "2026-12-25",
+  "coverage": "Round 1",
+  "fetch_status": "live",
+  "fetch_note": "Captured from the public MDDB mirror on Dec 25, 2026.",
+  "players": [
+    {
+      "rank": 1,
+      "name": "Drew Mestemaker",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 2,
+      "name": "Jeremiah Smith",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 3,
+      "name": "Colin Simmons",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 4,
+      "name": "Dylan Stewart",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 5,
+      "name": "CJ Carr",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 6,
+      "name": "Charlie Becker",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 7,
+      "name": "Leonard Moore",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 8,
+      "name": "Jordan Seaton",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 9,
+      "name": "Xavier Gilliam",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 10,
+      "name": "Chris Cole",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 11,
+      "name": "Zereoue Williams",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 12,
+      "name": "Ashton Hampton",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 13,
+      "name": "Nick Marsh",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 14,
+      "name": "Trevor Lauck",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 15,
+      "name": "Boubacar Traore",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 16,
+      "name": "Trinidad Chambliss",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 17,
+      "name": "Ellis Robinson IV",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 18,
+      "name": "Kade Pieper",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 19,
+      "name": "Trey'Dez Green",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 20,
+      "name": "Reed Harris",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 21,
+      "name": "Will Echoles",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 22,
+      "name": "Kelley Jones",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 23,
+      "name": "Cam Coleman",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 24,
+      "name": "Jackson Harris",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 25,
+      "name": "Jadan Baugh",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 26,
+      "name": "Kyngstonn Viliamu-Asa",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 27,
+      "name": "Luke Reynolds",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 28,
+      "name": "Darian Mensah",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 29,
+      "name": "KJ Bolden",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 30,
+      "name": "Lance Heard",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 31,
+      "name": "Elijah Paige",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 32,
+      "name": "Devan Thompkins",
+      "position": null,
+      "school": null
+    }
+  ]
+}

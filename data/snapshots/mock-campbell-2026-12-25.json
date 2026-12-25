@@ -1,0 +1,396 @@
+{
+  "id": "mock-campbell",
+  "source": "WalterFootball / Charlie Campbell mock",
+  "url": "https://walterfootball.com/draft2027charlie.php",
+  "updated": "2026-12-25",
+  "fetched": "2026-12-25",
+  "coverage": "Rounds 1-2",
+  "fetch_status": "live",
+  "fetch_note": "Fetched live WalterFootball mock pages on Dec 25, 2026. Round 1 parsed from the public article capture; Round 2 from the live Round 2 page.",
+  "players": [
+    {
+      "rank": 1,
+      "name": "Jeremiah Smith",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 2,
+      "name": "Colin Simmons",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 3,
+      "name": "Leonard Moore",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 4,
+      "name": "Drew Mestemaker",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 5,
+      "name": "Xavier Gilliam",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 6,
+      "name": "Darian Mensah",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 7,
+      "name": "Austin Simmons",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 8,
+      "name": "C.J. Carr",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 9,
+      "name": "Charlie Becker",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 10,
+      "name": "Jordan Seaton",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 11,
+      "name": "Ellis Robinson IV",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 12,
+      "name": "Reed Harris",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 13,
+      "name": "Jackson Harris",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 14,
+      "name": "A.J. Holmes Jr.",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 15,
+      "name": "Nick Marsh",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 16,
+      "name": "Dylan Stewart",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 17,
+      "name": "Trevor Goosby",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 18,
+      "name": "Chris Cole",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 19,
+      "name": "Kelley Jones",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 20,
+      "name": "Jamari Johnson",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 21,
+      "name": "Ashton Hampton",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 22,
+      "name": "Emmanuel Oyebadejo",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 23,
+      "name": "K.J. Duff",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 24,
+      "name": "Yhonzae Pierre",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 25,
+      "name": "Qua Moss",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 26,
+      "name": "Zereoue Williams",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 27,
+      "name": "Jadan Baugh",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 28,
+      "name": "Greg Johnson",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 29,
+      "name": "Trey'Dez Green",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 30,
+      "name": "Ty Benefield",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 31,
+      "name": "Will Heldt",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 32,
+      "name": "K.J. Bolden",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 33,
+      "name": "Bear Alexander",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 34,
+      "name": "Vicari Swain",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 35,
+      "name": "David Stone",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 36,
+      "name": "Audavion Collins",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 37,
+      "name": "Bo Mascoe",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 38,
+      "name": "Ryan Coleman-Williams",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 39,
+      "name": "Jelani McDonald",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 40,
+      "name": "Carter Smith",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 41,
+      "name": "Kewan Lacy",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 42,
+      "name": "Kade Pieper",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 43,
+      "name": "Will Echoles",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 44,
+      "name": "Boubacar Traore",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 45,
+      "name": "Arion Carter",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 46,
+      "name": "Trevor Lauck",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 47,
+      "name": "Zeke Berry",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 48,
+      "name": "Cam Coleman",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 49,
+      "name": "A\u2019Mauri Washington",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 50,
+      "name": "Zabien Brown",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 51,
+      "name": "Devan Thompkins",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 52,
+      "name": "Luke Reynolds",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 53,
+      "name": "Mario Craver",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 54,
+      "name": "Matayo Uiagalelei",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 55,
+      "name": "Andrew Marshall",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 56,
+      "name": "Rocky Beers",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 57,
+      "name": "Jyaire Hill",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 58,
+      "name": "Trinidad Chambliss",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 59,
+      "name": "Nyck Harbor",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 60,
+      "name": "Tony Rojas",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 61,
+      "name": "Ja'Bril Rawls",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 62,
+      "name": "Sammy Omosigho",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 63,
+      "name": "Kenyatta Jackson",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 64,
+      "name": "John Henry Daley",
+      "position": null,
+      "school": null
+    }
+  ]
+}

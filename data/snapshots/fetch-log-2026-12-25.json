@@ -1,0 +1,191 @@
+{
+  "fetched": "2026-12-25",
+  "sources": [
+    {
+      "id": "drafttek",
+      "file": "data/snapshots/drafttek-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 668,
+      "updated": "2026-12-23",
+      "note": "Fetched live Drafttek text board on Dec 25, 2026."
+    },
+    {
+      "id": "pfn-board",
+      "file": "data/snapshots/pfn-board-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 340,
+      "updated": "2026-12-14",
+      "note": "Fetched live PFN board HTML on Dec 25, 2026. Full 340 extracted from the page payload."
+    },
+    {
+      "id": "cbs-renner",
+      "file": "data/snapshots/cbs-renner-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 200,
+      "updated": "2026-12-09",
+      "note": "Fetched live CBS prospect rankings table on Dec 25, 2026. Board date remains Dec 9, 2026."
+    },
+    {
+      "id": "walterfootball",
+      "file": "data/snapshots/walterfootball-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 100,
+      "updated": "2026-12-23",
+      "note": "Fetched live WalterFootball board on Dec 25, 2026."
+    },
+    {
+      "id": "scouting-grade",
+      "file": "data/snapshots/scouting-grade-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 288,
+      "updated": "2026-12-23",
+      "note": "Fetched live Scouting Grade board on Dec 25, 2026."
+    },
+    {
+      "id": "fox-rang",
+      "file": "data/snapshots/fox-rang-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 50,
+      "updated": "2026-12-17",
+      "note": "Fetched live Fox Sports board on Dec 25, 2026."
+    },
+    {
+      "id": "yahoo-edholm",
+      "file": "data/snapshots/yahoo-edholm-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 50,
+      "updated": "2026-12-18",
+      "note": "Fetched live Yahoo board on Dec 25, 2026."
+    },
+    {
+      "id": "si-manzano",
+      "file": "data/snapshots/si-manzano-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 50,
+      "updated": "2026-12-08",
+      "note": "Fetched live SI article on Dec 25, 2026. Ranks parsed from the readable article capture because some HTML headings were duplicated or split."
+    },
+    {
+      "id": "espn-reid",
+      "file": "data/snapshots/espn-reid-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 50,
+      "updated": "2026-12-23",
+      "note": "ESPN returned an empty 202 body to curl. Rankings captured from the public article on Dec 25, 2026."
+    },
+    {
+      "id": "espn-kiper",
+      "file": "data/snapshots/espn-kiper-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 25,
+      "updated": "2026-12-04",
+      "note": "ESPN returned an empty 202 body to curl. Rankings captured from the public article on Dec 25, 2026."
+    },
+    {
+      "id": "brugler",
+      "file": "data/snapshots/brugler-2026-12-25.json",
+      "fetch_status": "cached",
+      "count": 50,
+      "updated": "2026-11-12",
+      "note": "The Athletic page returned 403. Rankings captured from the public MDDB mirror of the Nov 12, 2026 board."
+    },
+    {
+      "id": "br-scouting",
+      "file": "data/snapshots/br-scouting-2026-12-25.json",
+      "fetch_status": "unavailable",
+      "count": 0,
+      "updated": "2026-12-04",
+      "note": "The Dec 4, 2026 B/R article loaded, but the ranked slides never appeared in HTML, WebFetch, or a rendered browser. The MDDB B/R mirror is the stale Sep 22 board and was not used. Weight is re-normalized across available Tier 1 boards."
+    },
+    {
+      "id": "mddb-consensus",
+      "file": "mddb-consensus-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 100,
+      "updated": "2026-12-25",
+      "note": "Plain curl is Cloudflare-blocked. Public board captured Dec 25, 2026. Jesse Perry player page updated from 140 to 136."
+    },
+    {
+      "id": "mddb-consensus-mock",
+      "file": "data/snapshots/mddb-consensus-mock-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 32,
+      "updated": "2026-12-25",
+      "note": "Plain curl is Cloudflare-blocked. Round 1 consensus mock captured Dec 25, 2026. Round 2 names were not published on the public page."
+    },
+    {
+      "id": "mock-brugler",
+      "file": "data/snapshots/mock-brugler-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 32,
+      "updated": "2026-12-02",
+      "note": "Captured from the public MDDB mirror on Dec 25, 2026."
+    },
+    {
+      "id": "mock-renner",
+      "file": "data/snapshots/mock-renner-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 32,
+      "updated": "2026-12-15",
+      "note": "Captured from the public MDDB mirror on Dec 25, 2026."
+    },
+    {
+      "id": "mock-rang",
+      "file": "data/snapshots/mock-rang-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 32,
+      "updated": "2026-12-04",
+      "note": "Captured from the public MDDB mirror on Dec 25, 2026."
+    },
+    {
+      "id": "mock-edholm",
+      "file": "data/snapshots/mock-edholm-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 32,
+      "updated": "2026-12-02",
+      "note": "Captured from the public MDDB mirror on Dec 25, 2026."
+    },
+    {
+      "id": "usa-today",
+      "file": "data/snapshots/usa-today-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 32,
+      "updated": "2026-12-18",
+      "note": "Spec allows USA Today board or mock. Latest board on MDDB is Oct 14, so the Dec 18 mock is the ranking and slot input."
+    },
+    {
+      "id": "mock-campbell",
+      "file": "data/snapshots/mock-campbell-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 64,
+      "updated": "2026-12-25",
+      "note": "Fetched live WalterFootball mock pages on Dec 25, 2026."
+    },
+    {
+      "id": "mock-br",
+      "file": "data/snapshots/mock-br-2026-12-25.json",
+      "fetch_status": "live",
+      "count": 32,
+      "updated": "2026-12-01",
+      "note": "Captured from the public B/R mock article on Dec 25, 2026. Used for expected_draft_slot only."
+    },
+    {
+      "id": "grinding-the-mocks",
+      "fetch_status": "unavailable",
+      "count": 0,
+      "note": "No current public 2027 EDP table. Latest public GTM 2027 board is the Sep 28 preseason Top 32. MDDB consensus mock keeps the extra 10 percent until a current GTM table publishes."
+    },
+    {
+      "id": "wide-left",
+      "fetch_status": "unavailable",
+      "count": 0,
+      "note": "No 2027 Wide Left consensus yet. Add in spring as a Day 3 depth check."
+    },
+    {
+      "id": "jeremiah-zierlein",
+      "fetch_status": "unavailable",
+      "count": 0,
+      "note": "Daniel Jeremiah and Lance Zierlein 2027 boards are not published yet. Add about 10 percent combined in late January, taken proportionally from the other talent-board weights."
+    }
+  ]
+}
