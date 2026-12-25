@@ -115,6 +115,37 @@ if (/pick11 mismatch|pick18 mismatch|Jets11 Dallas18/.test(html)) {
 const missingScout = d.prospects.filter(p => p.has_scouting && !s[p.slug]).map(p => p.slug);
 if (missingScout.length) fail('scouting missing for ' + missingScout.slice(0, 5).join(', '));
 
+const scoutRaw = fs.readFileSync('scouting.json', 'utf8');
+if (scoutRaw.includes('\u2014')) fail('em dash found in scouting.json');
+let pffCount = 0;
+for (const [slug, card] of Object.entries(s)) {
+  if (!card || typeof card !== 'object') fail('scouting card ' + slug + ' is not an object');
+  if (!Object.prototype.hasOwnProperty.call(card, 'pff_analytics')) continue;
+  pffCount++;
+  const a = card.pff_analytics;
+  if (!a || typeof a !== 'object' || Array.isArray(a)) fail(slug + ' pff_analytics must be an object');
+  if (a.season !== '2026 (Reg + Post)') fail(slug + ' pff_analytics.season must be 2026 (Reg + Post)');
+  if (a.overall_label !== 'OFF' && a.overall_label !== 'DEF') fail(slug + ' pff_analytics.overall_label must be OFF or DEF');
+  if (typeof a.overall_grade !== 'number' || !Number.isFinite(a.overall_grade)) fail(slug + ' pff_analytics.overall_grade must be numeric');
+  if (!Array.isArray(a.grades) || a.grades.length < 1 || a.grades.length > 3) fail(slug + ' pff_analytics.grades must list 1 to 3 grades');
+  for (const g of a.grades) {
+    if (!g || typeof g.label !== 'string' || !g.label.trim()) fail(slug + ' pff_analytics grade missing label');
+    if (typeof g.value !== 'number' || !Number.isFinite(g.value)) fail(slug + ' pff_analytics grade ' + g.label + ' needs a numeric value');
+  }
+  if (!Array.isArray(a.key_metrics) || a.key_metrics.length < 3 || a.key_metrics.length > 4) fail(slug + ' pff_analytics.key_metrics must list 3 or 4 metrics');
+  for (const m of a.key_metrics) {
+    if (typeof m !== 'string' || !m.trim()) fail(slug + ' pff_analytics key metric must be a non-empty string');
+  }
+  if (typeof a.takeaway !== 'string' || !a.takeaway.trim()) fail(slug + ' pff_analytics.takeaway missing');
+  if (typeof a.source_url !== 'string' || !a.source_url.startsWith('https://premium.pff.com/')) fail(slug + ' pff_analytics.source_url must be a PFF Premium URL');
+  const blob = JSON.stringify(a);
+  if (blob.includes('\u2014')) fail('em dash found in pff_analytics for ' + slug);
+  const links = Array.isArray(card.media_links) ? card.media_links : [];
+  const hasPff = links.some(l => (typeof l === 'string' ? l : l && l.url) === a.source_url);
+  if (!hasPff) fail(slug + ' media_links must include the verified PFF Premium URL');
+}
+if (pffCount !== 21) fail('expected 21 scouting cards with pff_analytics, got ' + pffCount);
+
 for (const p of d.prospects) {
   if (!Object.prototype.hasOwnProperty.call(p, 'headshot')) continue;
   if (typeof p.headshot !== 'string' || !p.headshot.startsWith('https://')) {
