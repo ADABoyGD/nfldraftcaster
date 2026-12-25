@@ -505,7 +505,7 @@ html,body{overflow-x:hidden;max-width:100%}
  #tradeUpModal{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 16px);padding:12px}
  #tradeUpModal .countergrid,#tradeUpModal .countermeta{grid-template-columns:1fr}
  #tradeUpModal .countercol{max-height:200px}
- #tradeUpModal .counteracts{position:sticky;bottom:0;background:#0b213d;padding-top:8px}
+ #tradeUpModal .counteracts{position:sticky;bottom:-12px;z-index:3;margin:8px -12px -12px;padding:10px 12px 12px;background:#0b213d;box-shadow:0 -12px 16px #0b213d}
  #tradeUpModal .counteracts button{flex:1 1 140px}
 }
 .vetgroup{margin-top:8px;border-top:1px solid #1d3d63;padding-top:6px}
@@ -1178,6 +1178,7 @@ function restoreUndoSnapshot(snap){
  }
  syncDraftControls();
  intel();renderTeamSnapshot();renderAll();
+ paintTradeRoomFromState();
  let pick=cur();
  if(!state.done){
   $('status').innerHTML=`<span class="gold">PAUSED:</span> Draft stopped${pick?` before Pick ${pick.o} (${D.teams[pick.team].name})`:''}. Hit RESUME DRAFT to keep going.`;
@@ -1254,6 +1255,7 @@ function restoreDraftSession(){
   clearTradeOffers();
   syncDraftControls();
   intel();renderTeamSnapshot();renderAll();
+  paintTradeRoomFromState();
   if(state.done){
    if(window.syncPhoneDraft)syncPhoneDraft();
    if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available');
@@ -1885,6 +1887,23 @@ function clearTradeOffers(){
  $('offers').innerHTML=`<p class="small">${next?`Trade-down offers land here when you are on the clock at pick #${next.o}. Hit Trade offers and we will bring this desk to you.`:'Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.'}</p>`;
 }
 function packageLabel(picks,futures,vets,viewerTeam){if(typeof vets==='string'&&viewerTeam==null){viewerTeam=vets;vets=[]}let bits=(picks||[]).map(n=>'#'+n);(futures||[]).forEach(item=>bits.push(futureAssetLabel(item,viewerTeam)));(vets||[]).forEach(item=>bits.push(vetAssetLabel(item,true)));return bits.join(' + ')||'none'}
+function defaultTradeRoomCopy(){return 'Future picks: 2028 R1-R7 available, discounted 25%. Veterans can be packaged at full Rich Hill chart value. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.'}
+function paintTradeRoomFromState(){
+ let tr=document.getElementById('tradeRoom');if(!tr)return;
+ let trades=state&&Array.isArray(state.userTrades)?state.userTrades:[];
+ if(trades.length){
+  let last=trades[trades.length-1];
+  tr.innerHTML='<b>Last trade:</b> '+escHtml(last.line||'');
+  return;
+ }
+ let cpu=state&&Array.isArray(state.cpuTrades)?state.cpuTrades:[];
+ if(cpu.length){
+  let last=cpu[cpu.length-1];
+  tr.innerHTML='<b>CPU-to-CPU trade:</b> '+escHtml(last.line||'')+(last.blurb?'. '+escHtml(last.blurb):'');
+  return;
+ }
+ tr.textContent=defaultTradeRoomCopy();
+}
 function remainingCurrentPicks(team){if(!state)return [];return state.picks.filter((p,i)=>i>=state.idx&&p.team===team)}
 function remainingUserPicks(){if(!state)return [];return state.picks.filter((p,i)=>i>=state.idx&&isUserTeam(p.team))}
 function userFutureInventory(){

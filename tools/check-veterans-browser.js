@@ -349,6 +349,8 @@ async function main() {
     await waitFor(page, '!window.__beforeReload && window.__draftDebug && window.__draftDebug() && window.__draftDebug().vetAssets');
     state = await debug(page);
     assert(ownerOf(state, 'vet-dal-ceedee-lamb') === executed.partner, 'refresh should restore traded veteran ownership');
+    const roomAfterRefresh = await evaluate(page, 'document.getElementById("tradeRoom") && document.getElementById("tradeRoom").innerText');
+    assert(/CeeDee Lamb/.test(roomAfterRefresh || ''), 'Trade Room should restore the veteran trade after refresh: ' + roomAfterRefresh);
 
     await evaluate(page, `(() => {
       const btn = document.getElementById('undoBtn');
@@ -358,6 +360,8 @@ async function main() {
     })()`);
     state = await debug(page);
     assert(ownerOf(state, 'vet-dal-ceedee-lamb') === 'DAL', 'Undo Pick should restore veteran ownership to DAL');
+    const roomAfterUndo = await evaluate(page, 'document.getElementById("tradeRoom") && document.getElementById("tradeRoom").innerText');
+    assert(!/CeeDee Lamb/.test(roomAfterUndo || ''), 'Trade Room should drop the reversed veteran trade after Undo: ' + roomAfterUndo);
 
     await evaluate(page, `(() => {
       const s = window.__draftDebug();
@@ -432,6 +436,22 @@ async function main() {
         return {left: r.left, right: r.right, width: r.width, vw: window.innerWidth};
       })()`);
       assert(modalBox.left >= -1 && modalBox.right <= modalBox.vw + 1, `trade-up modal clipped at ${vp[0]}x${vp[1]}: ` + JSON.stringify(modalBox));
+      if (vp[2]) {
+        const leak = await evaluate(page, `(() => {
+          const modal = document.getElementById('tradeUpModal');
+          const acts = modal && modal.querySelector('.counteracts');
+          const chart = document.getElementById('tradeUpChart');
+          if (!modal || !acts || !chart) return {ok:false};
+          modal.scrollTop = modal.scrollHeight;
+          const ar = acts.getBoundingClientRect();
+          const cr = chart.getBoundingClientRect();
+          const mr = modal.getBoundingClientRect();
+          const peeksBelow = cr.bottom > ar.bottom + 1 && cr.top < mr.bottom;
+          const coversWidth = ar.left <= mr.left + 2 && ar.right >= mr.right - 2;
+          return {ok: !peeksBelow && coversWidth, actsTop: ar.top, actsBottom: ar.bottom, chartBottom: cr.bottom, modalBottom: mr.bottom, coversWidth};
+        })()`);
+        assert(leak.ok, `trade-up chart should not show through the sticky action bar at ${vp[0]}x${vp[1]}: ` + JSON.stringify(leak));
+      }
       await evaluate(page, 'closeTradeUpModal(true)');
     }
 
