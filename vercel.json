@@ -16,7 +16,22 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    { "source": "/api/adp", "destination": "/api/adp" },
+    { "source": "/api/adp/", "destination": "/api/adp" },
+    { "source": "/api/lobby", "destination": "/api/lobby" },
+    { "source": "/api/lobby/", "destination": "/api/lobby" }
+  ],
   "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
     {
       "source": "/(data|scouting|veterans).json",
       "headers": [

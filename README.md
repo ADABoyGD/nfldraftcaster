@@ -2,9 +2,57 @@
 
 Standalone DraftCaster site for nfldraftcaster.com: The Ultimate NFL Draft Simulator.
 
+Live URL: [https://nfldraftcaster.com](https://nfldraftcaster.com)
+
 Canonical repo for this standalone product: `ADABoyGD/nfldraftcaster` main.
 How Bout Wow site work remains in `ADABoyGD/howboutwow-site` main.
 Vercel project: `nfldraftcaster` in How Bout Wow Pro team `how-bout-wow`.
+
+## Project overview
+
+DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of the 32 teams, run up to seven rounds, trade with CPU general managers, scout the class, grade the haul with Our Verdict, and share a recap card.
+
+## Tier 1 simulator features
+
+- Needs Everywhere: team needs stay visible on the live board, Best Available, and recap.
+- Add Rounds / Continue Draft: finish a short mock, then add one round or continue through Round 7.
+- 2027 and 2028 pick inventory: current-year picks and future picks can both move in trades.
+- Recap Draft Insights and Share: class grade, Our Verdict, needs filled, PNG recap card, copy, and share.
+- Multi-Team / All-32 mode: control more than one team, or every team, in a single draft.
+- Auto-Show Trade Offers toggle: keep on-the-clock offers automatic, or review them only when you ask.
+- Ranking Updates modal: dated board notes, risers, fallers, and source freshness.
+- Inline board-row Undo: each completed Draft Board pick has a compact Undo button that rewinds the draft to that pick, restores later selections, and pauses on that pick. The Menu Undo Pick button stays available. Inline Undo is hidden during a live multiplayer lobby.
+
+## Tier 2 features
+
+- 128-player, 32-team veteran player-for-pick trades from `veterans.json`, priced on the Rich Hill chart.
+- Live User ADP via `/api/adp`: completed mocks merge into community average, min, and max pick. The Best Available board can sort by Consensus or Live ADP and shows an ADP pill when a player has recorded picks.
+- Multiplayer Private Lobbies via `/api/lobby`: create a 6-character invite code, join by code or `?lobby=CODE`, claim teams, and draft live while the host browser advances CPU picks.
+- Storage: Vercel Blob store `nfldraftcaster-live-state` supplies `BLOB_READ_WRITE_TOKEN` in production and preview. When that token is unset, both APIs fall back to an in-memory store for local testing and headless Chrome.
+
+## Mobile UX notes
+
+- Phone draft view keeps Pause and Restart fully visible, with no horizontal clipping. On narrow 360px and 390px headers the logo, team badge, Pause or Resume, and full Restart label all stay inside the viewport.
+- My Picks uses touch scrolling with drafted players on top and Remaining Picks at the bottom. The Last pick status strip stays visible on Available, Board, and Trades, and hides on My Picks to give YOUR HAUL more vertical room.
+- Multiplayer lobby controls, Copy Invite Link, Start Multiplayer Draft, Leave Lobby, and Restart stay usable at 390x720 and 360x720.
+
+## Local commands
+
+```bash
+npm run check
+npm test
+npm run build
+```
+
+`npm test` runs data validation, ranking tests, SEO checks, and the headless Chrome suites, including `tools/check-wave3-browser.js` for Live User ADP, private lobbies, inline board-row Undo, and mobile Restart fit.
+
+## Standing repo rules
+
+- No em dashes in public copy, code comments, README, commit messages, or PR text.
+- No team or NFL logos.
+- League-neutral scouting reports.
+- Grading label is Our Verdict only.
+- Multi-bot guardrail: this repo is `ADABoyGD/nfldraftcaster` for nfldraftcaster.com only. How Bout Wow remains `ADABoyGD/howboutwow-site`. Do not overwrite another bot's layout, branding, SEO, or legal pages.
 
 ## Rankings, Data Refresh & Bot Operating Rules
 
