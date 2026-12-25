@@ -262,16 +262,7 @@
   }
 
   function addPulseLink(){
-    const el = $('weeklyPulse');
-    if (!el || el.querySelector('[data-nc-pulse]')) return;
-    const a = document.createElement('a');
-    a.href = '#news';
-    a.dataset.ncPulse = '1';
-    a.textContent = 'Latest draft news';
-    a.style.marginLeft = '8px';
-    a.addEventListener('click', e => { e.preventDefault(); openNews(); });
-    el.appendChild(document.createTextNode(' · '));
-    el.appendChild(a);
+    return;
   }
 
   function renderRail(){

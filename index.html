@@ -126,7 +126,7 @@ body{background:#e7ebeb;color:#10283e;font-family:Inter,system-ui,sans-serif}
 .bestpanel button.queuebtn{background:#fff;border:1px solid #dbe1e3;padding:4px 8px;font-weight:700}
 .bestpanel button.queuebtn.on{background:#fae8b6}
 .poschips{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
-.poschips button{background:#fff;border:1px solid #dbe1e3;color:#10283e;padding:5px 10px;border-radius:99px;font-size:12px}
+.poschips button{background:#fff;border:1px solid #dbe1e3;color:#10283e;padding:5px 10px;border-radius:99px;font-size:12px;flex:0 0 auto;flex-shrink:0;white-space:nowrap;min-width:max-content}
 .poschips button.sel{background:#102b46;color:#fff}
 .rightrail{display:flex;flex-direction:column;gap:12px;min-width:0}
 .rightrail .panel{background:#fffefa;border:1px solid #dbe1e3;border-radius:10px;color:#10283e;margin:0}
@@ -168,9 +168,13 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .brow.onclock{background:linear-gradient(90deg,#393b36,#17334a);border-top:1px solid #d3b56b;border-bottom:1px solid #d3b56b;box-shadow:inset 4px 0 #d3b56b}
 .bestpanel{border-color:#cad4d8;border-radius:9px;padding:0;overflow:hidden}
 .bestpanel h2{background:#071c31;color:#f7f5ef;padding:14px 15px;margin:0;font-size:18px}
+.besthead{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:#071c31;color:#f7f5ef;padding:8px 12px;min-width:0}
+.besthead h2{background:transparent;padding:0;margin:0;flex:none;white-space:nowrap}
+.bestsearch{margin-left:auto;flex:1 1 150px;max-width:220px;min-width:132px}
+.bestsearch input{width:100%;min-height:32px;padding:5px 10px;border-radius:7px;border:1px solid #335b87;background:#fff;color:#10283e}
 .bestpanel .controls{padding:12px 12px 0;background:#f1f3f1}
 .poschips{padding:0 12px 10px;background:#f1f3f1;border-bottom:1px solid #dbe1e3;margin:0}
-.poschips button{min-height:27px;padding:5px 8px;border-color:#ced8da;font-size:11px;color:#344e65;border-radius:6px}
+.poschips button{min-height:27px;padding:5px 9px;border-color:#ced8da;font-size:11px;color:#344e65;border-radius:6px;flex:0 0 auto;flex-shrink:0;white-space:nowrap;min-width:max-content}
 .poschips button.sel{background:#193a55;color:#fff;border-color:#193a55}
 .bestpanel thead th{background:#edf1f1;color:#5b6c79;font-size:10px}
 .bestpanel tbody tr:nth-child(even){background:#f8f8f4}
@@ -209,8 +213,10 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
  .mobiletabs{top:0}
  .workspace{display:flex;flex-direction:column;gap:10px;width:100%}
  .bestpanel{order:-1;width:100%}.draftboard,.rightrail{width:100%}
- .bestpanel .controls{grid-template-columns:1fr 110px;padding:10px 10px 0;gap:8px}
- .poschips{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;scrollbar-width:none}.poschips::-webkit-scrollbar{display:none}.poschips button{flex:none;min-height:34px}
+ .besthead{padding:8px 10px}
+ .bestsearch{margin-left:0;flex:1 1 100%;max-width:none}
+ .bestpanel .controls{grid-template-columns:1fr;padding:10px 10px 0;gap:8px}
+ .poschips{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;scrollbar-width:none}.poschips::-webkit-scrollbar{display:none}.poschips button{flex:0 0 auto;flex-shrink:0;min-height:34px;min-width:max-content;white-space:nowrap}
  .bestscroll,.boardscroll{max-height:58dvh;overflow:auto;-webkit-overflow-scrolling:touch}
  .bestpanel table{table-layout:fixed;width:100%;font-size:12px}
  .bestpanel th:nth-child(4),.bestpanel td:nth-child(4),.bestpanel th:nth-child(5),.bestpanel td:nth-child(5){display:none}
@@ -297,12 +303,12 @@ html,body{overflow-x:hidden;max-width:100%}
  .draftboard h2{padding:10px 12px 0;font-size:17px}.boardtabs{height:36px;margin-top:6px;padding:0 12px}.boardtabs button{padding:7px 2px}
  #boardHint{padding:5px 12px;font-size:12px}
  .brow{min-height:58px;padding:10px 12px}.brow .num{font-size:17px}.brow .pl{font-size:16px;line-height:1.25}.brow .meta{font-size:12px;margin-top:2px}.brow .tm{font-size:13px;padding:6px 0}
- .bestpanel h2{padding:10px 12px;font-size:17px}.bestpanel .controls{padding:8px 10px 0}.poschips{display:flex;flex-wrap:nowrap;gap:3px;padding:6px 8px 7px}.poschips button{flex:1 1 0;min-width:0;min-height:26px;padding:4px 2px;font-size:11px;font-weight:800;white-space:nowrap}
+ .bestpanel h2{padding:0;font-size:17px}.besthead{padding:8px 12px}.bestpanel .controls{padding:8px 10px 0}.poschips{display:flex;flex-wrap:wrap;gap:5px;padding:7px 10px}.poschips button{flex:0 0 auto;flex-shrink:0;min-width:max-content;min-height:26px;padding:4px 9px;font-size:11px;font-weight:800;white-space:nowrap}
  .bestpanel table{font-size:14.5px}.bestpanel td,.bestpanel th{padding:10px 7px}.bestpanel td a b{font-size:16px}.bestpanel .small{font-size:12.5px}.bestpanel button{min-height:34px;padding:7px 12px}
  .rightrail{gap:8px;min-height:0;overflow:hidden}.rightrail h2{padding:10px 12px;font-size:16px}
  .rightrail #haul{max-height:118px}.rightrail .pick{font-size:14px;padding:8px 0}
 }
-@media(min-width:761px) and (max-width:900px){.poschips{display:flex;flex-wrap:nowrap;gap:3px;padding:6px 8px 7px}.poschips button{flex:1 1 0;min-width:0;min-height:26px;padding:4px 2px;font-size:11px;font-weight:800;white-space:nowrap}}
+@media(min-width:761px) and (max-width:900px){.poschips{display:flex;flex-wrap:wrap;gap:5px;padding:6px 8px 7px}.poschips button{flex:0 0 auto;flex-shrink:0;min-width:max-content;min-height:26px;padding:4px 9px;font-size:11px;font-weight:800;white-space:nowrap}}
 .roundtabs{display:flex;gap:4px;padding:6px 12px;background:#0a2138;border-bottom:1px solid #345168;overflow-x:auto;scrollbar-width:none}
 .roundtabs button{background:#102b46;color:#c7d6e1;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid #345168}
 .roundtabs button.sel{background:#d3b56b;color:#10283e;border-color:#d3b56b}
@@ -338,7 +344,7 @@ html,body{overflow-x:hidden;max-width:100%}
 @media(max-width:760px){.clockstrip{flex-wrap:wrap}.clockstrip #intel{order:-1;flex:1 1 100%;white-space:normal}.clockstrip #pause,.clockstrip #restartBtn{flex:1 1 0;min-width:0;width:auto;min-height:50px;font-size:15px}.clockstrip #tradeDownBtn{flex:1 1 100%;width:auto;min-height:42px}}
 
 /* Living Weekly Board + Recap Export Dec 20 2026 */
-.weeklypulse{padding:5px 12px;background:#071c31;color:#dbe7f5;font-size:11px;line-height:1.35;border-bottom:1px solid #183b56;white-space:normal}
+.weeklypulse{padding:0;background:transparent;color:#dbe7f5;font-size:12px;line-height:1.3;border:0;white-space:nowrap;flex:none}
 .weeklypulse b{color:#e8c766}
 .stockpill{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.02em;vertical-align:middle;line-height:1.45;white-space:nowrap}
 .stockpill.riser{background:#166534;color:#fff}
@@ -407,14 +413,14 @@ html,body{overflow-x:hidden;max-width:100%}
  .rightrail .haulmeta .remaining{max-height:none;overflow:visible}
 }
 @media(max-width:760px){
- .weeklypulse{white-space:normal;padding:7px 10px}
+ .weeklypulse{white-space:nowrap;padding:0}
  .bestcard .name{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px}
  .bestcard .stockpill{margin-left:0}
  .dcactions button,.dcactions button.restartkeep{width:100%;font-size:16px;padding:12px 16px}
  .draftcomplete .dcgrade .big{font-size:30px}
 }
 @media(min-width:901px){
- .weeklypulse{padding:4px 10px;flex:none}
+ .weeklypulse{padding:0;flex:none}
  .bestpanel .weeklypulse{flex:none}
  .draftcomplete{padding:10px 14px}
  .draftcomplete h2{font-size:22px}
@@ -540,7 +546,7 @@ html,body{overflow-x:hidden;max-width:100%}
  .bestpanel .controls label:nth-child(2){display:none}
  .poschips{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
  .poschips::-webkit-scrollbar{display:none}
- .poschips button{flex:none}
+ .poschips button{flex:0 0 auto;flex-shrink:0;min-width:max-content;white-space:nowrap}
 
  body.phone-draft{height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#e7ebeb}
  body.phone-draft .phonehead{order:1}
@@ -595,15 +601,19 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft[data-phone-tab="trades"] .tradepanel{display:flex!important;flex-direction:column;flex:1;min-height:0;border-radius:0}
  body.phone-draft .bestpanel h2,
  body.phone-draft .weeklypulse{display:none}
+ body.phone-draft .besthead,
  body.phone-draft .bestpanel .controls,
  body.phone-draft .groupchips,
  body.phone-draft .poschips{flex:none;position:static;top:auto;z-index:auto}
  body.phone-draft .poschipwrap{flex:none;position:relative;top:auto;z-index:auto}
  body.phone-draft .groupchips{min-height:36px;padding:4px 8px 2px;background:#fffefa}
+ body.phone-draft .besthead{padding:6px 8px;background:#fffefa}
+ body.phone-draft .bestsearch{margin:0;flex:1 1 100%;max-width:none}
+ body.phone-draft .bestsearch input{height:34px;padding:4px 10px;font-size:13px}
  body.phone-draft .bestpanel .controls{padding:6px 8px 2px}
  body.phone-draft .bestpanel .controls input{height:34px;padding:4px 10px;font-size:13px}
  body.phone-draft .poschips{padding:4px 8px 6px}
- body.phone-draft .poschips button{min-height:28px;padding:3px 9px;font-size:12px}
+ body.phone-draft .poschips button{min-height:28px;padding:3px 9px;font-size:12px;flex-shrink:0;min-width:max-content}
  body.phone-draft[data-phone-tab="available"] .bestpanel{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
  body.phone-draft .bestscroll{flex:none;min-height:0;max-height:none!important;height:auto;overflow:visible}
  body.phone-draft .rightrail #haul,
@@ -799,9 +809,14 @@ body.draft-done #speedSeg{display:flex!important}
  .settingsheet{padding:8px}
  .setupactions{margin-top:8px}
 }
+.bestpanel .poschips button{background:#fff;border:1px solid #ced8da;color:#344e65;padding:5px 9px;min-height:27px;border-radius:6px;flex:0 0 auto;flex-shrink:0;white-space:nowrap;min-width:max-content}
+.bestpanel .poschips button.sel{background:#193a55;color:#fff;border-color:#193a55}
+.besthead .weeklypulse{color:#dbe7f5}
 @media(max-width:768px){
  .poschipwrap .chipfade{display:block;position:absolute;right:0;top:0;bottom:0;width:34px;pointer-events:none;background:linear-gradient(90deg,rgba(241,243,241,0),#f1f3f1 78%)}
  .poschips{padding-right:28px}
+ .besthead{padding:8px 10px}
+ .bestsearch{margin-left:0;flex:1 1 100%;max-width:none}
  .bestcard .meta{font-size:13.5px;line-height:1.35;color:#24384c;font-weight:700}
  .bestcard .name{font-size:16px}
  body.phone-draft .phonehead{height:36px}
@@ -1171,11 +1186,11 @@ body.news-open #preDraftBoard{display:none!important}
 <section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick any of the 32 teams. The war room is yours.</div><div id="intel" class="small"></div><button type="button" id="pause" hidden disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" hidden aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" hidden style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
 <section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="verdictbox" id="verdictBox"><div class="lbl">OUR VERDICT</div><p id="verdictText">Our verdict lands as soon as the last pick is in.</p></div><div class="dcactions"><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" id="shareRecapBtn">Share Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div><div class="addrounds" id="dcAddRounds" hidden><button type="button" id="dcAddOneRound">Add 1 Round</button><button type="button" id="dcAddToRound7">Continue through Round 7</button></div><p class="inlinestatus" id="shareStatus" aria-live="polite"></p><p class="inlinestatus" id="adpCompleteStatus" aria-live="polite"></p></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
-<div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll" tabindex="0" aria-label="Live draft board picks, scrollable"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
-<div class="weeklypulse" id="weeklyPulse">Loading weekly stock...</div>
-<div class="boardsort" id="boardSort" role="group" aria-label="Sort prospects"><span class="setuplbl">Sort</span><button type="button" data-sort="consensus" class="sel">Consensus</button><button type="button" data-sort="adp">Live ADP</button></div>
-<p class="adpmeta" id="adpMeta" hidden></p>
-<div class="controls"><label>Search<input id="q" placeholder="Search prospects"></label><label>Position<select id="pos"><option value="">All</option></select></label></div><div class="groupchips" id="groupChips" role="group" aria-label="Need and side filters"><button type="button" data-group="" class="sel">All Sides</button><button type="button" data-group="needs">My Needs</button><button type="button" data-group="offense">Offense</button><button type="button" data-group="defense">Defense</button></div><div class="poschipwrap"><div class="poschips" id="posChips"></div><span class="chipfade" aria-hidden="true"></span></div>
+<div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll" tabindex="0" aria-label="Live draft board picks, scrollable"></div></aside><section class="panel bestpanel" id="bestPanel"><div class="besthead"><h2>BEST AVAILABLE</h2>
+<div class="weeklypulse" id="weeklyPulse">Updated</div>
+<label class="bestsearch"><span class="sr-only">Search</span><input id="q" type="search" placeholder="Search prospects" autocomplete="off"></label></div>
+<input type="hidden" id="pos" value="">
+<div class="poschipwrap" id="groupChips" role="group" aria-label="Position and need filters"><div class="poschips" id="posChips"></div><span class="chipfade" aria-hidden="true"></span></div>
 <div class="scroll bestscroll" tabindex="0" aria-label="Best available players, scrollable"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll" tabindex="0" aria-label="Your draft haul, scrollable">No picks yet.</div></div></section>
 <section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite" tabindex="0" aria-label="Trade desk offers, scrollable"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
 <p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: DraftCaster consensus board, team needs, GM tendencies and trade pricing. Built by 32Nation.</p>
@@ -1245,8 +1260,7 @@ Promise.all([
 ]).then(([d,v])=>{D=d;VETS=Array.isArray(v)?v:[];init()}).catch(e=>{console.error(e);let msg='DraftCaster data failed to load. Hard refresh the page and try again.';let s=$('status');if(s)s.textContent=msg;let b=$('start');if(b)b.textContent='Data failed to load';let ss=$('startSettings');if(ss){ss.disabled=true;ss.textContent='Data failed to load'}let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}});
 function init(){
  let _q=new URLSearchParams(location.search).get('team'),_saved=lsGet('nfldraftcasterTeam'),_ref=/howboutwow\.com/.test(document.referrer||'')?'DAL':null,curTeam=[_q,_saved,_ref,'MIA'].find(x=>x&&D.teams[x])||'MIA';$('team').innerHTML=Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
- [...new Set(D.prospects.map(p=>p.position))].sort().forEach(p=>$('pos').innerHTML+=`<option>${p}</option>`);
- ['q','pos'].forEach(id=>$(id).oninput=renderBoard);
+ if($('q'))$('q').oninput=renderBoard;
  $('needW').oninput=e=>{$('needVal').textContent=e.target.value;if(state)saveDraftState()};$('chaos').oninput=e=>{$('chaosVal').textContent=e.target.value;if(state)saveDraftState()};
  let sb=$('start');sb.disabled=false;sb.textContent='Start Draft';sb.onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('proposeBtn').onclick=proposeTradeUp;$('share').onclick=share;
  renderWeeklyPulse();renderBoard();intel();renderTeamSnapshot();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('soundBtn').onclick=toggleSound;
@@ -2647,12 +2661,13 @@ window.__draftDebug=()=>{
  let pick=cur();
  return {team:state.team,userTeams:userTeamsList(),idx:state.idx,paused:!!state.paused,done:!!state.done,rounds:currentRoundCount(),undo:undoStack.length,log:state.log.map(x=>({pick:x.pick,team:x.team,rank:x.player.consensus_rank,name:x.player.name,grade:x.grade})),haul:state.haul.map(x=>({pick:x.pick,rank:x.player.consensus_rank,name:x.player.name,grade:x.grade,team:x.team})),grades:Array.isArray(state.grades)?state.grades.slice():[],taken:[...(state.taken||[])],cur:pick?{o:pick.o,r:pick.r,team:pick.team}:null,picks:state.picks.map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),cpuTrades:(state.cpuTrades||[]).map(t=>t.line),userTrades:(state.userTrades||[]).map(t=>t.line),futureAssets:(state.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(state.vetAssets||[]).map(v=>({id:v.id,name:v.name,position:v.position,value:v.value,orig:v.orig,owner:v.owner}))};
 };
-function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',x.dataset.pos==($('pos').value||'')));if(typeof closeRoom==='function')closeRoom();else{let room=$('v2');if(room){room.classList.add('roomhidden');room.dataset.room=''}$('tradeRoomBtn')?.classList.remove('roomactive')}paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}syncDraftControls();renderAll();saveDraftState();if(window.syncPhoneDraft)syncPhoneDraft();if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available');if(typeof window.submitLiveAdp==='function')window.submitLiveAdp()}
+function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(typeof window.syncBestFilterChips==='function')window.syncBestFilterChips();if(typeof closeRoom==='function')closeRoom();else{let room=$('v2');if(room){room.classList.add('roomhidden');room.dataset.room=''}$('tradeRoomBtn')?.classList.remove('roomactive')}paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}syncDraftControls();renderAll();saveDraftState();if(window.syncPhoneDraft)syncPhoneDraft();if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available');if(typeof window.submitLiveAdp==='function')window.submitLiveAdp()}
 function restartDraft(){if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.leaveLobbySession==='function')window.leaveLobbySession(true);clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;clearDraftState();if(typeof closeRoom==='function')closeRoom();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();closeTradeUpModal(false);let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings';$('status').textContent='Pick any of the 32 teams. The war room is yours.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. Veterans can be packaged at full Rich Hill chart value. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;syncDraftControls();if(window.__resetFuturePicks)window.__resetFuturePicks();if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st){st.hidden=false;st.disabled=false;st.focus({preventScroll:true})}if(window.syncPhoneDraft)syncPhoneDraft()}
 function classGrade(){if(!state?.haul?.length)return'';let w=0,s=0;for(const x of state.haul){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=(x.score??pickScore(x.pick,x.player,x.need))*wt}let a=w?s/w:0;return a>=88?'A':a>=75?'B':a>=62?'C':a>=48?'D':'F'}
 function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function stockPill(p){if(!p||!p.stock_tag)return'';let tag=p.stock_tag,d=Number(p.stock_delta)||0;if(tag=='Riser')return `<span class="stockpill riser">${d?`▲ +${d}`:'▲ RISER'}</span>`;if(tag=='Faller')return `<span class="stockpill faller">${d?`▼ ${d}`:'▼ FALLER'}</span>`;return `<span class="stockpill watch">WATCH</span>`}
-function renderWeeklyPulse(){let el=$('weeklyPulse');if(!el||!D||!D.board_meta)return;let m=D.board_meta,risers=(m.top_risers||[]).map(x=>x.name).join(', '),fallers=(m.top_fallers||[]).map(x=>x.name).slice(0,2).join(', ');el.innerHTML=`Updated ${escHtml(m.updated_label||'Dec 24, 2026')} · Risers: ${escHtml(risers)} · Fallers: ${escHtml(fallers)}`;el.title=el.textContent}
+function boardUpdatedDate(){let raw=(D&&D.updated)||(D&&D.board_meta&&D.board_meta.updated_label)||'';return String(raw).replace(/\s*\([^)]*\)\s*$/,'').trim()}
+function renderWeeklyPulse(){let el=$('weeklyPulse');if(!el||!D)return;let date=boardUpdatedDate();el.textContent=date?('Updated '+date):'Updated';el.title=el.textContent}
 function topNeeds(team){return (D.teams[team].needs||[]).slice().sort((a,b)=>(b.weight??b.w??0)-(a.weight??a.w??0)).slice(0,3)}
 function userTradeMoves(st){if(!st)return {gained:[],lost:[],moved:false};let rounds=st.picks.reduce((m,p)=>Math.max(m,p.r),0),orig=D.picks.filter(p=>p.r<=rounds),gained=[],lost=[];for(let p of st.picks){let o=orig.find(x=>x.o===p.o);if(!o)continue;if(p.team===st.team&&o.team!==st.team)gained.push(p.o);if(p.team!==st.team&&o.team===st.team)lost.push(p.o)}return {gained,lost,moved:!!(gained.length||lost.length)}}
 function ourVerdict(st){
@@ -2922,11 +2937,6 @@ function bindTier1Ui(){
   let primary=$('team').value;
   let inp=grid.querySelector(`input[value="${primary}"]`);if(inp)inp.checked=true;
  };
- document.querySelectorAll('#groupChips button').forEach(b=>b.onclick=()=>{
-  window.__groupFilter=b.dataset.group||'';
-  document.querySelectorAll('#groupChips button').forEach(x=>x.classList.toggle('sel',x===b));
-  renderBoard();
- });
  let rank=$('rankBtn');if(rank)rank.onclick=openRankModal;
  let add=$('addRoundsBtn');if(add)add.onclick=()=>extendDraft(Math.min(7,currentRoundCount()+1));
  [['dcAddOneRound',()=>extendDraft(currentRoundCount()+1)],['dcAddToRound7',()=>extendDraft(7)],['recapAddOneRound',()=>extendDraft(currentRoundCount()+1)],['recapAddToRound7',()=>extendDraft(7)]].forEach(([id,fn])=>{let el=$(id);if(el)el.onclick=fn});
@@ -3152,7 +3162,9 @@ function sortProspectList(list){
  });
 }
 function renderBoard(){
- let list=(state?avail():draftPool()).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase()))&&matchesGroupFilter(p));
+ let posVal=($('pos')&&$('pos').value)||'';
+ let qVal=($('q')&&$('q').value)||'';
+ let list=(state?avail():draftPool()).filter(p=>(!posVal||p.position==posVal)&&(!qVal||(p.name+' '+p.school).toLowerCase().includes(qVal.toLowerCase()))&&matchesGroupFilter(p));
  list=sortProspectList(list);
  list=list.slice(0,innerWidth<=768?90:80);
  let myTeam=actingTeam()||$('team').value;
@@ -3804,13 +3816,26 @@ document.getElementById('tradeDownBtn').onclick=()=>document.getElementById('off
 // position chips + right rail sync, once data loads
 let chipTimer=setInterval(()=>{
  if(typeof D=='undefined'||!D)return;clearInterval(chipTimer);
- let positions=['',...new Set(D.prospects.map(p=>p.position))].sort((a,b)=>a==''?-1:b==''?1:a.localeCompare(b));
- document.getElementById('posChips').innerHTML=positions.map(p=>`<button type="button" data-pos="${p}" class="${p==''?'sel':''}">${p||'All'}</button>`).join('');
+ let positions=[...new Set(D.prospects.map(p=>p.position))].sort((a,b)=>a.localeCompare(b));
+ document.getElementById('posChips').innerHTML=`<button type="button" data-pos="" class="sel">All</button><button type="button" data-group="needs">My Needs</button>`+positions.map(p=>`<button type="button" data-pos="${p}">${p}</button>`).join('');
+ window.syncBestFilterChips=function(){
+  let posEl=document.getElementById('pos');
+  let pos=posEl?posEl.value:'';
+  let needs=window.__groupFilter==='needs';
+  document.querySelectorAll('#posChips button').forEach(x=>{
+   if(x.dataset.group==='needs')x.classList.toggle('sel',needs);
+   else if((x.dataset.pos||'')==='')x.classList.toggle('sel',!needs&&!pos);
+   else x.classList.toggle('sel',!needs&&x.dataset.pos===pos);
+  });
+ };
  document.querySelectorAll('#posChips button').forEach(b=>b.onclick=()=>{
-  document.getElementById('pos').value=b.dataset.pos;
-  document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',x.dataset.pos==document.getElementById('pos').value));
+  let posEl=document.getElementById('pos');
+  if(b.dataset.group==='needs'){window.__groupFilter='needs';if(posEl)posEl.value=''}
+  else{window.__groupFilter='';if(posEl)posEl.value=b.dataset.pos||''}
+  syncBestFilterChips();
   renderBoard();
  });
+ syncBestFilterChips();
  setInterval(()=>{
    let oc=document.getElementById('offerCount');let n=state?.offers?.length||0;oc.textContent=n?'('+n+')':'';
    let gb=document.getElementById('gradeBig');if(gb)gb.textContent=(typeof classGrade=='function'&&classGrade())||'-';

@@ -261,25 +261,20 @@ async function main() {
       return el ? { text: el.textContent, title: el.title } : null;
     })()`);
     assert(pill && /ADP\s+\d/.test(pill.text), 'ADP pill should render on a prospect row: ' + JSON.stringify(pill));
-    const meta = await evaluate(page, 'document.getElementById("adpMeta") && document.getElementById("adpMeta").textContent');
-    assert(/community draft/.test(meta || ''), 'community draft count should show when totalDrafts > 0');
-
-    await evaluate(page, `document.querySelector('#boardSort button[data-sort="adp"]').click()`);
-    await sleep(150);
-    const sorted = await evaluate(page, `(() => {
-      const row = document.querySelector('#board tr td a b, #boardCards .bestcard .name');
-      const name = row ? row.textContent.replace(/ADP.*/, '').trim() : '';
-      const firstCard = document.querySelector('#boardCards .bestcard .name');
-      const firstTable = document.querySelector('#board tr td a b');
-      return {
-        table: firstTable ? firstTable.textContent.trim() : '',
-        card: firstCard ? firstCard.childNodes[0].textContent.trim() : '',
-        sort: window.__boardSort
-      };
-    })()`);
-    const topName = sorted.table || sorted.card;
-    assert(sorted.sort === 'adp', 'Live ADP sort should be active');
-    assert(topName === later.name, 'Live ADP sort should put the earlier average pick first, got ' + topName + ' expected ' + later.name);
+    const compact = await evaluate(page, `(() => ({
+      boardSort: !!document.getElementById('boardSort'),
+      adpMeta: !!document.getElementById('adpMeta'),
+      posSelect: !!document.querySelector('select#pos'),
+      offense: !!document.querySelector('#groupChips button[data-group="offense"]'),
+      defense: !!document.querySelector('#groupChips button[data-group="defense"]'),
+      sort: window.__boardSort,
+      pulse: (document.getElementById('weeklyPulse') || {}).textContent || '',
+      search: !!document.getElementById('q')
+    }))()`);
+    assert(!compact.boardSort && !compact.adpMeta && !compact.posSelect && !compact.offense && !compact.defense, 'Best Available should drop sort, ADP status, Position select, and side filters: ' + JSON.stringify(compact));
+    assert(compact.sort === 'consensus', 'Best Available should stay on Consensus order');
+    assert(/^Updated /.test(compact.pulse) && !/Risers:/.test(compact.pulse), 'Best Available header should show a short Updated date: ' + compact.pulse);
+    assert(compact.search, 'Search prospects should stay in the Best Available header');
 
     await evaluate(page, `(() => {
       localStorage.clear();
