@@ -17,6 +17,25 @@
       "Relies heavily on size and strength against press coverage rather than finesse or quick releases."
     ],
     "scheme_fit": "Day-one true No. 1 X receiver in any offense, ideal for vertical and play-action schemes that require a physically imposing alpha receiver.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "OFF",
+      "overall_grade": 93.5,
+      "grades": [
+        {
+          "label": "Receiving",
+          "value": 93.6
+        }
+      ],
+      "key_metrics": [
+        "YPRR: 3.98",
+        "ADOT: 14.7",
+        "Contested: 22/40 (55.0%)",
+        "Drops: 6 (6.0%)"
+      ],
+      "takeaway": "Smith closed 2026 with a 93.5 offensive grade, 3.98 yards per route run, and 22 contested catches on 40 targets at a 14.7 average depth of target.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/jeremiah-smith/183710"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -52,6 +71,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/jeremiah-smith/183710"
       }
     ]
   },
@@ -182,6 +206,25 @@
       "Must show sharper route polish and separation underneath to prove he is more than a straight-line deep threat against NFL press corners."
     ],
     "scheme_fit": "Field-stretching X or Z receiver who excels in vertical offenses and contested ball situations, pairing well with quarterbacks who push the ball deep.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "OFF",
+      "overall_grade": 91.2,
+      "grades": [
+        {
+          "label": "Receiving",
+          "value": 91.5
+        }
+      ],
+      "key_metrics": [
+        "YPRR: 3.74",
+        "ADOT: 15.7",
+        "Contested: 16/28 (57.1%)",
+        "Drops: 0 (0.0%)"
+      ],
+      "takeaway": "Becker finished with a 91.5 receiving grade, 3.74 yards per route run, and zero drops while winning 16 of 28 contested targets.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/charlie-becker/188661"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -217,6 +260,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/charlie-becker/188661"
       }
     ]
   },
@@ -239,6 +287,29 @@
       "Missed early 2026 games recovering from a back injury."
     ],
     "scheme_fit": "Upside edge rusher suited for defenses that utilize games and stunt concepts; teams will carefully evaluate character concerns during the pre-draft process.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "DEF",
+      "overall_grade": 77.8,
+      "grades": [
+        {
+          "label": "Pass Rush",
+          "value": 90.7
+        },
+        {
+          "label": "Run Def",
+          "value": 74.9
+        }
+      ],
+      "key_metrics": [
+        "Pressures: 18 (2 sacks)",
+        "Hurries: 14",
+        "Hits: 2",
+        "Pass Rush Snaps: 145"
+      ],
+      "takeaway": "Stewart graded 90.7 as a pass rusher on 145 rush snaps, finishing with 18 pressures and 2 sacks in a 77.8 defensive season.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/dylan-stewart/184500"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -274,6 +345,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/dylan-stewart/184500"
       }
     ]
   },
@@ -296,6 +372,29 @@
       "Streaky accuracy and consistency."
     ],
     "scheme_fit": "High-upside developmental starter with franchise potential, fitting offenses that can tailor protections and schemes to maximize his arm talent and mobility.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "OFF",
+      "overall_grade": 79.5,
+      "grades": [
+        {
+          "label": "Passing",
+          "value": 75
+        },
+        {
+          "label": "Rushing",
+          "value": 73.5
+        }
+      ],
+      "key_metrics": [
+        "BTT: 5.4% / TWP: 4.6%",
+        "Adj Comp: 71.9%",
+        "ADOT: 8.8",
+        "Comp/Att: 286/437"
+      ],
+      "takeaway": "Mestemaker posted a 79.5 offensive grade with a 5.4 percent big-time throw rate and a 4.6 percent turnover-worthy play rate on 437 attempts.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/drew-mestemaker/190616"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -331,6 +430,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/drew-mestemaker/190616"
       }
     ]
   },
@@ -462,6 +566,29 @@
       "Needs more disciplined timing and technique in coverage."
     ],
     "scheme_fit": "Press-man cornerback with shutdown potential, ideal for defenses that rely on physical boundary coverage.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "DEF",
+      "overall_grade": 84.5,
+      "grades": [
+        {
+          "label": "Coverage",
+          "value": 87.8
+        },
+        {
+          "label": "Run Def",
+          "value": 64.3
+        }
+      ],
+      "key_metrics": [
+        "Catch Allowed: 37.3% (14 PBUs)",
+        "Targets: 51",
+        "INT: 2",
+        "Yards Allowed: 246"
+      ],
+      "takeaway": "Hampton allowed a 37.3 percent catch rate with 14 pass breakups and an 87.8 coverage grade across 51 targets.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/ashton-hampton/189365"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -497,6 +624,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/ashton-hampton/189365"
       }
     ]
   },
@@ -571,6 +703,29 @@
       "Only one full season as a primary contributor at this level."
     ],
     "scheme_fit": "Dynamic one-gap interior defensive tackle who excels as a penetrator and run stopper.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "DEF",
+      "overall_grade": 86.5,
+      "grades": [
+        {
+          "label": "Pass Rush",
+          "value": 82.2
+        },
+        {
+          "label": "Run Def",
+          "value": 85.4
+        }
+      ],
+      "key_metrics": [
+        "Pressures: 38 (8 sacks)",
+        "Hurries: 27",
+        "Batted: 3",
+        "Run Def Snaps: 195"
+      ],
+      "takeaway": "Gilliam paired an 85.4 run-defense grade with 38 pressures and 8 sacks on the way to an 86.5 defensive season.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/xavier-gilliam/183605"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -606,6 +761,11 @@
         "type": "scouting",
         "label": "NFL.com: Top 10 Senior Bowl Prospects (2027)",
         "url": "https://www.nfl.com/news/2027-nfl-draft-top-10-senior-bowl-prospects-following-2026-college-football-regular-season"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/xavier-gilliam/183605"
       }
     ]
   },
@@ -843,6 +1003,25 @@
       "Relies more on physicality and frame than suddenness at the top of breaks to uncover against tight man coverage."
     ],
     "scheme_fit": "Physical possession receiver who excels in contested catch situations and doubles as an effective run blocker.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "OFF",
+      "overall_grade": 75.1,
+      "grades": [
+        {
+          "label": "Receiving",
+          "value": 75.3
+        }
+      ],
+      "key_metrics": [
+        "YPRR: 2.49",
+        "ADOT: 14.1",
+        "Contested: 11/15 (73.3%)",
+        "Drops: 3 (5.6%)"
+      ],
+      "takeaway": "Marsh won 11 of 15 contested targets at a 14.1 average depth of target, even with a 75.3 receiving grade and 2.49 yards per route run.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/nick-marsh/183541"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -878,6 +1057,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/nick-marsh/183541"
       }
     ]
   },
@@ -953,6 +1137,29 @@
       "Low throwing release point in the pocket"
     ],
     "scheme_fit": "Pocket passer with a strong arm and rhythm-based delivery, comparable to elite left-handed NFL quarterbacks.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "OFF",
+      "overall_grade": 85.7,
+      "grades": [
+        {
+          "label": "Passing",
+          "value": 85.2
+        },
+        {
+          "label": "Rushing",
+          "value": 55.7
+        }
+      ],
+      "key_metrics": [
+        "BTT: 4.6% / TWP: 3.9%",
+        "Adj Comp: 72.4%",
+        "ADOT: 10.5",
+        "Comp/Att: 228/358"
+      ],
+      "takeaway": "Simmons earned an 85.2 passing grade with a 4.6 percent big-time throw rate, while his 55.7 rushing grade lagged well behind the passing tape.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/austin-simmons/175891"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -988,6 +1195,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/austin-simmons/175891"
       }
     ]
   },
@@ -1127,6 +1339,33 @@
       "Durability concerns following the 2026 lower-leg injury that sidelined him for multiple games."
     ],
     "scheme_fit": "Versatile move tight end and big-slot mismatch weapon capable of lining up across the formation. Best suited for offenses that utilize the tight end primarily as a receiving threat and red zone focal point rather than as a primary inline blocker.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "OFF",
+      "overall_grade": 70.2,
+      "grades": [
+        {
+          "label": "Receiving",
+          "value": 77.1
+        },
+        {
+          "label": "Pass Block",
+          "value": 62.3
+        },
+        {
+          "label": "Run Block",
+          "value": 45.8
+        }
+      ],
+      "key_metrics": [
+        "YPRR: 1.96",
+        "ADOT: 8.2",
+        "Catch: 75.8%",
+        "Drops: 3 (6.0%)"
+      ],
+      "takeaway": "Green graded 77.1 as a receiver with 1.96 yards per route run, while pass blocking sat at 62.3 and run blocking at 45.8.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/trey-dez-green/184453"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -1167,6 +1406,11 @@
         "type": "news",
         "label": "NFL.com: 2027 NFL Draft Underclassmen Tracker",
         "url": "https://www.nfl.com/news/2027-nfl-draft-underclassmen-tracker-which-college-football-players-intend-to-enter"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/trey-dez-green/184453"
       }
     ]
   },
@@ -1300,6 +1544,29 @@
       "Struggles with hand placement and separation through receiver stems, risking penalties; tackling consistency requires improvement."
     ],
     "scheme_fit": "Ideal for teams seeking long, press-man or zone corners who can leverage length and fluidity to disrupt routes and cover vertically.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "DEF",
+      "overall_grade": 79.6,
+      "grades": [
+        {
+          "label": "Coverage",
+          "value": 80.4
+        },
+        {
+          "label": "Run Def",
+          "value": 68.4
+        }
+      ],
+      "key_metrics": [
+        "Catch Allowed: 56.4% (5 PBUs)",
+        "Passer Rating Allowed: 77.1",
+        "TD Allowed: 0",
+        "Targets: 39"
+      ],
+      "takeaway": "Jones posted an 80.4 coverage grade, allowed no touchdowns, and held quarterbacks to a 77.1 passer rating on 39 targets.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/kelley-jones/175896"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -1340,6 +1607,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/kelley-jones/175896"
       }
     ]
   },
@@ -1620,6 +1892,25 @@
       "Route tree is primarily vertical and still developing broader route concepts."
     ],
     "scheme_fit": "Ideal for vertical passing attacks seeking a big outside receiver to stretch defenses downfield. Projects as a deep threat with early impact starter potential.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "OFF",
+      "overall_grade": 88.1,
+      "grades": [
+        {
+          "label": "Receiving",
+          "value": 87.9
+        }
+      ],
+      "key_metrics": [
+        "YPRR: 2.82",
+        "ADOT: 13.4",
+        "Contested: 11/33 (33.3%)",
+        "Drops: 3 (3.5%)"
+      ],
+      "takeaway": "Harris produced an 87.9 receiving grade and 2.82 yards per route run, with 11 contested catches on 33 targets and a 3.5 percent drop rate.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/reed-harris/175339"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -1660,6 +1951,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/reed-harris/175339"
       }
     ]
   },
@@ -1680,6 +1976,29 @@
       "Size profile limits him to wide alignments in odd or hybrid defensive fronts."
     ],
     "scheme_fit": "Best suited as a wide-aligned rusher in odd or hybrid fronts, functioning as a weak-side LEO with impact starter potential.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "DEF",
+      "overall_grade": 81.2,
+      "grades": [
+        {
+          "label": "Pass Rush",
+          "value": 79.2
+        },
+        {
+          "label": "Run Def",
+          "value": 71.5
+        }
+      ],
+      "key_metrics": [
+        "Pressures: 37 (6 sacks)",
+        "Hurries: 28",
+        "Stops: 23",
+        "Pass Rush Snaps: 216"
+      ],
+      "takeaway": "Pierre finished with an 81.2 defensive grade, 37 pressures, and 6 sacks, with a 79.2 pass-rush mark ahead of 71.5 run defense.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/yhonzae-pierre/175869"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -1725,6 +2044,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/yhonzae-pierre/175869"
       }
     ]
   },
@@ -2070,6 +2394,29 @@
       "Position projection unsettled between defensive tackle and edge roles."
     ],
     "scheme_fit": "Fits odd and hybrid defensive fronts with ability to move along the line. Immediate rotational player with potential to start as a hybrid front defender.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "DEF",
+      "overall_grade": 75.4,
+      "grades": [
+        {
+          "label": "Pass Rush",
+          "value": 77.3
+        },
+        {
+          "label": "Run Def",
+          "value": 67.8
+        }
+      ],
+      "key_metrics": [
+        "Pressures: 29 (5 sacks)",
+        "Hurries: 20",
+        "Stops: 18",
+        "Pass Rush Snaps: 275"
+      ],
+      "takeaway": "Thompkins posted a 77.3 pass-rush grade with 29 pressures and 5 sacks, while run defense graded at 67.8.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/devan-thompkins/158470"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -2110,6 +2457,11 @@
         "type": "scouting",
         "label": "NFL.com: Top 10 Senior Bowl Prospects (2027)",
         "url": "https://www.nfl.com/news/2027-nfl-draft-top-10-senior-bowl-prospects-following-2026-college-football-regular-season"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/devan-thompkins/158470"
       }
     ]
   },
@@ -2196,6 +2548,29 @@
       "Below-average size for the position at 6-foot-3 and will be 24 years old entering the league."
     ],
     "scheme_fit": "Best suited as a 3-technique defensive tackle in even fronts or a situational 5-tech/7-tech in odd fronts, offering alignment flexibility along the interior defensive line.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "DEF",
+      "overall_grade": 90.5,
+      "grades": [
+        {
+          "label": "Pass Rush",
+          "value": 90.5
+        },
+        {
+          "label": "Run Def",
+          "value": 83.6
+        }
+      ],
+      "key_metrics": [
+        "Pressures: 66 (16 sacks)",
+        "Hurries: 45",
+        "Stops: 35",
+        "Pass Rush Snaps: 462"
+      ],
+      "takeaway": "Holmes generated 66 pressures and 16 sacks behind a 90.5 pass-rush grade and an 83.6 run-defense mark.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/a-j-holmes-jr/162510"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -2241,6 +2616,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/a-j-holmes-jr/162510"
       }
     ]
   },
@@ -2331,6 +2711,29 @@
       "Can lose gap integrity by vacating his assigned gap prematurely and overrunning plays in the backfield."
     ],
     "scheme_fit": "Projects as an even-front nose or 3-technique tackle with power and alignment versatility; upside as a developing independent interior pass rusher.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "DEF",
+      "overall_grade": 63.6,
+      "grades": [
+        {
+          "label": "Pass Rush",
+          "value": 61.3
+        },
+        {
+          "label": "Run Def",
+          "value": 63.4
+        }
+      ],
+      "key_metrics": [
+        "Pressures: 16 (6 sacks)",
+        "Hurries: 10",
+        "Stops: 20",
+        "Missed Tackle: 16.2%"
+      ],
+      "takeaway": "Stone finished with a 63.6 defensive grade, 16 pressures, and 6 sacks, with a 16.2 percent missed-tackle rate.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/david-stone/184605/defense"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -2376,6 +2779,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/david-stone/184605/defense"
       }
     ]
   },
@@ -2396,6 +2804,29 @@
       "Range on the back end is solid but not elite; susceptible to misdirection plays."
     ],
     "scheme_fit": "Fits multiple safety roles including split-field and box safety with flexibility to play big nickel in sub-packages.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "DEF",
+      "overall_grade": 79.3,
+      "grades": [
+        {
+          "label": "Coverage",
+          "value": 75.3
+        },
+        {
+          "label": "Run Def",
+          "value": 84.8
+        }
+      ],
+      "key_metrics": [
+        "Catch Allowed: 53.1% (4 PBUs)",
+        "INT: 3",
+        "Passer Rating Allowed: 34.5",
+        "Pressures: 15 (5 sacks)"
+      ],
+      "takeaway": "Benefield allowed a 34.5 passer rating with 3 interceptions, and his 84.8 run-defense grade led the 75.3 coverage mark.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/ty-benefield/176221"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -2441,6 +2872,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/ty-benefield/176221"
       }
     ]
   },
@@ -2521,6 +2957,25 @@
       "Struggles against press coverage due to limited arm length and can be rerouted by physical cornerbacks."
     ],
     "scheme_fit": "Best suited as a three-level receiver who thrives in offenses that utilize motion and scheme touches to create separation. Fits well as a yards-after-catch specialist in timing and play-action passing concepts.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "OFF",
+      "overall_grade": 69.8,
+      "grades": [
+        {
+          "label": "Receiving",
+          "value": 70.4
+        }
+      ],
+      "key_metrics": [
+        "YPRR: 1.99",
+        "ADOT: 10.8",
+        "Contested: 3/8 (37.5%)",
+        "Drops: 2 (5.0%)"
+      ],
+      "takeaway": "Coleman-Williams finished at 1.99 yards per route run and a 70.4 receiving grade, with 2 drops on 56 targets.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/ryan-coleman-williams/191142/receiving"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -2571,6 +3026,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/ryan-coleman-williams/191142/receiving"
       }
     ]
   },
@@ -2591,6 +3051,25 @@
       "Route tree is limited and he is not a dynamic yards-after-catch runner."
     ],
     "scheme_fit": "Ideal boundary receiver and red-zone target who excels as a catch-point specialist. Fits well in offenses that emphasize contested catches and physicality on the perimeter.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "OFF",
+      "overall_grade": 85.1,
+      "grades": [
+        {
+          "label": "Receiving",
+          "value": 86.1
+        }
+      ],
+      "key_metrics": [
+        "YPRR: 3.21",
+        "ADOT: 15.6",
+        "Contested: 13/27 (48.1%)",
+        "Drops: 1 (2.2%)"
+      ],
+      "takeaway": "Duff posted an 86.1 receiving grade and 3.21 yards per route run at a 15.6 average depth of target, with 1 drop on 81 targets.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/kj-duff/184654/receiving"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -2636,6 +3115,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/kj-duff/184654/receiving"
       }
     ]
   },
@@ -2716,6 +3200,29 @@
       "Body control and hip flexibility issues cause early hip opening or overextension when initial punch misses."
     ],
     "scheme_fit": "Projects well in power, inside zone, and duo blocking schemes. While experienced at tackle, his best long-term fit may be inside at guard with swing tackle value.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "OFF",
+      "overall_grade": 76.3,
+      "grades": [
+        {
+          "label": "Pass Block",
+          "value": 83.4
+        },
+        {
+          "label": "Run Block",
+          "value": 68.6
+        }
+      ],
+      "key_metrics": [
+        "Sacks Allowed: 0 (98.7 PBE)",
+        "Pressures Allowed: 9",
+        "Pass Block Snaps: 363",
+        "Penalties: 3"
+      ],
+      "takeaway": "Green allowed zero sacks and 9 pressures on 363 pass-block snaps, with an 83.4 pass-block grade and 98.7 pass-blocking efficiency.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/cayden-green/173697/offense-blocking"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -2751,6 +3258,11 @@
         "type": "scouting",
         "label": "PFF: 2027 NFL Draft Top 150 Big Board",
         "url": "https://www.pff.com/news/draft-big-board-2027"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/cayden-green/173697/offense-blocking"
       }
     ]
   },
@@ -2896,6 +3408,29 @@
       "Recovery quickness and hand replacement against counters are average, limiting short-area agility."
     ],
     "scheme_fit": "Projects as a starting left tackle in offenses that emphasize inside zone and duo concepts. Offers above-average upside as a blindside protector with solid run and pass balance.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "OFF",
+      "overall_grade": 83.1,
+      "grades": [
+        {
+          "label": "Pass Block",
+          "value": 88.7
+        },
+        {
+          "label": "Run Block",
+          "value": 77.5
+        }
+      ],
+      "key_metrics": [
+        "Sacks Allowed: 0 (98.9 PBE)",
+        "Pressures Allowed: 8",
+        "Pass Block Snaps: 399",
+        "Penalties: 3"
+      ],
+      "takeaway": "Paige allowed zero sacks and 8 pressures on 399 pass-block snaps, finishing with an 88.7 pass-block grade and 98.9 pass-blocking efficiency.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/elijah-paige/174221/offense-blocking"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -2936,6 +3471,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/elijah-paige/174221/offense-blocking"
       }
     ]
   },
@@ -2956,6 +3496,29 @@
       "Limited bend and flexibility restricts his ability to consistently turn the corner."
     ],
     "scheme_fit": "Fits as a stand-up edge rusher in odd or hybrid fronts, tasked with setting the edge and applying pressure with power and length.",
+    "pff_analytics": {
+      "season": "2026 (Reg + Post)",
+      "overall_label": "DEF",
+      "overall_grade": 90.5,
+      "grades": [
+        {
+          "label": "Pass Rush",
+          "value": 89.8
+        },
+        {
+          "label": "Run Def",
+          "value": 82.4
+        }
+      ],
+      "key_metrics": [
+        "Pressures: 41 (8 sacks)",
+        "Hurries: 26",
+        "Stops: 29",
+        "Pass Rush Snaps: 285"
+      ],
+      "takeaway": "Heldt closed with a 90.5 defensive grade, 41 pressures, and 8 sacks, pairing an 89.8 pass-rush mark with 82.4 run defense.",
+      "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/will-heldt/174960/defense"
+    },
     "media_links": [
       {
         "type": "stats",
@@ -2996,6 +3559,11 @@
         "type": "scouting",
         "label": "ESPN: 2027 NFL Draft Top 50 Prospects",
         "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+      },
+      {
+        "type": "stats",
+        "label": "PFF Premium 2026 Grades",
+        "url": "https://premium.pff.com/ncaa/players/2026/REGPO/will-heldt/174960/defense"
       }
     ]
   },
