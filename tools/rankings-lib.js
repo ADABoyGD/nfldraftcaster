@@ -57,7 +57,7 @@ function realisticRange(slot) {
   return `Picks ${lo} to ${hi}`;
 }
 
-function loadMddbMap(snapshot) {
+function loadRankMap(snapshot) {
   const map = new Map();
   for (const row of snapshot.players || []) map.set(normName(row.name), row.rank);
   for (const row of snapshot.player_pages || []) {
@@ -67,21 +67,86 @@ function loadMddbMap(snapshot) {
   return map;
 }
 
-function localScore(prospect, prior, formula) {
-  const k = formula.prior_strength;
-  const dampedBoard = damp(prospect.avg_big_board, prospect.big_boards_counted, prior, k);
-  const mockPrior = dampedBoard;
-  const dampedMock = prospect.avg_mock == null
-    ? mockPrior
-    : damp(prospect.avg_mock, prospect.mocks_counted, mockPrior, k);
-  return formula.local_board_weight * dampedBoard + formula.local_mock_weight * dampedMock;
+function loadMddbMap(snapshot) {
+  return loadRankMap(snapshot);
 }
 
-function scoreProspect(prospect, mddbRank, formula) {
-  const prior = mddbRank || prospect.consensus_rank || 250;
-  const local = localScore(prospect, prior, formula);
-  if (mddbRank) return formula.mddb_weight * mddbRank + formula.local_weight * local;
-  return local;
+function loadBoards(sources) {
+  return (sources.sources || [])
+    .filter(s => s.role === 'consensus_rankings' && !s.excluded && s.snapshot && s.weight > 0)
+    .map(s => {
+      const snap = readJson(s.snapshot);
+      return {
+        id: s.id,
+        tier: s.tier,
+        weight: s.weight,
+        map: loadRankMap(snap),
+        count: (snap.players || []).length
+      };
+    })
+    .filter(b => b.count > 0);
+}
+
+function loadSlotInputs(sources) {
+  const formula = sources.ranking_formula.expected_draft_slot;
+  const mock = sources.sources.find(s => s.id === 'mddb-consensus-mock');
+  const board = sources.sources.find(s => s.id === 'mddb-consensus');
+  const analyst = (sources.sources || []).filter(s => s.role === 'expected_draft_slot' && s.id !== 'mddb-consensus-mock' && s.snapshot);
+  return {
+    formula,
+    mockMap: mock && mock.snapshot ? loadRankMap(readJson(mock.snapshot)) : new Map(),
+    boardMap: board && board.snapshot ? loadRankMap(readJson(board.snapshot)) : new Map(),
+    analystMaps: analyst.map(s => ({ id: s.id, map: loadRankMap(readJson(s.snapshot)) }))
+  };
+}
+
+function talentScore(prospect, boards, prior, priorStrength) {
+  const key = normName(prospect.name);
+  let weight = 0;
+  let sum = 0;
+  let n = 0;
+  const hits = [];
+  for (const board of boards) {
+    const rank = board.map.get(key);
+    if (!rank) continue;
+    weight += board.weight;
+    sum += board.weight * rank;
+    n += 1;
+    hits.push({ id: board.id, rank });
+  }
+  const raw = weight ? sum / weight : null;
+  const score = damp(raw, n, prior, priorStrength);
+  return { raw, n, coverage: weight, score, hits };
+}
+
+function slotScore(prospect, slotInputs, fallback) {
+  const key = normName(prospect.name);
+  const formula = slotInputs.formula;
+  const parts = [];
+  const mockRank = slotInputs.mockMap.get(key);
+  if (mockRank) parts.push({ weight: formula.mddb_consensus_mock, value: mockRank });
+  const boardRank = slotInputs.boardMap.get(key);
+  if (boardRank) parts.push({ weight: formula.mddb_consensus_board, value: boardRank });
+  const analystHits = [];
+  for (const row of slotInputs.analystMaps) {
+    const rank = row.map.get(key);
+    if (rank) analystHits.push(rank);
+  }
+  if (analystHits.length) {
+    const avg = analystHits.reduce((a, b) => a + b, 0) / analystHits.length;
+    parts.push({ weight: formula.analyst_mocks, value: avg });
+  }
+  if (!parts.length) return { slot: fallback, mockAvg: null, mockCount: 0 };
+  const weight = parts.reduce((a, b) => a + b.weight, 0);
+  const slot = parts.reduce((a, b) => a + b.weight * b.value, 0) / weight;
+  const mockVals = [];
+  if (mockRank) mockVals.push(mockRank);
+  mockVals.push(...analystHits);
+  return {
+    slot,
+    mockAvg: mockVals.length ? mockVals.reduce((a, b) => a + b, 0) / mockVals.length : null,
+    mockCount: mockVals.length
+  };
 }
 
 function assignPositionRanks(list) {
@@ -92,42 +157,56 @@ function assignPositionRanks(list) {
   }
 }
 
-function rankProspects(prospects, mddbMap, formula) {
+function rankProspects(prospects, sources) {
+  const formula = sources.ranking_formula;
+  const boards = loadBoards(sources);
+  const slotInputs = loadSlotInputs(sources);
+  const mddbMap = slotInputs.boardMap;
+  const boardTotal = boards.length;
+
   const scored = prospects.map(p => {
-    const mddbRank = mddbMap.get(normName(p.name)) || null;
+    const prior = mddbMap.get(normName(p.name)) || p.consensus_rank || 250;
+    const talent = talentScore(p, boards, prior, formula.prior_strength);
     return {
       prospect: p,
-      mddbRank,
+      mddbRank: mddbMap.get(normName(p.name)) || null,
       out: isOutOfDraft(p),
-      score: scoreProspect(p, mddbRank, formula),
+      talent,
       oldRank: p.consensus_rank
     };
   });
-  const draftable = scored.filter(x => !x.out).sort((a, b) => a.score - b.score || a.oldRank - b.oldRank || a.prospect.name.localeCompare(b.prospect.name));
-  const held = scored.filter(x => x.out).sort((a, b) => a.score - b.score || a.oldRank - b.oldRank || a.prospect.name.localeCompare(b.prospect.name));
+
+  const draftable = scored.filter(x => !x.out).sort((a, b) => a.talent.score - b.talent.score || a.oldRank - b.oldRank || a.prospect.name.localeCompare(b.prospect.name));
+  const held = scored.filter(x => x.out).sort((a, b) => a.talent.score - b.talent.score || a.oldRank - b.oldRank || a.prospect.name.localeCompare(b.prospect.name));
+
   draftable.forEach((row, i) => {
     row.prospect.consensus_rank = i + 1;
-    row.prospect.mddb_consensus_rank = row.mddbRank;
-    row.prospect.rank_score = Math.round(row.score * 1000) / 1000;
   });
   held.forEach((row, i) => {
     row.prospect.consensus_rank = draftable.length + i + 1;
-    row.prospect.mddb_consensus_rank = row.mddbRank;
-    row.prospect.rank_score = Math.round(row.score * 1000) / 1000;
   });
-  assignPositionRanks(draftable.map(x => x.prospect));
-  assignPositionRanks(held.map(x => x.prospect));
+
   for (const row of draftable.concat(held)) {
     const p = row.prospect;
-    const prior = row.mddbRank || row.oldRank || p.consensus_rank;
-    const local = localScore(p, prior, formula);
-    p.expected_draft_slot = Math.round((0.55 * p.consensus_rank + 0.45 * local) * 10) / 10;
+    const talent = row.talent;
+    p.mddb_consensus_rank = row.mddbRank;
+    p.rank_score = Math.round(talent.score * 1000) / 1000;
+    p.big_boards_counted = talent.n;
+    p.big_boards_total = boardTotal;
+    p.avg_big_board = talent.raw == null ? p.avg_big_board : Math.round(talent.raw * 10) / 10;
+    const slot = slotScore(p, slotInputs, p.consensus_rank);
+    p.expected_draft_slot = Math.round(slot.slot * 10) / 10;
+    p.avg_mock = slot.mockAvg == null ? p.avg_mock : Math.round(slot.mockAvg * 10) / 10;
+    p.mocks_counted = slot.mockCount;
     if (!row.out) {
       p.projected_range = projectedRange(p.consensus_rank);
       p.realistic_range = realisticRange(p.expected_draft_slot);
     }
   }
-  return { draftable: draftable.map(x => x.prospect), held: held.map(x => x.prospect), scored };
+
+  assignPositionRanks(draftable.map(x => x.prospect));
+  assignPositionRanks(held.map(x => x.prospect));
+  return { draftable: draftable.map(x => x.prospect), held: held.map(x => x.prospect), scored, boards };
 }
 
 function movementLists(before, afterDraftable) {
@@ -158,6 +237,9 @@ function validateRanks(prospects) {
   const draftable = prospects.filter(p => !isOutOfDraft(p)).sort((a, b) => a.consensus_rank - b.consensus_rank);
   draftable.forEach((p, i) => {
     if (p.consensus_rank !== i + 1) errors.push(`draftable rank gap at ${p.name}: ${p.consensus_rank} expected ${i + 1}`);
+    if (p.expected_draft_slot == null || Number.isNaN(Number(p.expected_draft_slot))) {
+      errors.push(`missing expected_draft_slot for ${p.name}`);
+    }
   });
   return errors;
 }
@@ -172,7 +254,10 @@ module.exports = {
   damp,
   projectedRange,
   loadMddbMap,
-  scoreProspect,
+  loadBoards,
+  loadSlotInputs,
+  talentScore,
+  slotScore,
   rankProspects,
   movementLists,
   validateRanks

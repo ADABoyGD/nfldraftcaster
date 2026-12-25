@@ -1,0 +1,162 @@
+{
+  "id": "espn-kiper",
+  "source": "ESPN / Mel Kiper 2027 top 25",
+  "url": "https://www.espn.com/nfl/draft2027/story/_/id/50182998/2027-nfl-draft-rankings-kiper-big-board-top-prospects",
+  "updated": "2026-12-04",
+  "fetched": "2026-12-25",
+  "coverage": "Top 25",
+  "fetch_status": "live",
+  "fetch_note": "ESPN returned an empty 202 body to curl. Rankings captured from the public article on Dec 25, 2026.",
+  "players": [
+    {
+      "rank": 1,
+      "name": "Jeremiah Smith",
+      "position": "WR",
+      "school": "Ohio State"
+    },
+    {
+      "rank": 2,
+      "name": "Drew Mestemaker",
+      "position": "QB",
+      "school": "Oklahoma State"
+    },
+    {
+      "rank": 3,
+      "name": "CJ Carr",
+      "position": "QB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 4,
+      "name": "Leonard Moore",
+      "position": "CB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 5,
+      "name": "Colin Simmons",
+      "position": "Edge",
+      "school": "Texas"
+    },
+    {
+      "rank": 6,
+      "name": "Charlie Becker",
+      "position": "WR",
+      "school": "Indiana"
+    },
+    {
+      "rank": 7,
+      "name": "Darian Mensah",
+      "position": "QB",
+      "school": "Miami (Fla.)"
+    },
+    {
+      "rank": 8,
+      "name": "Ashton Hampton",
+      "position": "CB",
+      "school": "Clemson"
+    },
+    {
+      "rank": 9,
+      "name": "Jordan Seaton",
+      "position": "OT",
+      "school": "LSU"
+    },
+    {
+      "rank": 10,
+      "name": "Chris Cole",
+      "position": "LB",
+      "school": "Georgia"
+    },
+    {
+      "rank": 11,
+      "name": "Trevor Lauck",
+      "position": "OT",
+      "school": "Iowa"
+    },
+    {
+      "rank": 12,
+      "name": "Xavier Gilliam",
+      "position": "DT",
+      "school": "Tennessee"
+    },
+    {
+      "rank": 13,
+      "name": "A.J. Holmes Jr.",
+      "position": "DT",
+      "school": "Texas Tech"
+    },
+    {
+      "rank": 14,
+      "name": "Dylan Stewart",
+      "position": "Edge",
+      "school": "South Carolina"
+    },
+    {
+      "rank": 15,
+      "name": "Austin Simmons",
+      "position": "QB",
+      "school": "Missouri"
+    },
+    {
+      "rank": 16,
+      "name": "Boubacar Traore",
+      "position": "Edge",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 17,
+      "name": "Ellis Robinson IV",
+      "position": "CB",
+      "school": "Georgia"
+    },
+    {
+      "rank": 18,
+      "name": "Reed Harris",
+      "position": "WR",
+      "school": "Arizona State"
+    },
+    {
+      "rank": 19,
+      "name": "Ty Benefield",
+      "position": "S",
+      "school": "LSU"
+    },
+    {
+      "rank": 20,
+      "name": "Will Echoles",
+      "position": "DT",
+      "school": "Ole Miss"
+    },
+    {
+      "rank": 21,
+      "name": "Jackson Harris",
+      "position": "WR",
+      "school": "LSU"
+    },
+    {
+      "rank": 22,
+      "name": "Kade Pieper",
+      "position": "G",
+      "school": "Iowa"
+    },
+    {
+      "rank": 23,
+      "name": "Nick Marsh",
+      "position": "WR",
+      "school": "Indiana"
+    },
+    {
+      "rank": 24,
+      "name": "Zereoue Williams",
+      "position": "OT",
+      "school": "Utah"
+    },
+    {
+      "rank": 25,
+      "name": "KJ Duff",
+      "position": "WR",
+      "school": "Rutgers"
+    }
+  ]
+}

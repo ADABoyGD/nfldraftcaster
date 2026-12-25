@@ -1,0 +1,204 @@
+{
+  "id": "mddb-consensus-mock",
+  "source": "NFL Mock Draft Database consensus mock",
+  "url": "https://www.nflmockdraftdatabase.com/mock-drafts/2027/consensus-mock-draft-2027",
+  "updated": "2026-12-25",
+  "fetched": "2026-12-25",
+  "coverage": "Public Round 1, 32 picks. Round 2 slots were empty on the public page.",
+  "fetch_status": "live",
+  "fetch_note": "Plain curl is Cloudflare-blocked. Round 1 consensus mock captured Dec 25, 2026. Round 2 names were not published on the public page.",
+  "players": [
+    {
+      "rank": 1,
+      "name": "Drew Mestemaker",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 2,
+      "name": "Jeremiah Smith",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 3,
+      "name": "Colin Simmons",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 4,
+      "name": "Dylan Stewart",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 5,
+      "name": "CJ Carr",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 6,
+      "name": "Leonard Moore",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 7,
+      "name": "Austin Simmons",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 8,
+      "name": "Darian Mensah",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 9,
+      "name": "Jordan Seaton",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 10,
+      "name": "Ashton Hampton",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 11,
+      "name": "Charlie Becker",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 12,
+      "name": "Xavier Gilliam",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 13,
+      "name": "Chris Cole",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 14,
+      "name": "Zereoue Williams",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 15,
+      "name": "Ellis Robinson IV",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 16,
+      "name": "Trevor Lauck",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 17,
+      "name": "Boubacar Traore",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 18,
+      "name": "Kelley Jones",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 19,
+      "name": "Greg Johnson",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 20,
+      "name": "Kyngstonn Viliamu-Asa",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 21,
+      "name": "Reed Harris",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 22,
+      "name": "Will Echoles",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 23,
+      "name": "KJ Bolden",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 24,
+      "name": "Kade Pieper",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 25,
+      "name": "Jadan Baugh",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 26,
+      "name": "Lance Heard",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 27,
+      "name": "Trey'Dez Green",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 28,
+      "name": "A.J. Holmes Jr",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 29,
+      "name": "Jamari Johnson",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 30,
+      "name": "Devan Thompkins",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 31,
+      "name": "Cam Coleman",
+      "position": null,
+      "school": null
+    },
+    {
+      "rank": 32,
+      "name": "Yhonzae Pierre",
+      "position": null,
+      "school": null
+    }
+  ]
+}

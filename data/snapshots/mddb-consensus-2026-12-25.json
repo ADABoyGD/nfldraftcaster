@@ -1,11 +1,12 @@
 {
+  "id": "mddb-consensus",
   "source": "NFL Mock Draft Database consensus big board",
   "url": "https://www.nflmockdraftdatabase.com/big-boards/2027/consensus-big-board-2027",
   "updated": "2026-12-25",
   "fetched": "2026-12-25",
-  "coverage": "Top 100 from the public consensus board, plus verified player-page ranks used for Day 3 damping.",
-  "boards_aggregated": 83,
-  "mocks_aggregated": 409,
+  "coverage": "Public top 100, plus player-page ranks beyond 100",
+  "fetch_status": "live",
+  "fetch_note": "Plain curl is Cloudflare-blocked. Public board captured Dec 25, 2026. Jesse Perry player page updated from 140 to 136.",
   "players": [
     {
       "rank": 1,
@@ -608,9 +609,11 @@
       "school": "Vanderbilt"
     }
   ],
+  "boards_aggregated": 83,
+  "mocks_aggregated": 409,
   "player_pages": [
     {
-      "rank": 140,
+      "rank": 136,
       "name": "Jesse Perry",
       "position": "OT",
       "school": "Tennessee",

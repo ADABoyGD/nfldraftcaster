@@ -4,31 +4,38 @@
 const assert = require('assert');
 const fs = require('fs');
 const {
-  damp, isOutOfDraft, loadMddbMap, rankProspects, validateRanks, sampleWeight
+  damp, isOutOfDraft, rankProspects, validateRanks, sampleWeight, loadBoards
 } = require('./rankings-lib');
 
 const sources = JSON.parse(fs.readFileSync('data/sources.json', 'utf8'));
-const formula = sources.ranking_formula;
 const data = JSON.parse(fs.readFileSync('data.json', 'utf8'));
 const html = fs.readFileSync('index.html', 'utf8');
 
 assert.strictEqual(sampleWeight(2, 6), 0.25);
 assert.ok(Math.abs(damp(82.5, 2, 140, 6) - 125.625) < 1e-9);
 
+const boards = loadBoards(sources);
+assert.ok(boards.length >= 12, 'expected the live Tier 1 and Tier 2 boards, got ' + boards.length);
+assert.ok(!boards.some(b => b.id === 'br-scouting'), 'empty B/R snapshot must not enter the average');
+assert.ok(sources.sources.find(s => s.id === 'tier4-dropped').excluded);
+assert.strictEqual(sources.sources.find(s => s.id === 'tankathon-order').tier, 3);
+assert.strictEqual(sources.ranking_formula.expected_draft_slot.mddb_consensus_mock, 0.55);
+assert.strictEqual(sources.ranking_formula.tier1_weight, 0.65);
+
+const smith = data.prospects.find(p => p.name === 'Jeremiah Smith');
+const mestemaker = data.prospects.find(p => p.name === 'Drew Mestemaker');
+assert.ok(smith.consensus_rank < mestemaker.consensus_rank, 'talent boards should put Smith ahead of Mestemaker');
+assert.strictEqual(smith.consensus_rank, 1);
+assert.ok(mestemaker.expected_draft_slot < smith.expected_draft_slot, 'mock-driven slot should still have Mestemaker going first');
+assert.ok(smith.big_boards_counted >= 10, 'Smith should be on the live talent boards');
+
 const perry = data.prospects.find(p => p.name === 'Jesse Perry');
 assert.ok(perry, 'Jesse Perry missing');
-assert.ok(perry.avg_big_board > 70 && perry.avg_big_board < 95, 'Jesse Perry raw board average should still show the thin-sample input');
-assert.ok(perry.consensus_rank > 100, 'Jesse Perry must not keep a Day 2 rank from 2 boards');
+assert.ok(perry.consensus_rank > 100, 'Jesse Perry must stay on Day 3');
+assert.ok(perry.big_boards_counted >= 2, 'Jesse Perry should now be ranked by live deep boards');
 
-const mestemaker = data.prospects.find(p => p.name === 'Drew Mestemaker');
-const smith = data.prospects.find(p => p.name === 'Jeremiah Smith');
-assert.ok(mestemaker.consensus_rank < smith.consensus_rank, 'MDDB anchor should put Mestemaker ahead of Smith on Dec 25');
-assert.ok(mestemaker.consensus_rank <= 3, 'Mestemaker should sit at the top of the rebuilt board');
-
-for (const name of ['CJ Carr', 'Austin Simmons', 'Darian Mensah', 'Jackson Harris']) {
-  const p = data.prospects.find(x => x.name === name);
-  assert.ok(p.consensus_rank <= 25, name + ' should move up toward the Dec 25 consensus, got ' + p.consensus_rank);
-}
+const day3 = data.prospects.filter(p => !isOutOfDraft(p) && p.consensus_rank >= 101 && p.consensus_rank <= 200);
+assert.ok(day3.filter(p => p.big_boards_counted >= 3).length >= 60, 'Day 3 ranks 101-200 should be driven by live deep boards');
 
 const excluded = sources.draftable_pool.dec25_excluded;
 assert.strictEqual(excluded.length, 12);
@@ -43,6 +50,7 @@ assert.ok(anthony && !isOutOfDraft(anthony), 'Minnesota EDGE Anthony Smith must 
 
 assert.ok(html.includes('function isOutOfDraft('));
 assert.ok(html.includes('filter(p=>!isOutOfDraft(p))'));
+assert.ok(html.includes('p.expected_draft_slot'));
 assert.ok(!html.includes('function draftPool(){return (D&&D.prospects||[]).slice()}'));
 
 const draftable = data.prospects.filter(p => !isOutOfDraft(p));
@@ -50,6 +58,7 @@ assert.strictEqual(draftable.length, data.prospects.length - excluded.length);
 assert.deepStrictEqual(validateRanks(data.prospects), []);
 assert.ok(draftable.every(p => p.consensus_rank >= 1 && p.consensus_rank <= 296));
 assert.ok(data.prospects.filter(isOutOfDraft).every(p => p.consensus_rank >= 297));
+assert.ok(draftable.every(p => p.expected_draft_slot != null));
 
 const cheeks = data.prospects.find(p => p.name === 'Sebastian Cheeks');
 const olano = data.prospects.find(p => p.name === 'David Olano');
@@ -71,9 +80,9 @@ assert.strictEqual(p10.team, 'NYJ');
 assert.strictEqual(p10.orig, 'DAL');
 
 const clone = JSON.parse(JSON.stringify(data.prospects));
-const mddb = JSON.parse(fs.readFileSync(sources.sources.find(s => s.id === 'mddb-consensus').snapshot, 'utf8'));
-const ranked = rankProspects(clone, loadMddbMap(mddb), formula);
+const ranked = rankProspects(clone, sources);
 assert.strictEqual(ranked.draftable.length, data.prospects.length - excluded.length);
 assert.deepStrictEqual(validateRanks(clone), []);
+assert.strictEqual(clone.find(p => p.name === 'Jeremiah Smith').consensus_rank, 1);
 
-console.log('OK rankings tests: damping, MDDB anchor, returning-player exclusion, declarations, Tankathon order');
+console.log('OK rankings tests: 4-tier talent board, mock-driven slots, Day 3 depth, returning-player exclusion, declarations, Tankathon order');

@@ -1,0 +1,312 @@
+{
+  "id": "brugler",
+  "source": "Dane Brugler / The Athletic 2027 top 50",
+  "url": "https://www.nflmockdraftdatabase.com/big-boards/2027/the-athletic-2027-dane-brugler-big-board",
+  "updated": "2026-11-12",
+  "fetched": "2026-12-25",
+  "coverage": "Top 50",
+  "fetch_status": "cached",
+  "fetch_note": "The Athletic page returned 403. Rankings captured from the public MDDB mirror of the Nov 12, 2026 board.",
+  "players": [
+    {
+      "rank": 1,
+      "name": "Jeremiah Smith",
+      "position": "WR",
+      "school": "Ohio State"
+    },
+    {
+      "rank": 2,
+      "name": "Drew Mestemaker",
+      "position": "QB",
+      "school": "Oklahoma State"
+    },
+    {
+      "rank": 3,
+      "name": "Colin Simmons",
+      "position": "EDGE",
+      "school": "Texas"
+    },
+    {
+      "rank": 4,
+      "name": "Leonard Moore",
+      "position": "CB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 5,
+      "name": "Charlie Becker",
+      "position": "WR",
+      "school": "Indiana"
+    },
+    {
+      "rank": 6,
+      "name": "Xavier Gilliam",
+      "position": "DL",
+      "school": "Tennessee"
+    },
+    {
+      "rank": 7,
+      "name": "Dylan Stewart",
+      "position": "EDGE",
+      "school": "South Carolina"
+    },
+    {
+      "rank": 8,
+      "name": "Jordan Seaton",
+      "position": "OT",
+      "school": "LSU"
+    },
+    {
+      "rank": 9,
+      "name": "Chris Cole",
+      "position": "LB",
+      "school": "Georgia"
+    },
+    {
+      "rank": 10,
+      "name": "CJ Carr",
+      "position": "QB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 11,
+      "name": "Ashton Hampton",
+      "position": "CB",
+      "school": "Clemson"
+    },
+    {
+      "rank": 12,
+      "name": "Boubacar Traore",
+      "position": "EDGE",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 13,
+      "name": "Jadan Baugh",
+      "position": "RB",
+      "school": "Florida"
+    },
+    {
+      "rank": 14,
+      "name": "Trey'Dez Green",
+      "position": "TE",
+      "school": "LSU"
+    },
+    {
+      "rank": 15,
+      "name": "Ellis Robinson IV",
+      "position": "CB",
+      "school": "Georgia"
+    },
+    {
+      "rank": 16,
+      "name": "Will Echoles",
+      "position": "DL",
+      "school": "Mississippi"
+    },
+    {
+      "rank": 17,
+      "name": "Nick Marsh",
+      "position": "WR",
+      "school": "Indiana"
+    },
+    {
+      "rank": 18,
+      "name": "Zereoue Williams",
+      "position": "OT",
+      "school": "Utah"
+    },
+    {
+      "rank": 19,
+      "name": "Kade Pieper",
+      "position": "IOL",
+      "school": "Iowa"
+    },
+    {
+      "rank": 20,
+      "name": "Austin Simmons",
+      "position": "QB",
+      "school": "Missouri"
+    },
+    {
+      "rank": 21,
+      "name": "Trevor Lauck",
+      "position": "OT",
+      "school": "Iowa"
+    },
+    {
+      "rank": 22,
+      "name": "Trinidad Chambliss",
+      "position": "QB",
+      "school": "Mississippi"
+    },
+    {
+      "rank": 23,
+      "name": "Kyngstonn Viliamu-Asa",
+      "position": "LB",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 24,
+      "name": "Reed Harris",
+      "position": "WR",
+      "school": "Arizona State"
+    },
+    {
+      "rank": 25,
+      "name": "Arch Manning",
+      "position": "QB",
+      "school": "Texas"
+    },
+    {
+      "rank": 26,
+      "name": "KJ Bolden",
+      "position": "S",
+      "school": "Georgia"
+    },
+    {
+      "rank": 27,
+      "name": "Darian Mensah",
+      "position": "QB",
+      "school": "Miami (FL)"
+    },
+    {
+      "rank": 28,
+      "name": "A.J. Holmes Jr",
+      "position": "DL",
+      "school": "Texas Tech"
+    },
+    {
+      "rank": 29,
+      "name": "Anthonie Knapp",
+      "position": "IOL",
+      "school": "Notre Dame"
+    },
+    {
+      "rank": 30,
+      "name": "Jelani McDonald",
+      "position": "S",
+      "school": "Texas"
+    },
+    {
+      "rank": 31,
+      "name": "Greg Johnson",
+      "position": "IOL",
+      "school": "Minnesota"
+    },
+    {
+      "rank": 32,
+      "name": "Dante Moore",
+      "position": "QB",
+      "school": "Oregon"
+    },
+    {
+      "rank": 33,
+      "name": "Jackson Harris",
+      "position": "WR",
+      "school": "LSU"
+    },
+    {
+      "rank": 34,
+      "name": "Lance Heard",
+      "position": "OT",
+      "school": "Kentucky"
+    },
+    {
+      "rank": 35,
+      "name": "Kelley Jones",
+      "position": "CB",
+      "school": "Mississippi State"
+    },
+    {
+      "rank": 36,
+      "name": "KJ Duff",
+      "position": "WR",
+      "school": "Rutgers"
+    },
+    {
+      "rank": 37,
+      "name": "Jamari Johnson",
+      "position": "TE",
+      "school": "Oregon"
+    },
+    {
+      "rank": 38,
+      "name": "Ty Benefield",
+      "position": "S",
+      "school": "LSU"
+    },
+    {
+      "rank": 39,
+      "name": "Devan Thompkins",
+      "position": "DL",
+      "school": "Alabama"
+    },
+    {
+      "rank": 40,
+      "name": "Luke Reynolds",
+      "position": "TE",
+      "school": "Virginia Tech"
+    },
+    {
+      "rank": 41,
+      "name": "LaNorris Sellers",
+      "position": "QB",
+      "school": "South Carolina"
+    },
+    {
+      "rank": 42,
+      "name": "Yhonzae Pierre",
+      "position": "EDGE",
+      "school": "Alabama"
+    },
+    {
+      "rank": 43,
+      "name": "Cam Coleman",
+      "position": "WR",
+      "school": "Texas"
+    },
+    {
+      "rank": 44,
+      "name": "Princewill Umanmielen",
+      "position": "EDGE",
+      "school": "LSU"
+    },
+    {
+      "rank": 45,
+      "name": "Elijah Paige",
+      "position": "OT",
+      "school": "USC"
+    },
+    {
+      "rank": 46,
+      "name": "Fred Johnson",
+      "position": "LB",
+      "school": "South Carolina"
+    },
+    {
+      "rank": 47,
+      "name": "Will Heldt",
+      "position": "EDGE",
+      "school": "Clemson"
+    },
+    {
+      "rank": 48,
+      "name": "David Stone",
+      "position": "DL",
+      "school": "Oklahoma"
+    },
+    {
+      "rank": 49,
+      "name": "Clev Lubin",
+      "position": "EDGE",
+      "school": "Louisville"
+    },
+    {
+      "rank": 50,
+      "name": "Wayshawn Parker",
+      "position": "RB",
+      "school": "Utah"
+    }
+  ]
+}
