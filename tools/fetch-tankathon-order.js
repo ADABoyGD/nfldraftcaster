@@ -2,8 +2,12 @@
 'use strict';
 
 // Fetch the live Tankathon full 7-round order and write the dated snapshot.
+// Snapshot stays Tankathon raw. data.json then gets Tankathon ownership plus
+// tools/order-overrides.js, including the Aug. 30, 2026 Nathan Thomas trade
+// that moves NE original Round 7 pick 241 from HOU to DAL.
 const fs = require('fs');
 const path = require('path');
+const { applyOrderOverrides, ORDER_OVERRIDES } = require('./order-overrides');
 
 const ROOT = path.join(__dirname, '..');
 const URL = 'https://www.tankathon.com/nfl/full-draft';
@@ -47,23 +51,45 @@ async function main() {
   const picks = parse(html);
   const today = new Date().toISOString().slice(0, 10);
   const snapshot = {
-    source: 'Tankathon full 7-round order',
-    url: URL,
+    source: URL,
     fetched: today,
+    picks,
+    url: URL,
     role: 'draft_order_only',
-    note: 'Order and pick ownership only. Do not use the Tankathon big board for consensus ranks.',
-    picks
+    note: 'Full 7-round order fetched live from Tankathon. Order and pick ownership only. Tankathon big board is not used for consensus ranks. data.json applies tools/order-overrides.js after this snapshot, including the Aug. 30, 2026 Nathan Thomas trade that moves NE original Round 7 pick 241 from HOU to DAL.'
   };
   const out = path.join(ROOT, 'data/snapshots', `tankathon-order-${today}.json`);
   fs.writeFileSync(out, JSON.stringify(snapshot, null, 2) + '\n');
   const sourcesPath = path.join(ROOT, 'data/sources.json');
-  const sources = JSON.parse(fs.readFileSync(sourcesPath, 'utf8'));
-  const row = sources.sources.find(s => s.id === 'tankathon-order');
-  row.snapshot = path.relative(ROOT, out);
-  row.last_updated = today;
-  sources.updated = today;
-  fs.writeFileSync(sourcesPath, JSON.stringify(sources, null, 2) + '\n');
+  let sourcesRaw = fs.readFileSync(sourcesPath, 'utf8');
+  const snapRel = path.relative(ROOT, out).replace(/\\/g, '/');
+  sourcesRaw = sourcesRaw.replace(
+    /("id": "tankathon-order"[\s\S]*?"last_updated": ")[^"]+("[\s\S]*?"snapshot": ")[^"]+"/,
+    `$1${today}$2${snapRel}"`
+  );
+  sourcesRaw = sourcesRaw.replace(/("updated": ")[^"]+"/, `$1${today}"`);
+  fs.writeFileSync(sourcesPath, sourcesRaw);
+
+  const dataPath = path.join(ROOT, 'data.json');
+  if (fs.existsSync(dataPath)) {
+    const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    const byPick = new Map(picks.map(p => [p.o, p]));
+    for (const pick of data.picks) {
+      const live = byPick.get(pick.o);
+      if (!live) throw new Error('Tankathon snapshot missing pick ' + pick.o);
+      pick.team = live.team;
+      pick.orig = live.orig;
+      pick.r = live.r;
+      if (typeof live.comp === 'boolean') pick.comp = live.comp;
+    }
+    applyOrderOverrides(data.picks);
+    fs.writeFileSync(dataPath, JSON.stringify(data));
+  }
+
   console.log('Wrote', path.relative(ROOT, out), 'picks', picks.length);
+  for (const ov of ORDER_OVERRIDES) {
+    console.log('Applied override pick', ov.o, ov.team, 'via', ov.orig + ':', ov.note);
+  }
 }
 
 main().catch(err => {

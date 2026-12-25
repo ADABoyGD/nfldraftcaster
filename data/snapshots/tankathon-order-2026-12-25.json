@@ -110,22 +110,22 @@
     {
       "r": 1,
       "o": 16,
-      "team": "CLE",
-      "orig": "CLE",
+      "team": "DAL",
+      "orig": "GB",
       "comp": false
     },
     {
       "r": 1,
       "o": 17,
       "team": "CLE",
-      "orig": "LAR",
+      "orig": "CLE",
       "comp": false
     },
     {
       "r": 1,
       "o": 18,
-      "team": "DAL",
-      "orig": "GB",
+      "team": "CLE",
+      "orig": "LAR",
       "comp": false
     },
     {
@@ -334,15 +334,15 @@
     {
       "r": 2,
       "o": 48,
-      "team": "LAR",
-      "orig": "LAR",
+      "team": "GB",
+      "orig": "GB",
       "comp": false
     },
     {
       "r": 2,
       "o": 49,
-      "team": "GB",
-      "orig": "GB",
+      "team": "LAR",
+      "orig": "LAR",
       "comp": false
     },
     {
@@ -425,15 +425,15 @@
     {
       "r": 2,
       "o": 61,
-      "team": "CHI",
-      "orig": "CHI",
+      "team": "DEN",
+      "orig": "DEN",
       "comp": false
     },
     {
       "r": 2,
       "o": 62,
-      "team": "DEN",
-      "orig": "DEN",
+      "team": "CHI",
+      "orig": "CHI",
       "comp": false
     },
     {
@@ -810,8 +810,8 @@
     {
       "r": 4,
       "o": 116,
-      "team": "CLE",
-      "orig": "CLE",
+      "team": "GB",
+      "orig": "GB",
       "comp": false
     },
     {
@@ -824,8 +824,8 @@
     {
       "r": 4,
       "o": 118,
-      "team": "GB",
-      "orig": "GB",
+      "team": "CLE",
+      "orig": "CLE",
       "comp": false
     },
     {
@@ -901,15 +901,15 @@
     {
       "r": 4,
       "o": 129,
-      "team": "TEN",
-      "orig": "CHI",
+      "team": "DEN",
+      "orig": "DEN",
       "comp": false
     },
     {
       "r": 4,
       "o": 130,
-      "team": "DEN",
-      "orig": "DEN",
+      "team": "TEN",
+      "orig": "CHI",
       "comp": false
     },
     {
@@ -1069,22 +1069,22 @@
     {
       "r": 5,
       "o": 153,
-      "team": "LAR",
-      "orig": "LAR",
-      "comp": false
-    },
-    {
-      "r": 5,
-      "o": 154,
       "team": "GB",
       "orig": "GB",
       "comp": false
     },
     {
       "r": 5,
-      "o": 155,
+      "o": 154,
       "team": "CLE",
       "orig": "CLE",
+      "comp": false
+    },
+    {
+      "r": 5,
+      "o": 155,
+      "team": "LAR",
+      "orig": "LAR",
       "comp": false
     },
     {
@@ -1377,15 +1377,15 @@
     {
       "r": 6,
       "o": 197,
-      "team": "HOU",
-      "orig": "CLE",
+      "team": "LAR",
+      "orig": "LAR",
       "comp": false
     },
     {
       "r": 6,
       "o": 198,
-      "team": "LAR",
-      "orig": "LAR",
+      "team": "HOU",
+      "orig": "CLE",
       "comp": false
     },
     {
@@ -1461,15 +1461,15 @@
     {
       "r": 6,
       "o": 209,
-      "team": "CHI",
-      "orig": "CHI",
+      "team": "DEN",
+      "orig": "DEN",
       "comp": false
     },
     {
       "r": 6,
       "o": 210,
-      "team": "DEN",
-      "orig": "DEN",
+      "team": "CHI",
+      "orig": "CHI",
       "comp": false
     },
     {
@@ -1657,22 +1657,22 @@
     {
       "r": 7,
       "o": 237,
+      "team": "GB",
+      "orig": "GB",
+      "comp": false
+    },
+    {
+      "r": 7,
+      "o": 238,
       "team": "CLE",
       "orig": "CLE",
       "comp": false
     },
     {
       "r": 7,
-      "o": 238,
+      "o": 239,
       "team": "LAC",
       "orig": "LAR",
-      "comp": false
-    },
-    {
-      "r": 7,
-      "o": 239,
-      "team": "GB",
-      "orig": "GB",
       "comp": false
     },
     {
@@ -1804,5 +1804,5 @@
   ],
   "url": "https://www.tankathon.com/nfl/full-draft",
   "role": "draft_order_only",
-  "note": "Full 7-round 2027 order fetched live from Tankathon on Dec 25, 2026 after Week 16 Thursday. Order and pick ownership only. Tankathon big board is not used for consensus ranks."
+  "note": "Full 7-round 2027 order fetched live from Tankathon on Dec 25, 2026. Round 1 now has DAL via GB at 16, CLE at 17, and CLE via LAR at 18. Order and pick ownership only. Tankathon big board is not used for consensus ranks. Tankathon still lists HOU as owner of pick 241; data.json applies the Aug. 30, 2026 Nathan Thomas trade override so DAL holds that NE original 7th."
 }
