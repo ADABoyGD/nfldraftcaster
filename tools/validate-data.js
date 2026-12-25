@@ -10,5 +10,7 @@ if(new Set(d.picks.map(p=>p.o)).size!==257)fail('duplicate picks');
 const html=fs.readFileSync('index.html','utf8');
 if((html.match(/<style/g)||[]).length!==(html.match(/<\/style>/g)||[]).length)fail('unbalanced style');
 if(!html.includes('phoneHeaderRestart')||!html.includes('RESTART DRAFT'))fail('restart missing');
+if(!/function makePick\([\s\S]*?pushUndoSnapshot\(\);/.test(html))fail('makePick must snapshot every team pick for Undo');
+if(!html.includes('undoBtn')||!html.includes('Undo Pick'))fail('undo missing');
 if(/howboutwow\.com\/draftcaster|Cowboys default|Jerry is waiting/.test(html))fail('stale branding');
 console.log('OK 32 teams 257 picks 308 prospects Jets11 Dallas18 scouting keys',Object.keys(s).length);
