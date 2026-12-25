@@ -1,0 +1,206 @@
+/* Conditional How Bout Wow header for DraftCaster visits that start on howboutwow.com.
+   Direct DraftCaster visits never add .hbw-nav, so this file stays inert. */
+
+html.hbw-nav {
+  --hbw-header-h: 104px;
+}
+
+header.hbw-top {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 6px clamp(14px, 4vw, 32px);
+  overflow: visible;
+  background: rgba(5, 12, 24, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #1d2d47;
+  color: #f4f7fb;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+
+html.hbw-nav header.hbw-top,
+body.hbw-nav header.hbw-top {
+  display: flex;
+}
+
+header.hbw-top .hbw-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  color: #f4f7fb;
+  text-decoration: none;
+  font-family: Oswald, "Arial Narrow", Impact, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+header.hbw-top .hbw-brand img {
+  display: block;
+  width: 92px;
+  height: 92px;
+  max-width: 92px;
+  max-height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #050c18;
+}
+
+header.hbw-top .hbw-menu {
+  display: none;
+  margin-left: auto;
+  background: #102a52;
+  color: #f4f7fb;
+  border: 1px solid #1d2d47;
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-height: 40px;
+  font: 600 1rem Oswald, "Arial Narrow", Impact, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+header.hbw-top .hbw-menu:hover,
+header.hbw-top .hbw-menu:focus-visible {
+  outline: 2px solid #ffd34d;
+  outline-offset: 1px;
+}
+
+header.hbw-top nav {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+
+header.hbw-top nav a {
+  color: #d9e2ee;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-family: Oswald, "Arial Narrow", Impact, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+header.hbw-top nav a:hover,
+header.hbw-top nav a:focus-visible,
+header.hbw-top nav a[aria-current] {
+  color: #fff;
+  background: #102a52;
+}
+
+header.hbw-top nav a.hbw-sub {
+  background: #e62117;
+  color: #fff;
+  margin-left: 6px;
+}
+
+header.hbw-top nav a.hbw-sub:hover,
+header.hbw-top nav a.hbw-sub:focus-visible {
+  background: #ff3b30;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  html.hbw-nav {
+    --hbw-header-h: 76px;
+  }
+
+  header.hbw-top {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    gap: 10px;
+  }
+
+  header.hbw-top .hbw-brand img {
+    width: 64px;
+    height: 64px;
+    max-width: 64px;
+    max-height: 64px;
+  }
+
+  header.hbw-top .hbw-menu {
+    display: block;
+  }
+
+  header.hbw-top nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    background: #050c18;
+    padding: 10px;
+    border-bottom: 1px solid #1d2d47;
+    max-width: 100%;
+  }
+
+  header.hbw-top nav.open {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    max-height: calc(100dvh - 100%);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+
+  header.hbw-top nav a {
+    padding: 12px;
+    font-size: 1.15rem;
+    white-space: normal;
+  }
+
+  header.hbw-top nav a.hbw-sub {
+    margin: 6px 0 0;
+    text-align: center;
+  }
+}
+
+body.hbw-nav-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Keep DraftCaster desktop fill and phone Restart usable under the extra header. */
+@media (min-width: 901px) {
+  body.hbw-nav .wrap {
+    height: calc(100dvh - 64px - var(--hbw-header-h, 104px));
+  }
+}
+
+body.phone-draft.hbw-nav header.hbw-top {
+  order: 0;
+  flex: none;
+  width: 100%;
+}
+
+body.phone-draft.hbw-nav .phonehead {
+  order: 1;
+}
