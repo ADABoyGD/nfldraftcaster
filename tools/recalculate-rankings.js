@@ -7,6 +7,7 @@ const {
   ROOT, readJson, writeJson, isOutOfDraft, rankProspects,
   movementLists, validateRanks, loadBoards
 } = require('./rankings-lib');
+const { applyOrderOverrides } = require('./order-overrides');
 
 const args = new Set(process.argv.slice(2));
 const CHECK = args.has('--check');
@@ -32,6 +33,7 @@ function applyOrder(data, snapshot) {
     pick.r = live.r;
     if (typeof live.comp === 'boolean') pick.comp = live.comp;
   }
+  applyOrderOverrides(data.picks);
   return changed;
 }
 
@@ -47,7 +49,7 @@ function updateBoardMeta(data, sources, before, draftable) {
   data.board_meta.top_fallers = fallers;
   data.board_meta.sources_note = 'consensus_rank is rebuilt by tools/recalculate-rankings.js from data/sources.json. Tier 1 and Tier 2 talent boards set the board. expected_draft_slot is computed separately from the MDDB consensus mock, MDDB consensus board, and latest Tier 1 and Tier 2 analyst mocks. Tankathon is order only. Tier 3 sources are single-job only. Tier 4 sources stay dropped.';
   data.board_meta.methodology_note = 'consensus_rank = weighted average of available Tier 1 and Tier 2 boards, re-normalized over the boards that rank each player, then thin-sample damping: shrunk = (n / (n + 6)) * raw + (1 - n / (n + 6)) * prior. expected_draft_slot = 55% MDDB consensus mock + 20% MDDB consensus board + 25% latest Tier 1 and Tier 2 analyst mocks, re-normalized over the slot inputs that exist for each player. Draftable ranks are contiguous 1..N.';
-  data.board_meta.order_note = 'Full 7-round order follows live Tankathon as of Dec 25, 2026 after Week 16 Thursday: MIA 1, LAC 2, TEN 3, PHI 4, NYJ via IND 5, NYJ via DAL 10, DAL via GB 18, PHI via JAX 26, TEN via CHI 30.';
+  data.board_meta.order_note = 'Full 7-round order follows live Tankathon as of Dec 25, 2026: MIA 1, LAC 2, TEN 3, PHI 4, NYJ via IND 5, NYJ via DAL 10, DAL via GB 16, CLE 17, CLE via LAR 18, PHI via JAX 26, TEN via CHI 30. Dallas also holds Round 7 No. 241 via NE from the Aug. 30, 2026 Nathan Thomas trade, which Tankathon still lists as HOU.';
   data.board_meta.pool_note = `${draftable.length} draftable prospects. ${held} returning or transfer-portal players stay in data.json and are excluded from draftPool().`;
   data.board_meta.sources_updated = sources.updated;
 }

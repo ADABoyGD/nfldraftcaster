@@ -75,9 +75,28 @@ assert.ok(!data.prospects.some(p => p.draft_status === 'No declaration logged' |
 
 const p4 = data.picks.find(p => p.o === 4);
 const p10 = data.picks.find(p => p.o === 10);
+const p16 = data.picks.find(p => p.o === 16);
+const p17 = data.picks.find(p => p.o === 17);
+const p18 = data.picks.find(p => p.o === 18);
+const p45 = data.picks.find(p => p.o === 45);
+const p122 = data.picks.find(p => p.o === 122);
+const p241 = data.picks.find(p => p.o === 241);
 assert.strictEqual(p4.team, 'PHI');
 assert.strictEqual(p10.team, 'NYJ');
 assert.strictEqual(p10.orig, 'DAL');
+assert.strictEqual(p16.team, 'DAL');
+assert.strictEqual(p16.orig, 'GB');
+assert.strictEqual(p17.team, 'CLE');
+assert.strictEqual(p17.orig, 'CLE');
+assert.strictEqual(p18.team, 'CLE');
+assert.strictEqual(p18.orig, 'LAR');
+assert.strictEqual(p45.team, 'DAL');
+assert.strictEqual(p45.orig, 'DAL');
+assert.strictEqual(p122.team, 'DAL');
+assert.strictEqual(p122.orig, 'PIT');
+assert.strictEqual(p241.team, 'DAL');
+assert.strictEqual(p241.orig, 'NE');
+assert.deepStrictEqual(data.picks.filter(p => p.team === 'DAL').map(p => p.o).sort((a, b) => a - b), [16, 45, 122, 241]);
 
 const clone = JSON.parse(JSON.stringify(data.prospects));
 const ranked = rankProspects(clone, sources);

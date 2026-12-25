@@ -185,6 +185,11 @@ async function main() {
         first: pool.slice().sort((a,b)=>a.consensus_rank-b.consensus_rank)[0].name,
         pick4: D.picks.find(p => p.o === 4),
         pick10: D.picks.find(p => p.o === 10),
+        pick16: D.picks.find(p => p.o === 16),
+        pick17: D.picks.find(p => p.o === 17),
+        pick18: D.picks.find(p => p.o === 18),
+        dalPicks: D.picks.filter(p => p.team === 'DAL').map(p => p.o).sort((a, b) => a - b),
+        pick241: D.picks.find(p => p.o === 241),
         quincyInPool: names.includes('Quincy Rhodes Jr.'),
         craverInPool: names.includes('Mario Craver'),
         anthonyInPool: names.includes('Anthony Smith'),
@@ -198,6 +203,11 @@ async function main() {
     assert(/Jeremiah Smith/.test(top.rows[0] || ''), 'Best Available first row is not Jeremiah Smith: ' + top.rows[0]);
     assert(top.pick4.team === 'PHI', 'pick 4 should be PHI, got ' + JSON.stringify(top.pick4));
     assert(top.pick10.team === 'NYJ' && top.pick10.orig === 'DAL', 'pick 10 should be NYJ via DAL');
+    assert(top.pick16.team === 'DAL' && top.pick16.orig === 'GB', 'pick 16 should be DAL via GB');
+    assert(top.pick17.team === 'CLE' && top.pick17.orig === 'CLE', 'pick 17 should be CLE');
+    assert(top.pick18.team === 'CLE' && top.pick18.orig === 'LAR', 'pick 18 should be CLE via LAR');
+    assert(JSON.stringify(top.dalPicks) === JSON.stringify([16, 45, 122, 241]), 'Dallas should hold picks 16, 45, 122, and 241, got ' + JSON.stringify(top.dalPicks));
+    assert(top.pick241.team === 'DAL' && top.pick241.orig === 'NE', 'pick 241 should be DAL via NE');
     assert(!top.quincyInPool && !top.craverInPool, 'returning/portal players leaked into draftPool');
     assert(top.anthonyInPool, 'Anthony Smith Minnesota EDGE missing from draftPool');
     await evaluate(page, `document.querySelector('.bestscroll').scrollIntoView({block:'start'}); document.querySelector('#board tr').scrollIntoView({block:'center'});`);
@@ -250,7 +260,7 @@ async function main() {
 
     page.close();
     browser.close();
-    console.log('ok    board browser: Jeremiah Smith top, Tankathon pick 4 PHI, returning players excluded, Anthony Smith kept');
+    console.log('ok    board browser: Jeremiah Smith top, Tankathon pick 4 PHI, DAL picks 16/45/122/241, returning players excluded, Anthony Smith kept');
   } catch (e) {
     errors.push(String(e.message || e));
   } finally {
