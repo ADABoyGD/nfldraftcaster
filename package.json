@@ -3,11 +3,14 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "check": "node tools/validate-data.js && node tools/check-seo.js",
+    "check": "node tools/validate-data.js && node tools/recalculate-rankings.js --check && node tools/check-seo.js",
     "check:seo": "node tools/check-seo.js",
     "check:seo-browser": "node tools/check-seo-browser.js",
     "check:undo": "node tools/check-undo-browser.js",
-    "test": "node tools/validate-data.js && node tools/check-seo.js && node tools/check-undo-browser.js",
+    "check:board": "node tools/check-board-browser.js",
+    "recalc-rankings": "node tools/recalculate-rankings.js",
+    "refresh-order": "node tools/fetch-tankathon-order.js && node tools/recalculate-rankings.js --refresh-order",
+    "test": "node tools/validate-data.js && node tools/test-rankings.js && node tools/check-seo.js && node tools/check-undo-browser.js && node tools/check-board-browser.js",
     "build": "node tools/decode-assets.js"
   }
 }

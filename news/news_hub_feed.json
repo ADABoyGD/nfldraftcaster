@@ -40,12 +40,12 @@
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
-          "consensus_rank": 1,
+          "consensus_rank": 2,
           "on_board": true
         },
         {
           "name": "Drew Mestemaker",
-          "consensus_rank": 6,
+          "consensus_rank": 1,
           "on_board": true
         }
       ],
@@ -53,7 +53,7 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Our board has Smith at No. 1 and Oklahoma State quarterback Drew Mestemaker at No. 6, so Sunday can flip the top of every mock."
+      "draft_context": "Our board has Mestemaker at No. 1 and Smith at No. 2 after the Dec 25 recalc, so Sunday can still flip the top of every mock."
     },
     {
       "id": "2026-12-23-01",
@@ -107,7 +107,7 @@
       "prospect_links": [
         {
           "name": "Ty Benefield",
-          "consensus_rank": 41,
+          "consensus_rank": 39,
           "on_board": true
         }
       ],
@@ -137,12 +137,12 @@
       "prospect_links": [
         {
           "name": "Drew Mestemaker",
-          "consensus_rank": 6,
+          "consensus_rank": 1,
           "on_board": true
         },
         {
           "name": "Jeremiah Smith",
-          "consensus_rank": 1,
+          "consensus_rank": 2,
           "on_board": true
         }
       ],
@@ -246,17 +246,17 @@
       "prospect_links": [
         {
           "name": "Ryan Wingo",
-          "consensus_rank": 68,
+          "consensus_rank": 66,
           "on_board": true
         },
         {
           "name": "Deshaun Lee",
-          "consensus_rank": 284,
+          "consensus_rank": 266,
           "on_board": true
         },
         {
           "name": "A.J. Holmes Jr",
-          "consensus_rank": 38,
+          "consensus_rank": 31,
           "on_board": true
         },
         {
@@ -294,17 +294,17 @@
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
-          "consensus_rank": 1,
+          "consensus_rank": 2,
           "on_board": true
         },
         {
           "name": "Luke Montgomery",
-          "consensus_rank": 111,
+          "consensus_rank": 75,
           "on_board": true
         },
         {
           "name": "Austin Siereveld",
-          "consensus_rank": 71,
+          "consensus_rank": 61,
           "on_board": true
         }
       ],
@@ -312,7 +312,7 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Smith is No. 1 on the Draftcaster board. Eleven Warriors still says it would be stunning if he does not declare."
+      "draft_context": "Smith is No. 2 on the DraftCaster board after the Dec 25 recalc. Eleven Warriors still says it would be stunning if he does not declare."
     },
     {
       "id": "2026-12-20-01",
@@ -332,17 +332,17 @@
       "prospect_links": [
         {
           "name": "Trevor Lauck",
-          "consensus_rank": 23,
+          "consensus_rank": 17,
           "on_board": true
         },
         {
           "name": "Kade Pieper",
-          "consensus_rank": 25,
+          "consensus_rank": 27,
           "on_board": true
         },
         {
           "name": "Deshaun Lee",
-          "consensus_rank": 284,
+          "consensus_rank": 266,
           "on_board": true
         }
       ],
@@ -387,17 +387,17 @@
       "prospect_links": [
         {
           "name": "Darian Mensah",
-          "consensus_rank": 19,
+          "consensus_rank": 10,
           "on_board": true
         },
         {
           "name": "Ahmad Moten Sr.",
-          "consensus_rank": 56,
+          "consensus_rank": 50,
           "on_board": true
         },
         {
           "name": "Marquise Lightfoot",
-          "consensus_rank": 160,
+          "consensus_rank": 74,
           "on_board": true
         }
       ],
@@ -440,17 +440,17 @@
       "prospect_links": [
         {
           "name": "Ryan Wingo",
-          "consensus_rank": 68,
+          "consensus_rank": 66,
           "on_board": true
         },
         {
           "name": "Cam Coleman",
-          "consensus_rank": 31,
+          "consensus_rank": 34,
           "on_board": true
         },
         {
           "name": "Arch Manning",
-          "consensus_rank": 32,
+          "consensus_rank": 24,
           "on_board": true
         }
       ],
@@ -511,7 +511,7 @@
       "prospect_links": [
         {
           "name": "Arch Manning",
-          "consensus_rank": 32,
+          "consensus_rank": 24,
           "on_board": true
         }
       ],
@@ -540,7 +540,7 @@
       "prospect_links": [
         {
           "name": "Kelley Jones",
-          "consensus_rank": 27,
+          "consensus_rank": 22,
           "on_board": true
         }
       ],
