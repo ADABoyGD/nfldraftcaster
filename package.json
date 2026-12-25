@@ -10,10 +10,14 @@
     "check:board": "node tools/check-board-browser.js",
     "check:tier1": "node tools/check-tier1-browser.js",
     "check:veterans": "node tools/check-veterans-browser.js",
+    "check:wave3": "node tools/check-wave3-browser.js",
     "fetch-snapshots": "node tools/fetch-rankings-snapshots.js",
     "recalc-rankings": "node tools/recalculate-rankings.js",
     "refresh-order": "node tools/fetch-tankathon-order.js && node tools/recalculate-rankings.js --refresh-order",
-    "test": "node tools/validate-data.js && node tools/test-rankings.js && node tools/check-seo.js && node tools/check-undo-browser.js && node tools/check-board-browser.js && node tools/check-tier1-browser.js && node tools/check-veterans-browser.js",
+    "test": "node tools/validate-data.js && node tools/test-rankings.js && node tools/check-seo.js && node tools/check-undo-browser.js && node tools/check-board-browser.js && node tools/check-tier1-browser.js && node tools/check-veterans-browser.js && node tools/check-wave3-browser.js",
     "build": "node tools/decode-assets.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
   }
 }
