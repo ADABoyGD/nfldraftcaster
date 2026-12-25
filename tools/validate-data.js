@@ -123,4 +123,23 @@ for (const p of d.prospects) {
   if (p.headshot.includes('\u2014')) fail((p.name || p.slug || 'prospect') + ' headshot contains an em dash');
 }
 
+const fortyStatuses = new Set(['estimated', 'combine', 'pro_day']);
+for (const p of d.prospects) {
+  const who = p.name || p.slug || 'prospect';
+  if (typeof p.forty_time !== 'string' || !p.forty_time.trim()) fail(who + ' missing forty_time');
+  if (!fortyStatuses.has(p.forty_status)) fail(who + ' forty_status must be estimated, combine, or pro_day');
+  if (Object.prototype.hasOwnProperty.call(p, 'forty_source') && (typeof p.forty_source !== 'string' || !p.forty_source.trim())) {
+    fail(who + ' forty_source must be a non-empty string when present');
+  }
+  if (p.forty_time.includes('\u2014') || String(p.forty_source || '').includes('\u2014')) fail(who + ' forty fields contain an em dash');
+}
+const jeremiahForty = d.prospects.find(p => p.consensus_rank === 1);
+if (!jeremiahForty || jeremiahForty.name !== 'Jeremiah Smith') fail('#1 prospect must be Jeremiah Smith');
+if (jeremiahForty.forty_time !== '4.32' || jeremiahForty.forty_status !== 'estimated') {
+  fail('Jeremiah Smith must keep verified estimated forty_time 4.32');
+}
+if (!html.includes('Est. 40') || !html.includes('Combine 40') || !html.includes('Pro Day 40')) {
+  fail('player card renderer must label Est. 40, Combine 40, and Pro Day 40');
+}
+
 console.log('OK 32 teams 257 picks 308 tracked', draftable.length, 'draftable Tankathon order scouting keys', Object.keys(s).length, 'veterans', veterans.length);
