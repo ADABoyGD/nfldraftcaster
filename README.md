@@ -32,7 +32,7 @@ DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of t
 
 ## Mobile UX notes
 
-- Phone draft view keeps Pause and Restart fully visible, with no horizontal clipping. On narrow 360px and 390px headers the logo, team badge, Pause or Resume, and full Restart label all stay inside the viewport.
+- Phone draft view keeps Pause, Undo, Restart, and speed fully visible, with no horizontal clipping. On narrow 360px and 390px headers the team badge, Pause or Resume, Undo, full Restart label, and compact speed control all stay inside the viewport. The Available list is sized so several prospect rows stay on screen during an active draft.
 - My Picks uses touch scrolling with drafted players on top and Remaining Picks at the bottom. The Last pick status strip stays visible on Available, Board, and Trades, and hides on My Picks to give YOUR HAUL more vertical room.
 - Multiplayer lobby controls, Copy Invite Link, Start Multiplayer Draft, Leave Lobby, and Restart stay usable at 390x720 and 360x720.
 
