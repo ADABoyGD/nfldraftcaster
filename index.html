@@ -535,7 +535,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .tradeuptargetlbl{display:block;margin:0 0 10px;color:#bcd0ea;font-size:12px}
 #tradeUpTarget{width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #335b87;background:#071a30;color:#fff}
 #tradeUpMsg{min-height:1.5em;margin:8px 0 0;color:#ffe9a8;font-weight:700;line-height:1.35}
-#undoBtn:disabled,#phoneUndoBtn:disabled{opacity:.45}
+#undoBtn:disabled,#phoneUndoBtn:disabled,#phoneHeaderUndo:disabled{opacity:.45}
 @media(max-width:760px){
  #tradeUpModal{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 16px);padding:12px}
  #tradeUpModal .countergrid,#tradeUpModal .countermeta{grid-template-columns:1fr}
@@ -1078,6 +1078,51 @@ body.news-open #preDraftBoard{display:none!important}
  body.predraft-board-open .wrap{overflow:visible;height:auto;display:block}
 }
 </style>
+<style>
+/* Dec 26 2026: compact phone draft room so several prospects stay visible */
+@media(max-width:768px){
+ body.phone-draft .phonehead{height:36px;min-height:36px;max-height:36px;padding:2px 6px;gap:4px;overflow:visible;border-bottom-width:1px}
+ body.phone-draft .phonehead img{display:none}
+ body.phone-draft .phonehead .phoneteam{font-size:12px;letter-spacing:.03em;flex:none}
+ body.phone-draft .phonehead .phonegrow{flex:1 1 auto;min-width:2px}
+ body.phone-draft .phonehead button{flex:none;min-height:30px;height:30px;padding:0 7px;font-size:11px;line-height:1;border-radius:7px;white-space:nowrap}
+ body.phone-draft #phoneHeaderRestart{min-width:0;min-height:30px;padding:0 7px;font-size:11px;border-width:1px;letter-spacing:0;box-shadow:none}
+ body.phone-draft #phoneHeaderUndo{background:#17365c;color:#fff;border:1px solid #3d6288}
+ body.phone-draft #phoneSpeedBtn{background:#0e2540;color:#e8c766;border:1px solid #d3b56b;min-width:44px}
+ body.phone-draft .phonespeed{display:none;position:fixed;left:8px;right:8px;z-index:76;width:auto;max-width:none;padding:6px;gap:6px;background:#071324;border:1px solid #d3b56b;border-radius:10px;box-shadow:0 10px 24px #0008}
+ body.phone-draft.phone-speed-open .phonespeed{display:flex}
+ body.phone-draft .phonespeed button{min-height:36px;font-size:13px}
+ body.phone-draft .phonestatus,body.phone-draft .phonestatus.cpu-trade{height:22px;min-height:22px;max-height:22px;padding:0 8px;background:#071c31}
+ body.phone-draft .phonestatus-line{font-size:11px;line-height:1.15}
+ body.phone-draft .phoneaction,body.phone-draft.phone-action .phoneaction{display:none!important}
+ body.phone-draft .besthead{padding:4px 8px 2px;background:#fffefa}
+ body.phone-draft .bestsearch input,body.phone-draft .bestpanel .controls input{height:32px;min-height:32px;padding:2px 8px;font-size:16px;border-radius:8px}
+ body.phone-draft .bestpanel .controls{padding:4px 8px 0}
+ body.phone-draft .poschips{padding:2px 8px 4px;gap:4px}
+ body.phone-draft .poschips button{min-height:26px;padding:2px 8px;font-size:11px}
+ body.phone-draft .groupchips{min-height:0;padding:2px 8px 0}
+ body.phone-draft[data-phone-tab="available"] .bestpanel{overflow:hidden;display:flex!important;flex-direction:column}
+ body.phone-draft .bestscroll{flex:1 1 auto;min-height:0;max-height:none!important;height:auto;overflow-x:hidden;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+ body.phone-draft .bestcard{grid-template-columns:26px minmax(0,1fr) auto;gap:6px;min-height:46px;padding:4px 8px}
+ body.phone-draft .bestcard .rank{font-size:13px}
+ body.phone-draft .bestcard .name{font-size:14px;line-height:1.15}
+ body.phone-draft .bestcard .meta{margin:0;font-size:11.5px;line-height:1.2;font-weight:700;color:#24384c}
+ body.phone-draft .bestcard .draftbtn{min-height:36px;min-width:58px;padding:0 10px;font-size:12px;border-radius:8px}
+ body.phone-draft .bestcard .adppill{margin-left:6px}
+ body.phone-draft .phonetabs{height:40px;padding:2px 2px calc(2px + env(safe-area-inset-bottom,0px));gap:1px}
+ body.phone-draft .phonetabs button{min-height:34px;font-size:11px;padding:8px 1px 2px;white-space:nowrap;line-height:1.1}
+ body.phone-draft .phonetabs .badgecount{top:0;right:3px;min-width:15px;height:15px;padding:0 4px;font-size:9px;line-height:15px;box-shadow:0 0 0 1px #071324}
+ body.phone-draft .phonemenu{bottom:46px;max-height:calc(100dvh - 96px)}
+ body.phone-draft .phonesheet{bottom:40px}
+ body.phone-draft.phone-settings .settingsheet{top:44px}
+}
+@media(max-width:380px){
+ body.phone-draft .phonehead{padding:2px 4px;gap:3px}
+ body.phone-draft .phonehead button{padding:0 5px;font-size:10px}
+ body.phone-draft #phoneHeaderRestart{padding:0 5px;font-size:10px}
+ body.phone-draft .phonetabs button{font-size:10px}
+}
+</style>
 <link rel="preload" as="image" href="/assets/draftcaster-logo.jpg"><link rel="stylesheet" href="/css/hbw-header.css"><script>(function(){try{var q=new URLSearchParams(location.search),f=String(q.get("from")||"").toLowerCase(),h=String(q.get("hbw")||"").toLowerCase();if(f==="direct"||h==="0"){sessionStorage.removeItem("dc_hbw_nav");return}var host="";try{host=new URL(document.referrer).hostname.toLowerCase()}catch(e){}if(f==="howboutwow"||host==="howboutwow.com"||host.endsWith(".howboutwow.com")||sessionStorage.getItem("dc_hbw_nav")==="1"){sessionStorage.setItem("dc_hbw_nav","1");document.documentElement.classList.add("hbw-nav")}}catch(e){}})();</script></head><body>
 <h1 class="sr-only">DraftCaster: The Ultimate NFL Draft Simulator</h1>
 <p class="sr-only">DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of the 32 teams, run all seven rounds, trade with CPU general managers, scout 296 draftable prospects, grade your class with Our Verdict, and share a recap card.</p>
@@ -1086,7 +1131,9 @@ body.news-open #preDraftBoard{display:none!important}
 <span class="phoneteam" id="phoneTeam">NFL</span>
 <span class="phonegrow"></span>
 <button type="button" id="phonePause" aria-label="Pause draft">Pause</button>
+<button type="button" id="phoneHeaderUndo" aria-label="Undo pick" disabled>Undo</button>
 <button type="button" id="phoneHeaderRestart" aria-label="Restart draft">&#8635; Restart</button>
+<button type="button" id="phoneSpeedBtn" aria-haspopup="true" aria-expanded="false" aria-controls="phoneDraftSpeed" aria-label="Draft speed">Med</button>
 </header>
 <div class="phonespeed" id="phoneDraftSpeed" role="group" aria-label="Draft speed">
 <button type="button" data-speed="3100">Slow</button>
@@ -1381,6 +1428,7 @@ function syncUndoButtons(){
  let empty=!undoStack.length||!state;
  let desk=$('undoBtn');if(desk){desk.hidden=!state;desk.disabled=empty}
  let phone=$('phoneUndoBtn');if(phone)phone.disabled=empty;
+ let headUndo=$('phoneHeaderUndo');if(headUndo)headUndo.disabled=empty;
 }
 function stopDraftTimers(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);timer=null;clockTimer=null;litTimer=null}
 function restoreUndoSnapshot(snap){
@@ -1594,7 +1642,12 @@ function isOutOfDraft(p){
  return s.includes('returning to school')||s.includes('transfer portal');
 }
 function draftPool(){return (D&&D.prospects||[]).filter(p=>!isOutOfDraft(p))}
-function avail(){return draftPool().filter(p=>!state?.taken.has(p.consensus_rank))}
+function ensureTakenSet(){
+ if(!state)return new Set();
+ if(!(state.taken instanceof Set))state.taken=new Set(state.taken||[]);
+ return state.taken;
+}
+function avail(){return draftPool().filter(p=>!ensureTakenSet().has(p.consensus_rank))}
 function statusKind(p){
  let s=String(p&&p.draft_status||'').toLowerCase();
  if(isOutOfDraft(p))return 'out';
@@ -1775,7 +1828,7 @@ function tickerLine(rec,pick){
 }
 function makePick(player,pick,byUser=false,quiet=false){
  pushUndoSnapshot();
- state.taken.add(player.consensus_rank);
+ ensureTakenSet().add(player.consensus_rank);
  let value=Math.round(pick.o-expectedSlot(player)), need=needWeight(pick.team,player.position);
  let score=pickScore(pick.o,player,need); let grade=letterGrade(score);
  let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need,score};if(pick.tradeNote)rec.trade=pick.tradeNote;
@@ -1791,6 +1844,12 @@ function cpuPaceMs(){let v=+$('speed').value;return v>0?v:0}
 function syncSpeedControls(){
  let val=String($('speed')&&$('speed').value||'1650');
  document.querySelectorAll('#speedSeg button,#phoneSpeedSeg button,#phoneDraftSpeed button').forEach(b=>b.classList.toggle('sel',b.dataset.speed==val));
+ let phoneSpeedBtn=document.getElementById('phoneSpeedBtn');
+ if(phoneSpeedBtn){
+  let label=val==='3100'?'Slow':val==='0'?'Fast':'Med';
+  phoneSpeedBtn.textContent=label;
+  phoneSpeedBtn.dataset.speed=val;
+ }
 }
 function setDraftSpeed(v){
  let val=String(v);$('speed').value=val;
@@ -3464,11 +3523,49 @@ function renderBoard(){
  list=list.slice(0,innerWidth<=768?90:80);
  let myTeam=actingTeam()||$('team').value;
  let canDraft=!!(state&&isUserTeam(cur()?.team)&&(!window.__lobbyLive||window.__lobbyCanPick));
- $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a>${stockPill(p)}${statusBadge(p)}${adpPill(p)}<br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${roleLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${canDraft?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('')||`<tr><td colspan="7" class="small">No matching prospects on this filter.</td></tr>`;
- let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>`<article class="bestcard" data-rank="${p.consensus_rank}"><div class="rank">${p.consensus_rank}</div><div class="main"><span class="name">${escHtml(p.name)}${stockPill(p)}${statusBadge(p)}${adpPill(p)}</span><span class="meta">${p.position} \u00b7 ${escHtml(p.school)}</span></div>${canDraft?`<button type="button" class="draftbtn" onclick="event.stopPropagation();draft(${p.consensus_rank})">Draft</button>`:''}</article>`).join('')||'<p class="small" style="padding:12px">No matching prospects on this filter.</p>';
+ $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a>${stockPill(p)}${statusBadge(p)}${adpPill(p)}<br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${roleLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${canDraft?`<button type="button" class="draftbtn" data-draft-rank="${p.consensus_rank}" onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('')||`<tr><td colspan="7" class="small">No matching prospects on this filter.</td></tr>`;
+ let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>`<article class="bestcard" data-rank="${p.consensus_rank}"><div class="rank">${p.consensus_rank}</div><div class="main"><span class="name">${escHtml(p.name)}${stockPill(p)}${statusBadge(p)}</span><span class="meta">${p.position} \u00b7 ${escHtml(p.school)}${adpPill(p)}</span></div>${canDraft?`<button type="button" class="draftbtn" data-draft-rank="${p.consensus_rank}" onclick="event.stopPropagation();draft(${p.consensus_rank})">Draft</button>`:''}</article>`).join('')||'<p class="small" style="padding:12px">No matching prospects on this filter.</p>';
 }
+let boardRenderHold=0,boardRenderQueued=false;
+const renderBoardNow=renderBoard;
+renderBoard=function(){
+ if(boardRenderHold){boardRenderQueued=true;return}
+ boardRenderQueued=false;
+ renderBoardNow();
+};
+function holdBoardRender(){boardRenderHold++}
+function releaseBoardRender(){
+ if(!boardRenderHold)return;
+ boardRenderHold=0;
+ if(boardRenderQueued){boardRenderQueued=false;renderBoardNow()}
+}
+function bindDraftRenderHold(root){
+ if(!root||root.dataset.draftHoldBound==='1')return;
+ root.dataset.draftHoldBound='1';
+ root.addEventListener('pointerdown',e=>{if(e.target.closest('.draftbtn,button[data-draft-rank]'))holdBoardRender()});
+}
+bindDraftRenderHold(document.getElementById('boardCards'));
+bindDraftRenderHold(document.getElementById('board'));
+addEventListener('pointerup',releaseBoardRender);
+addEventListener('pointercancel',releaseBoardRender);
 let __lastMobile=innerWidth<=768;addEventListener('resize',()=>{let m=innerWidth<=768;if(m!==__lastMobile){__lastMobile=m;if(window.D)renderBoard()}});
-window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(!p||!state||state.done)return;let pick=cur();if(!pick||!isUserTeam(pick.team))return;if(window.__lobbyLive){if(typeof window.lobbyUserPick==='function')window.lobbyUserPick(rank);return}syncActingTeam();if(state.paused){state.paused=false;syncPauseBtn()}clearTradeOffers();makePick(p,pick,true);run(false)}
+let draftPickLock=false;
+window.draft=function(rank){
+ if(draftPickLock)return;
+ let p=D.prospects.find(x=>x.consensus_rank==rank);if(!p||!state||state.done)return;
+ ensureTakenSet();
+ if(state.taken.has(p.consensus_rank))return;
+ let pick=cur();if(!pick||!isUserTeam(pick.team))return;
+ if(window.__lobbyLive){if(typeof window.lobbyUserPick==='function')window.lobbyUserPick(rank);return}
+ draftPickLock=true;
+ try{
+  syncActingTeam();
+  if(state.paused){state.paused=false;syncPauseBtn()}
+  clearTradeOffers();
+  makePick(p,pick,true);
+  run(false);
+ }finally{draftPickLock=false;releaseBoardRender()}
+}
 function normPlayerName(n){return String(n||'').toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(x=>x&&!/^(jr|sr|ii|iii|iv|v)$/.test(x)).join(' ')}
 function namesMatch(a,b){return !!normPlayerName(a)&&normPlayerName(a)===normPlayerName(b)}
 function prospectSlug(p){return (p&&(p.slug||p.player_id))||''}
@@ -4172,10 +4269,22 @@ function restoreScroll(){
     else if(phoneTab==='trades'){let el=document.querySelector('.tradepanel');if(el)el.scrollTop=phoneScroll.trades||0}
   });
 }
+function setSpeedMenu(open){
+  document.body.classList.toggle('phone-speed-open',!!open);
+  let btn=$('phoneSpeedBtn');
+  if(btn)btn.setAttribute('aria-expanded',open?'true':'false');
+  let menu=$('phoneDraftSpeed');
+  if(open&&menu){
+    let head=$('phoneHead');
+    let top=head?Math.round(head.getBoundingClientRect().bottom+4):40;
+    menu.style.top=top+'px';
+  }
+}
 function closeSheets(){
-  document.body.classList.remove('phone-sheet','phone-recent','phone-offers','phone-menu','phone-settings');
+  document.body.classList.remove('phone-sheet','phone-recent','phone-offers','phone-menu','phone-settings','phone-speed-open');
   let back=$('phoneBack');if(back)back.hidden=true;
   let menu=$('phoneMenuBtn');if(menu)menu.setAttribute('aria-expanded','false');
+  let speedBtn=$('phoneSpeedBtn');if(speedBtn)speedBtn.setAttribute('aria-expanded','false');
   ['recentSheet','offerSheet'].forEach(id=>{let el=$(id);if(el)el.hidden=true});
 }
 function openSheet(kind){
@@ -4230,6 +4339,8 @@ function paintStatus(){
     if(next)live='Next '+state.team+' #'+next.o+' · '+n+' pick'+(n===1?'':'s')+' away';
     else if(pick)live=pick.team+' picking #'+pick.o;
   }
+  let offers=offerCount();
+  if(offers)live=(live?live+' · ':'')+offers+' trade'+(offers===1?'':'s');
   line.innerHTML=lastBit+(live?' | <span class="gold">'+live+'</span>':'');
   let recent=state.log.slice(-5).reverse();
   tick.innerHTML=recent.length?recent.map(x=>'<span>#'+x.pick+' '+x.team+' '+x.player.name+' '+x.player.position+'</span>').join(''):'<span>No picks yet</span>';
@@ -4245,14 +4356,8 @@ function paintAction(){
   let bar=$('phoneAction'),badge=$('phoneOfferBadge');
   let n=offerCount(),clock=onClock();
   if(badge){badge.hidden=!n;badge.textContent=n?String(n):''}
-  if(!bar)return;
-  if(!clock&&!n){document.body.classList.remove('phone-action');bar.textContent='';return}
-  document.body.classList.add('phone-action');
-  let pick=typeof cur==='function'?cur():null;
-  let bits=[];
-  if(clock&&pick)bits.push("You're on the clock at #"+pick.o);
-  if(n)bits.push(n+' trade offer'+(n===1?'':'s'));
-  bar.textContent=bits.join(' | ');
+  document.body.classList.remove('phone-action');
+  if(bar)bar.textContent='';
 }
 function paintOfferSheet(){
   let body=$('offerSheetBody');
@@ -4298,6 +4403,19 @@ window.syncPhoneDraft=enterOrExit;
 function bind(){
   document.querySelectorAll('#phoneTabs [data-phone-tab]').forEach(b=>b.onclick=()=>setPhoneTab(b.dataset.phoneTab));
   let pause=$('phonePause');if(pause)pause.onclick=()=>{if(typeof togglePause==='function')togglePause();syncPause();paintStatus()};
+  let headerUndo=$('phoneHeaderUndo');if(headerUndo)headerUndo.onclick=()=>{closeSheets();if(typeof undoLastAction==='function')undoLastAction()};
+  let speedBtn=$('phoneSpeedBtn');if(speedBtn)speedBtn.onclick=e=>{
+    e.stopPropagation();
+    let open=!document.body.classList.contains('phone-speed-open');
+    closeSheets();
+    if(open)setSpeedMenu(true);
+  };
+  document.querySelectorAll('#phoneDraftSpeed button').forEach(b=>b.addEventListener('click',()=>setSpeedMenu(false)));
+  document.addEventListener('click',e=>{
+    if(!document.body.classList.contains('phone-speed-open'))return;
+    if(e.target.closest('#phoneDraftSpeed,#phoneSpeedBtn'))return;
+    setSpeedMenu(false);
+  });
   let menuBtn=$('phoneMenuBtn');if(menuBtn)menuBtn.onclick=()=>{
     let open=!document.body.classList.contains('phone-menu');
     closeSheets();
@@ -4305,7 +4423,7 @@ function bind(){
   };
   let back=$('phoneBack');if(back)back.onclick=closeSheets;
   document.querySelectorAll('[data-close-sheet]').forEach(b=>b.onclick=e=>{e.stopPropagation();closeSheets()});
-  let status=$('phoneStatus');if(status){status.onclick=()=>openSheet('recent');status.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet('recent')}}}
+  let status=$('phoneStatus');if(status){status.onclick=()=>openSheet((onClock()||offerCount())?'offers':'recent');status.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet((onClock()||offerCount())?'offers':'recent')}}}
   let action=$('phoneAction');if(action)action.onclick=()=>openSheet('offers');
   let settings=$('phoneSettingsBtn');if(settings)settings.onclick=()=>{closeSheets();document.body.classList.add('phone-settings');let sheet=$('settingsSheet');if(sheet)sheet.classList.remove('roomhidden');let back=$('phoneBack');if(back)back.hidden=false};
   let backToDraft=$('phoneBackToDraft');if(backToDraft)backToDraft.onclick=()=>closeSheets();
