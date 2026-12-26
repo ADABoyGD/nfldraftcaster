@@ -25,7 +25,7 @@ DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of t
 
 ## Tier 2 features
 
-- 1,613-player, 32-team rostered player and pick trades from `veterans.json`, priced on the Rich Hill chart, plus a Pre-Draft Trades workspace before Pick 1.
+- 1,613-player, 32-team rostered player and pick trades from `veterans.json`, priced on the Rich Hill chart, plus a Pre-Draft Trades workspace before Pick 1. See `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md`.
 - Live User ADP via `/api/adp`: completed mocks merge into community average, min, and max pick. Best Available stays on Consensus order and shows an ADP pill when a player has recorded picks. The Setup Big Board can still sort by Consensus or Live ADP.
 - Multiplayer Private Lobbies via `/api/lobby`: create a 6-character invite code, join by code or `?lobby=CODE`, claim teams, and draft live while the host browser advances CPU picks.
 - Storage: Vercel Blob store `nfldraftcaster-live-state` supplies `BLOB_READ_WRITE_TOKEN` in production and preview. When that token is unset, both APIs fall back to an in-memory store for local testing and headless Chrome.
@@ -209,6 +209,7 @@ These rules apply to Profiler/Draftcaster, Lil Webby, Muse, and every other bot 
 - Share links are origin-based `/#r=...`.
 - Neutral all-32 default: query team, saved team, How Bout Wow referrer Dallas, otherwise No. 1 pick team.
 - No em dashes in public copy. No team or NFL logos.
+- Read `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` before editing `veterans.json`, Pre-Draft Trades, Trade Room rumor tags, or War Room artwork. Keep the public 14-key roster schema.
 
 ## Assets
 JPG and WebP assets are stored as `assets/*.jpg.b64` and `assets/*.webp.b64` text and decoded to real image files

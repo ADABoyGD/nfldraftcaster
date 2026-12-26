@@ -94,11 +94,14 @@ const vetTeams = new Set();
 const vetIds = new Set();
 const vetPos = new Set(['QB', 'RB', 'WR', 'TE', 'OT', 'IOL', 'EDGE', 'DL', 'DT', 'LB', 'CB', 'S']);
 const vetTiers = new Set(['Franchise', 'Star', 'Starter', 'Depth']);
+const vetKeys = ['age', 'franchise_overpay', 'id', 'interested_teams', 'name', 'note', 'on_trade_block', 'position', 'rumor_note', 'rumor_source', 'rumor_updated', 'team', 'tier', 'value'];
 const vetCounts = {};
 let rumorCount = 0;
 const franchiseOverpay = [];
 for (const v of veterans) {
   if (!v || typeof v !== 'object') fail('veteran row is not an object');
+  const keys = Object.keys(v).sort();
+  if (keys.join(',') !== vetKeys.join(',')) fail('veteran ' + (v.id || '?') + ' must use only the 14 public keys, got ' + keys.join(','));
   if (!v.id || typeof v.id !== 'string') fail('veteran missing id');
   if (vetIds.has(v.id)) fail('duplicate veteran id ' + v.id);
   vetIds.add(v.id);
