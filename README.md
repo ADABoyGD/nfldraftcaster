@@ -1,7 +1,5 @@
 # NFL DraftCaster
 
-Our Mission: Be an incredible source for NFL Draft and college football news, leverage that news to power the livest draft simulator in the sport, and build better, more intuitive tools than the competition.
-
 Standalone DraftCaster site for nfldraftcaster.com: The Ultimate NFL Draft Simulator.
 
 Live URL: [https://nfldraftcaster.com](https://nfldraftcaster.com)
