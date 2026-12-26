@@ -35,6 +35,7 @@ DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of t
 - Phone draft view keeps Pause, Undo, Restart, and speed fully visible, with no horizontal clipping. On narrow 360px and 390px headers the team badge, Pause or Resume, Undo, full Restart label, and compact speed control all stay inside the viewport. The Available list is sized so several prospect rows stay on screen during an active draft.
 - My Picks uses touch scrolling with drafted players on top and Remaining Picks at the bottom. The Last pick status strip stays visible on Available, Board, and Trades, and hides on My Picks to give YOUR HAUL more vertical room.
 - Multiplayer lobby controls, Copy Invite Link, Start Multiplayer Draft, Leave Lobby, and Restart stay usable at 390x720 and 360x720.
+- Inside the phone draft room, the browser Back button returns Board, My Picks, Trades, and open draft overlays to Available. Back from Available leaves the page normally.
 
 ## Local commands
 
@@ -44,7 +45,7 @@ npm test
 npm run build
 ```
 
-`npm test` runs data validation, ranking tests, SEO checks, and the headless Chrome suites, including `tools/check-wave3-browser.js` for Live User ADP, private lobbies, inline board-row Undo, and mobile Restart fit.
+`npm test` runs data validation, ranking tests, SEO checks, and the headless Chrome suites, including `tools/check-wave3-browser.js` for Live User ADP, private lobbies, inline board-row Undo, and mobile Restart fit, plus `tools/check-phone-back-browser.js` for mobile draft-room Back behavior.
 
 ## Standing repo rules
 
