@@ -1302,6 +1302,16 @@ body.news-open #preDraftBoard{display:none!important}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function ssSet(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+function ssDel(k){try{sessionStorage.removeItem(k)}catch(e){}}
+function isReloadNavigation(){
+ try{
+  let nav=performance.getEntriesByType('navigation')[0];
+  if(nav)return nav.type==='reload';
+ }catch(e){}
+ return !!(performance.navigation&&performance.navigation.type===1);
+}
 let D,VETS=[],state=null,timer=null,audioCtx=null,soundOn=lsGet('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null,boardRound='live',boardFollow=true,clockArrivedPick=null,clockTimer=null,litTimer=null,boardAutoScrollUntil=0,boardAutoScrollTarget=null,boardPaintKey='';
 const $=id=>document.getElementById(id);
 const DRAFT_SAVE_KEY='nfldraftcasterDraft',DRAFT_SAVE_VER=1,UNDO_SAVE_KEY='nfldraftcasterUndo',UNDO_CAP=300,UNDO_SAVE_CAP=24;
@@ -1363,7 +1373,9 @@ function init(){
  let sb=$('start');sb.disabled=false;sb.textContent='Start Draft';sb.onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('proposeBtn').onclick=proposeTradeUp;$('share').onclick=share;
  renderWeeklyPulse();renderBoard();intel();renderTeamSnapshot();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('soundBtn').onclick=toggleSound;
  bindRecapUi();bindTier1Ui();syncDraftControls();
- restoreDraftSession();
+ purgeLegacyDraftStorage();
+ if(isReloadNavigation())restoreDraftSession();
+ else clearDraftState();
  if(typeof window.bindWave3==='function')window.bindWave3();
 }
 function dataFingerprint(){
@@ -1392,18 +1404,19 @@ function saveDraftState(){
   ensureFutureAssets(state);
   ensureVetAssets(state);
   let blob={v:DRAFT_SAVE_VER,fp:dataFingerprint(),team:state.team,userTeams:userTeamsList(),rounds,speed:$('speed')?$('speed').value:'1650',needW:+$('needW').value,chaos:+$('chaos').value,picks:state.picks,idx:state.idx,taken:[...(state.taken||[])],log:slimPickLog(state.log),haul:slimPickLog(state.haul),paused:!!state.paused,done:!!state.done,grades:Array.isArray(state.grades)?state.grades:[],seed:state.seed>>>0,cpuTrades:state.cpuTrades||[],userTrades:state.userTrades||[],offOwner:state.offOwner||{},cpuFutureSent:state.cpuFutureSent||[],userFutureSent:state.userFutureSent||[],futurePicks:state.futurePicks||[],futureAssets:state.futureAssets||[],vetAssets:state.vetAssets||[],offers:Array.isArray(state.offers)?state.offers:null,autoShowOffers:autoShowOffersOn()};
-  lsSet(DRAFT_SAVE_KEY,JSON.stringify(blob));
+  ssSet(DRAFT_SAVE_KEY,JSON.stringify(blob));
  }catch(e){}
 }
-function clearDraftState(){lsDel(DRAFT_SAVE_KEY);clearUndoStack()}
+function purgeLegacyDraftStorage(){lsDel(DRAFT_SAVE_KEY);lsDel(UNDO_SAVE_KEY)}
+function clearDraftState(){ssDel(DRAFT_SAVE_KEY);purgeLegacyDraftStorage();clearUndoStack()}
 function persistUndoStack(){
- try{lsSet(UNDO_SAVE_KEY,JSON.stringify({v:1,fp:dataFingerprint(),stack:undoStack.slice(-UNDO_SAVE_CAP)}))}catch(e){
-  try{lsSet(UNDO_SAVE_KEY,JSON.stringify({v:1,fp:dataFingerprint(),stack:undoStack.slice(-8)}))}catch(_){}
+ try{ssSet(UNDO_SAVE_KEY,JSON.stringify({v:1,fp:dataFingerprint(),stack:undoStack.slice(-UNDO_SAVE_CAP)}))}catch(e){
+  try{ssSet(UNDO_SAVE_KEY,JSON.stringify({v:1,fp:dataFingerprint(),stack:undoStack.slice(-8)}))}catch(_){}
  }
 }
 function loadUndoStack(){
  undoStack=[];
- let raw=lsGet(UNDO_SAVE_KEY);if(!raw||!D){syncUndoButtons();return}
+ let raw=ssGet(UNDO_SAVE_KEY);if(!raw||!D){syncUndoButtons();return}
  try{
   let blob=JSON.parse(raw);
   if(!blob||blob.v!==1||blob.fp!==dataFingerprint()||!Array.isArray(blob.stack)){clearUndoStack();return}
@@ -1411,7 +1424,7 @@ function loadUndoStack(){
  }catch(e){undoStack=[]}
  syncUndoButtons();
 }
-function clearUndoStack(){undoStack=[];lsDel(UNDO_SAVE_KEY);syncUndoButtons()}
+function clearUndoStack(){undoStack=[];ssDel(UNDO_SAVE_KEY);lsDel(UNDO_SAVE_KEY);syncUndoButtons()}
 function captureUndoSnapshot(){
  if(!state||!D)return null;
  ensureFutureAssets(state);
@@ -1509,7 +1522,7 @@ function undoToPick(pickNo){
 }
 window.undoToPick=undoToPick;
 function loadDraftState(){
- let raw=lsGet(DRAFT_SAVE_KEY);if(!raw||!D)return null;
+ let raw=ssGet(DRAFT_SAVE_KEY);if(!raw||!D)return null;
  try{
   let s=JSON.parse(raw);
   if(!s||s.v!==DRAFT_SAVE_VER||s.fp!==dataFingerprint()||!D.teams[s.team])return null;
@@ -1542,7 +1555,7 @@ function applySavedControls(s){
 }
 function restoreDraftSession(){
  if(new URLSearchParams(location.search).get('lobby'))return false;
- let raw=lsGet(DRAFT_SAVE_KEY);if(!raw)return false;
+ let raw=ssGet(DRAFT_SAVE_KEY);if(!raw)return false;
  let s=loadDraftState();
  if(!s){clearDraftState();return false}
  try{

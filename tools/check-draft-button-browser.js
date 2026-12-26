@@ -257,8 +257,10 @@ async function main() {
 
     await evaluate(page, `(() => { if (!window.__draftDebug().paused) togglePause(); return true; })()`);
     const haulBeforeReload = (await debug(page)).haul.length;
-    await page.send('Page.navigate', { url: origin + '/?from=direct' });
-    await waitFor(page, 'typeof D !== "undefined" && D && window.__draftDebug && window.__draftDebug()');
+    await evaluate(page, 'window.__beforeReload = 1');
+    await page.send('Page.reload');
+    await sleep(200);
+    await waitFor(page, '!window.__beforeReload && typeof D !== "undefined" && D && window.__draftDebug && window.__draftDebug()');
     await waitUntilClock(page);
     const restored = await debug(page);
     assert(restored && restored.haul.length === haulBeforeReload, 'reload should restore the in-progress draft');
