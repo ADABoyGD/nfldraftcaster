@@ -237,7 +237,7 @@ async function main() {
       lamb: list.find(v => v.id === 'vet-dal-ceedee-lamb')
     }))`);
     assert(loaded.count === 1613 && loaded.teams === 32, 'veterans.json should load 1613 players across 32 teams: ' + JSON.stringify(loaded));
-    assert(loaded.lamb && loaded.lamb.value === 790, 'CeeDee Lamb should load with Rich Hill value 790');
+    assert(loaded.lamb && loaded.lamb.value === 652, 'CeeDee Lamb should load with Rich Hill value 652');
 
     await startDraft(page, 'DAL', 7);
     await evaluate(page, `(() => {
@@ -258,7 +258,7 @@ async function main() {
     })()`);
     assert(lists.give.includes('vet-dal-ceedee-lamb'), 'Trade-Up You Give should list DAL veterans');
     assert(lists.recv.length >= 40, 'Trade-Up You Receive should list the partner team roster: ' + lists.recv.length);
-    assert(/CeeDee Lamb/.test(lists.giveText) && /WR/.test(lists.giveText) && /790/.test(lists.giveText), 'veteran rows should show name, position, and chart points');
+    assert(/CeeDee Lamb/.test(lists.giveText) && /WR/.test(lists.giveText) && /652/.test(lists.giveText), 'veteran rows should show name, position, and chart points');
 
     const beforeGive = await evaluate(page, `(() => {
       const deal = readTradeUpDeal();
@@ -283,7 +283,7 @@ async function main() {
       };
     })()`);
     assert(afterGive.vets.includes('vet-dal-ceedee-lamb'), 'checking a veteran should add it to the trade-up deal');
-    assert(afterGive.give >= beforeGive + 789, `checking CeeDee Lamb should add 790 chart points, before ${beforeGive} after ${afterGive.give}`);
+    assert(afterGive.give >= beforeGive + 651, `checking CeeDee Lamb should add 652 chart points, before ${beforeGive} after ${afterGive.give}`);
     assert(/You give/.test(afterGive.chart), 'trade chart should update live: ' + afterGive.chart);
     assert(afterGive.will && afterGive.will !== '-', 'GM Willingness should stay live after checking a veteran, was ' + willBefore);
 
@@ -438,7 +438,7 @@ async function main() {
       };
     })()`);
     assert(counterAfter.vets.includes('vet-dal-ceedee-lamb'), 'counter deal should include the checked veteran');
-    assert(counterAfter.give >= counterBefore + 789, `counter chart should add CeeDee Lamb value, before ${counterBefore} after ${counterAfter.give}`);
+    assert(counterAfter.give >= counterBefore + 651, `counter chart should add CeeDee Lamb value, before ${counterBefore} after ${counterAfter.give}`);
     await evaluate(page, 'closeCounterModal()');
 
     for (const vp of [[1280, 800, false], [390, 720, true], [360, 720, true]]) {

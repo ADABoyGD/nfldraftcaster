@@ -142,6 +142,8 @@ const franchiseNames = franchiseOverpay.slice().sort().join('|');
 if (franchiseNames !== 'Joe Burrow|Josh Allen|Patrick Mahomes') fail('franchise_overpay must be Mahomes, Allen, and Burrow, got ' + franchiseOverpay.join(', '));
 const vetRaw = fs.readFileSync('veterans.json', 'utf8');
 if (vetRaw.includes('\u2014')) fail('em dash found in veterans.json');
+if (vetRaw.includes('Contract view:')) fail('veterans.json must not include contract view copy');
+if (/dead[-_ ]?cap|deadcap/i.test(vetRaw)) fail('veterans.json must not include dead-cap fields or copy');
 
 const html = fs.readFileSync('index.html', 'utf8');
 if ((html.match(/<style/g) || []).length !== (html.match(/<\/style>/g) || []).length) fail('unbalanced style');
