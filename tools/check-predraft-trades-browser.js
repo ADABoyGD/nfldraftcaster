@@ -1,0 +1,411 @@
+#!/usr/bin/env node
+// Headless Chrome checks for Pre-Draft Trades, roster search, and player offers.
+const { spawn } = require('child_process');
+const { existsSync, mkdirSync, writeFileSync } = require('fs');
+const { createServer } = require('http');
+const { readFile } = require('fs/promises');
+const { extname, join, normalize } = require('path');
+
+const root = join(__dirname, '..');
+const types = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.jpg': 'image/jpeg',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+};
+
+function resolveFile(urlPath) {
+  let rel = decodeURIComponent(urlPath.split('?')[0] || '/');
+  if (rel.endsWith('/')) rel += 'index.html';
+  const candidates = [rel];
+  if (!extname(rel)) candidates.push(rel + '.html', rel.replace(/\/$/, '') + '/index.html');
+  for (const c of candidates) {
+    const file = normalize(join(root, c));
+    if (!file.startsWith(root)) return null;
+    if (existsSync(file) && !file.endsWith('/')) return file;
+  }
+  return null;
+}
+
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  const file = resolveFile(url.pathname || '/');
+  if (!file) {
+    res.writeHead(404).end('Not found');
+    return;
+  }
+  try {
+    const buf = await readFile(file);
+    res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' }).end(buf);
+  } catch {
+    res.writeHead(404).end('Not found');
+  }
+});
+
+function listen() {
+  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server.address().port)));
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function waitForCdp(port) {
+  for (let i = 0; i < 50; i++) {
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}/json/version`);
+      if (res.ok) return res.json();
+    } catch {}
+    await sleep(150);
+  }
+  throw new Error('Chrome DevTools did not start');
+}
+
+function cdp(wsUrl) {
+  const ws = new WebSocket(wsUrl);
+  let id = 0;
+  const pending = new Map();
+  ws.addEventListener('message', ev => {
+    const msg = JSON.parse(ev.data);
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) reject(new Error(msg.error.message));
+      else resolve(msg.result);
+    }
+  });
+  const ready = new Promise((resolve, reject) => {
+    ws.addEventListener('open', resolve);
+    ws.addEventListener('error', reject);
+  });
+  return {
+    ready,
+    send(method, params = {}) {
+      const thisId = ++id;
+      ws.send(JSON.stringify({ id: thisId, method, params }));
+      return new Promise((resolve, reject) => pending.set(thisId, { resolve, reject }));
+    },
+    close() { ws.close(); },
+  };
+}
+
+async function evaluate(page, expression) {
+  const result = await page.send('Runtime.evaluate', {
+    expression,
+    returnByValue: true,
+    awaitPromise: true,
+  });
+  if (result.exceptionDetails) {
+    const d = result.exceptionDetails;
+    throw new Error([d.text, d.exception && d.exception.description].filter(Boolean).join(' '));
+  }
+  return result.result.value;
+}
+
+async function waitFor(page, expression, timeoutMs = 20000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const value = await evaluate(page, expression);
+    if (value) return value;
+    await sleep(120);
+  }
+  throw new Error('Timed out waiting for: ' + expression);
+}
+
+function assert(cond, message) {
+  if (!cond) throw new Error(message);
+}
+
+async function setViewport(page, width, height, mobile) {
+  await page.send('Emulation.setDeviceMetricsOverride', {
+    width, height, deviceScaleFactor: 1, mobile: !!mobile,
+  });
+}
+
+async function screenshot(page, name) {
+  const dir = existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : '/tmp/nfldc-predraft-trades-shots';
+  mkdirSync(dir, { recursive: true });
+  const shot = await page.send('Page.captureScreenshot', { format: 'png' });
+  writeFileSync(join(dir, name), Buffer.from(shot.data, 'base64'));
+}
+
+async function tabFit(page) {
+  return evaluate(page, `(() => {
+    const nav = document.querySelector('.dc-toptabs');
+    const tabs = [...document.querySelectorAll('.dc-toptabs button')].map(b => {
+      const r = b.getBoundingClientRect();
+      return { text: b.innerText.replace(/\\s+/g, ' ').trim(), label: b.getAttribute('aria-label') || b.textContent.trim(), left: r.left, right: r.right, width: r.width, height: r.height };
+    });
+    const logo = document.querySelector('.masthead .dc-logo img');
+    const lr = logo && logo.getBoundingClientRect();
+    return {
+      width: window.innerWidth,
+      overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+      navRight: nav && nav.getBoundingClientRect().right,
+      tabs,
+      logoCentered: !!(lr && Math.abs((lr.left + lr.right) / 2 - window.innerWidth / 2) <= 8),
+    };
+  })()`);
+}
+
+async function main() {
+  const html = require('fs').readFileSync(join(root, 'index.html'), 'utf8');
+  if (html.includes('\u2014')) throw new Error('em dash found in index.html');
+  if (/Trade Portal/i.test(html)) throw new Error('Trade Portal wording found');
+
+  const port = await listen();
+  const origin = `http://127.0.0.1:${port}`;
+  const chromePath = process.env.CHROME_PATH || ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/local/bin/google-chrome'].find(p => existsSync(p));
+  if (!chromePath) {
+    console.error('Chrome not found');
+    process.exit(1);
+  }
+
+  const debugPort = 9840 + Math.floor(Math.random() * 200);
+  const userDir = `/tmp/nfldc-predraft-trades-chrome-${process.pid}`;
+  const chrome = spawn(chromePath, [
+    '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
+    `--remote-debugging-port=${debugPort}`,
+    `--user-data-dir=${userDir}`,
+    'about:blank',
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+
+  const errors = [];
+  try {
+    const version = await waitForCdp(debugPort);
+    const browser = cdp(version.webSocketDebuggerUrl);
+    await browser.ready;
+    const target = await fetch(`http://127.0.0.1:${debugPort}/json/new?${encodeURIComponent(origin + '/')}`, { method: 'PUT' }).then(r => r.json());
+    const page = cdp(target.webSocketDebuggerUrl);
+    await page.ready;
+    await page.send('Runtime.enable');
+    await page.send('Page.enable');
+    await setViewport(page, 1280, 800, false);
+    await page.send('Page.navigate', { url: origin + '/' });
+    await waitFor(page, 'document.getElementById("startSettings") && document.getElementById("startSettings").textContent === "Start Draft" && typeof openPreDraftTrades === "function"');
+    await evaluate(page, 'window.__consoleErrors=[]; window.addEventListener("error", e => window.__consoleErrors.push(String(e.message||e.error||e)));');
+
+    const desktopTabs = await tabFit(page);
+    assert(desktopTabs.tabs.length === 4, 'desktop should show 4 top-nav tabs: ' + JSON.stringify(desktopTabs.tabs));
+    assert(desktopTabs.tabs.some(t => /Pre-Draft Trades/.test(t.label + t.text)), 'Pre-Draft Trades tab missing');
+
+    for (const vp of [[360, 720, true], [375, 720, true]]) {
+      await setViewport(page, vp[0], vp[1], vp[2]);
+      await sleep(200);
+      const fit = await tabFit(page);
+      assert(!fit.overflowX, `horizontal overflow at ${vp[0]}px`);
+      assert(fit.tabs.length === 4, `4 tabs should remain at ${vp[0]}px`);
+      assert(fit.tabs.every(t => t.right <= fit.width + 1 && t.left >= -1 && t.width > 20), `tabs clipped at ${vp[0]}px: ` + JSON.stringify(fit.tabs));
+      assert(fit.logoCentered, `mobile logo should stay centered at ${vp[0]}px`);
+      await screenshot(page, `predraft-tabs-${vp[0]}.png`);
+    }
+    await setViewport(page, 1280, 800, false);
+    await sleep(150);
+
+    await evaluate(page, `(() => {
+      const team = document.getElementById('team');
+      team.value = 'DAL';
+      team.dispatchEvent(new Event('change'));
+      document.querySelector('.dc-toptabs button[data-dc-tab="trades"]').click();
+      return true;
+    })()`);
+    await waitFor(page, 'document.body.classList.contains("predraft-trades-open") && document.querySelectorAll("#preDraftTradeRoom .tradechip[data-kind=vet]").length >= 20');
+    for (const vp of [[360, 720, true], [375, 720, true]]) {
+      await setViewport(page, vp[0], vp[1], vp[2]);
+      await sleep(200);
+      const fit = await tabFit(page);
+      assert(!fit.overflowX, `Pre-Draft Trades overflow at ${vp[0]}px`);
+      assert(fit.logoCentered, `mobile logo should stay centered on Pre-Draft Trades at ${vp[0]}px`);
+      await screenshot(page, `predraft-workspace-${vp[0]}.png`);
+    }
+    await setViewport(page, 1280, 800, false);
+    await sleep(150);
+
+    const loaded = await evaluate(page, `(() => {
+      const st = window.__preDraftDebug && window.__preDraftDebug();
+      return {
+        vets: st && st.vetAssets ? st.vetAssets.length : 0,
+        dal: st && st.vetAssets ? st.vetAssets.filter(v => v.owner === 'DAL').length : 0,
+        rumors: st && st.vetAssets ? st.vetAssets.filter(v => v.on_trade_block).length : 0,
+        mahomes: st && st.vetAssets && st.vetAssets.find(v => v.id === 'vet-kc-patrick-mahomes'),
+        search: !!document.querySelector('#preDraftTradeRoom [data-trade-search="get"]'),
+        pills: document.querySelectorAll('#preDraftTradeRoom [data-trade-pos="get"]').length,
+      };
+    })()`);
+    assert(loaded.vets === 1613, 'Pre-Draft Trades should load 1613 players: ' + JSON.stringify(loaded));
+    assert(loaded.rumors === 22, 'ledger should include 22 rumor-tagged players');
+    assert(loaded.mahomes && loaded.mahomes.franchise_overpay, 'Mahomes should be franchise_overpay');
+    assert(loaded.search && loaded.pills >= 12, 'Trade Room should include search and position pills');
+
+    await evaluate(page, 'document.getElementById("preDraftLeagueBlockBtn").click()');
+    await waitFor(page, '!document.getElementById("preDraftLeagueBlock").hidden');
+    const league = await evaluate(page, `document.querySelectorAll('#preDraftLeagueBlock [data-league-vet]').length`);
+    assert(league === 22, 'League Trade Block should list 22 rumored players, got ' + league);
+
+    await evaluate(page, `(() => {
+      const search = document.querySelector('#preDraftTradeRoom [data-trade-search="give"]');
+      search.value = 'CeeDee';
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+      return true;
+    })()`);
+    await sleep(150);
+    const searched = await evaluate(page, `document.getElementById('tradeRoomGive').innerText`);
+    assert(/CeeDee Lamb/.test(searched), 'search should find CeeDee Lamb: ' + searched);
+    assert(!/Dak Prescott/.test(searched), 'search should hide non-matching DAL players');
+
+    await evaluate(page, `(() => {
+      const search = document.querySelector('#preDraftTradeRoom [data-trade-search="give"]');
+      search.value = '';
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+      document.querySelector('#preDraftTradeRoom [data-trade-pos="give"][data-pos="QB"]').click();
+      return true;
+    })()`);
+    await sleep(120);
+    const qbOnly = await evaluate(page, `([...document.querySelectorAll('#tradeRoomGive .tradechip[data-kind="vet"]')].map(x => x.dataset.pos))`);
+    assert(qbOnly.length >= 1 && qbOnly.every(p => p === 'QB'), 'QB pill should filter rostered players: ' + qbOnly.join(','));
+
+    const deal = await evaluate(page, `(() => {
+      document.querySelector('#preDraftTradeRoom [data-trade-pos="give"][data-pos="All"]').click();
+      const partner = document.querySelector('#preDraftTradeRoom [data-partner="LV"]') || document.querySelector('#preDraftTradeRoom [data-partner]');
+      if (partner) partner.click();
+      const givePick = document.querySelector('#tradeRoomGive .tradechip[data-kind="pick"]');
+      const getVet = [...document.querySelectorAll('#tradeRoomGet .tradechip[data-kind="vet"]')].find(ch => ch.dataset.block === '1')
+        || document.querySelector('#tradeRoomGet .tradechip[data-kind="vet"]');
+      if (!givePick || !getVet) return { ok: false, reason: 'missing chips' };
+      givePick.click();
+      getVet.click();
+      const extras = [...document.querySelectorAll('#tradeRoomGive .tradechip[data-kind="pick"], #tradeRoomGive .tradechip[data-kind="future"]')];
+      for (const chip of extras) {
+        const will = roomTradeWillingness(readTradeRoomDeal());
+        if (will.band === 'accept') break;
+        if (chip.getAttribute('aria-pressed') !== 'true') chip.click();
+      }
+      const built = readTradeRoomDeal();
+      const will = roomTradeWillingness(built);
+      return { ok: will.band === 'accept', will: will.label, deal: built, vet: getVet.dataset.id, partner: built.from };
+    })()`);
+    assert(deal && deal.ok, 'should build an accepted pre-draft player+pick trade: ' + JSON.stringify(deal));
+    await evaluate(page, 'proposeTradeRoom()');
+    await waitFor(page, 'window.__preDraftDebug() && (window.__preDraftDebug().userTrades || []).length >= 1');
+    const after = await evaluate(page, `(() => {
+      const st = window.__preDraftDebug();
+      const vet = st.vetAssets.find(v => v.id === ${JSON.stringify(deal.vet)});
+      const pick = st.picks.find(p => p.o === ${deal.deal.givePicks[0] || 0});
+      return { owner: vet && vet.owner, pickTeam: pick && pick.team, log: document.getElementById('preDraftTradeLogList').innerText, trades: st.userTrades.length };
+    })()`);
+    assert(after.trades >= 1, 'pre-draft trade should land in the completed log');
+    assert(after.owner === 'DAL', 'acquired rostered player should move to DAL: ' + JSON.stringify(after));
+    if (deal.deal.givePicks[0]) assert(after.pickTeam && after.pickTeam !== 'DAL', 'traded 2027 pick should leave DAL: ' + JSON.stringify(after));
+    assert(/TRADE:/.test(after.log), 'Completed Pre-Draft Trades log should show the deal: ' + after.log);
+
+    await screenshot(page, 'predraft-trades-1280.png');
+
+    await evaluate(page, `(() => {
+      const speed = document.getElementById('speed');
+      if (speed) speed.value = '0';
+      if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
+      document.getElementById('preDraftTradesStartBtn').click();
+      return true;
+    })()`);
+    await waitFor(page, 'window.__draftDebug && window.__draftDebug() && document.body.classList.contains("draft-started")');
+    const live = await evaluate(page, `(() => {
+      const s = window.__draftDebug();
+      const vet = (s.vetAssets || []).find(v => v.id === ${JSON.stringify(deal.vet)});
+      const pickNo = ${deal.deal.givePicks[0] || 0};
+      const pick = pickNo ? s.picks.find(p => p.o === pickNo) : null;
+      return { owner: vet && vet.owner, pickTeam: pick && pick.team, trades: (s.userTrades || []).length, team: s.team };
+    })()`);
+    assert(live.team === 'DAL' && live.trades >= 1, 'Start Draft should carry pre-draft trades into the live room: ' + JSON.stringify(live));
+    assert(live.owner === 'DAL', 'live draft should keep the acquired rostered player: ' + JSON.stringify(live));
+
+    await evaluate(page, `(() => {
+      const jump = document.getElementById('jump');
+      if (jump && !jump.disabled) jump.click();
+      return true;
+    })()`);
+    await waitFor(page, `(() => {
+      const s = window.__draftDebug();
+      return s && (s.done || (s.cur && (s.userTeams || [s.team]).includes(s.cur.team)));
+    })()`, 45000);
+    await evaluate(page, `(() => {
+      const s = window.__draftDebug();
+      if (s && !s.paused) document.getElementById('pause').click();
+      return true;
+    })()`);
+    await evaluate(page, `(() => {
+      const s = window.__dcGetState();
+      if (s && !s.paused) document.getElementById('pause').click();
+      const pick = s.picks[s.idx];
+      const vet = (s.vetAssets || []).find(v => v.on_trade_block && v.owner !== 'DAL' && !v.franchise_overpay);
+      if (!vet) throw new Error('no trade-block veteran available');
+      const offer = {
+        from: vet.owner, give: pick.o, givePicks: [pick.o], get: [], getPicks: [], future: 0, futures: [],
+        getVets: [vet.id], giveVets: [], playerOffer: true, rumorNote: vet.rumor_note || 'Trade rumor',
+        ratio: 1.05, diff: 10, targetName: vet.name, targetPos: vet.position, need: 70
+      };
+      s.offers = [offer];
+      if (typeof renderOfferDesk === 'function') renderOfferDesk(true);
+      return { vet: vet.id, from: vet.owner, pick: pick.o };
+    })()`);
+    const offerUi = await evaluate(page, `document.getElementById('offers').innerText`);
+    assert(/Rostered player offer/.test(offerUi), 'incoming offer card should mark a rostered-player offer: ' + offerUi);
+    const beforeUndo = await evaluate(page, `(() => {
+      const speed = document.getElementById('speed');
+      if (speed) speed.value = '1650';
+      if (typeof setDraftSpeed === 'function') setDraftSpeed('1650');
+      const offer = window.__dcGetState().offers[0];
+      acceptOffer(0);
+      if (window.__dcGetState() && !window.__dcGetState().paused) document.getElementById('pause').click();
+      const after = window.__draftDebug();
+      const vet = after.vetAssets.find(v => v.id === offer.getVets[0]);
+      return { owner: vet && vet.owner, pickTeam: after.picks.find(p => p.o === offer.give).team, vet: offer.getVets[0], pick: offer.give, from: offer.from };
+    })()`);
+    assert(beforeUndo.owner === 'DAL', 'accepting a player offer should move the rostered player: ' + JSON.stringify(beforeUndo));
+    assert(beforeUndo.pickTeam === beforeUndo.from, 'accepting a player offer should move the user pick: ' + JSON.stringify(beforeUndo));
+    await evaluate(page, 'document.getElementById("undoBtn").click()');
+    const undone = await evaluate(page, `(() => {
+      const s = window.__draftDebug();
+      const vet = s.vetAssets.find(v => v.id === ${JSON.stringify(beforeUndo.vet)});
+      const pick = s.picks.find(p => p.o === ${beforeUndo.pick});
+      return { owner: vet && vet.owner, pickTeam: pick && pick.team };
+    })()`);
+    assert(undone.owner !== 'DAL', 'Undo should restore the rostered player: ' + JSON.stringify(undone));
+    assert(undone.pickTeam === 'DAL', 'Undo should restore the user pick: ' + JSON.stringify(undone));
+
+    for (const vp of [[360, 720, true], [375, 720, true]]) {
+      await setViewport(page, vp[0], vp[1], vp[2]);
+      await sleep(200);
+      const restart = await evaluate(page, `(() => {
+        const btn = document.getElementById('phoneHeaderRestart') || document.getElementById('restartBtn');
+        if (!btn) return { ok: false };
+        const r = btn.getBoundingClientRect();
+        return { ok: r.width > 0 && r.height > 0 && r.right <= window.innerWidth + 1 && r.left >= -1, overflowX: document.documentElement.scrollWidth > window.innerWidth + 1 };
+      })()`);
+      assert(restart.ok, `Restart should stay visible at ${vp[0]}px`);
+      assert(!restart.overflowX, `live draft overflow at ${vp[0]}px`);
+      await screenshot(page, `predraft-live-${vp[0]}.png`);
+    }
+
+    const cons = await evaluate(page, 'window.__consoleErrors || []');
+    assert(!cons.length, 'console errors: ' + cons.join(' | '));
+
+    page.close();
+    browser.close();
+    console.log('ok    predraft trades browser: tabs, 1613 roster, league block, carry into draft, player offers, undo');
+  } catch (e) {
+    errors.push(String(e.stack || e.message || e));
+  } finally {
+    chrome.kill('SIGKILL');
+    server.close();
+  }
+
+  if (errors.length) {
+    for (const e of errors) console.log('ERROR predraft-trades:', e);
+    process.exit(1);
+  }
+}
+
+main();

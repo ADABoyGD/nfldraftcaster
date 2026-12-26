@@ -25,7 +25,7 @@ DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of t
 
 ## Tier 2 features
 
-- 128-player, 32-team veteran player-for-pick trades from `veterans.json`, priced on the Rich Hill chart.
+- 1,613-player, 32-team rostered player and pick trades from `veterans.json`, priced on the Rich Hill chart, plus a Pre-Draft Trades workspace before Pick 1.
 - Live User ADP via `/api/adp`: completed mocks merge into community average, min, and max pick. Best Available stays on Consensus order and shows an ADP pill when a player has recorded picks. The Setup Big Board can still sort by Consensus or Live ADP.
 - Multiplayer Private Lobbies via `/api/lobby`: create a 6-character invite code, join by code or `?lobby=CODE`, claim teams, and draft live while the host browser advances CPU picks.
 - Storage: Vercel Blob store `nfldraftcaster-live-state` supplies `BLOB_READ_WRITE_TOKEN` in production and preview. When that token is unset, both APIs fall back to an in-memory store for local testing and headless Chrome.
