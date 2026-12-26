@@ -360,8 +360,14 @@ async function main() {
     })()`);
     state = await debug(page);
     assert(ownerOf(state, 'vet-dal-ceedee-lamb') === 'DAL', 'Undo Pick should restore veteran ownership to DAL');
-    const roomAfterUndo = await evaluate(page, 'document.getElementById("tradeRoom") && document.getElementById("tradeRoom").innerText');
-    assert(!/CeeDee Lamb/.test(roomAfterUndo || ''), 'Trade Room should drop the reversed veteran trade after Undo: ' + roomAfterUndo);
+    const roomAfterUndo = await evaluate(page, `(() => {
+      if (typeof renderTradeRoom === 'function') renderTradeRoom();
+      const last = document.querySelector('#tradeRoom .tradelast');
+      const give = [...document.querySelectorAll('#tradeRoomGive .tradechip[data-kind="vet"]')].map(x => x.dataset.id);
+      return { last: last ? last.innerText : (document.getElementById('tradeRoom') && document.getElementById('tradeRoom').innerText), give };
+    })()`);
+    assert(!/CeeDee Lamb/.test(roomAfterUndo.last || ''), 'Trade Room should drop the reversed veteran trade after Undo: ' + JSON.stringify(roomAfterUndo));
+    assert((roomAfterUndo.give || []).includes('vet-dal-ceedee-lamb'), 'Trade Room inventory should restore CeeDee Lamb after Undo: ' + JSON.stringify(roomAfterUndo));
 
     await evaluate(page, `(() => {
       const s = window.__draftDebug();
