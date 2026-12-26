@@ -96,14 +96,19 @@ try {
   fail('veterans.json is not valid JSON: ' + e.message);
 }
 if (!Array.isArray(veterans)) fail('veterans.json must be an array');
-if (veterans.length !== 128) fail('veterans.json must list 128 players, got ' + veterans.length);
+if (veterans.length !== 1613) fail('veterans.json must list 1613 players, got ' + veterans.length);
 const vetTeams = new Set();
 const vetIds = new Set();
 const vetPos = new Set(['QB', 'RB', 'WR', 'TE', 'OT', 'IOL', 'EDGE', 'DL', 'DT', 'LB', 'CB', 'S']);
-const vetTiers = new Set(['Star', 'Starter', 'Depth']);
+const vetTiers = new Set(['Franchise', 'Star', 'Starter', 'Depth']);
+const vetKeys = ['age', 'franchise_overpay', 'id', 'interested_teams', 'name', 'note', 'on_trade_block', 'position', 'rumor_note', 'rumor_source', 'rumor_updated', 'team', 'tier', 'value'];
 const vetCounts = {};
+let rumorCount = 0;
+const franchiseOverpay = [];
 for (const v of veterans) {
   if (!v || typeof v !== 'object') fail('veteran row is not an object');
+  const keys = Object.keys(v).sort();
+  if (keys.join(',') !== vetKeys.join(',')) fail('veteran ' + (v.id || '?') + ' must use only the 14 public keys, got ' + keys.join(','));
   if (!v.id || typeof v.id !== 'string') fail('veteran missing id');
   if (vetIds.has(v.id)) fail('duplicate veteran id ' + v.id);
   vetIds.add(v.id);
@@ -116,14 +121,25 @@ for (const v of veterans) {
   if (!Number.isInteger(v.age) || v.age <= 0) fail('veteran ' + v.id + ' needs a positive integer age');
   if (!vetTiers.has(v.tier)) fail('veteran ' + v.id + ' has invalid tier ' + v.tier);
   if (!v.note || typeof v.note !== 'string') fail('veteran ' + v.id + ' missing note');
+  if (typeof v.franchise_overpay !== 'boolean') fail('veteran ' + v.id + ' needs franchise_overpay boolean');
+  if (typeof v.on_trade_block !== 'boolean') fail('veteran ' + v.id + ' needs on_trade_block boolean');
+  if (typeof v.rumor_note !== 'string') fail('veteran ' + v.id + ' needs rumor_note string');
+  if (typeof v.rumor_updated !== 'string') fail('veteran ' + v.id + ' needs rumor_updated string');
+  if (typeof v.rumor_source !== 'string') fail('veteran ' + v.id + ' needs rumor_source string');
+  if (!Array.isArray(v.interested_teams)) fail('veteran ' + v.id + ' needs interested_teams array');
+  if (v.on_trade_block) rumorCount++;
+  if (v.franchise_overpay) franchiseOverpay.push(v.name);
   const blob = JSON.stringify(v);
   if (blob.includes('\u2014')) fail('em dash found in veteran ' + v.id);
 }
 if (vetTeams.size !== 32) fail('veterans.json teams !=32');
 for (const team of Object.keys(d.teams)) {
   if (!vetTeams.has(team)) fail('veterans.json missing team ' + team);
-  if (vetCounts[team] !== 4) fail('veterans.json team ' + team + ' has ' + vetCounts[team] + ' players, expected 4');
+  if ((vetCounts[team] || 0) < 40) fail('veterans.json team ' + team + ' has ' + vetCounts[team] + ' players, expected a full roster');
 }
+if (rumorCount !== 22) fail('veterans.json must list 22 trade-rumor players, got ' + rumorCount);
+const franchiseNames = franchiseOverpay.slice().sort().join('|');
+if (franchiseNames !== 'Joe Burrow|Josh Allen|Patrick Mahomes') fail('franchise_overpay must be Mahomes, Allen, and Burrow, got ' + franchiseOverpay.join(', '));
 const vetRaw = fs.readFileSync('veterans.json', 'utf8');
 if (vetRaw.includes('\u2014')) fail('em dash found in veterans.json');
 

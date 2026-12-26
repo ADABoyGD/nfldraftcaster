@@ -1,4 +1,7 @@
 # DraftCaster standalone rules
+
+Our Mission: Be an incredible source for NFL Draft and college football news, leverage that news to power the livest draft simulator in the sport, and build better, more intuitive tools than the competition.
+
 Canonical repo ADABoyGD/nfldraftcaster main for nfldraftcaster.com only. How Bout Wow remains ADABoyGD/howboutwow-site. Tankathon draft order. No em dashes in public copy. No team/NFL logos. Our Verdict only. Mobile no clipping, Restart visible.
 
 ## Rankings and data refresh
@@ -13,3 +16,6 @@ Read `README.md` section **Rankings, Data Refresh & Bot Operating Rules** and `d
 - Never put returning or transfer-portal players back into `draftPool()`.
 - Update `board_meta` and source dates honestly. Do not hardcode stale Week 15 pick numbers.
 - Refresh snapshots with `npm run fetch-snapshots`. If a live fetch fails, keep the dated snapshot and do not invent ranks.
+
+## Pre-Draft Trades
+Read `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` before editing `veterans.json`, Pre-Draft Trades, the Trade Room, rumor tags, or `assets/war-room-bg.*`. Keep the public 14-key roster schema. Do not publish valuation formulas in this repo.
