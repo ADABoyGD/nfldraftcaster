@@ -40,11 +40,11 @@ function applyOrder(data, snapshot) {
 function updateBoardMeta(data, sources, before, draftable) {
   const { risers, fallers } = movementLists(before, draftable);
   const held = data.prospects.filter(isOutOfDraft).length;
-  data.updated = 'Dec 25, 2026';
+  data.updated = 'Dec 26, 2026';
   data.board_meta = data.board_meta || {};
-  data.board_meta.updated_label = 'Dec 25, 2026 (4-Tier Recalc)';
+  data.board_meta.updated_label = 'Dec 26, 2026 (4-Tier Recalc)';
   data.board_meta.cycle = 'Pre-Combine Twice-Weekly';
-  data.board_meta.headline = 'Dec 25 recalc: 4-tier talent board for consensus_rank, mock-driven expected_draft_slot, live deep boards for Day 3, and returning or portal players kept out of the draftable pool.';
+  data.board_meta.headline = 'Dec 26 exclusion: Kade Pieper returning to Iowa leaves the draftable pool. consensus_rank stays the 4-tier talent board and expected_draft_slot stays mock-driven.';
   data.board_meta.top_risers = risers;
   data.board_meta.top_fallers = fallers;
   data.board_meta.sources_note = 'consensus_rank is rebuilt by tools/recalculate-rankings.js from data/sources.json. Tier 1 and Tier 2 talent boards set the board. expected_draft_slot is computed separately from the MDDB consensus mock, MDDB consensus board, and latest Tier 1 and Tier 2 analyst mocks. Tankathon is order only. Tier 3 sources are single-job only. Tier 4 sources stay dropped.';
@@ -83,7 +83,7 @@ function updateNewsRanks(prospects) {
   if (!fs.existsSync(file)) return;
   const feed = JSON.parse(fs.readFileSync(file, 'utf8'));
   const byName = new Map(prospects.map(p => [p.name, p]));
-  for (const brief of feed.briefs || []) {
+  for (const brief of [...(feed.briefs || []), ...(feed.blogs || [])]) {
     for (const link of brief.prospect_links || []) {
       const p = byName.get(link.name);
       if (!p) continue;

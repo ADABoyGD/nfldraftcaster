@@ -293,9 +293,9 @@ async function main() {
     assert(!pre.started, 'pre-draft Trade-Up Builder should open before Start Draft');
     assert(!/Start a draft first/.test(pre.lead), 'pre-draft builder should not ask the user to start a draft first: ' + pre.lead);
     assert(pre.optionCount > 0 && !pre.disabled, 'pre-draft Target pick should list earlier CPU picks: ' + JSON.stringify(pre.options));
-    assert(pre.options.every(o => +o.value < 17), 'CLE pre-draft targets should be ahead of pick 17: ' + JSON.stringify(pre.options.map(o => o.value)));
+    assert(pre.options.every(o => +o.value < 16), 'CLE pre-draft targets should be ahead of pick 16: ' + JSON.stringify(pre.options.map(o => o.value)));
     assert(pre.recvPicks.length > 0, 'pre-draft You Receive should list the partner 2027 picks');
-    assert(pre.givePicks.includes(17) || pre.givePicks.length > 0, 'pre-draft You Give should list CLE 2027 picks: ' + JSON.stringify(pre.givePicks));
+    assert(pre.givePicks.includes(16) || pre.givePicks.length > 0, 'pre-draft You Give should list CLE 2027 picks: ' + JSON.stringify(pre.givePicks));
     assert(pre.giveFutures.length > 0, 'pre-draft You Give should list 2028 futures');
     assert(/You receive/.test(pre.chart) && /You give/.test(pre.chart), 'pre-draft trade chart should price the starter package: ' + pre.chart);
     assert(!pre.sendDisabled, 'Send Offer should enable once a target and offered capital are selected');
