@@ -2177,7 +2177,7 @@ function buildTradeOffers(pick){
   let jump=target.o-pick.o;
   let prob=Math.max(.05,Math.min(.97,baseProb*(.35+.70*motive)*(.60+.65*agg)*(1+.35*bias)*Math.exp(-jump/(round<=2?22:14))));
   // package search: later pick plus extra current-year picks and/or a 2028 future pick. Never a bare 1-for-1.
-  let later=state.picks.slice(j+1).filter(p=>p.team==buyer).slice(0,8);
+  let later=remainingCurrentPicks(buyer).filter(p=>p.o>target.o).slice(0,8);
   let desired=1.02+.14*motive+(pick.o<=10&&fit&&fit.position=='QB'?.12:0);
   let best=null,fallback=null;
   let combos=[[]];
@@ -2252,13 +2252,18 @@ function clearTradeOffers(){
  $('offers').innerHTML=`<p class="small">${next?`Trade-down offers land here when you are on the clock at pick #${next.o}. Hit Trade offers and we will bring this desk to you.`:'Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.'}</p>`;
 }
 function currentPickVia(pick,viewer){let orig=pick&&(pick.orig||'');let owner=viewer||(pick&&pick.team);return orig&&owner&&orig!==owner?' (via '+orig+')':''}
-function currentPickLabel(pick,viewer){if(pick==null)return '';if(typeof pick==='number'){let ctx=typeof tradeCtx==='function'?tradeCtx():state;let found=ctx&&ctx.picks.find(p=>p.o===pick);return found?currentPickLabel(found,viewer):'#'+pick}return '#'+pick.o+currentPickVia(pick,viewer)}
+function currentPickLabel(pick,viewer){if(pick==null)return '';if(typeof pick==='number'){let found=findCtxPick(pick);return found?currentPickLabel(found,viewer):'#'+pick}return '#'+pick.o+currentPickVia(pick,viewer)}
 function packageLabel(picks,futures,vets,viewerTeam){if(typeof vets==='string'&&viewerTeam==null){viewerTeam=vets;vets=[]}let bits=(picks||[]).map(n=>currentPickLabel(n,viewerTeam));(futures||[]).forEach(item=>bits.push(futureAssetLabel(item,viewerTeam)));(vets||[]).forEach(item=>bits.push(vetAssetLabel(item,true)));return bits.join(' + ')||'none'}
 function defaultTradeRoomCopy(){return 'Future picks: 2028 R1-R7 available, discounted 25%. Veterans can be packaged at full Rich Hill chart value. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.'}
 let tradeRoomPartner=null,tradeRoomSel={givePicks:[],giveFutures:[],giveVets:[],getPicks:[],getFutures:[],getVets:[]},tradeRoomBound=false,tradeRoomMsg='';
 function resetTradeRoomSel(){tradeRoomSel={givePicks:[],giveFutures:[],giveVets:[],getPicks:[],getFutures:[],getVets:[]}}
-function remainingCurrentPicks(team){let ctx=typeof tradeCtx==='function'?tradeCtx():state;if(!ctx)return [];return ctx.picks.filter((p,i)=>i>=(ctx.idx||0)&&p.team===team)}
-function remainingUserPicks(){let ctx=typeof tradeCtx==='function'?tradeCtx():state;if(!ctx)return [];return ctx.picks.filter((p,i)=>i>=(ctx.idx||0)&&isUserTeam(p.team))}
+function ctxRoundCount(ctx){if(ctx&&ctx.picks&&ctx.picks.length)return ctx.picks.reduce((m,p)=>Math.max(m,p.r||0),0);return currentRoundCount()}
+function laterRoundOwner(o,ctx){ctx=ctx||(typeof tradeCtx==='function'?tradeCtx():state);if(!ctx)return null;let m=ctx.offOwner||{};if(m[o])return m[o];let p=D&&D.picks.find(q=>q.o==o);return p?p.team:null}
+function laterRoundPicks(ctx){ctx=ctx||(typeof tradeCtx==='function'?tradeCtx():state);if(!ctx||!D)return [];let maxR=ctxRoundCount(ctx);return D.picks.filter(p=>p.r>maxR).map(p=>({o:p.o,r:p.r,orig:p.orig||p.team,team:laterRoundOwner(p.o,ctx),offBoard:true}))}
+function findCtxPick(o,ctx){ctx=ctx||(typeof tradeCtx==='function'?tradeCtx():state);if(!ctx)return null;let live=ctx.picks&&ctx.picks.find(p=>p.o===o);if(live)return live;return laterRoundPicks(ctx).find(p=>p.o===o)||null}
+function moveCtxPick(ctx,o,toTeam,fromCheck){if(!ctx||o==null||!toTeam)return;let live=ctx.picks&&ctx.picks.find(p=>p.o===o);if(live){if(!fromCheck||fromCheck(live.team))live.team=toTeam;return}let src=D&&D.picks.find(p=>p.o===o);if(!src||src.r<=ctxRoundCount(ctx))return;let owner=laterRoundOwner(o,ctx);if(owner&&(!fromCheck||fromCheck(owner)))(ctx.offOwner||(ctx.offOwner={}))[o]=toTeam}
+function remainingCurrentPicks(team){let ctx=typeof tradeCtx==='function'?tradeCtx():state;if(!ctx)return [];let live=(ctx.picks||[]).filter((p,i)=>i>=(ctx.idx||0)&&p.team===team);return live.concat(laterRoundPicks(ctx).filter(p=>p.team===team))}
+function remainingUserPicks(){let ctx=typeof tradeCtx==='function'?tradeCtx():state;if(!ctx)return [];let live=(ctx.picks||[]).filter((p,i)=>i>=(ctx.idx||0)&&isUserTeam(p.team));return live.concat(laterRoundPicks(ctx).filter(p=>isUserTeam(p.team)))}
 function tradeRoomLastLine(){
  let trades=state&&Array.isArray(state.userTrades)?state.userTrades:[];
  if(trades.length){let last=trades[trades.length-1];return '<b>Last trade:</b> '+escHtml(last.line||'')}
@@ -2425,7 +2430,8 @@ function executeRoomTrade(deal){
  state.userTrades=state.userTrades||[];
  let line=`TRADE: ${userTeam} sends ${packageLabel(deal.givePicks,deal.giveFutures,deal.giveVets,userTeam)} to ${deal.from} for ${packageLabel(deal.getPicks,deal.getFutures,deal.getVets,deal.from)}`+acquiredVetNeedNote(userTeam,deal.getVets);
  state.userTrades.push({round:pick?pick.r:1,buyer:userTeam,seller:deal.from,pick:deal.getPicks[0]||deal.givePicks[0]||0,givePicks:deal.givePicks.slice(),getPicks:deal.getPicks.slice(),giveFutures:deal.giveFutures.slice(),getFutures:deal.getFutures.slice(),giveVets:deal.giveVets.slice(),getVets:deal.getVets.slice(),line});
- state.picks.forEach(p=>{if(deal.givePicks.includes(p.o)&&isUserTeam(p.team))p.team=deal.from;if(deal.getPicks.includes(p.o)&&p.team===deal.from)p.team=userTeam});
+ deal.givePicks.forEach(o=>moveCtxPick(state,o,deal.from,isUserTeam));
+ deal.getPicks.forEach(o=>moveCtxPick(state,o,userTeam,team=>team===deal.from));
  deal.getFutures.forEach(id=>{let a=futureAssetById(id);if(a&&a.owner===deal.from)a.owner=userTeam});
  deal.giveFutures.forEach(id=>{let a=futureAssetById(id);if(a&&isUserTeam(a.owner))a.owner=deal.from});
  deal.getVets.forEach(id=>{let v=vetAssetById(id);if(v&&v.owner===deal.from)v.owner=userTeam});
@@ -2466,7 +2472,8 @@ function userFutureInventory(){
 }
 function renderRemaining(){
  let rem=$('remaining');if(!rem||!D)return;
- let picks=state?remainingUserPicks():((typeof preDraftMatchesSetup==='function'&&preDraftMatchesSetup())?preDraft.picks.filter(p=>setupUserTeams().includes(p.team)):D.picks.filter(p=>setupUserTeams().includes(p.team)));
+ let picks=remainingUserPicks();
+ if(!picks.length&&!state)picks=D.picks.filter(p=>setupUserTeams().includes(p.team));
  let futs=state?userFutureInventory():[];
  if(!state){
   if(typeof preDraftMatchesSetup==='function'&&preDraftMatchesSetup())setupUserTeams().forEach(team=>{(preDraft.futureAssets||[]).filter(a=>a.owner===team).forEach(a=>futs.push(a))});
@@ -2525,7 +2532,8 @@ function executeTradeDown(o){
  let giveFutures=resolveFutureIds(deal.giveFutures,state.team),getFutures=resolveFutureIds(deal.getFutures,o.from);
  let line=`TRADE: ${state.team} sends ${packageLabel(givePicks,giveFutures,giveVets,state.team)} to ${o.from} for ${packageLabel(getPicks,getFutures,getVets,o.from)}`+acquiredVetNeedNote(state.team,getVets);
  state.userTrades.push({round:pick.r,buyer:o.from,seller:state.team,pick:o.give,givePicks,getPicks,giveFutures,getFutures,giveVets,getVets,target:o.targetName,targetPos:o.targetPos,line});
- state.picks.forEach(p=>{if(givePicks.includes(p.o))p.team=o.from;if(getPicks.includes(p.o))p.team=state.team});
+ givePicks.forEach(n=>moveCtxPick(state,n,o.from));
+ getPicks.forEach(n=>moveCtxPick(state,n,state.team));
  transferFutureAssets(getFutures,o.from,state.team);
  transferFutureAssets(giveFutures,state.team,o.from);
  transferVetAssets(getVets,o.from,state.team);
@@ -2784,6 +2792,7 @@ function applyPreDraftToState(){
  state.picks.forEach(p=>{if(byO[p.o]&&D.teams[byO[p.o]])p.team=byO[p.o]});
  if(futureLedgerReady(preDraft.futureAssets))state.futureAssets=JSON.parse(JSON.stringify(preDraft.futureAssets));
  if(vetLedgerReady(preDraft.vetAssets))state.vetAssets=JSON.parse(JSON.stringify(preDraft.vetAssets));
+ if(preDraft.offOwner&&typeof preDraft.offOwner==='object')state.offOwner=JSON.parse(JSON.stringify(preDraft.offOwner));
  state.userTrades=JSON.parse(JSON.stringify(preDraft.userTrades||[]));
  syncLegacyFutureState(state);
  preDraft=null;
@@ -3014,7 +3023,8 @@ function executeTradeUp(deal){
  let giveFutures=resolveFutureIds(deal.giveFutures,ctx.team,ctx),getFutures=resolveFutureIds(deal.getFutures||[],deal.from,ctx);
  let line=`TRADE: ${ctx.team} sends ${packageLabel(deal.givePicks,giveFutures,giveVets,ctx.team)} to ${deal.from} for ${packageLabel(deal.getPicks,getFutures,getVets,deal.from)}`+acquiredVetNeedNote(ctx.team,getVets);
  ctx.userTrades.push({round:target.r,buyer:ctx.team,seller:deal.from,pick:deal.targetO,givePicks:deal.givePicks.slice(),getPicks:deal.getPicks.slice(),giveFutures:giveFutures.slice(),getFutures:getFutures.slice(),giveVets:giveVets.slice(),getVets:getVets.slice(),line});
- ctx.picks.forEach(p=>{if(deal.givePicks.includes(p.o))p.team=deal.from;if(deal.getPicks.includes(p.o))p.team=ctx.team});
+ deal.givePicks.forEach(o=>moveCtxPick(ctx,o,deal.from));
+ deal.getPicks.forEach(o=>moveCtxPick(ctx,o,ctx.team));
  transferFutureAssets(getFutures,deal.from,ctx.team);
  transferFutureAssets(giveFutures,ctx.team,deal.from);
  transferVetAssets(getVets,deal.from,ctx.team);
