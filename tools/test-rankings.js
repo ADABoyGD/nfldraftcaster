@@ -38,12 +38,18 @@ const day3 = data.prospects.filter(p => !isOutOfDraft(p) && p.consensus_rank >= 
 assert.ok(day3.filter(p => p.big_boards_counted >= 3).length >= 60, 'Day 3 ranks 101-200 should be driven by live deep boards');
 
 const excluded = sources.draftable_pool.dec25_excluded;
-assert.strictEqual(excluded.length, 12);
+assert.strictEqual(excluded.length, 13);
 for (const name of excluded) {
   const p = data.prospects.find(x => x.name === name);
   assert.ok(p, name + ' should remain in data.json');
   assert.ok(isOutOfDraft(p), name + ' should be marked out of the draft');
 }
+assert.ok(excluded.includes('Kade Pieper'));
+assert.ok(!excluded.includes('Jett Jefferson'));
+assert.strictEqual(data.prospects.find(p => p.name === 'Kade Pieper').draft_status, 'Returning to school (announced Dec 25, 2026)');
+const jefferson = data.prospects.find(p => p.name === 'Jett Jefferson');
+assert.ok(jefferson && !isOutOfDraft(jefferson), 'Jett Jefferson must stay draftable');
+assert.match(jefferson.draft_status, /Decision pending/);
 
 const anthony = data.prospects.find(p => p.name === 'Anthony Smith' && p.school === 'Minnesota');
 assert.ok(anthony && !isOutOfDraft(anthony), 'Minnesota EDGE Anthony Smith must stay draftable');
@@ -56,8 +62,9 @@ assert.ok(!html.includes('function draftPool(){return (D&&D.prospects||[]).slice
 const draftable = data.prospects.filter(p => !isOutOfDraft(p));
 assert.strictEqual(draftable.length, data.prospects.length - excluded.length);
 assert.deepStrictEqual(validateRanks(data.prospects), []);
-assert.ok(draftable.every(p => p.consensus_rank >= 1 && p.consensus_rank <= 296));
-assert.ok(data.prospects.filter(isOutOfDraft).every(p => p.consensus_rank >= 297));
+assert.strictEqual(draftable.length, 295);
+assert.ok(draftable.every(p => p.consensus_rank >= 1 && p.consensus_rank <= 295));
+assert.ok(data.prospects.filter(isOutOfDraft).every(p => p.consensus_rank >= 296));
 assert.ok(draftable.every(p => p.expected_draft_slot != null));
 
 const cheeks = data.prospects.find(p => p.name === 'Sebastian Cheeks');
@@ -84,19 +91,19 @@ const p241 = data.picks.find(p => p.o === 241);
 assert.strictEqual(p4.team, 'PHI');
 assert.strictEqual(p10.team, 'NYJ');
 assert.strictEqual(p10.orig, 'DAL');
-assert.strictEqual(p16.team, 'DAL');
-assert.strictEqual(p16.orig, 'GB');
-assert.strictEqual(p17.team, 'CLE');
-assert.strictEqual(p17.orig, 'CLE');
+assert.strictEqual(p16.team, 'CLE');
+assert.strictEqual(p16.orig, 'LAR');
+assert.strictEqual(p17.team, 'DAL');
+assert.strictEqual(p17.orig, 'GB');
 assert.strictEqual(p18.team, 'CLE');
-assert.strictEqual(p18.orig, 'LAR');
+assert.strictEqual(p18.orig, 'CLE');
 assert.strictEqual(p45.team, 'DAL');
 assert.strictEqual(p45.orig, 'DAL');
 assert.strictEqual(p122.team, 'DAL');
 assert.strictEqual(p122.orig, 'PIT');
 assert.strictEqual(p241.team, 'DAL');
 assert.strictEqual(p241.orig, 'NE');
-assert.deepStrictEqual(data.picks.filter(p => p.team === 'DAL').map(p => p.o).sort((a, b) => a - b), [16, 45, 122, 241]);
+assert.deepStrictEqual(data.picks.filter(p => p.team === 'DAL').map(p => p.o).sort((a, b) => a - b), [17, 45, 122, 241]);
 
 const clone = JSON.parse(JSON.stringify(data.prospects));
 const ranked = rankProspects(clone, sources);
