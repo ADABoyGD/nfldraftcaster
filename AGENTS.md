@@ -1,4 +1,7 @@
 # DraftCaster standalone rules
+
+Our Mission: Be an incredible source for NFL Draft and college football news, leverage that news to power the livest draft simulator in the sport, and build better, more intuitive tools than the competition.
+
 Canonical repo ADABoyGD/nfldraftcaster main for nfldraftcaster.com only. How Bout Wow remains ADABoyGD/howboutwow-site. Tankathon draft order. No em dashes in public copy. No team/NFL logos. Our Verdict only. Mobile no clipping, Restart visible.
 
 ## Rankings and data refresh
