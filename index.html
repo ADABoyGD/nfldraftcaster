@@ -4348,6 +4348,107 @@ function setSpeedMenu(open){
     menu.style.top=top+'px';
   }
 }
+const PHONE_HIST='dcPhoneDraft';
+const PHONE_TABS=['available','board','picks','trades'];
+let phoneGuardArmed=false;
+let phoneHistoryLock=false;
+let phoneHistoryCollapsing=false;
+function phoneHistUrl(){return location.pathname+location.search+location.hash}
+function phoneHistoryState(){return history.state&&typeof history.state==='object'?history.state:{}}
+function phoneOverlayKind(){
+  if(typeof watchIsFsActive==='function'&&watchIsFsActive())return 'video';
+  if(document.querySelector('dialog[open]'))return 'dialog';
+  let room=$('v2');
+  if(room&&!room.classList.contains('roomhidden'))return 'room';
+  if(document.body.classList.contains('phone-menu'))return 'menu';
+  if(document.body.classList.contains('phone-settings'))return 'settings';
+  if(document.body.classList.contains('phone-sheet'))return 'sheet';
+  if(document.body.classList.contains('phone-speed-open'))return 'speed';
+  if(document.body.classList.contains('board-open')&&document.body.classList.contains('draft-started'))return 'board';
+  if(document.body.classList.contains('news-open')&&document.body.classList.contains('draft-started'))return 'news';
+  return '';
+}
+function phoneAtHome(){return phoneOn()&&(phoneTab||'available')==='available'&&!phoneOverlayKind()}
+function phoneNeedsGuard(){return phoneOn()&&!phoneAtHome()}
+function phoneGuardPayload(){return {tab:phoneTab||'available',overlay:phoneOverlayKind()}}
+function writePhoneGuard(mode){
+  let next=Object.assign({},phoneHistoryState(),{[PHONE_HIST]:phoneGuardPayload()});
+  try{
+    if(mode==='push')history.pushState(next,'',phoneHistUrl());
+    else history.replaceState(next,'',phoneHistUrl());
+    phoneGuardArmed=true;
+  }catch(e){}
+}
+function collapsePhoneGuard(){
+  if(!phoneGuardArmed||phoneHistoryCollapsing||phoneHistoryLock)return;
+  phoneHistoryCollapsing=true;
+  phoneGuardArmed=false;
+  try{history.back()}catch(e){phoneHistoryCollapsing=false}
+}
+function syncPhoneHistory(replaceOnly){
+  if(phoneHistoryLock||phoneHistoryCollapsing)return;
+  if(!phoneOn()){
+    if(phoneGuardArmed)collapsePhoneGuard();
+    return;
+  }
+  if(!phoneNeedsGuard()){
+    collapsePhoneGuard();
+    return;
+  }
+  if(phoneGuardArmed||replaceOnly)writePhoneGuard(phoneGuardArmed||replaceOnly?'replace':'push');
+  else writePhoneGuard('push');
+}
+function closePhoneOverlay(){
+  if(typeof watchIsFsActive==='function'&&watchIsFsActive()&&typeof watchDismissFs==='function'){watchDismissFs();return true}
+  let dlg=document.querySelector('dialog[open]');
+  if(dlg){
+    if(dlg.id==='card'&&typeof closePlayerCard==='function')closePlayerCard();
+    else if(dlg.id==='rankModal'&&typeof closeRankModal==='function')closeRankModal();
+    else if(dlg.id==='counterModal'&&typeof closeCounterModal==='function')closeCounterModal();
+    else if(dlg.id==='tradeUpModal'&&typeof closeTradeUpModal==='function')closeTradeUpModal(true);
+    else dlg.close();
+    return true;
+  }
+  let room=$('v2');
+  if(room&&!room.classList.contains('roomhidden')){
+    if(typeof closeRoom==='function')closeRoom();
+    return true;
+  }
+  if(document.body.classList.contains('phone-menu')||document.body.classList.contains('phone-settings')||document.body.classList.contains('phone-sheet')||document.body.classList.contains('phone-speed-open')){
+    closeSheets();
+    return true;
+  }
+  if((document.body.classList.contains('board-open')||document.body.classList.contains('news-open'))&&document.body.classList.contains('draft-started')){
+    document.querySelector('.dc-toptabs button[data-dc-tab="sim"]')?.click();
+    return true;
+  }
+  return false;
+}
+let phoneHistoryRestored=false;
+function restorePhoneHistoryView(){
+  if(phoneHistoryRestored||!phoneOn())return;
+  phoneHistoryRestored=true;
+  let saved=history.state&&history.state[PHONE_HIST];
+  if(!saved)return;
+  phoneGuardArmed=true;
+  if(saved.tab&&PHONE_TABS.includes(saved.tab)&&saved.tab!==phoneTab)setPhoneTab(saved.tab,true);
+  if(phoneNeedsGuard())writePhoneGuard('replace');
+}
+function onPhonePopState(){
+  if(phoneHistoryCollapsing){phoneHistoryCollapsing=false;return}
+  phoneGuardArmed=false;
+  if(!phoneOn())return;
+  phoneHistoryLock=true;
+  try{
+    if(closePhoneOverlay()){
+      if(phoneNeedsGuard())writePhoneGuard('push');
+      return;
+    }
+    if((phoneTab||'available')!=='available')setPhoneTab('available',true);
+  }finally{
+    phoneHistoryLock=false;
+  }
+}
 function closeSheets(){
   document.body.classList.remove('phone-sheet','phone-recent','phone-offers','phone-menu','phone-settings','phone-speed-open');
   let back=$('phoneBack');if(back)back.hidden=true;
@@ -4362,8 +4463,9 @@ function openSheet(kind){
   let sheet=$(kind==='recent'?'recentSheet':'offerSheet');if(sheet)sheet.hidden=false;
   if(kind==='recent')paintRecentSheet();
   else paintOfferSheet();
+  syncPhoneHistory();
 }
-function setPhoneTab(tab){
+function setPhoneTab(tab,fromHistory){
   if(!tab)return;
   saveScroll();
   phoneTab=tab;
@@ -4380,6 +4482,7 @@ function setPhoneTab(tab){
       setTimeout(go,40);setTimeout(go,180);setTimeout(go,420);
     }
   }else restoreScroll();
+  if(!fromHistory)syncPhoneHistory();
 }
 window.setPhoneTab=setPhoneTab;
 function picksUntilMine(){
@@ -4461,11 +4564,13 @@ function enterOrExit(){
   let want=isPhone()&&!!state;
   document.body.classList.toggle('phone-draft',want);
   document.body.classList.toggle('phone-done',!!(want&&state&&state.done));
-  if(!want){closeSheets();document.body.classList.remove('phone-action','phone-done');delete document.body.dataset.phoneTab;return}
+  if(!want){closeSheets();document.body.classList.remove('phone-action','phone-done');delete document.body.dataset.phoneTab;syncPhoneHistory();return}
   if(!document.body.dataset.phoneTab)setPhoneTab(phoneTab||'available');
   paintStatus();paintAction();syncPause();syncMenuBits();
   if(document.body.classList.contains('phone-offers'))paintOfferSheet();
   if(document.body.classList.contains('phone-recent'))paintRecentSheet();
+  restorePhoneHistoryView();
+  syncPhoneHistory();
 }
 window.syncPhoneDraft=enterOrExit;
 function bind(){
@@ -4476,24 +4581,25 @@ function bind(){
     e.stopPropagation();
     let open=!document.body.classList.contains('phone-speed-open');
     closeSheets();
-    if(open)setSpeedMenu(true);
+    if(open){setSpeedMenu(true);syncPhoneHistory()}
   };
-  document.querySelectorAll('#phoneDraftSpeed button').forEach(b=>b.addEventListener('click',()=>setSpeedMenu(false)));
+  document.querySelectorAll('#phoneDraftSpeed button').forEach(b=>b.addEventListener('click',()=>{setSpeedMenu(false);syncPhoneHistory()}));
   document.addEventListener('click',e=>{
     if(!document.body.classList.contains('phone-speed-open'))return;
     if(e.target.closest('#phoneDraftSpeed,#phoneSpeedBtn'))return;
     setSpeedMenu(false);
+    syncPhoneHistory();
   });
   let menuBtn=$('phoneMenuBtn');if(menuBtn)menuBtn.onclick=()=>{
     let open=!document.body.classList.contains('phone-menu');
     closeSheets();
-    if(open){document.body.classList.add('phone-menu');let back=$('phoneBack');if(back)back.hidden=false;menuBtn.setAttribute('aria-expanded','true')}
+    if(open){document.body.classList.add('phone-menu');let back=$('phoneBack');if(back)back.hidden=false;menuBtn.setAttribute('aria-expanded','true');syncPhoneHistory()}
   };
   let back=$('phoneBack');if(back)back.onclick=closeSheets;
   document.querySelectorAll('[data-close-sheet]').forEach(b=>b.onclick=e=>{e.stopPropagation();closeSheets()});
   let status=$('phoneStatus');if(status){status.onclick=()=>openSheet((onClock()||offerCount())?'offers':'recent');status.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet((onClock()||offerCount())?'offers':'recent')}}}
   let action=$('phoneAction');if(action)action.onclick=()=>openSheet('offers');
-  let settings=$('phoneSettingsBtn');if(settings)settings.onclick=()=>{closeSheets();document.body.classList.add('phone-settings');let sheet=$('settingsSheet');if(sheet)sheet.classList.remove('roomhidden');let back=$('phoneBack');if(back)back.hidden=false};
+  let settings=$('phoneSettingsBtn');if(settings)settings.onclick=()=>{closeSheets();document.body.classList.add('phone-settings');let sheet=$('settingsSheet');if(sheet)sheet.classList.remove('roomhidden');let back=$('phoneBack');if(back)back.hidden=false;syncPhoneHistory()};
   let backToDraft=$('phoneBackToDraft');if(backToDraft)backToDraft.onclick=()=>closeSheets();
   let bigBoard=$('phoneBigBoardBtn');if(bigBoard)bigBoard.onclick=()=>{closeSheets();document.querySelector('.dc-toptabs button[data-dc-tab="board"]')?.click()};
   let newsBtn=$('phoneNewsBtn');if(newsBtn)newsBtn.onclick=()=>{closeSheets();document.querySelector('.dc-toptabs button[data-dc-tab="news"]')?.click()};
@@ -4518,6 +4624,15 @@ function bind(){
     if(typeof window.card==='function')window.card(+row.dataset.playerRank);
   });
   addEventListener('resize',()=>enterOrExit());
+  addEventListener('popstate',onPhonePopState);
+  addEventListener('pageshow',()=>{restorePhoneHistoryView();syncPhoneHistory()});
+  if(window.MutationObserver){
+    let watch=new MutationObserver(()=>syncPhoneHistory());
+    watch.observe(document.body,{attributes:true,attributeFilter:['class','data-phone-tab']});
+    document.querySelectorAll('dialog').forEach(dlg=>watch.observe(dlg,{attributes:true,attributeFilter:['open','class']}));
+    let room=$('v2');if(room)watch.observe(room,{attributes:true,attributeFilter:['class']});
+    document.querySelectorAll('dialog').forEach(dlg=>dlg.addEventListener('close',()=>syncPhoneHistory()));
+  }
 }
 bind();
 enterOrExit();
