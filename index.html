@@ -4459,6 +4459,165 @@ html.pc-video-rotated,body.pc-video-rotated{overflow:hidden;background:#000}
  body.phone-draft #v2:not(.roomhidden){position:fixed;left:0;right:0;bottom:0;width:100%;max-width:100%;max-height:none;height:auto;margin:0;border-radius:0;z-index:80;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:none;box-shadow:none}
 }
 </style>
+<style>
+/* Dec 26 2026: DraftCaster War Room artwork on Pre-Draft Trades, Trade-Up Builder, and live Trade Room */
+.warroom-art,
+#preDraftTrades,
+#tradeUpModal,
+#v2[data-room="trade"]{
+ background-color:#071226;
+ background-image:linear-gradient(180deg,rgba(7,18,38,.28) 0%,rgba(7,18,38,.48) 26%,rgba(7,18,38,.68) 100%),url("/assets/war-room-bg.jpg");
+ background-image:linear-gradient(180deg,rgba(7,18,38,.28) 0%,rgba(7,18,38,.48) 26%,rgba(7,18,38,.68) 100%),-webkit-image-set(url("/assets/war-room-bg.webp") 1x,url("/assets/war-room-bg.jpg") 1x);
+ background-image:linear-gradient(180deg,rgba(7,18,38,.28) 0%,rgba(7,18,38,.48) 26%,rgba(7,18,38,.68) 100%),image-set(url("/assets/war-room-bg.webp") type("image/webp"),url("/assets/war-room-bg.jpg") type("image/jpeg"));
+ background-size:cover;
+ background-position:center top;
+ background-repeat:no-repeat;
+}
+#preDraftTrades{
+ color:#eef4ff;
+ border:1px solid rgba(200,168,75,.72);
+ box-shadow:inset 0 3px 0 #e8c766,0 16px 40px #0008;
+ padding:10px;
+ gap:10px;
+}
+#preDraftTrades .predrafttrades-head,
+#preDraftTrades .predrafttrades-tools,
+#preDraftTrades .predraftleague,
+#preDraftTrades .predrafttraderoom,
+#preDraftTrades .predrafttradelog,
+#preDraftTrades .tradecol,
+#preDraftTrades .trademeter,
+#v2[data-room="trade"] .roombar,
+#v2[data-room="trade"] [data-room],
+#v2[data-room="trade"] #tradeRoom,
+#v2[data-room="trade"] .tradecol,
+#v2[data-room="trade"] .trademeter,
+#tradeUpModal .countercol,
+#tradeUpModal .counterstat,
+#tradeUpModal .tradeuphead{
+ background:rgba(7,18,38,.84);
+ color:#eef4ff;
+ border:1px solid rgba(200,168,75,.62);
+ box-shadow:inset 0 1px 0 rgba(232,199,102,.28);
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
+}
+#preDraftTrades .predrafttrades-head,
+#preDraftTrades .predrafttrades-tools,
+#preDraftTrades .predraftleague,
+#preDraftTrades .predrafttraderoom,
+#preDraftTrades .predrafttradelog{
+ border-radius:12px;
+}
+#preDraftTrades .predrafttrades-head{
+ padding:18px 14px 16px;
+ min-height:92px;
+ background:rgba(7,18,38,.58);
+ text-shadow:0 1px 10px #000c;
+}
+#preDraftTrades .predrafttrades-head h2,
+#tradeUpModal h2,
+#v2[data-room="trade"] .roombar h2,
+#v2[data-room="trade"] h3{color:#fff}
+#preDraftTrades .predrafttrades-head p,
+#preDraftTrades .small,
+#preDraftTrades .predrafttradelog .small,
+#tradeUpModal .small,
+#v2[data-room="trade"] .small,
+#v2[data-room="trade"] #tradeRoom{color:#dbe7f5}
+#preDraftTrades .predrafttrades-tools{background:rgba(7,18,38,.84)}
+#preDraftTrades .predrafttrades-tools label{color:#dbe7f5}
+#preDraftTrades .predrafttrades-tools select{
+ background:rgba(7,18,38,.92);
+ color:#fff;
+ border:1px solid rgba(200,168,75,.7);
+}
+#preDraftTrades .predrafttradelog h3,
+#preDraftTrades .tradecol h4,
+#preDraftTrades .tradegroup h4,
+#tradeUpModal .countercol h3,
+#tradeUpModal .counterstat b,
+#v2[data-room="trade"] .tradecol h4,
+#v2[data-room="trade"] .trademeter b{color:#e8c766}
+#preDraftTrades .predrafttradelog{color:#eef4ff}
+#preDraftTrades .predraftleague button,
+#preDraftTrades .tradepartner,
+#v2[data-room="trade"] .tradepartner{
+ background:rgba(16,43,70,.88);
+ color:#eef4ff;
+ border-color:rgba(200,168,75,.55);
+}
+#preDraftTrades .tradechip,
+#v2[data-room="trade"] .tradechip,
+#tradeUpModal .counterpick{
+ background:rgba(7,18,38,.78);
+ color:#eef4ff;
+}
+#preDraftTrades .tradechip span,
+#v2[data-room="trade"] .tradechip span{color:#dbe7f5}
+#preDraftTrades .tradechip.sel,
+#preDraftTrades .tradechip[aria-pressed="true"],
+#v2[data-room="trade"] .tradechip.sel,
+#v2[data-room="trade"] .tradechip[aria-pressed="true"],
+#preDraftTrades .tradepartner.sel,
+#v2[data-room="trade"] .tradepartner.sel{
+ background:#d3b56b;
+ color:#071c31;
+ border-color:#fffefa;
+}
+#preDraftTrades .tradechip.sel span,
+#preDraftTrades .tradechip[aria-pressed="true"] span,
+#v2[data-room="trade"] .tradechip.sel span,
+#v2[data-room="trade"] .tradechip[aria-pressed="true"] span{color:#071c31}
+#tradeUpModal{
+ color:#eef4ff;
+ border:1px solid rgba(200,168,75,.78);
+ border-top:3px solid #e8c766;
+ box-shadow:0 22px 60px #000c;
+}
+#tradeUpModal::backdrop{background:rgba(4,10,20,.72)}
+#tradeUpModal .tradeuphead{padding:8px 10px;border-radius:10px;margin:0 0 10px;background:rgba(7,18,38,.62);text-shadow:0 1px 10px #000c}
+#tradeUpModal #tradeUpLead,
+#tradeUpModal #tradeUpAsk,
+#tradeUpModal .tradeuptargetlbl{
+ text-shadow:0 1px 8px #000a;
+ background:rgba(7,18,38,.72);
+ border-radius:8px;
+ padding:6px 8px;
+}
+#tradeUpModal .counteracts{
+ background:rgba(7,18,38,.92);
+ box-shadow:0 -12px 16px rgba(7,18,38,.92);
+}
+#v2[data-room="trade"]{
+ color:#eef4ff;
+ border:1px solid rgba(200,168,75,.72);
+ box-shadow:inset 0 3px 0 #e8c766,0 18px 60px #000c;
+ padding:12px;
+}
+#v2[data-room="trade"] .roombar{
+ margin:0 0 10px;
+ border-radius:12px;
+ background:rgba(7,18,38,.62);
+ text-shadow:0 1px 10px #000c;
+}
+#v2[data-room="trade"] [data-room="trade"]{
+ margin:0 0 10px;
+ padding:10px;
+ border-radius:12px;
+}
+#v2[data-room="trade"] .tradecol,
+#preDraftTrades .tradecol{background:rgba(7,18,38,.84)}
+@media(max-width:760px){
+ #preDraftTrades{padding:8px;gap:8px}
+ #preDraftTrades .predrafttrades-head,
+ #preDraftTrades .predrafttrades-tools,
+ #preDraftTrades .predrafttraderoom,
+ #preDraftTrades .predrafttradelog{padding-left:10px;padding-right:10px}
+ #tradeUpModal{background-position:center 18%}
+ #v2[data-room="trade"]{background-position:center 12%}
+}
+</style>
 <script>
 // Muse v2 enhancements Dec 19 2026: share links/cards, grading ledger, trade room, media layer, creator room
 (function(){

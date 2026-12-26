@@ -211,7 +211,7 @@ These rules apply to Profiler/Draftcaster, Lil Webby, Muse, and every other bot 
 - No em dashes in public copy. No team or NFL logos.
 
 ## Assets
-JPG assets are stored as `assets/*.jpg.b64` text and decoded to real JPGs
+JPG and WebP assets are stored as `assets/*.jpg.b64` and `assets/*.webp.b64` text and decoded to real image files
 during the Vercel build by `tools/decode-assets.js` (buildCommand in
 vercel.json). Decoded files are byte-identical to the originals.
 
