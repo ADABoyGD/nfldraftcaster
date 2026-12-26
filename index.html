@@ -1123,6 +1123,34 @@ body.news-open #preDraftBoard{display:none!important}
  body.phone-draft .phonetabs button{font-size:10px}
 }
 </style>
+<style>
+/* Dec 26 2026: desktop remaining picks run horizontally; haul and trade desk share the rail 50-50 */
+@media(min-width:769px){
+ body:not(.phone-draft) .rightrail .haulmeta{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 12px 8px}
+ body:not(.phone-draft) .rightrail .haulmeta>.small{flex:none;margin:0!important}
+ body:not(.phone-draft) .rightrail .haulmeta .remaining,
+ body:not(.phone-draft) .rightrail #remaining{display:flex;flex-wrap:wrap;align-items:center;gap:4px;width:100%;max-width:100%;margin:0;overflow-x:auto;overflow-y:hidden}
+ body:not(.phone-draft) .rightrail .haulmeta .remaining span,
+ body:not(.phone-draft) .rightrail #remaining span{flex:none;white-space:nowrap;padding:2px 7px;font-size:12px;line-height:1.25;border-radius:6px}
+ body:not(.phone-draft) .rightrail #haul{grid-column:auto;width:100%;margin:4px 0 0}
+}
+@media(min-width:1151px){
+ body:not(.phone-draft) .rightrail{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:8px;min-height:0;overflow:hidden}
+ body:not(.phone-draft) .rightrail .haulpanel,
+ body:not(.phone-draft) .rightrail .tradepanel{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+ body:not(.phone-draft) .rightrail .haulpanel h2,
+ body:not(.phone-draft) .rightrail .tradepanel h2,
+ body:not(.phone-draft) .rightrail .haulpanel .gradecard{flex:none}
+ body:not(.phone-draft) .rightrail .haulmeta{flex:1 1 auto;min-height:0;overflow:hidden}
+ body:not(.phone-draft) .rightrail .haulmeta .remaining,
+ body:not(.phone-draft) .rightrail #remaining{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:36px;padding-bottom:2px;scrollbar-width:thin;scrollbar-color:#c8a84b #dbe1e3}
+ body:not(.phone-draft) .rightrail #remaining::-webkit-scrollbar{display:block;height:6px}
+ body:not(.phone-draft) .rightrail #remaining::-webkit-scrollbar-thumb{background:#c8a84b;border-radius:8px}
+ body:not(.phone-draft) .rightrail #haul,
+ body:not(.phone-draft) .rightrail.offerslive #haul{flex:1 1 auto;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto}
+ body:not(.phone-draft) .rightrail .tradepanel #offers{flex:1 1 auto;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto}
+}
+</style>
 <link rel="preload" as="image" href="/assets/draftcaster-logo.jpg"><link rel="stylesheet" href="/css/hbw-header.css"><script>(function(){try{var q=new URLSearchParams(location.search),f=String(q.get("from")||"").toLowerCase(),h=String(q.get("hbw")||"").toLowerCase();if(f==="direct"||h==="0"){sessionStorage.removeItem("dc_hbw_nav");return}var host="";try{host=new URL(document.referrer).hostname.toLowerCase()}catch(e){}if(f==="howboutwow"||host==="howboutwow.com"||host.endsWith(".howboutwow.com")||sessionStorage.getItem("dc_hbw_nav")==="1"){sessionStorage.setItem("dc_hbw_nav","1");document.documentElement.classList.add("hbw-nav")}}catch(e){}})();</script></head><body>
 <h1 class="sr-only">DraftCaster: The Ultimate NFL Draft Simulator</h1>
 <p class="sr-only">DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of the 32 teams, run all seven rounds, trade with CPU general managers, scout 296 draftable prospects, grade your class with Our Verdict, and share a recap card.</p>
@@ -1289,7 +1317,7 @@ body.news-open #preDraftBoard{display:none!important}
 <label class="bestsearch"><span class="sr-only">Search</span><input id="q" type="search" placeholder="Search prospects" autocomplete="off"></label></div>
 <input type="hidden" id="pos" value="">
 <div class="poschipwrap" id="groupChips" role="group" aria-label="Position and need filters"><div class="poschips" id="posChips"></div><span class="chipfade" aria-hidden="true"></span></div>
-<div class="scroll bestscroll" tabindex="0" aria-label="Best available players, scrollable"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll" tabindex="0" aria-label="Your draft haul, scrollable">No picks yet.</div></div></section>
+<div class="scroll bestscroll" tabindex="0" aria-label="Best available players, scrollable"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining" tabindex="0" aria-label="Remaining picks"></div><div id="haul" class="stripscroll" tabindex="0" aria-label="Your draft haul, scrollable">No picks yet.</div></div></section>
 <section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite" tabindex="0" aria-label="Trade desk offers, scrollable"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
 <p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: DraftCaster consensus board, team needs, GM tendencies and trade pricing. Built by 32Nation.</p>
 </div>
@@ -3663,10 +3691,7 @@ window.closePlayerCard=closePlayerCard;
 function renderHaul(){
  if(!state||!state.haul.length){$('haul').textContent='No picks yet.';$('grade').textContent='';return}
  $('grade').textContent='Class grade '+classGrade();
- let next=state.picks.slice(state.idx).find(p=>isUserTeam(p.team));
- let odds='';
- if(next){let top=avail().slice(0,5);odds=`<p class="small">Next pick ${next.o}. Availability watch: ${top.map(p=>`${p.name} ${Math.max(5,Math.min(95,Math.round(100-(next.o-expectedSlot(p))*4)))}%`).join(' · ')}</p>`}
- $('haul').innerHTML=state.haul.map(x=>`<div class="pick" data-player-rank="${x.player.consensus_rank}" title="View ${escHtml(x.player.name)} profile"><b>R${x.round} #${x.pick}</b> <button type="button" class="haulplayer" aria-label="View profile for ${escHtml(x.player.name)}">${escHtml(x.player.name)}</button> (${x.player.position}) <span class="badge">${x.grade}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('')+odds;
+ $('haul').innerHTML=state.haul.map(x=>`<div class="pick" data-player-rank="${x.player.consensus_rank}" title="View ${escHtml(x.player.name)} profile"><b>R${x.round} #${x.pick}</b> <button type="button" class="haulplayer" aria-label="View profile for ${escHtml(x.player.name)}">${escHtml(x.player.name)}</button> (${x.player.position}) <span class="badge">${x.grade}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('');
 }
 function share(){
  if(!state||!state.done)return;
