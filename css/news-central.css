@@ -26,6 +26,16 @@ body.news-open #newsCentral{display:block}
 .nc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#536578;font-size:13px}
 .nc-cat{background:#17365c;color:#fff;font-weight:800;padding:2px 8px;border-radius:99px;font-size:11px}
 .nc-brief{margin:8px 0;line-height:1.5;color:#10283e}
+.nc-headshots{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin:10px 0 12px}
+.nc-headshot{margin:0;width:96px;height:auto;text-align:center}
+.nc-headshot img,.nc-headshot-fallback{display:block;width:96px;height:96px;border-radius:12px;object-fit:cover;background:#071c31;border:1px solid #dbe1e3}
+.nc-headshot-fallback{display:none;align-items:center;justify-content:center;color:#e8c766;font-weight:900;font-size:22px}
+.nc-headshot.is-fallback .nc-headshot-fallback{display:flex}
+.nc-headshot figcaption{display:block;margin-top:4px;font-size:11px;line-height:1.3;color:#536578;overflow-wrap:anywhere}
+.nc-col .nc-headshots{margin:8px 0 10px}
+.nc-col .nc-headshot{width:72px;height:auto}
+.nc-col .nc-headshot img,.nc-col .nc-headshot-fallback{width:72px;height:72px}
+.nc-col .nc-headshot figcaption{display:none}
 .nc-context{background:#f7f5ef;border-left:4px solid #d3b56b;padding:8px 10px;margin:8px 0;color:#10283e}
 .nc-context b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8a6d1f;margin-bottom:4px}
 .nc-prospects{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -65,6 +75,10 @@ body.news-open #newsCentral{display:block}
  .nc-bio{flex-direction:column;align-items:center;text-align:center}
  .nc-reader.open{position:fixed;inset:0;z-index:80;margin:0;border-radius:0;overflow:auto;padding:16px 14px 28px}
  .nc-card{padding:10px}
+ .nc-headshot{width:80px;height:auto}
+ .nc-headshot img,.nc-headshot-fallback{width:80px;height:80px}
+ .nc-col .nc-headshot{width:68px;height:auto}
+ .nc-col .nc-headshot img,.nc-col .nc-headshot-fallback{width:68px;height:68px}
  .nc-tweet{background:transparent;border:0;border-radius:0;padding:0}
  .nc-embeds{margin-left:-10px;margin-right:-10px}
  .nc-embed-cap{padding:0 10px}

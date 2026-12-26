@@ -55,6 +55,53 @@ npm run build
 - Grading label is Our Verdict only.
 - Multi-bot guardrail: this repo is `ADABoyGD/nfldraftcaster` for nfldraftcaster.com only. How Bout Wow remains `ADABoyGD/howboutwow-site`. Do not overwrite another bot's layout, branding, SEO, or legal pages.
 
+## DraftCaster News production rule
+
+Every DraftCaster news story must include at least one verified player headshot or a real embedded tweet for production value. That rule covers news cards and briefs plus full DraftCaster Staff columns in `news/news_hub_feed.json`.
+
+### Headshot schema
+
+```json
+"media": {
+  "headshots": [
+    {
+      "name": "Robert Woodyard Jr.",
+      "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4685604.png",
+      "alt": "Robert Woodyard Jr. Missouri headshot",
+      "credit": "ESPN"
+    }
+  ]
+}
+```
+
+Use a verified ESPN college headshot. Confirm the URL returns HTTP 200 and loads without a broken image before publishing. Prefer the same ESPN pattern already stored on `data.json` prospect `headshot` fields.
+
+### Embedded tweet schema
+
+```json
+"embeds": {
+  "tweets": [
+    {
+      "url": "https://x.com/aaronladdtv/status/2136559800272007194",
+      "author": "@aaronladdtv",
+      "caption": "Aaron Ladd on Robert Woodyard Jr. declaring for the 2027 NFL Draft."
+    }
+  ],
+  "videos": []
+}
+```
+
+Use a real public `https://x.com/{user}/status/{id}` or `https://twitter.com/{user}/status/{id}` URL. The news renderer uses X's official blockquote embed and a clean fallback card if widgets are blocked.
+
+### Writing and SEO rules
+
+- Sharp click-worthy titles under about 60 characters.
+- Meta descriptions 120-155 characters.
+- No em dashes in headlines, descriptions, or story copy.
+- Verified facts only. Do not invent quotes, stats, tweet URLs, ranks, or image URLs.
+- If a player is not in the top-300 tracked file, say so plainly.
+- `npm run check` fails when a brief or column is missing both a verified headshot and a real tweet.
+
 ## Rankings, Data Refresh & Bot Operating Rules
 
 Read this section before editing prospects, statuses, notes, or the draft order.

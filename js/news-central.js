@@ -46,6 +46,24 @@
     return window.HBWEmbeds ? window.HBWEmbeds.html(embeds) : '';
   }
 
+  function headshotOk(url){
+    return /^https:\/\/a\.espncdn\.com\/i\/headshots\/college-football\/players\/full\/\d+\.png$/.test(String(url || ''));
+  }
+
+  function headshotsHtml(media){
+    const shots = ((media && media.headshots) || []).filter(h => h && headshotOk(h.url));
+    if (!shots.length) return '';
+    return `<div class="nc-headshots">${shots.map(h => {
+      const name = h.name || 'Prospect';
+      const alt = h.alt || (name + ' headshot');
+      return `<figure class="nc-headshot">
+        <img src="${esc(h.url)}" alt="${esc(alt)}" width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('is-fallback'); this.remove();">
+        <span class="nc-headshot-fallback" aria-hidden="true">${esc(name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span>
+        <figcaption>${esc(name)}</figcaption>
+      </figure>`;
+    }).join('')}</div>`;
+  }
+
   function loadTwitter(){
     const root = document.getElementById('newsCentral');
     if (window.HBWEmbeds && root) window.HBWEmbeds.bind(root);
@@ -71,6 +89,7 @@
       <div class="nc-meta"><span class="nc-cat">${esc(b.category)}</span></div>
       <h3>${esc(b.headline)}</h3>
       <div class="nc-meta">${esc(b.byline || feed.byline_format)} · ${esc(b.source)} · ${esc(fmtCT(b.published))}</div>
+      ${headshotsHtml(b.media)}
       <p class="nc-brief">${esc(b.brief)}</p>
       <div class="nc-context"><b>DraftCaster Context</b>${esc(b.draft_context || b.context || '')}</div>
       ${embedsHtml(b.embeds)}
@@ -85,6 +104,7 @@
     return `<section class="nc-cols"><h2>DraftCaster Columns</h2>${blogs.map(b => `
       <button type="button" class="nc-col" data-blog="${esc(b.id)}">
         <strong>${esc(b.title)}</strong>
+        ${headshotsHtml(b.media)}
         <span class="nc-meta">${esc(b.byline || feed.byline_format)} · ${esc(fmtCT(b.published))} · ${esc(b.word_count || '')} words</span>
         <span class="nc-meta">${(b.tags || []).map(t => `<span class="nc-cat">${esc(t)}</span>`).join(' ')}</span>
       </button>`).join('')}</section>`;
@@ -97,6 +117,7 @@
       <div class="nc-meta"></div>
       <h2>${esc(blog.title)}</h2>
       <p class="nc-meta">${esc(blog.byline || feed.byline_format)} · ${esc(fmtCT(blog.published))} · ${esc(blog.word_count || '')} words</p>
+      ${headshotsHtml(blog.media)}
       <div class="nc-body">${md(blog.body_markdown)}</div>
       ${embedsHtml(blog.embeds)}
       ${prospectHtml(blog.prospect_links)}
@@ -127,7 +148,11 @@
   function render(){
     const root = $('newsCentral');
     if (!root || !feed) return;
-    const items = [...(feed.briefs || [])].sort((a,b)=>String(b.published).localeCompare(String(a.published))).filter(matches);
+    const publishedKey = iso => {
+      const raw = String(iso || '');
+      return raw.length === 10 ? raw + 'T23:59:59-06:00' : raw;
+    };
+    const items = [...(feed.briefs || [])].sort((a,b)=>publishedKey(b.published).localeCompare(publishedKey(a.published))).filter(matches);
     const blog = openBlog ? (feed.blogs || []).find(b => b.id === openBlog) : null;
     root.innerHTML = bioHtml() + chipsHtml()
       + `<div class="nc-feed">${items.map(cardHtml).join('') || '<p class="nc-status">No stories match this filter.</p>'}</div>`
@@ -145,7 +170,7 @@
   function loadNews(){
     if (feed) return Promise.resolve(feed);
     if (loadP) return loadP;
-    loadP = fetch(FEED_URL + '?v=2026-12-26a', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('news_hub_feed.json HTTP ' + r.status); return r.json(); }).then(f => { feed = f; return feed; }).catch(err => {
+    loadP = fetch(FEED_URL + '?v=2026-12-26b', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('news_hub_feed.json HTTP ' + r.status); return r.json(); }).then(f => { feed = f; return feed; }).catch(err => {
       loadP = null;
       const root = $('newsCentral');
       if (root) root.innerHTML = '<p class="nc-status">Draft news failed to load. Refresh and try again.</p>';
@@ -284,14 +309,16 @@
   function renderRail(){
     const rail=$('draftNewsRail'); if(!rail) return;
     loadNews().then(()=>{
-      const items=[...(feed.briefs||[])].sort((a,b)=>String(b.published).localeCompare(String(a.published))).slice(0,4);
+      const publishedKey = iso => { const raw = String(iso || ''); return raw.length === 10 ? raw + 'T23:59:59-06:00' : raw; };
+      const items=[...(feed.briefs||[])].sort((a,b)=>publishedKey(b.published).localeCompare(publishedKey(a.published))).slice(0,4);
       rail.innerHTML='<div class="nc-rail-head"><h2>Latest NFL Draft News</h2><a href="/news/">All draft news</a></div><div class="nc-rail-grid">'+items.map(b=>`<article class="nc-rail-card"><span class="nc-cat">${esc(b.category)}</span><h3><a href="/news/#story-${esc(b.id)}">${esc(b.headline)}</a></h3><p class="nc-meta">By DraftCaster Staff · ${esc(b.source)} · ${esc(fmtCT(b.published))}</p><p>${esc(b.brief)}</p></article>`).join('')+'</div>';
     }).catch(()=>{});
   }
   function renderHero(){
     const list=$('draftNewsHeroList'); if(!list) return;
     loadNews().then(()=>{
-      const items=[...(feed.briefs||[])].sort((a,b)=>String(b.published).localeCompare(String(a.published))).slice(0,7);
+      const publishedKey = iso => { const raw = String(iso || ''); return raw.length === 10 ? raw + 'T23:59:59-06:00' : raw; };
+      const items=[...(feed.briefs||[])].sort((a,b)=>publishedKey(b.published).localeCompare(publishedKey(a.published))).slice(0,7);
       list.innerHTML=items.map(b=>`<li><a href="/news/#story-${esc(b.id)}"><span>${esc(b.category)}</span><strong>${esc(b.headline)}</strong><small>${esc(b.source)} · ${esc(fmtCT(b.published))}</small></a></li>`).join('');
     }).catch(()=>{});
   }
