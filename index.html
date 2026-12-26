@@ -2177,10 +2177,34 @@ function futurePickVal(round){let r=futureAssetRound(round)||round;let equiv={1:
 function offerPackageValue(get,future){return (get||[]).reduce((s,n)=>s+chartVal(n),0)+(future?futurePickVal(future):0)}
 function validTradeUpOffer(o){
   if(!o||!o.get||!o.get.length||!o.give)return false;
+  // Incoming offers are trade-ups: every current-year pick sent must be later than the pick being acquired.
+  if(o.get.some(n=>!(+n>+o.give)))return false;
   // A trade-up must send the later pick plus extra current-year or future capital.
   if(o.get.length<2&&!o.future)return false;
   let ratio=offerPackageValue(o.get,o.future)/chartVal(o.give);
   return ratio>=1;
+}
+function offerGivePicks(o){return o&&o.givePicks&&o.givePicks.length?o.givePicks.slice():(o&&o.give!=null?[o.give]:[])}
+function offerGiveFutures(o){return (o&&o.giveFutures)||[]}
+function offerLeadPick(o){let picks=(o&&(o.get||o.getPicks))||[];return picks.length?Math.min.apply(null,picks):null}
+function validPreDraftIncomingOffer(o){
+  if(!o||!o.get||!o.get.length||!o.give||!o.from)return false;
+  let lead=offerLeadPick(o);
+  if(lead==null||lead===+o.give)return false;
+  let givePicks=offerGivePicks(o),giveFutures=offerGiveFutures(o);
+  if(!givePicks.includes(+o.give))return false;
+  let recv=packageChartValue(o.get,o.futures&&o.futures.length?o.futures:(o.future?[o.future]:[]),o.getVets||[]);
+  let paid=packageChartValue(givePicks,giveFutures,o.giveVets||[]);
+  if(!recv||!paid)return false;
+  let ratio=recv/paid;
+  if(lead>+o.give){
+    if(o.get.some(n=>!(+n>+o.give)))return false;
+    if(o.get.length<2&&!o.future&&!(o.futures&&o.futures.length))return false;
+    return ratio>=1&&ratio<=1.32;
+  }
+  if(o.get.some(n=>!(+n<+o.give)))return false;
+  if(givePicks.length<2&&!giveFutures.length)return false;
+  return ratio>=0.88&&ratio<=1.12;
 }
 function buildTradeOffers(pick){
  let ctx=typeof tradeCtx==='function'?tradeCtx():state;
@@ -2192,8 +2216,12 @@ function buildTradeOffers(pick){
  let avail=boardOrder().list.filter(p=>!taken.has(p.consensus_rank)).slice(0,10);
  let seen=new Set(userTeamsList()),cands=[];
  let idx=ctx.idx||0;
- for(let j=idx+1;j<ctx.picks.length&&ctx.picks[j].o<=pick.o+span;j++){
-  let target=ctx.picks[j];if(seen.has(target.team))continue;seen.add(target.team);
+ for(let j=0;j<ctx.picks.length&&ctx.picks[j].o<=pick.o+span;j++){
+  if(j<idx)continue;
+  let target=ctx.picks[j];
+  // Trade-up callers must pick after the shopped slot. Pre-draft idx is 0, so this cannot start at pick 1.
+  if(!target||target.o<=pick.o)continue;
+  if(seen.has(target.team))continue;seen.add(target.team);
   let buyer=target.team,prm=D.teams[buyer].params||{};
   if(!buyerCanTradeUp(buyer,round))continue;
   // motive: best remaining fit for this buyer among the top of the board, using live needs after completed picks
@@ -2204,6 +2232,7 @@ function buildTradeOffers(pick){
   let motive=Math.max(0,Math.min(1.4,(need-35)/70+(fit&&blendRank(fit)<=8?.35:0)+(fit&&fit.position=='QB'&&need>=70?.4:0)));
   let agg=(prm.trade_aggressiveness??50)/100,bias=Math.max(0,prm.trade_up_vs_down_bias??0)/100;
   let jump=target.o-pick.o;
+  if(jump<=0)continue;
   let prob=Math.max(.05,Math.min(.97,baseProb*(.35+.70*motive)*(.60+.65*agg)*(1+.35*bias)*Math.exp(-jump/(round<=2?22:14))));
   // package search: later pick plus extra current-year picks and/or a 2028 future pick. Never a bare 1-for-1.
   let later=ctx.picks.slice(j+1).filter(p=>p.team==buyer).slice(0,8);
@@ -2219,7 +2248,7 @@ function buildTradeOffers(pick){
    if(!combo.length&&!fut)continue;
    let val=chartVal(target.o)+combo.reduce((s,p)=>s+chartVal(p.o),0)+(fut?futurePickVal(fut):0);
    let ratio=val/chartVal(pick.o);
-   if(ratio<1)continue;
+   if(ratio<1||ratio>1.32)continue;
    let extra=combo.length+(fut?1:0),score=Math.abs(ratio-desired)+combo.length*.02+(fut?.13:0);
    if(ratio<=1.28){if(!best||score<best.score)best={combo,fut,futAsset,ratio,score}}
    else if(!fallback||val<fallback.val||(val==fallback.val&&extra<fallback.extra))fallback={combo,fut,futAsset,ratio,score,val,extra};
@@ -2547,7 +2576,7 @@ function executeTradeDown(o){
  let host=offerHost();
  let pick=offerClockPick(o);if(!o||!pick||!host)return false;
  let deal=offerAsDeal(o);
- if(!validTradeDownDeal(deal)&&!validTradeUpOffer(o))return false;
+ if(!validTradeDownDeal(deal)&&!validTradeUpOffer(o)&&!(typeof validPreDraftIncomingOffer==='function'&&validPreDraftIncomingOffer(o)))return false;
  let givePicks=deal.givePicks.length?deal.givePicks:[o.give];
  let getPicks=deal.getPicks;
  let giveVets=(deal.giveVets||[]).slice(),getVets=(deal.getVets||[]).slice();
@@ -2579,7 +2608,7 @@ function executeTradeDown(o){
  clearTradeOffers();saveDraftState();renderAll();if(typeof renderTradeRoom==='function')renderTradeRoom();run(false);
  return true;
 }
-window.acceptOffer=function(i){let host=offerHost(),o=host&&host.offers&&host.offers[i],pick=offerClockPick(o);if(!o||!pick||!validTradeUpOffer(o))return;executeTradeDown(o)}
+window.acceptOffer=function(i){let host=offerHost(),o=host&&host.offers&&host.offers[i],pick=offerClockPick(o);if(!o||!pick)return;if(state){if(!validTradeUpOffer(o))return}else if(!validPreDraftIncomingOffer(o))return;executeTradeDown(o)}
 window.declineOffer=function(i){
  let host=offerHost();
  if(!host||!host.offers||!host.offers[i])return;
@@ -2855,7 +2884,57 @@ function preDraftOfferStillValid(o){
  if(!ctx||!o||!o.give||!o.from)return false;
  let give=ctx.picks.find(p=>p.o===o.give);
  if(!give||!isUserTeam(give.team))return false;
+ if(!validPreDraftIncomingOffer(o))return false;
+ if(!offerGivePicks(o).every(n=>{let p=ctx.picks.find(x=>x.o===n);return p&&isUserTeam(p.team)}))return false;
  return (o.get||[]).every(n=>{let p=ctx.picks.find(x=>x.o===n);return p&&p.team===o.from});
+}
+function buildPreDraftTradeDownOffers(pick){
+ let ctx=ensurePreDraftBoard();
+ if(!ctx||!pick||!ctx.picks)return [];
+ let span=[20,18,16,14,12,12,12][pick.r-1]||12;
+ let seen=new Set(userTeamsList()),cands=[];
+ let userPicks=ctx.picks.filter(p=>isUserTeam(p.team)&&p.o!==pick.o);
+ let userFuts=teamFutureAssets(ctx.team,ctx);
+ for(let j=0;j<ctx.picks.length;j++){
+  let target=ctx.picks[j];
+  if(!target||target.o>=pick.o||pick.o-target.o>span)continue;
+  if(seen.has(target.team)||isUserTeam(target.team))continue;
+  seen.add(target.team);
+  let seller=target.team,prm=D.teams[seller].params||{};
+  let partnerVal=chartVal(target.o);
+  let combos=[[]];
+  for(let a of userPicks)combos.push([a]);
+  for(let x=0;x<userPicks.length;x++)for(let y=x+1;y<userPicks.length;y++)combos.push([userPicks[x],userPicks[y]]);
+  let futChoices=[null].concat(userFuts);
+  let best=null;
+  for(let combo of combos)for(let futAsset of futChoices){
+   if(!combo.length&&!futAsset)continue;
+   let givePicks=[pick.o,...combo.map(p=>p.o)];
+   let giveFutures=futAsset?[futAsset.id]:[];
+   let paid=packageChartValue(givePicks,giveFutures,[]);
+   let ratio=partnerVal/paid;
+   if(ratio<0.88||ratio>1.12)continue;
+   let extra=combo.length+(futAsset?1:0);
+   let score=Math.abs(1-ratio)+extra*.015+(futAsset?.04:0);
+   if(!best||score<best.score)best={givePicks,giveFutures,ratio,score,paid};
+  }
+  if(!best)continue;
+  let jump=pick.o-target.o;
+  let biasDown=Math.max(0,-((prm.trade_up_vs_down_bias)??0))/100;
+  let agg=(prm.trade_aggressiveness??50)/100;
+  let roll=offerSeedRand('down'+pick.o+seller);
+  let callScore=biasDown*.7+agg*.25-jump/50+roll*.6;
+  cands.push({from:seller,give:pick.o,get:[target.o],future:0,futures:[],givePicks:best.givePicks,giveFutures:best.giveFutures,
+   diff:Math.round(partnerVal-best.paid),ratio:best.ratio,jump,prob:.55,roll,callScore,kind:'trade-down',
+   targetName:'',targetPos:'',need:0,bucket:jump<=4?'short':jump<=9?'medium':'long'});
+ }
+ cands.sort((a,b)=>b.callScore-a.callScore);
+ return cands.filter(validPreDraftIncomingOffer).slice(0,3);
+}
+function offerIncomingLine(o){
+ let host=offerHost();
+ let give=packageLabel(offerGivePicks(o),offerGiveFutures(o),o.giveVets||[],host&&host.team);
+ return `They send ${offerLabel(o)} for ${give}`;
 }
 function generatePreDraftOffers(force){
  let ctx=ensurePreDraftBoard();
@@ -2864,6 +2943,16 @@ function generatePreDraftOffers(force){
  let shop=preDraftShopPicks(),offers=[],seen=new Set();
  shop.forEach(pick=>{
   buildTradeOffers(pick).filter(validTradeUpOffer).forEach(o=>{
+   o.givePicks=[pick.o];
+   o.giveFutures=[];
+   o.kind=o.kind||'trade-up';
+   let key=o.from+'|'+o.give;
+   if(seen.has(key)||!validPreDraftIncomingOffer(o))return;
+   seen.add(key);
+   o.negRounds=0;o.walked=false;
+   offers.push(o);
+  });
+  buildPreDraftTradeDownOffers(pick).forEach(o=>{
    let key=o.from+'|'+o.give;
    if(seen.has(key))return;
    seen.add(key);
@@ -2871,7 +2960,12 @@ function generatePreDraftOffers(force){
    offers.push(o);
   });
  });
- ctx.offers=offers.slice(0,6);
+ let ups=offers.filter(o=>offerLeadPick(o)>o.give),downs=offers.filter(o=>offerLeadPick(o)<o.give),mixed=[];
+ for(let i=0;mixed.length<6&&(i<ups.length||i<downs.length);i++){
+  if(i<ups.length)mixed.push(ups[i]);
+  if(mixed.length<6&&i<downs.length)mixed.push(downs[i]);
+ }
+ ctx.offers=mixed;
  ctx.offersReady=true;
  ctx.counter=null;
  return ctx.offers;
@@ -2903,7 +2997,7 @@ function renderPreDraftOffersModal(msg){
   let again=$('preDraftOffersAgainBtn');if(again)again.onclick=()=>checkPreDraftOffersAgain();
   let up=$('preDraftOffersTradeUpBtn');if(up)up.onclick=()=>{closePreDraftOffersModal();openTradeUpBuilder()};
  }else{
-  body.innerHTML=`<h3 class="small">${offers.length} incoming offer${offers.length===1?'':'s'}</h3>`+offers.map((o,i)=>`<div class="offer"><div class="offerhead">${escHtml(D.teams[o.from].name)} · ${escHtml(D.teams[o.from].gm)}</div><div class="offerpkg">They send ${escHtml(offerLabel(o))} for your pick #${o.give}</div><div class="offerchart">${escHtml(preDraftOfferChartLine(o))}</div><div class="offerwhy">${escHtml(fillCopy(copySeedPick(COPY.offerIntro,'oi'+o.from+o.give),{G:D.teams[o.from].gm}))}${escHtml(offerWhy(o))}</div><div class="offercomp">${escHtml(compFor(o.give)?.on_screen_line||'')}</div><div class="offeracts"><button type="button" onclick="acceptOffer(${i})">Accept</button><button type="button" class="ghost" onclick="counterOffer(${i})">Counter</button><button type="button" class="ghost" onclick="declineOffer(${i})">Decline</button></div></div>`).join('');
+  body.innerHTML=`<h3 class="small">${offers.length} incoming offer${offers.length===1?'':'s'}</h3>`+offers.map((o,i)=>`<div class="offer"><div class="offerhead">${escHtml(D.teams[o.from].name)} · ${escHtml(D.teams[o.from].gm)}</div><div class="offerpkg">${escHtml(offerIncomingLine(o))}</div><div class="offerchart">${escHtml(preDraftOfferChartLine(o))}</div><div class="offerwhy">${escHtml(fillCopy(copySeedPick(COPY.offerIntro,'oi'+o.from+o.give),{G:D.teams[o.from].gm}))}${escHtml(offerWhy(o))}</div><div class="offercomp">${escHtml(compFor(o.give)?.on_screen_line||'')}</div><div class="offeracts"><button type="button" onclick="acceptOffer(${i})">Accept</button><button type="button" class="ghost" onclick="counterOffer(${i})">Counter</button><button type="button" class="ghost" onclick="declineOffer(${i})">Decline</button></div></div>`).join('');
  }
  if(acts)acts.innerHTML='<button type="button" class="ghost" id="preDraftOffersCloseBtn">Close</button>';
  let closeBtn=$('preDraftOffersCloseBtn');if(closeBtn)closeBtn.onclick=()=>closePreDraftOffersModal();
@@ -3242,7 +3336,7 @@ bindTradeUpUi();
 window.paintTradeUpMath=paintTradeUpMath;
 window.sendTradeUpOffer=sendTradeUpOffer;
 window.upcomingTradeUpTargets=upcomingTradeUpTargets;
-window.__preDraftDebug=()=>preDraft?{key:preDraft.key,team:preDraft.team,userTeams:(preDraft.userTeams||[]).slice(),picks:(preDraft.picks||[]).map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),userTrades:(preDraft.userTrades||[]).map(t=>t.line),offers:(preDraft.offers||[]).map(o=>({from:o.from,give:o.give,get:(o.get||[]).slice(),future:o.future||0,futures:(o.futures||[]).slice(),diff:o.diff,ratio:o.ratio})),futureAssets:(preDraft.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(preDraft.vetAssets||[]).map(v=>({id:v.id,owner:v.owner}))}:null;
+window.__preDraftDebug=()=>preDraft?{key:preDraft.key,team:preDraft.team,userTeams:(preDraft.userTeams||[]).slice(),picks:(preDraft.picks||[]).map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),userTrades:(preDraft.userTrades||[]).map(t=>t.line),offers:(preDraft.offers||[]).map(o=>({from:o.from,give:o.give,get:(o.get||[]).slice(),future:o.future||0,futures:(o.futures||[]).slice(),givePicks:(o.givePicks&&o.givePicks.length?o.givePicks:[o.give]).slice(),giveFutures:(o.giveFutures||[]).slice(),diff:o.diff,ratio:o.ratio,kind:o.kind||''})),futureAssets:(preDraft.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(preDraft.vetAssets||[]).map(v=>({id:v.id,owner:v.owner}))}:null;
 window.__undoCount=()=>undoStack.length;
 window.__draftDebug=()=>{
  if(!state)return null;

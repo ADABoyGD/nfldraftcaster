@@ -232,20 +232,54 @@ async function main() {
     assert(snap.open, 'Trade offers should open the pre-draft offers modal');
     assert(snap.offers.length >= 1, 'CLE should receive at least one pre-draft offer: ' + JSON.stringify(snap));
     assert(snap.offers.every(o => o.head && /·/.test(o.head)), 'each offer should show the offering team and GM: ' + JSON.stringify(snap.offers));
-    assert(snap.offers.every(o => /They send/.test(o.pkg) && /pick #/.test(o.pkg)), 'each offer should show exact picks offered and requested: ' + JSON.stringify(snap.offers));
+    assert(snap.offers.every(o => /They send/.test(o.pkg) && / for /.test(o.pkg)), 'each offer should show exact picks offered and requested: ' + JSON.stringify(snap.offers));
     assert(snap.offers.every(o => /Rich Hill chart/.test(o.chart)), 'each offer should show a Rich Hill chart comparison: ' + JSON.stringify(snap.offers));
     assert(snap.offers.every(o => o.accept && o.decline && o.counter), 'each offer should include Accept, Decline, and Counter');
     assert(Math.abs((snap.scrollY || 0) - (beforeClick || 0)) < 40, 'pre-draft Trade offers should not just scroll to Start Draft');
+    const generated = (snap.pre && snap.pre.offers) || [];
+    assert(generated.length >= 1, 'debug state should include generated pre-draft offers');
+    assert(generated.some(o => Math.min.apply(null, o.get || []) > o.give), 'CLE should receive at least one trade-up offer from a team picking later');
+    assert(generated.some(o => Math.min.apply(null, o.get || []) < o.give), 'CLE should receive at least one trade-down offer from a team picking earlier');
+    generated.forEach(o => {
+      assert(o.give === 16 || o.give === 18, 'CLE offers should shop CLE Round 1 picks: ' + JSON.stringify(o));
+      const lead = Math.min.apply(null, o.get || []);
+      const givePicks = (o.givePicks && o.givePicks.length) ? o.givePicks : [o.give];
+      const extraGive = givePicks.filter(n => n !== o.give);
+      const extraFut = o.giveFutures || [];
+      if (lead < o.give) {
+        assert(extraGive.length || extraFut.length, 'a team trading down from #' + lead + ' must ask for extra capital beyond #' + o.give + ': ' + JSON.stringify(o));
+        assert(o.ratio >= 0.88 && o.ratio <= 1.12, 'trade-down chart math must stay reasonably balanced: ' + JSON.stringify(o));
+      } else if (lead > o.give) {
+        assert((o.get || []).every(n => n > o.give), 'trade-up packages must send later picks for #' + o.give + ': ' + JSON.stringify(o));
+        assert((o.get || []).length >= 2 || o.future || (o.futures && o.futures.length), 'a team trading up must send extra picks or futures beyond their lead pick: ' + JSON.stringify(o));
+        assert(o.ratio >= 1 && o.ratio <= 1.32, 'trade-up chart math must stay near fair value: ' + JSON.stringify(o));
+      } else {
+        throw new Error('partner lead pick cannot equal the shopped pick: ' + JSON.stringify(o));
+      }
+    });
+    snap.offers.forEach((card, i) => {
+      const o = generated[i];
+      if (!o) return;
+      const lead = Math.min.apply(null, o.get || []);
+      if (lead < o.give) {
+        assert(/They send #/.test(card.pkg) && / for #/.test(card.pkg), 'trade-down offer should show both sides of the package: ' + card.pkg);
+        const giveNums = [...String(card.pkg).split(' for ')[1].matchAll(/#(\d+)/g)].map(m => +m[1]);
+        assert(giveNums.includes(o.give) && giveNums.length + ((o.giveFutures || []).length) >= 2, 'visible trade-down package must include user pick plus extra capital: ' + card.pkg);
+      }
+    });
     await screenshot(page, 'predraft-trade-offers.png');
 
     const first = snap.pre.offers[0];
+    const firstGive = (first.givePicks && first.givePicks.length) ? first.givePicks : [first.give];
     await evaluate(page, 'acceptOffer(0)');
     await waitFor(page, 'window.__preDraftDebug && (window.__preDraftDebug().userTrades || []).length >= 1');
     const afterAccept = await evaluate(page, 'window.__preDraftDebug()');
     const acquired = (afterAccept.picks || []).filter(p => first.get.includes(p.o));
     assert(acquired.length === first.get.length && acquired.every(p => p.team === 'CLE'), 'accepting a pre-draft offer should move the offered picks to CLE: ' + JSON.stringify({ first, acquired }));
-    const given = (afterAccept.picks || []).find(p => p.o === first.give);
-    assert(given && given.team === first.from, 'accepting a pre-draft offer should send the requested pick: ' + JSON.stringify(given));
+    firstGive.forEach(n => {
+      const given = (afterAccept.picks || []).find(p => p.o === n);
+      assert(given && given.team === first.from, 'accepting a pre-draft offer should send pick #' + n + ': ' + JSON.stringify(given));
+    });
     const snapText = await evaluate(page, 'document.getElementById("teamSnapshot").innerText');
     first.get.forEach(n => assert(snapText.includes('#' + n), 'setup snapshot should show acquired pick #' + n + ': ' + snapText));
 
@@ -265,8 +299,10 @@ async function main() {
       const pick = (live.picks || []).find(p => p.o === n);
       assert(pick && pick.team === 'CLE', 'Start Draft should carry acquired pick #' + n + ' into the draft: ' + JSON.stringify(pick));
     });
-    const liveGive = (live.picks || []).find(p => p.o === first.give);
-    assert(liveGive && liveGive.team === first.from, 'Start Draft should keep the traded-away pick with the offering team: ' + JSON.stringify(liveGive));
+    firstGive.forEach(n => {
+      const liveGive = (live.picks || []).find(p => p.o === n);
+      assert(liveGive && liveGive.team === first.from, 'Start Draft should keep traded-away pick #' + n + ' with the offering team: ' + JSON.stringify(liveGive));
+    });
     assert((live.userTrades || []).length >= 1, 'Start Draft should keep the pre-draft trade log');
     const modalAfterStart = await evaluate(page, 'document.getElementById("preDraftOffersModal") && document.getElementById("preDraftOffersModal").open');
     assert(!modalAfterStart, 'starting the draft should close the pre-draft offers modal');
