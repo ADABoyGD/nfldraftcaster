@@ -63,16 +63,16 @@ if (fs.existsSync(orderSnapPath)) {
 }
 
 const dalPicks = d.picks.filter(p => p.team === 'DAL').map(p => p.o).sort((a, b) => a - b);
-if (dalPicks.join(',') !== '16,45,122,241') fail('Dallas must hold 2027 picks 16, 45, 122, and 241, got ' + dalPicks.join(','));
+if (dalPicks.join(',') !== '17,45,122,241') fail('Dallas must hold 2027 picks 17, 45, 122, and 241, got ' + dalPicks.join(','));
 const p16 = d.picks.find(p => p.o === 16);
 const p17 = d.picks.find(p => p.o === 17);
 const p18 = d.picks.find(p => p.o === 18);
 const p45 = d.picks.find(p => p.o === 45);
 const p122 = d.picks.find(p => p.o === 122);
 const p241 = d.picks.find(p => p.o === 241);
-if (!p16 || p16.team !== 'DAL' || p16.orig !== 'GB') fail('pick 16 must be DAL via GB');
-if (!p17 || p17.team !== 'CLE' || p17.orig !== 'CLE') fail('pick 17 must be CLE');
-if (!p18 || p18.team !== 'CLE' || p18.orig !== 'LAR') fail('pick 18 must be CLE via LAR');
+if (!p16 || p16.team !== 'CLE' || p16.orig !== 'LAR') fail('pick 16 must be CLE via LAR');
+if (!p17 || p17.team !== 'DAL' || p17.orig !== 'GB') fail('pick 17 must be DAL via GB');
+if (!p18 || p18.team !== 'CLE' || p18.orig !== 'CLE') fail('pick 18 must be CLE');
 if (!p45 || p45.team !== 'DAL' || p45.orig !== 'DAL') fail('pick 45 must be DAL');
 if (!p122 || p122.team !== 'DAL' || p122.orig !== 'PIT') fail('pick 122 must be DAL via PIT');
 if (!p241 || p241.team !== 'DAL' || p241.orig !== 'NE') fail('pick 241 must be DAL via NE');

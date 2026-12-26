@@ -203,10 +203,10 @@ async function main() {
     assert(/Jeremiah Smith/.test(top.rows[0] || ''), 'Best Available first row is not Jeremiah Smith: ' + top.rows[0]);
     assert(top.pick4.team === 'PHI', 'pick 4 should be PHI, got ' + JSON.stringify(top.pick4));
     assert(top.pick10.team === 'NYJ' && top.pick10.orig === 'DAL', 'pick 10 should be NYJ via DAL');
-    assert(top.pick16.team === 'DAL' && top.pick16.orig === 'GB', 'pick 16 should be DAL via GB');
-    assert(top.pick17.team === 'CLE' && top.pick17.orig === 'CLE', 'pick 17 should be CLE');
-    assert(top.pick18.team === 'CLE' && top.pick18.orig === 'LAR', 'pick 18 should be CLE via LAR');
-    assert(JSON.stringify(top.dalPicks) === JSON.stringify([16, 45, 122, 241]), 'Dallas should hold picks 16, 45, 122, and 241, got ' + JSON.stringify(top.dalPicks));
+    assert(top.pick16.team === 'CLE' && top.pick16.orig === 'LAR', 'pick 16 should be CLE via LAR');
+    assert(top.pick17.team === 'DAL' && top.pick17.orig === 'GB', 'pick 17 should be DAL via GB');
+    assert(top.pick18.team === 'CLE' && top.pick18.orig === 'CLE', 'pick 18 should be CLE');
+    assert(JSON.stringify(top.dalPicks) === JSON.stringify([17, 45, 122, 241]), 'Dallas should hold picks 17, 45, 122, and 241, got ' + JSON.stringify(top.dalPicks));
     assert(top.pick241.team === 'DAL' && top.pick241.orig === 'NE', 'pick 241 should be DAL via NE');
     assert(!top.quincyInPool && !top.craverInPool, 'returning/portal players leaked into draftPool');
     assert(top.anthonyInPool, 'Anthony Smith Minnesota EDGE missing from draftPool');
@@ -260,7 +260,7 @@ async function main() {
 
     page.close();
     browser.close();
-    console.log('ok    board browser: Jeremiah Smith top, Tankathon pick 4 PHI, DAL picks 16/45/122/241, returning players excluded, Anthony Smith kept');
+    console.log('ok    board browser: Jeremiah Smith top, Tankathon pick 4 PHI, DAL picks 17/45/122/241, returning players excluded, Anthony Smith kept');
   } catch (e) {
     errors.push(String(e.message || e));
   } finally {
