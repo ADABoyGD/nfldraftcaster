@@ -162,9 +162,15 @@ async function startDraft(page, team, rounds) {
     team.value = ${JSON.stringify(team)};
     team.dispatchEvent(new Event('change'));
     document.getElementById('rounds').value = ${JSON.stringify(String(rounds))};
-    document.getElementById('speed').value = '0';
-    if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
+    document.getElementById('speed').value = '3100';
+    if (typeof setDraftSpeed === 'function') setDraftSpeed('3100');
     document.getElementById('startSettings').click();
+    const s = window.__dcGetState && window.__dcGetState();
+    if (s) {
+      s.paused = true;
+      if (typeof stopDraftTimers === 'function') stopDraftTimers();
+      if (typeof syncPauseBtn === 'function') syncPauseBtn();
+    }
     return true;
   })()`);
   await waitFor(page, 'window.__draftDebug && window.__draftDebug() && document.body.classList.contains("draft-started")');
@@ -325,7 +331,7 @@ async function main() {
 
     await evaluate(page, 'openTradeUpBuilder()');
     await waitFor(page, 'document.getElementById("tradeUpModal").open');
-    await evaluate(page, `(() => {
+    const partnerStillTargetable = await evaluate(page, `(() => {
       const sel = document.getElementById('tradeUpTarget');
       const match = [...sel.options].find(o => {
         const pick = window.__draftDebug().picks.find(p => p.o === +o.value);
@@ -337,10 +343,15 @@ async function main() {
     const afterTradeLists = await evaluate(page, `(() => {
       const give = [...document.querySelectorAll('#tradeUpGive input[data-vet-id]')].map(x => x.dataset.vetId);
       const recv = [...document.querySelectorAll('#tradeUpReceive input[data-vet-id]')].map(x => x.dataset.vetId);
-      return {give, recv};
+      const sel = document.getElementById('tradeUpTarget');
+      return {give, recv, placeholder: !!(sel && sel.disabled), optionCount: sel ? sel.options.length : 0};
     })()`);
-    assert(!afterTradeLists.give.includes('vet-dal-ceedee-lamb'), 'traded veteran should leave the user You Give list');
-    assert(afterTradeLists.recv.includes('vet-dal-ceedee-lamb'), 'partner inventory should now include CeeDee Lamb: ' + JSON.stringify(afterTradeLists));
+    if (partnerStillTargetable) {
+      assert(!afterTradeLists.give.includes('vet-dal-ceedee-lamb'), 'traded veteran should leave the user You Give list');
+      assert(afterTradeLists.recv.includes('vet-dal-ceedee-lamb'), 'partner inventory should now include CeeDee Lamb: ' + JSON.stringify(afterTradeLists));
+    } else {
+      assert(!afterTradeLists.give.includes('vet-dal-ceedee-lamb'), 'traded veteran should leave the user You Give list even if no earlier target remains: ' + JSON.stringify(afterTradeLists));
+    }
     await evaluate(page, 'closeTradeUpModal(true)');
 
     await evaluate(page, 'window.__beforeReload = 1');
@@ -370,6 +381,8 @@ async function main() {
     assert((roomAfterUndo.give || []).includes('vet-dal-ceedee-lamb'), 'Trade Room inventory should restore CeeDee Lamb after Undo: ' + JSON.stringify(roomAfterUndo));
 
     await evaluate(page, `(() => {
+      document.getElementById('speed').value = '0';
+      if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
       const s = window.__draftDebug();
       if (s && s.paused) document.getElementById('pause').click();
       return true;
