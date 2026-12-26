@@ -145,7 +145,7 @@
   function loadNews(){
     if (feed) return Promise.resolve(feed);
     if (loadP) return loadP;
-    loadP = fetch(FEED_URL + '?v=2026-12-24b', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('news_hub_feed.json HTTP ' + r.status); return r.json(); }).then(f => { feed = f; return feed; }).catch(err => {
+    loadP = fetch(FEED_URL + '?v=2026-12-26a', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('news_hub_feed.json HTTP ' + r.status); return r.json(); }).then(f => { feed = f; return feed; }).catch(err => {
       loadP = null;
       const root = $('newsCentral');
       if (root) root.innerHTML = '<p class="nc-status">Draft news failed to load. Refresh and try again.</p>';

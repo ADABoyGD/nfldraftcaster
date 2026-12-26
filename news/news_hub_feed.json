@@ -2,9 +2,9 @@
   "hub": "NFL Draft News",
   "reporter": "DraftCaster Staff",
   "byline_format": "By DraftCaster Staff | NFL Draft News",
-  "edition": "Dec. 24 Edition",
-  "edition_date": "2026-12-24",
-  "generated_at": "2026-12-24T11:10:00-06:00",
+  "edition": "Dec. 26 Edition",
+  "edition_date": "2026-12-26",
+  "generated_at": "2026-12-26T16:20:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -19,10 +19,52 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 24 items verified against Draft Wire, NBC Sports and Pro Football Rumors reporting on Dec. 24, 2026. Earlier Dec. 20 items were verified live at launch. Every story links its original source. Embeds are added only when a real public post or video is verified.",
-    "verified_count": 15
+    "method": "Dec. 25 Pieper and Lutmer return items verified against ESPN and Sports Illustrated reporting on Dec. 25, 2026, plus ESPN's Dec. 22 report that Pieper was still undecided. Dec. 24 items verified against Draft Wire, NBC Sports and Pro Football Rumors reporting on Dec. 24, 2026. Earlier Dec. 20 items were verified live at launch. Every story links its original source. Embeds are added only when a real public post or video is verified.",
+    "verified_count": 16
   },
   "briefs": [
+    {
+      "id": "2026-12-25-01",
+      "category": "Return",
+      "headline": "Kade Pieper Returns to Iowa, Leaves the 2027 Board",
+      "source": "ESPN",
+      "url": "https://www.espn.com/nfl/story/_/id/50879376/iowa-ol-pieper-db-lutmer-announce-returns-2027-season",
+      "published": "2026-12-25T13:46:00-06:00",
+      "event_date": "2026-12-25",
+      "brief": "Iowa All-America guard Kade Pieper announced Friday that he will return to the Hawkeyes in 2027, ESPN reported. Safety Zach Lutmer is returning as well. Three days earlier, ESPN reported Pieper was still undecided. Pieper allowed two pressures and no sacks in 12 regular-season starts and was named the Big Ten Rimington-Pace Offensive Lineman of the Year.",
+      "prospects": [
+        "Kade Pieper",
+        "Zach Lutmer",
+        "Trevor Lauck"
+      ],
+      "also_verified": [
+        "https://www.si.com/college/iowa/football/iowa-football-nfl-draft-kade-pieper-zach-lutmer-returning",
+        "https://www.espn.com/college-football/story/_/id/50864366/iowa-returning-te-vonnahme-others-2027-seasons"
+      ],
+      "byline": "By DraftCaster Staff | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Kade Pieper",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Zach Lutmer",
+          "consensus_rank": 114,
+          "on_board": true
+        },
+        {
+          "name": "Trevor Lauck",
+          "consensus_rank": 18,
+          "on_board": true
+        }
+      ],
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      },
+      "draft_context": "Pieper was No. 24 overall and IOL2 on the DraftCaster board. He is now excluded from the 2027 draftable pool, which sits at 295 prospects. Greg Johnson remains IOL1 at No. 19, and Anthonie Knapp is now IOL2 at No. 45."
+    },
     {
       "id": "2026-12-24-01",
       "category": "Draft Order",
@@ -367,7 +409,7 @@
           }
         ]
       },
-      "draft_context": "Two Iowa linemen sit inside the Draftcaster top 25 (OT Trevor Lauck at 23, IOL Kade Pieper at 25), and Notre Dame is their next showcase."
+      "draft_context": "Iowa tackle Trevor Lauck is No. 18 on the DraftCaster board and still deciding. Interior lineman Kade Pieper announced a 2027 return on Dec. 25 and is out of the draftable pool. Notre Dame is Iowa's next showcase on Jan. 1."
     },
     {
       "id": "2026-12-20-02",
@@ -553,6 +595,60 @@
   ],
   "blogs": [
     {
+      "id": "blog-2026-12-26-pieper-iol",
+      "title": "Pieper Returns, and the 2027 Interior Line Board Shifts",
+      "byline": "By DraftCaster Staff | NFL Draft News",
+      "published": "2026-12-26T16:20:00-06:00",
+      "word_count": 362,
+      "tags": [
+        "Return",
+        "Stock Watch",
+        "IOL"
+      ],
+      "body_markdown": "Iowa guard Kade Pieper announced Friday that he is returning to the Hawkeyes for the 2027 season. ESPN reported the decision on Dec. 25, and Sports Illustrated confirmed that Pieper and Iowa safety Zach Lutmer are both coming back.\n\nThe decision landed fast. On Dec. 22, ESPN reported that Pieper had not decided whether to enter the draft or return for a fifth year. He said he was still talking about it with his family and was zeroing in on it a little bit. Friday's announcement closed that question before Iowa's Cotton Bowl date with Notre Dame on Jan. 1.\n\nESPN lists Pieper as an All-America selection and a possible first-round pick, currently No. 22 overall on Mel Kiper Jr.'s draft board. The same report says he allowed two pressures and no sacks in 12 regular-season starts and was named the Big Ten Rimington-Pace Offensive Lineman of the Year. Sports Illustrated called him a Unanimous All-American and Iowa's 18th unanimous All-American, and said he would have likely projected as a first- or second-round pick if he had declared.\n\nBefore the announcement, DraftCaster had Pieper at No. 24 overall and IOL2, with a mock-driven expected slot of 25.1. He is now marked Returning to school (announced Dec 25, 2026). He remains in the tracked file and is out of the 2027 draftable pool, which is 295 prospects.\n\nThe interior line board moves with him. Minnesota's Greg Johnson stays IOL1 at No. 19 overall after declaring on Dec. 12. Notre Dame's Anthonie Knapp is now IOL2 at No. 45, with a decision still pending as of Dec. 25. Ohio State's Austin Siereveld is IOL3 at No. 62, also still deciding. Iowa tackle Trevor Lauck remains No. 18 overall and OT3, and his decision is still pending.\n\nLutmer's return is the other half of Friday's Iowa news. He is still listed on the DraftCaster board at No. 114 as a decision pending, so that status is the next item to watch.\n\nFor 2027 draft rooms, the immediate board change is clear: Pieper is no longer a 2027 option, Johnson remains the top interior lineman, and Knapp is the next IOL name on the consensus board.",
+      "sources": [
+        "https://www.espn.com/nfl/story/_/id/50879376/iowa-ol-pieper-db-lutmer-announce-returns-2027-season",
+        "https://www.si.com/college/iowa/football/iowa-football-nfl-draft-kade-pieper-zach-lutmer-returning",
+        "https://www.espn.com/college-football/story/_/id/50864366/iowa-returning-te-vonnahme-others-2027-seasons"
+      ],
+      "prospect_links": [
+        {
+          "name": "Kade Pieper",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Greg Johnson",
+          "consensus_rank": 19,
+          "on_board": true
+        },
+        {
+          "name": "Anthonie Knapp",
+          "consensus_rank": 45,
+          "on_board": true
+        },
+        {
+          "name": "Austin Siereveld",
+          "consensus_rank": 62,
+          "on_board": true
+        },
+        {
+          "name": "Trevor Lauck",
+          "consensus_rank": 18,
+          "on_board": true
+        },
+        {
+          "name": "Zach Lutmer",
+          "consensus_rank": 114,
+          "on_board": true
+        }
+      ],
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
       "id": "blog-2026-12-20-trenches",
       "title": "The CFP Opening Weekend Was Won in the Trenches",
       "byline": "By DraftCaster Staff | NFL Draft News",
@@ -563,7 +659,7 @@
         "Stock Watch",
         "Trenches"
       ],
-      "body_markdown": "The first round of the College Football Playoff had controversy, overtime and special-teams blunders. But turn the sound off and watch the big guys, because the trenches decided this weekend.\n\nStart in Knoxville. Iowa trailed late, gave up a 16-point lead, and still walked out 25-24 winners over Tennessee. The Hawkeyes did it the old way: hold the line, run the quarterback, survive. Hank Brown fumbled on his 17-yard touchdown run and fell on it in the end zone with 2:35 left. That line in front of him has two names on the Draftcaster board, tackle Trevor Lauck at 23 and interior lineman Kade Pieper at 25. Next up is Notre Dame in the Cotton Bowl on Jan. 1. That is a real audition against a real front.\n\nThen Miami and Texas Tech went to double overtime, and the play everyone is talking about came from a defensive lineman. Marquise Lightfoot sacked Thomas Castellanos, Ahmad Moten scooped the loose ball, and the officials blew it dead. Replay said Castellanos was down. Miami won anyway, 35-33. Moten sits at 56 on our board and Lightfoot at 160.\n\nOn the other side, Texas Tech's A.J. Holmes Jr. kept making his case. Pro Football Network credited him with five tackles and an 11-yard sack while he drew extra attention, and analyst Ian Cummings said Holmes is \"worthy of Round 1 capital.\" He is 38th on our board right now, so the gap between our consensus and that grade is the story to watch.\n\nSo when you open the Draftcaster big board this week, don't just sort by stars. Check the trenches. Quarterfinal weekend comes next, and the big uglies are auditioning again.",
+      "body_markdown": "The first round of the College Football Playoff had controversy, overtime and special-teams blunders. But turn the sound off and watch the big guys, because the trenches decided this weekend.\n\nStart in Knoxville. Iowa trailed late, gave up a 16-point lead, and still walked out 25-24 winners over Tennessee. The Hawkeyes did it the old way: hold the line, run the quarterback, survive. Hank Brown fumbled on his 17-yard touchdown run and fell on it in the end zone with 2:35 left. That line in front of him still has Iowa tackle Trevor Lauck at No. 18 on the DraftCaster board. Interior lineman Kade Pieper later announced a 2027 return and left the draftable pool. Next up is Notre Dame in the Cotton Bowl on Jan. 1. That is a real audition against a real front.\n\nThen Miami and Texas Tech went to double overtime, and the play everyone is talking about came from a defensive lineman. Marquise Lightfoot sacked Thomas Castellanos, Ahmad Moten scooped the loose ball, and the officials blew it dead. Replay said Castellanos was down. Miami won anyway, 35-33. Moten sits at 56 on our board and Lightfoot at 160.\n\nOn the other side, Texas Tech's A.J. Holmes Jr. kept making his case. Pro Football Network credited him with five tackles and an 11-yard sack while he drew extra attention, and analyst Ian Cummings said Holmes is \"worthy of Round 1 capital.\" He is 38th on our board right now, so the gap between our consensus and that grade is the story to watch.\n\nSo when you open the Draftcaster big board this week, don't just sort by stars. Check the trenches. Quarterfinal weekend comes next, and the big uglies are auditioning again.",
       "sources": [
         "https://www.espn.com/college-football/story/_/id/50830042/iowa-moves-cfp-thriller-vs-tennessee",
         "https://www.cbssports.com/college-football/news/miami-overcomes-controversial-calls-beat-texas-tech-college-football-playoff/",
