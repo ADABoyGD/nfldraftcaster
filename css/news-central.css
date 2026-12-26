@@ -45,6 +45,7 @@ body.news-open #newsCentral{display:block}
 .nc-reader.open{display:block}
 .nc-reader .nc-body p{line-height:1.55;color:#10283e}
 .nc-reader ul{padding-left:18px}
+.nc-reader a,.nc-reader li{overflow-wrap:anywhere;word-break:break-word}
 .nc-back{margin-bottom:10px}
 .nc-status{color:#536578}
 .nc-embeds{display:grid;gap:10px;margin:10px 0}
