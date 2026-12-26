@@ -543,6 +543,29 @@ html,body{overflow-x:hidden;max-width:100%}
  #tradeUpModal .counteracts{position:sticky;bottom:-12px;z-index:3;margin:8px -12px -12px;padding:10px 12px 12px;background:#0b213d;box-shadow:0 -12px 16px #0b213d}
  #tradeUpModal .counteracts button{flex:1 1 140px}
 }
+#preDraftOffersModal{max-width:760px;width:94%;max-height:calc(100dvh - 20px);padding:14px;background:#0b213d;color:#eef4ff;border:1px solid #c8a84b;border-radius:14px;overflow-x:hidden;overflow-y:auto}
+#preDraftOffersModal h2{margin:0;color:#e8c766;font-family:Oswald,Impact,sans-serif;letter-spacing:.4px}
+#preDraftOffersModal .small{color:#bcd0ea}
+#preDraftOffersLead{margin:0 0 10px;line-height:1.4}
+#preDraftOffersBody{min-width:0}
+#preDraftOffersModal .offer{background:#102a4a;border-color:#c8a84b;color:#eef4ff}
+#preDraftOffersModal .offerhead{font-weight:900;margin:0 0 4px}
+#preDraftOffersModal .offerpkg{font-weight:800;margin:0 0 4px}
+#preDraftOffersModal .offerchart{font-size:13px;font-weight:800;color:#e8c766;margin:0 0 4px}
+#preDraftOffersModal .offerwhy,#preDraftOffersModal .offercomp{font-size:13px;line-height:1.4;color:#bcd0ea}
+#preDraftOffersModal .offeracts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#preDraftOffersModal .offeracts button{min-height:40px;padding:8px 14px}
+#preDraftOffersModal .offeracts button.ghost{background:#17365c;color:#fff}
+#preDraftOffersEmpty{padding:12px;border:1px solid #23456e;border-radius:10px;background:#071a30}
+#preDraftOffersEmpty p{margin:0 0 10px;line-height:1.4}
+#preDraftOffersActs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#preDraftOffersActs button{min-height:40px}
+#preDraftOffersActs button.ghost{background:#17365c;color:#fff}
+#preDraftOffersMsg{min-height:1.4em;margin:8px 0 0;color:#ffe9a8;font-weight:700;line-height:1.35}
+@media(max-width:760px){
+ #preDraftOffersModal{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 16px);padding:12px}
+ #preDraftOffersModal .offeracts button,#preDraftOffersActs button{flex:1 1 120px}
+}
 .vetgroup{margin-top:8px;border-top:1px solid #1d3d63;padding-top:6px}
 .vetgroup summary{cursor:pointer;color:#e8c766;font-weight:800;font-size:13px;list-style:none}
 .vetgroup summary::-webkit-details-marker{display:none}
@@ -1326,6 +1349,7 @@ body.news-open #preDraftBoard{display:none!important}
 <dialog id="rankModal" aria-label="Ranking Updates"><div class="rankhead"><h2>Ranking Updates</h2><button type="button" class="rankx" id="rankCloseX" aria-label="Close Ranking Updates">×</button></div><div id="rankBody"></div><button type="button" class="rankclose" id="rankCloseBtn">Close</button></dialog>
 <dialog id="counterModal" aria-label="Counter offer builder"><h2>Counter Offer</h2><p id="counterLead" class="small"></p><div class="countergrid"><div class="countercol"><h3>You Receive</h3><div id="counterReceive"></div></div><div class="countercol"><h3>You Give</h3><div id="counterGive"></div></div></div><div class="countermeta"><div class="counterstat"><div class="small">TRADE CHART</div><div id="counterChart">Select picks to price the deal.</div></div><div class="counterstat"><div class="willrow"><span class="small">GM WILLINGNESS</span><b id="counterWillLabel">-</b></div><div class="willbar" aria-hidden="true"><span id="counterWillBar" style="width:0%"></span></div><div class="small" id="counterWillNote">Live chart math updates as you toggle picks.</div></div></div><div id="counterMsg" aria-live="polite"></div><div class="counteracts"><button type="button" id="sendCounterBtn">Send Counter</button><button type="button" id="acceptRevisedBtn" hidden>Accept Revised Offer</button><button type="button" class="ghost" id="backCounterBtn">Back / Cancel</button></div></dialog>
 <dialog id="tradeUpModal" aria-label="Trade-up builder"><div class="tradeuphead"><h2>Trade-Up Builder</h2><button type="button" class="tradeupx" id="tradeUpCloseX" aria-label="Close Trade-Up Builder">×</button></div><p id="tradeUpLead" class="small"></p><label class="tradeuptargetlbl">Target pick<select id="tradeUpTarget" aria-label="Target pick to trade up for"></select></label><p id="tradeUpAsk" class="small"></p><div class="countergrid"><div class="countercol"><h3>You Receive</h3><div id="tradeUpReceive"></div></div><div class="countercol"><h3>You Give</h3><div id="tradeUpGive"></div></div></div><div class="countermeta"><div class="counterstat"><div class="small">TRADE CHART</div><div id="tradeUpChart">Select picks to price the deal.</div></div><div class="counterstat"><div class="willrow"><span class="small">GM WILLINGNESS</span><b id="tradeUpWillLabel">-</b></div><div class="willbar" aria-hidden="true"><span id="tradeUpWillBar" style="width:0%"></span></div><div class="small" id="tradeUpWillNote">Live chart math updates as you toggle picks.</div></div></div><div id="tradeUpMsg" aria-live="polite"></div><div class="counteracts"><button type="button" id="sendTradeUpBtn" disabled>Send Offer</button><button type="button" id="acceptTradeUpCounterBtn" hidden>Accept Counter</button><button type="button" class="ghost" id="cancelTradeUpBtn">Cancel</button></div></dialog>
+<dialog id="preDraftOffersModal" aria-label="Pre-draft trade offers"><div class="tradeuphead"><h2>Pre-draft trade offers</h2><button type="button" class="tradeupx" id="preDraftOffersCloseX" aria-label="Close pre-draft trade offers">×</button></div><p id="preDraftOffersLead" class="small"></p><div id="preDraftOffersBody"></div><p id="preDraftOffersMsg" aria-live="polite"></p><div class="counteracts" id="preDraftOffersActs"><button type="button" class="ghost" id="preDraftOffersCloseBtn">Close</button></div></dialog>
 <script>
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -1661,11 +1685,11 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.querySelec
 addEventListener('resize',()=>placeRoom());
 function renderTeamSnapshot(){let el=$('teamSnapshot');if(!el||!D)return;let code=$('team').value,t=D.teams[code];if(!t)return;let src=(!state&&typeof preDraftMatchesSetup==='function'&&preDraftMatchesSetup())?preDraft.picks:D.picks;let picks=src.filter(x=>x.team==code).slice().sort((a,b)=>a.o-b.o);let first=picks[0];let needs=(t.needs||[]).slice().sort((a,b)=>(b.weight??b.w??0)-(a.weight??a.w??0)).slice(0,4);el.innerHTML=`<div class="teamsnap-head"><span>Team snapshot</span><strong>${t.name}</strong></div><div class="teamsnap-stats"><div><small>First pick</small><b>${first?'#'+first.o:'None'}</b><span>${first?'Round '+first.r+(first.orig&&first.orig!=code?' via '+first.orig:''):'No picks owned'}</span></div><div><small>Picks owned</small><b>${picks.length}</b><span>${picks.filter(x=>x.r==1).length} in Round 1</span></div><div><small>Top need</small><b>${needs[0]?needs[0].pos:'-'}</b><span>${needs[0]?'Need '+(needs[0].weight??needs[0].w):''}</span></div></div><div class="teamsnap-row"><span class="teamsnap-lbl">Picks</span><div class="teamsnap-picks">${picks.map(x=>`<span title="Round ${x.r}${x.orig&&x.orig!=code?' via '+x.orig:''}">#${x.o}</span>`).join('')||'<span>None</span>'}</div></div><div class="teamsnap-row"><span class="teamsnap-lbl">Top needs</span><div class="teamsnap-needs">${needs.map(n=>{let w=n.weight??n.w??0;return `<div class="teamsnap-need"><span>${n.pos}</span><i><em style="width:${Math.min(100,w)}%"></em></i><b>${w}</b></div>`}).join('')}</div></div>`}
 function intel(){let code=actingTeam()||$('team').value;let t=D.teams[code];if(!t)return;$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}`}
-$('team').onchange=()=>{lsSet('nfldraftcasterTeam',$('team').value);if(!D)return;let box=$('multiTeamBox');if(!box||!box.open)applyUserTeamsUi([$('team').value]);else{let grid=$('multiTeamGrid');if(grid){let inp=grid.querySelector(`input[value="${$('team').value}"]`);if(inp)inp.checked=true}}if(!state&&typeof resetPreDraftBoard==='function')resetPreDraftBoard();intel();renderTeamSnapshot();renderBoard();renderDraftBoard();if(typeof renderRemaining==='function')renderRemaining()};
-if($('rounds'))$('rounds').onchange=()=>{if(!state&&typeof resetPreDraftBoard==='function'){resetPreDraftBoard();renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining()}};
+$('team').onchange=()=>{lsSet('nfldraftcasterTeam',$('team').value);if(!D)return;let box=$('multiTeamBox');if(!box||!box.open)applyUserTeamsUi([$('team').value]);else{let grid=$('multiTeamGrid');if(grid){let inp=grid.querySelector(`input[value="${$('team').value}"]`);if(inp)inp.checked=true}}if(!state&&typeof resetPreDraftBoard==='function')resetPreDraftBoard();intel();renderTeamSnapshot();renderBoard();renderDraftBoard();if(typeof renderRemaining==='function')renderRemaining();if(!state&&typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen()};
+if($('rounds'))$('rounds').onchange=()=>{if(!state&&typeof resetPreDraftBoard==='function'){resetPreDraftBoard();renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining();if(typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen()}};
 function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=boardScroller();if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
 function resumeBoardFollow(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs()}
-function start(){if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.leaveLobbySession==='function'&&!window.__lobbyLive)window.leaveLobbySession(true);clearDraftState();let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
+function start(){if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();if(typeof window.leaveLobbySession==='function'&&!window.__lobbyLive)window.leaveLobbySession(true);clearDraftState();let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
  let teams=setupUserTeams();
  state={team:teams[0]||$('team').value,userTeams:teams,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[],seed:(Math.random()*4294967296)>>>0,cpuTrades:[],userTrades:[],offOwner:{},cpuFutureSent:[],userFutureSent:[],futurePicks:[],futureAssets:initFutureAssets(),vetAssets:initVetAssets(),counter:null};
@@ -1731,7 +1755,7 @@ function blendRank(p){return boardOrder().rankOf.get(p.consensus_rank)||999}
 function affinityBonus(team,pos,round){let a=D.teams[team].pos_affinity;if(!a||!a[pos]||round>TUNE.affinityRounds)return 0;return Math.min(TUNE.affCap,a[pos].bonus||0)}
 const POS_KEYS={QB:11,RB:12,WR:13,TE:14,OT:15,IOL:16,EDGE:17,DT:18,LB:19,CB:20,S:21,K:22,P:23};
 function gmNeedMix(team){let t=D.teams[team],gm=(t.params.bpa_vs_need_bias??50)/100,slider=(+$('needW').value)/100;return .5*slider+.5*gm}
-function teamHasPos(team,pos,round){return state.log.some(x=>x.team==team&&x.player.position==pos&&(round==null||x.round<=round))}
+function teamHasPos(team,pos,round){if(!state||!state.log)return false;return state.log.some(x=>x.team==team&&x.player.position==pos&&(round==null||x.round<=round))}
 function qbsTakenR1(){return state.log.filter(x=>x.round==1&&x.player.position=='QB').length}
 function rbsTakenR1(){return state.log.filter(x=>x.round==1&&x.player.position=='RB').length}
 function eliteRb(p){return p&&p.position=='RB'&&(expectedSlot(p)<=28||blendRank(p)<=18)}
@@ -1754,7 +1778,8 @@ function buyerCanTradeUp(team,round){
   return true;
 }
 function validTradeTarget(team,p,round){
-  if(!p||!state)return false;
+  if(!p)return false;
+  if(!state)return true;
   // A team that already drafted a QB never trades up for another QB, in any round.
   if(p.position=='QB'&&teamHasPos(team,'QB'))return false;
   let last=lastTeamPick(team);
@@ -1823,7 +1848,7 @@ function cpuPick(pick){
   return cand[0].p;
 }
 // Copy variety pools (league-neutral). Chosen with a per-draft seed so a draft reads the same every time it is shown, while back-to-back drafts read fresh.
-function copySeedPick(pool,key){if(!pool||!pool.length)return '';let s=(state&&state.seed)||0,h=2166136261^s;let k=String(key);for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return pool[(h>>>0)%pool.length]}
+function copySeedPick(pool,key){if(!pool||!pool.length)return '';let s=(state&&state.seed)||((typeof preDraft!=='undefined'&&preDraft&&preDraft.seed)||0),h=2166136261^s;let k=String(key);for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return pool[(h>>>0)%pool.length]}
 function teamNick(t){let n=(D.teams[t]&&D.teams[t].name)||t;let parts=n.split(' ');return parts[parts.length-1]}
 function fillCopy(tpl,v){return tpl.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m)}
 const COPY={
@@ -1971,7 +1996,7 @@ function compFor(target){return D.comps.slice().sort((a,b)=>Math.abs(a.target_pi
 // early. Old engine only checked teams exactly 3/6/10 picks back with one
 // sweetener in a narrow band, so late rounds went silent. Now every team in
 // range can call, priced by need for the board, GM profile, and distance.
-function offerSeedRand(key){let s=(state&&state.seed)||0,h=2166136261^s,k=String(key);for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return (h>>>0)/4294967296}
+function offerSeedRand(key){let s=(state&&state.seed)||((typeof preDraft!=='undefined'&&preDraft&&preDraft.seed)||0);if(!state&&typeof preDraft!=='undefined'&&preDraft)s=(s^Math.imul((preDraft.offerNonce||0)+1,0x9E3779B1))>>>0;let h=2166136261^s,k=String(key);for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return (h>>>0)/4294967296}
 function initFutureAssets(){
  if(!D||!D.teams)return [];
  let out=[];
@@ -2158,13 +2183,17 @@ function validTradeUpOffer(o){
   return ratio>=1;
 }
 function buildTradeOffers(pick){
+ let ctx=typeof tradeCtx==='function'?tradeCtx():state;
+ if(!ctx||!pick||!ctx.picks)return [];
  let round=pick.r,span=[20,18,16,14,12,12,12][round-1]||12;
  let floor=[3,3,2,2,1,1,1][round-1]||1,cap=[5,5,4,4,3,3,2][round-1]||2;
  let baseProb=[.60,.56,.52,.48,.43,.38,.32][round-1]||.4;
- let avail=boardOrder().list.filter(p=>!state.taken.has(p.consensus_rank)).slice(0,10);
+ let taken=state?ensureTakenSet():new Set();
+ let avail=boardOrder().list.filter(p=>!taken.has(p.consensus_rank)).slice(0,10);
  let seen=new Set(userTeamsList()),cands=[];
- for(let j=state.idx+1;j<state.picks.length&&state.picks[j].o<=pick.o+span;j++){
-  let target=state.picks[j];if(seen.has(target.team))continue;seen.add(target.team);
+ let idx=ctx.idx||0;
+ for(let j=idx+1;j<ctx.picks.length&&ctx.picks[j].o<=pick.o+span;j++){
+  let target=ctx.picks[j];if(seen.has(target.team))continue;seen.add(target.team);
   let buyer=target.team,prm=D.teams[buyer].params||{};
   if(!buyerCanTradeUp(buyer,round))continue;
   // motive: best remaining fit for this buyer among the top of the board, using live needs after completed picks
@@ -2177,13 +2206,13 @@ function buildTradeOffers(pick){
   let jump=target.o-pick.o;
   let prob=Math.max(.05,Math.min(.97,baseProb*(.35+.70*motive)*(.60+.65*agg)*(1+.35*bias)*Math.exp(-jump/(round<=2?22:14))));
   // package search: later pick plus extra current-year picks and/or a 2028 future pick. Never a bare 1-for-1.
-  let later=state.picks.slice(j+1).filter(p=>p.team==buyer).slice(0,8);
+  let later=ctx.picks.slice(j+1).filter(p=>p.team==buyer).slice(0,8);
   let desired=1.02+.14*motive+(pick.o<=10&&fit&&fit.position=='QB'?.12:0);
   let best=null,fallback=null;
   let combos=[[]];
   for(let a of later)combos.push([a]);
   for(let x=0;x<later.length;x++)for(let y=x+1;y<later.length;y++)combos.push([later[x],later[y]]);
-  let ownedFut=teamFutureAssets(buyer);
+  let ownedFut=teamFutureAssets(buyer,ctx);
   let futChoices=[null].concat(ownedFut);
   for(let combo of combos)for(let futAsset of futChoices){
    let fut=futAsset?futAsset.round:0;
@@ -2486,7 +2515,9 @@ function renderRemaining(){
 function cpuFutureTaken(team,round){ensureFutureAssets(state);let a=futureAssetById('2028-R'+round+'-'+team);return !a||a.owner!==team}
 function userFutureTaken(round){ensureFutureAssets(state);let a=futureAssetById('2028-R'+round+'-'+state.team);return !a||a.owner!==state.team}
 function packageChartValue(picks,futures,vets){return (picks||[]).reduce((s,n)=>s+chartVal(n),0)+(futures||[]).reduce((s,r)=>s+futurePickVal(futureAssetRound(r)||r),0)+(vets||[]).reduce((s,v)=>s+vetChartValue(v),0)}
-function offerAsDeal(o){return {from:o.from,give:o.give,givePicks:o.givePicks&&o.givePicks.length?o.givePicks.slice():[o.give],giveFutures:resolveFutureIds(o.giveFutures||[],state.team),giveVets:(o.giveVets||[]).slice(),getPicks:(o.get||o.getPicks||[]).slice(),getFutures:resolveFutureIds(o.futures&&o.futures.length?o.futures:(o.getFutures&&o.getFutures.length?o.getFutures:(o.future?[o.future]:[])),o.from),getVets:(o.getVets||[]).slice(),targetName:o.targetName,targetPos:o.targetPos,need:o.need,ratio:o.ratio}}
+function offerHost(){if(state)return state;return typeof ensurePreDraftBoard==='function'?ensurePreDraftBoard():null}
+function offerClockPick(o){if(state)return cur();let ctx=offerHost();if(!ctx||!ctx.picks)return null;if(o&&o.give!=null){let found=ctx.picks.find(p=>p.o===o.give);if(found)return found}return ctx.picks.find(p=>isUserTeam(p.team))||null}
+function offerAsDeal(o){let host=offerHost();return {from:o.from,give:o.give,givePicks:o.givePicks&&o.givePicks.length?o.givePicks.slice():[o.give],giveFutures:resolveFutureIds(o.giveFutures||[],host&&host.team),giveVets:(o.giveVets||[]).slice(),getPicks:(o.get||o.getPicks||[]).slice(),getFutures:resolveFutureIds(o.futures&&o.futures.length?o.futures:(o.getFutures&&o.getFutures.length?o.getFutures:(o.future?[o.future]:[])),o.from),getVets:(o.getVets||[]).slice(),targetName:o.targetName,targetPos:o.targetPos,need:o.need,ratio:o.ratio}}
 function dealToOffer(deal,base){
  let o=Object.assign({},base||{},deal);
  o.get=deal.getPicks.slice();
@@ -2513,43 +2544,56 @@ function validTradeDownDeal(deal){
  return packageChartValue(deal.getPicks,deal.getFutures,deal.getVets)/chartVal(clock)>=1;
 }
 function executeTradeDown(o){
- let pick=cur();if(!o||!pick||!state)return false;
+ let host=offerHost();
+ let pick=offerClockPick(o);if(!o||!pick||!host)return false;
  let deal=offerAsDeal(o);
  if(!validTradeDownDeal(deal)&&!validTradeUpOffer(o))return false;
  let givePicks=deal.givePicks.length?deal.givePicks:[o.give];
  let getPicks=deal.getPicks;
  let giveVets=(deal.giveVets||[]).slice(),getVets=(deal.getVets||[]).slice();
- if(!vetsOwnedBy(giveVets,state.team)||!vetsOwnedBy(getVets,o.from))return false;
- pushUndoSnapshot();
- state.userTrades=state.userTrades||[];
- let giveFutures=resolveFutureIds(deal.giveFutures,state.team),getFutures=resolveFutureIds(deal.getFutures,o.from);
- let line=`TRADE: ${state.team} sends ${packageLabel(givePicks,giveFutures,giveVets,state.team)} to ${o.from} for ${packageLabel(getPicks,getFutures,getVets,o.from)}`+acquiredVetNeedNote(state.team,getVets);
- state.userTrades.push({round:pick.r,buyer:o.from,seller:state.team,pick:o.give,givePicks,getPicks,giveFutures,getFutures,giveVets,getVets,target:o.targetName,targetPos:o.targetPos,line});
- state.picks.forEach(p=>{if(givePicks.includes(p.o))p.team=o.from;if(getPicks.includes(p.o))p.team=state.team});
- transferFutureAssets(getFutures,o.from,state.team);
- transferFutureAssets(giveFutures,state.team,o.from);
- transferVetAssets(getVets,o.from,state.team);
- transferVetAssets(giveVets,state.team,o.from);
- tradeRoomMsg=`Trade accepted: ${D.teams[o.from].name} get ${packageLabel(givePicks,giveFutures,giveVets,state.team)}. You get ${packageLabel(getPicks,getFutures,getVets,o.from)}.${acquiredVetNeedNote(state.team,getVets)}`;
+ if(!vetsOwnedBy(giveVets,host.team)||!vetsOwnedBy(getVets,o.from))return false;
+ if(givePicks.some(n=>{let p=host.picks.find(x=>x.o===n);return !p||!isUserTeam(p.team)}))return false;
+ if(getPicks.some(n=>{let p=host.picks.find(x=>x.o===n);return !p||p.team!==o.from}))return false;
+ if(state)pushUndoSnapshot();
+ host.userTrades=host.userTrades||[];
+ let giveFutures=resolveFutureIds(deal.giveFutures,host.team),getFutures=resolveFutureIds(deal.getFutures,o.from);
+ let line=`TRADE: ${host.team} sends ${packageLabel(givePicks,giveFutures,giveVets,host.team)} to ${o.from} for ${packageLabel(getPicks,getFutures,getVets,o.from)}`+acquiredVetNeedNote(host.team,getVets);
+ host.userTrades.push({round:pick.r,buyer:o.from,seller:host.team,pick:o.give,givePicks,getPicks,giveFutures,getFutures,giveVets,getVets,target:o.targetName,targetPos:o.targetPos,line});
+ host.picks.forEach(p=>{if(givePicks.includes(p.o))p.team=o.from;if(getPicks.includes(p.o))p.team=host.team});
+ transferFutureAssets(getFutures,o.from,host.team);
+ transferFutureAssets(giveFutures,host.team,o.from);
+ transferVetAssets(getVets,o.from,host.team);
+ transferVetAssets(giveVets,host.team,o.from);
+ tradeRoomMsg=`Trade accepted: ${D.teams[o.from].name} get ${packageLabel(givePicks,giveFutures,giveVets,host.team)}. You get ${packageLabel(getPicks,getFutures,getVets,o.from)}.${acquiredVetNeedNote(host.team,getVets)}`;
  resetTradeRoomSel();
  closeCounterModal();
+ if(!state){
+  host.offers=(host.offers||[]).filter(x=>preDraftOfferStillValid(x));
+  renderTeamSnapshot();
+  if(typeof renderRemaining==='function')renderRemaining();
+  if($('status'))$('status').textContent='Pre-draft trade accepted. It will apply when you start the draft.';
+  if(typeof renderPreDraftOffersModal==='function')renderPreDraftOffersModal('Trade accepted. Your setup pick list is updated.');
+  return true;
+ }
  if(state.paused){state.paused=false;syncPauseBtn()}
  clearTradeOffers();saveDraftState();renderAll();if(typeof renderTradeRoom==='function')renderTradeRoom();run(false);
  return true;
 }
-window.acceptOffer=function(i){let o=state&&state.offers&&state.offers[i],pick=cur();if(!o||!pick||!validTradeUpOffer(o))return;executeTradeDown(o)}
+window.acceptOffer=function(i){let host=offerHost(),o=host&&host.offers&&host.offers[i],pick=offerClockPick(o);if(!o||!pick||!validTradeUpOffer(o))return;executeTradeDown(o)}
 window.declineOffer=function(i){
- if(!state||!state.offers||!state.offers[i])return;
- state.offers.splice(i,1);
- if(state.counter&&state.counter.index===i)closeCounterModal();
- else if(state.counter&&state.counter.index>i)state.counter.index--;
- renderOfferDesk(false);
- saveDraftState();
+ let host=offerHost();
+ if(!host||!host.offers||!host.offers[i])return;
+ host.offers.splice(i,1);
+ if(host.counter&&host.counter.index===i)closeCounterModal();
+ else if(host.counter&&host.counter.index>i)host.counter.index--;
+ if(state){renderOfferDesk(false);saveDraftState()}
+ else if(typeof renderPreDraftOffersModal==='function')renderPreDraftOffersModal();
 }
 const MAX_COUNTER_ROUNDS=3;
 function closeCounterModal(){
  let dlg=$('counterModal');if(dlg&&dlg.open)dlg.close();
- if(state)state.counter=null;
+ let host=typeof offerHost==='function'?offerHost():state;
+ if(host)host.counter=null;
 }
 window.closeCounterModal=closeCounterModal;
 function counterCeiling(o){
@@ -2571,7 +2615,8 @@ function gmWillingness(deal,o){
  return {pct:14,label:'Walk risk',note:'This ask is well past what the GM will pay.',ratio,ceil};
 }
 function readCounterDeal(){
- let c=state&&state.counter;if(!c)return null;
+ let host=offerHost();
+ let c=host&&host.counter;if(!c)return null;
  let getPicks=[...document.querySelectorAll('#counterReceive input[data-pick]:checked')].map(x=>+x.dataset.pick);
  let getFutures=[...document.querySelectorAll('#counterReceive input[data-future-id]:checked')].map(x=>x.dataset.futureId);
  let getVets=[...document.querySelectorAll('#counterReceive input[data-vet-id]:checked')].map(x=>x.dataset.vetId);
@@ -2582,7 +2627,8 @@ function readCounterDeal(){
  return {from:c.offer.from,give:c.offer.give,givePicks,giveFutures,giveVets,getPicks,getFutures,getVets,targetName:c.offer.targetName,targetPos:c.offer.targetPos,need:c.offer.need,ratio:c.offer.ratio};
 }
 function paintCounterMath(){
- let deal=readCounterDeal(),c=state&&state.counter;if(!deal||!c)return;
+ let host=offerHost();
+ let deal=readCounterDeal(),c=host&&host.counter;if(!deal||!c)return;
  let recv=packageChartValue(deal.getPicks,deal.getFutures,deal.getVets),give=packageChartValue(deal.givePicks,deal.giveFutures,deal.giveVets);
  let net=Math.round(recv-give),ratio=give?recv/give:0;
  let chart=$('counterChart');
@@ -2611,20 +2657,22 @@ function tradedOwnFutureAssets(team){
  return out;
 }
 function fillCounterLists(deal){
- let o=state.counter.offer,recv=$('counterReceive'),give=$('counterGive');
+ let host=offerHost();
+ let o=host.counter.offer,recv=$('counterReceive'),give=$('counterGive');
  let cpuPicks=remainingCurrentPicks(o.from);
  let userPicks=remainingUserPicks();
- let cpuFut=teamFutureAssets(o.from),userFut=userFutureInventory(),userTaken=tradedOwnFutureAssets(state.team);
- let cpuVets=teamVetAssets(o.from),userVets=teamVetAssets(state.team);
+ let cpuFut=teamFutureAssets(o.from),userFut=userFutureInventory(),userTaken=tradedOwnFutureAssets(host.team);
+ let cpuVets=teamVetAssets(o.from),userVets=teamVetAssets(host.team);
  recv.innerHTML=(cpuPicks.map(p=>pickCheckHtml('get',p,deal.getPicks.includes(p.o),false)).join('')+cpuFut.map(a=>futureCheckHtml(a,futureListHas(deal.getFutures,a),false,o.from)).join('')||'<p class="small">No remaining picks.</p>')+vetGroupHtml(cpuVets,deal.getVets||[],'get','paintCounterMath()');
- give.innerHTML=(userPicks.map(p=>pickCheckHtml('give',p,deal.givePicks.includes(p.o),p.o===o.give)).join('')+userFut.map(a=>futureCheckHtml(a,futureListHas(deal.giveFutures,a),false,state.team)).join('')+userTaken.map(a=>futureCheckHtml(a,false,true,state.team)).join('')||'<p class="small">No remaining picks.</p>')+vetGroupHtml(userVets,deal.giveVets||[],'give','paintCounterMath()');
+ give.innerHTML=(userPicks.map(p=>pickCheckHtml('give',p,deal.givePicks.includes(p.o),p.o===o.give)).join('')+userFut.map(a=>futureCheckHtml(a,futureListHas(deal.giveFutures,a),false,host.team)).join('')+userTaken.map(a=>futureCheckHtml(a,false,true,host.team)).join('')||'<p class="small">No remaining picks.</p>')+vetGroupHtml(userVets,deal.giveVets||[],'give','paintCounterMath()');
  paintCounterMath();
 }
 window.counterOffer=function(i){
- if(!state||!state.offers||!state.offers[i])return;
- let o=state.offers[i],pick=cur();if(!pick||!isUserTeam(pick.team))return;syncActingTeam();
+ let host=offerHost();
+ if(!host||!host.offers||!host.offers[i])return;
+ let o=host.offers[i],pick=offerClockPick(o);if(!pick||!isUserTeam(pick.team))return;if(state)syncActingTeam();
  if(o.walked)return;
- state.counter={index:i,offer:o,revised:null};
+ host.counter={index:i,offer:o,revised:null};
  let gm=D.teams[o.from];
  $('counterLead').textContent=`${gm.name} (${gm.gm}) offered ${offerLabel(o)} for pick #${o.give}. ${fillCopy(copySeedPick(COPY.counterOpen,'co'+o.from+o.give),{G:gm.gm})}`;
  $('counterMsg').textContent='';
@@ -2633,7 +2681,7 @@ window.counterOffer=function(i){
  let dlg=$('counterModal');if(dlg.open)dlg.close();dlg.showModal();
 }
 function counterTargetStillValid(o){
- let pick=cur();if(!pick)return false;
+ let pick=offerClockPick(o);if(!pick)return false;
  if(o.targetPos==='QB'&&teamHasPos(o.from,'QB'))return false;
  if(!buyerCanTradeUp(o.from,pick.r))return false;
  return true;
@@ -2661,15 +2709,17 @@ function buildMiddlePackage(o,asked){
  return deal;
 }
 function walkOffer(i,msg){
- if(!state||!state.offers||!state.offers[i])return;
- state.offers.splice(i,1);
+ let host=offerHost();
+ if(!host||!host.offers||!host.offers[i])return;
+ host.offers.splice(i,1);
  closeCounterModal();
- renderOfferDesk(false);
- saveDraftState();
+ if(state){renderOfferDesk(false);saveDraftState()}
+ else if(typeof renderPreDraftOffersModal==='function')renderPreDraftOffersModal(msg||'');
 }
 window.sendCounter=function(){
- let c=state&&state.counter,pick=cur();if(!c||!pick||!isUserTeam(pick.team))return;syncActingTeam();
- let o=state.offers[c.index];if(!o){closeCounterModal();return}
+ let host=offerHost();
+ let c=host&&host.counter,pick=offerClockPick(c&&c.offer);if(!c||!pick||!isUserTeam(pick.team))return;if(state)syncActingTeam();
+ let o=host.offers[c.index];if(!o){closeCounterModal();return}
  let deal=readCounterDeal();
  let gm=D.teams[o.from];
  if(!dealHasGive(deal)||!dealHasGet(deal)){
@@ -2713,17 +2763,18 @@ window.sendCounter=function(){
   let mid=buildMiddlePackage(o,deal);
   c.revised=dealToOffer(mid,o);
   fillCounterLists(mid);
-  $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterBack,'ck'+o.from+o.negRounds),{G:gm.gm})+' Revised package: you get '+packageLabel(mid.getPicks,mid.getFutures,mid.getVets,o.from)+' for '+packageLabel(mid.givePicks,mid.giveFutures,mid.giveVets,state.team)+'.';
+  $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterBack,'ck'+o.from+o.negRounds),{G:gm.gm})+' Revised package: you get '+packageLabel(mid.getPicks,mid.getFutures,mid.getVets,o.from)+' for '+packageLabel(mid.givePicks,mid.giveFutures,mid.giveVets,host.team)+'.';
   let acc=$('acceptRevisedBtn');if(acc)acc.hidden=false;
  }else{
   $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterPush,'cp'+o.from+o.negRounds),{G:gm.gm});
   let acc=$('acceptRevisedBtn');if(acc)acc.hidden=true;
  }
  paintCounterMath();
- saveDraftState();
+ if(state)saveDraftState();
 }
 window.acceptRevisedOffer=function(){
- let c=state&&state.counter;if(!c||!c.revised)return;
+ let host=offerHost();
+ let c=host&&host.counter;if(!c||!c.revised)return;
  if(!validTradeDownDeal(offerAsDeal(c.revised)))return;
  executeTradeDown(c.revised);
 }
@@ -2770,6 +2821,10 @@ function ensurePreDraftBoard(){
   userFutureSent:[],
   futurePicks:[],
   cpuFutureSent:[],
+  offers:[],
+  counter:null,
+  offerNonce:0,
+  seed:(teamHash(teams[0]||(($('team')&&$('team').value)||'MIA'))^Math.imul(rounds,9973))>>>0,
   paused:true,
   done:false
  };
@@ -2788,6 +2843,107 @@ function applyPreDraftToState(){
  syncLegacyFutureState(state);
  preDraft=null;
 }
+function preDraftShopPicks(){
+ let ctx=ensurePreDraftBoard();
+ if(!ctx||!ctx.picks)return [];
+ let owned=ctx.picks.filter(p=>isUserTeam(p.team)).sort((a,b)=>a.o-b.o);
+ let firstRound=owned.filter(p=>p.r===1);
+ return firstRound.length?firstRound:owned.slice(0,1);
+}
+function preDraftOfferStillValid(o){
+ let ctx=ensurePreDraftBoard();
+ if(!ctx||!o||!o.give||!o.from)return false;
+ let give=ctx.picks.find(p=>p.o===o.give);
+ if(!give||!isUserTeam(give.team))return false;
+ return (o.get||[]).every(n=>{let p=ctx.picks.find(x=>x.o===n);return p&&p.team===o.from});
+}
+function generatePreDraftOffers(force){
+ let ctx=ensurePreDraftBoard();
+ if(!ctx)return [];
+ if(!force&&Array.isArray(ctx.offers)&&ctx.offersReady)return ctx.offers.filter(preDraftOfferStillValid);
+ let shop=preDraftShopPicks(),offers=[],seen=new Set();
+ shop.forEach(pick=>{
+  buildTradeOffers(pick).filter(validTradeUpOffer).forEach(o=>{
+   let key=o.from+'|'+o.give;
+   if(seen.has(key))return;
+   seen.add(key);
+   o.negRounds=0;o.walked=false;
+   offers.push(o);
+  });
+ });
+ ctx.offers=offers.slice(0,6);
+ ctx.offersReady=true;
+ ctx.counter=null;
+ return ctx.offers;
+}
+function preDraftOfferChartLine(o){
+ let deal=offerAsDeal(o);
+ let recv=packageChartValue(deal.getPicks,deal.getFutures,deal.getVets);
+ let give=packageChartValue(deal.givePicks,deal.giveFutures,deal.giveVets);
+ let net=Math.round(recv-give);
+ return `Rich Hill chart: they send ${Math.round(recv)} pts, you send ${Math.round(give)} pts, net ${net>=0?'+':''}${net} for you`;
+}
+function preDraftFirstPickLabel(){
+ let shop=preDraftShopPicks();
+ return shop[0]?('#'+shop[0].o):'your first pick';
+}
+function renderPreDraftOffersModal(msg){
+ let body=$('preDraftOffersBody'),lead=$('preDraftOffersLead'),note=$('preDraftOffersMsg'),acts=$('preDraftOffersActs');
+ if(!body)return;
+ let ctx=ensurePreDraftBoard();
+ let team=ctx&&D.teams[ctx.team];
+ let offers=((ctx&&ctx.offers)||[]).filter(preDraftOfferStillValid);
+ if(ctx)ctx.offers=offers;
+ let pickLabel=preDraftFirstPickLabel();
+ if(lead)lead.textContent=team?`${team.name} war room. Rival GMs calling on ${pickLabel} and your other Round 1 picks.`:'Pick a team to review incoming offers.';
+ if(note)note.textContent=msg||'';
+ let oc=$('offerCount');if(oc)oc.textContent=offers.length?'('+offers.length+')':'';
+ if(!offers.length){
+  body.innerHTML=`<div id="preDraftOffersEmpty"><p>No rival GMs are calling on pick ${pickLabel} right now.</p><p class="small">Check again for a new round of calls, or open Trade-Up Builder to shop a move yourself.</p><div class="offeracts"><button type="button" id="preDraftOffersAgainBtn">Check again</button><button type="button" class="ghost" id="preDraftOffersTradeUpBtn">Open Trade-Up Builder</button></div></div>`;
+  let again=$('preDraftOffersAgainBtn');if(again)again.onclick=()=>checkPreDraftOffersAgain();
+  let up=$('preDraftOffersTradeUpBtn');if(up)up.onclick=()=>{closePreDraftOffersModal();openTradeUpBuilder()};
+ }else{
+  body.innerHTML=`<h3 class="small">${offers.length} incoming offer${offers.length===1?'':'s'}</h3>`+offers.map((o,i)=>`<div class="offer"><div class="offerhead">${escHtml(D.teams[o.from].name)} · ${escHtml(D.teams[o.from].gm)}</div><div class="offerpkg">They send ${escHtml(offerLabel(o))} for your pick #${o.give}</div><div class="offerchart">${escHtml(preDraftOfferChartLine(o))}</div><div class="offerwhy">${escHtml(fillCopy(copySeedPick(COPY.offerIntro,'oi'+o.from+o.give),{G:D.teams[o.from].gm}))}${escHtml(offerWhy(o))}</div><div class="offercomp">${escHtml(compFor(o.give)?.on_screen_line||'')}</div><div class="offeracts"><button type="button" onclick="acceptOffer(${i})">Accept</button><button type="button" class="ghost" onclick="counterOffer(${i})">Counter</button><button type="button" class="ghost" onclick="declineOffer(${i})">Decline</button></div></div>`).join('');
+ }
+ if(acts)acts.innerHTML='<button type="button" class="ghost" id="preDraftOffersCloseBtn">Close</button>';
+ let closeBtn=$('preDraftOffersCloseBtn');if(closeBtn)closeBtn.onclick=()=>closePreDraftOffersModal();
+}
+function closePreDraftOffersModal(){
+ let dlg=$('preDraftOffersModal');if(dlg&&dlg.open)dlg.close();
+}
+function refreshPreDraftOffersIfOpen(){
+ let dlg=$('preDraftOffersModal');
+ if(!dlg||!dlg.open||state)return;
+ generatePreDraftOffers(true);
+ renderPreDraftOffersModal();
+}
+function checkPreDraftOffersAgain(){
+ let ctx=ensurePreDraftBoard();
+ if(ctx){ctx.offerNonce=(ctx.offerNonce||0)+1;ctx.offersReady=false}
+ generatePreDraftOffers(true);
+ renderPreDraftOffersModal('Checked the phones again.');
+}
+function openPreDraftOffers(){
+ if(state){scrollToTradeDesk();return}
+ closeCounterModal();
+ if(typeof closeTradeUpModal==='function')closeTradeUpModal(false);
+ generatePreDraftOffers(false);
+ renderPreDraftOffersModal();
+ let dlg=$('preDraftOffersModal');
+ if(!dlg)return;
+ if(dlg.open)dlg.close();
+ dlg.showModal();
+}
+window.openPreDraftOffers=openPreDraftOffers;
+window.closePreDraftOffersModal=closePreDraftOffersModal;
+window.generatePreDraftOffers=generatePreDraftOffers;
+window.checkPreDraftOffersAgain=checkPreDraftOffersAgain;
+function bindPreDraftOffersUi(){
+ let x=$('preDraftOffersCloseX');if(x)x.onclick=()=>closePreDraftOffersModal();
+ let closeBtn=$('preDraftOffersCloseBtn');if(closeBtn)closeBtn.onclick=()=>closePreDraftOffersModal();
+ let dlg=$('preDraftOffersModal');if(dlg)dlg.addEventListener('cancel',e=>{e.preventDefault();closePreDraftOffersModal()});
+}
+bindPreDraftOffersUi();
 function nextUserTradeUpPickO(ctx){
  if(!ctx||!ctx.picks)return Infinity;
  let next=ctx.picks.slice(ctx.idx||0).find(p=>isUserTeam(p.team));
@@ -2956,6 +3112,7 @@ window.closeTradeUpModal=closeTradeUpModal;
 function openTradeUpBuilder(){
  let dlg=$('tradeUpModal');if(!dlg)return;
  closeCounterModal();
+ if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();
  if(typeof closeRoom==='function')closeRoom();
  holdDraftForTradeUp();
  let sel=$('tradeUpTarget');
@@ -3025,6 +3182,7 @@ function executeTradeUp(deal){
  tradeUpHold=false;
  closeTradeUpModal(false);
  if(!state){
+  if(preDraft){preDraft.offersReady=false;preDraft.offers=[];preDraft.counter=null}
   renderTeamSnapshot();
   if(typeof renderRemaining==='function')renderRemaining();
   if($('status'))$('status').textContent='Pre-draft trade accepted. It will apply when you start the draft.';
@@ -3084,7 +3242,7 @@ bindTradeUpUi();
 window.paintTradeUpMath=paintTradeUpMath;
 window.sendTradeUpOffer=sendTradeUpOffer;
 window.upcomingTradeUpTargets=upcomingTradeUpTargets;
-window.__preDraftDebug=()=>preDraft?{key:preDraft.key,team:preDraft.team,userTeams:(preDraft.userTeams||[]).slice(),picks:(preDraft.picks||[]).map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),userTrades:(preDraft.userTrades||[]).map(t=>t.line),futureAssets:(preDraft.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(preDraft.vetAssets||[]).map(v=>({id:v.id,owner:v.owner}))}:null;
+window.__preDraftDebug=()=>preDraft?{key:preDraft.key,team:preDraft.team,userTeams:(preDraft.userTeams||[]).slice(),picks:(preDraft.picks||[]).map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),userTrades:(preDraft.userTrades||[]).map(t=>t.line),offers:(preDraft.offers||[]).map(o=>({from:o.from,give:o.give,get:(o.get||[]).slice(),future:o.future||0,futures:(o.futures||[]).slice(),diff:o.diff,ratio:o.ratio})),futureAssets:(preDraft.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(preDraft.vetAssets||[]).map(v=>({id:v.id,owner:v.owner}))}:null;
 window.__undoCount=()=>undoStack.length;
 window.__draftDebug=()=>{
  if(!state)return null;
@@ -3092,7 +3250,7 @@ window.__draftDebug=()=>{
  return {team:state.team,userTeams:userTeamsList(),idx:state.idx,paused:!!state.paused,done:!!state.done,rounds:currentRoundCount(),undo:undoStack.length,log:state.log.map(x=>({pick:x.pick,team:x.team,rank:x.player.consensus_rank,name:x.player.name,grade:x.grade})),haul:state.haul.map(x=>({pick:x.pick,rank:x.player.consensus_rank,name:x.player.name,grade:x.grade,team:x.team})),grades:Array.isArray(state.grades)?state.grades.slice():[],taken:[...(state.taken||[])],cur:pick?{o:pick.o,r:pick.r,team:pick.team}:null,picks:state.picks.map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),cpuTrades:(state.cpuTrades||[]).map(t=>t.line),userTrades:(state.userTrades||[]).map(t=>t.line),futureAssets:(state.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(state.vetAssets||[]).map(v=>({id:v.id,name:v.name,position:v.position,value:v.value,orig:v.orig,owner:v.owner}))};
 };
 function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(typeof window.syncBestFilterChips==='function')window.syncBestFilterChips();if(typeof closeRoom==='function')closeRoom();else{let room=$('v2');if(room){room.classList.add('roomhidden');room.dataset.room=''}$('tradeRoomBtn')?.classList.remove('roomactive')}paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}syncDraftControls();renderAll();saveDraftState();if(window.syncPhoneDraft)syncPhoneDraft();if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available');if(typeof window.submitLiveAdp==='function')window.submitLiveAdp()}
-function restartDraft(){if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.leaveLobbySession==='function')window.leaveLobbySession(true);clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;if(typeof resetPreDraftBoard==='function')resetPreDraftBoard();clearDraftState();if(typeof closeRoom==='function')closeRoom();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();closeTradeUpModal(false);let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings';$('status').textContent='Pick any of the 32 teams. The war room is yours.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}tradeRoomPartner=null;resetTradeRoomSel();tradeRoomMsg='';let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. Veterans can be packaged at full Rich Hill chart value. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;syncDraftControls();if(window.__resetFuturePicks)window.__resetFuturePicks();if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st){st.hidden=false;st.disabled=false;st.focus({preventScroll:true})}if(window.syncPhoneDraft)syncPhoneDraft()}
+function restartDraft(){if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();if(typeof window.leaveLobbySession==='function')window.leaveLobbySession(true);clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;if(typeof resetPreDraftBoard==='function')resetPreDraftBoard();clearDraftState();if(typeof closeRoom==='function')closeRoom();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();closeTradeUpModal(false);let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings';$('status').textContent='Pick any of the 32 teams. The war room is yours.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}tradeRoomPartner=null;resetTradeRoomSel();tradeRoomMsg='';let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. Veterans can be packaged at full Rich Hill chart value. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;syncDraftControls();if(window.__resetFuturePicks)window.__resetFuturePicks();if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st){st.hidden=false;st.disabled=false;st.focus({preventScroll:true})}if(window.syncPhoneDraft)syncPhoneDraft()}
 function classScore(){if(!state?.haul?.length)return 0;let w=0,s=0;for(const x of state.haul){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=(x.score??pickScore(x.pick,x.player,x.need))*wt}return w?s/w:0}
 function classGrade(){if(!state?.haul?.length)return'';let a=classScore();return a>=88?'A':a>=75?'B':a>=62?'C':a>=48?'D':'F'}
 function futureCapitalMoves(st){
@@ -3418,12 +3576,12 @@ function bindTier1Ui(){
  let savedAuto=lsGet('nfldraftcasterAutoShowOffers');
  let tog=$('autoShowOffers');
  if(tog){tog.checked=savedAuto!=='off';tog.onchange=()=>{lsSet('nfldraftcasterAutoShowOffers',tog.checked?'on':'off');if(state)saveDraftState()}}
- let all=$('all32Btn');if(all)all.onclick=()=>{applyUserTeamsUi(Object.keys(D.teams));let box=$('multiTeamBox');if(box)box.open=true;if(!state&&typeof resetPreDraftBoard==='function'){resetPreDraftBoard();renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining()}};
- let clr=$('clearTeamsBtn');if(clr)clr.onclick=()=>{applyUserTeamsUi([$('team').value]);if(!state&&typeof resetPreDraftBoard==='function'){resetPreDraftBoard();renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining()}};
+ let all=$('all32Btn');if(all)all.onclick=()=>{applyUserTeamsUi(Object.keys(D.teams));let box=$('multiTeamBox');if(box)box.open=true;if(!state&&typeof resetPreDraftBoard==='function'){resetPreDraftBoard();renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining();if(typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen()}};
+ let clr=$('clearTeamsBtn');if(clr)clr.onclick=()=>{applyUserTeamsUi([$('team').value]);if(!state&&typeof resetPreDraftBoard==='function'){resetPreDraftBoard();renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining();if(typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen()}};
  let grid=$('multiTeamGrid');if(grid)grid.onchange=()=>{
   let primary=$('team').value;
   let inp=grid.querySelector(`input[value="${primary}"]`);if(inp)inp.checked=true;
-  if(!state&&typeof resetPreDraftBoard==='function'){resetPreDraftBoard();renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining()}
+  if(!state&&typeof resetPreDraftBoard==='function'){resetPreDraftBoard();renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining();if(typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen()}
  };
  let rank=$('rankBtn');if(rank)rank.onclick=openRankModal;
  let add=$('addRoundsBtn');if(add)add.onclick=()=>extendDraft(Math.min(7,currentRoundCount()+1));
@@ -4390,7 +4548,7 @@ function scrollToTradeDesk(){let desk=document.getElementById('tradeDesk'),o=doc
  else if(window.parent!==window){desk.scrollIntoView({behavior:'smooth',block:'start'})}
  else{window.scrollTo({top:y,behavior:'smooth'})}
  setTimeout(()=>{o?.querySelector('button')?.focus({preventScroll:true})},500)}
-document.getElementById('offersBtn').onclick=scrollToTradeDesk;
+document.getElementById('offersBtn').onclick=()=>{if(!state&&typeof openPreDraftOffers==='function')openPreDraftOffers();else scrollToTradeDesk()};
 document.getElementById('tradeDownBtn').onclick=()=>document.getElementById('offersBtn').click();
 // position chips + right rail sync, once data loads
 let chipTimer=setInterval(()=>{
@@ -4416,7 +4574,7 @@ let chipTimer=setInterval(()=>{
  });
  syncBestFilterChips();
  setInterval(()=>{
-   let oc=document.getElementById('offerCount');let n=state?.offers?.length||0;oc.textContent=n?'('+n+')':'';
+   let oc=document.getElementById('offerCount');let n=state?.offers?.length||((typeof preDraft!=='undefined'&&preDraft&&preDraft.offers&&preDraft.offers.length)||0);oc.textContent=n?'('+n+')':'';
    let gb=document.getElementById('gradeBig');if(gb)gb.textContent=(typeof classGrade=='function'&&classGrade())||'-';
    let rem=document.getElementById('remaining');
    if(typeof renderRemaining==='function')renderRemaining();
