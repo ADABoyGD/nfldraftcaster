@@ -24,11 +24,17 @@ const rankErrors = validateRanks(d.prospects);
 if (rankErrors.length) fail(rankErrors.join('; '));
 
 const excluded = sources.draftable_pool.dec25_excluded;
+if (excluded.length !== 13) fail('excluded list must contain 13 players, got ' + excluded.length);
 for (const name of excluded) {
   const p = d.prospects.find(x => x.name === name);
   if (!p) fail('missing excluded prospect ' + name);
   if (!isOutOfDraft(p)) fail(name + ' must stay marked returning or transfer portal');
 }
+const pieper = d.prospects.find(p => p.name === 'Kade Pieper');
+const jefferson = d.prospects.find(p => p.name === 'Jett Jefferson');
+if (!pieper || pieper.draft_status !== 'Returning to school (announced Dec 25, 2026)') fail('Kade Pieper must be marked returning to school');
+if (!jefferson || isOutOfDraft(jefferson)) fail('Jett Jefferson must stay draftable');
+if (!jefferson.draft_status || !/Decision pending/.test(jefferson.draft_status)) fail('Jett Jefferson must stay Decision pending');
 const anthony = d.prospects.find(p => p.name === 'Anthony Smith' && p.school === 'Minnesota' && p.position === 'EDGE');
 if (!anthony) fail('Anthony Smith Minnesota EDGE missing');
 if (isOutOfDraft(anthony)) fail('Anthony Smith Minnesota EDGE must stay draftable');
@@ -37,6 +43,7 @@ const draftable = d.prospects.filter(p => !isOutOfDraft(p));
 if (draftable.length !== d.prospects.length - excluded.length) {
   fail('draftable pool ' + draftable.length + ' != tracked minus excluded ' + (d.prospects.length - excluded.length));
 }
+if (draftable.length !== 295) fail('draftable pool must be 295, got ' + draftable.length);
 
 const orderSnapPath = sources.sources.find(x => x.id === 'tankathon-order').snapshot;
 if (fs.existsSync(orderSnapPath)) {
@@ -63,16 +70,16 @@ if (fs.existsSync(orderSnapPath)) {
 }
 
 const dalPicks = d.picks.filter(p => p.team === 'DAL').map(p => p.o).sort((a, b) => a - b);
-if (dalPicks.join(',') !== '16,45,122,241') fail('Dallas must hold 2027 picks 16, 45, 122, and 241, got ' + dalPicks.join(','));
+if (dalPicks.join(',') !== '17,45,122,241') fail('Dallas must hold 2027 picks 17, 45, 122, and 241, got ' + dalPicks.join(','));
 const p16 = d.picks.find(p => p.o === 16);
 const p17 = d.picks.find(p => p.o === 17);
 const p18 = d.picks.find(p => p.o === 18);
 const p45 = d.picks.find(p => p.o === 45);
 const p122 = d.picks.find(p => p.o === 122);
 const p241 = d.picks.find(p => p.o === 241);
-if (!p16 || p16.team !== 'DAL' || p16.orig !== 'GB') fail('pick 16 must be DAL via GB');
-if (!p17 || p17.team !== 'CLE' || p17.orig !== 'CLE') fail('pick 17 must be CLE');
-if (!p18 || p18.team !== 'CLE' || p18.orig !== 'LAR') fail('pick 18 must be CLE via LAR');
+if (!p16 || p16.team !== 'CLE' || p16.orig !== 'LAR') fail('pick 16 must be CLE via LAR');
+if (!p17 || p17.team !== 'DAL' || p17.orig !== 'GB') fail('pick 17 must be DAL via GB');
+if (!p18 || p18.team !== 'CLE' || p18.orig !== 'CLE') fail('pick 18 must be CLE');
 if (!p45 || p45.team !== 'DAL' || p45.orig !== 'DAL') fail('pick 45 must be DAL');
 if (!p122 || p122.team !== 'DAL' || p122.orig !== 'PIT') fail('pick 122 must be DAL via PIT');
 if (!p241 || p241.team !== 'DAL' || p241.orig !== 'NE') fail('pick 241 must be DAL via NE');

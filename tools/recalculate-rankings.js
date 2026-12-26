@@ -40,16 +40,16 @@ function applyOrder(data, snapshot) {
 function updateBoardMeta(data, sources, before, draftable) {
   const { risers, fallers } = movementLists(before, draftable);
   const held = data.prospects.filter(isOutOfDraft).length;
-  data.updated = 'Dec 25, 2026';
+  data.updated = 'Dec 26, 2026';
   data.board_meta = data.board_meta || {};
-  data.board_meta.updated_label = 'Dec 25, 2026 (4-Tier Recalc)';
+  data.board_meta.updated_label = 'Dec 26, 2026 (4-Tier Recalc)';
   data.board_meta.cycle = 'Pre-Combine Twice-Weekly';
-  data.board_meta.headline = 'Dec 25 recalc: 4-tier talent board for consensus_rank, mock-driven expected_draft_slot, live deep boards for Day 3, and returning or portal players kept out of the draftable pool.';
+  data.board_meta.headline = 'Dec 26 exclusion: Kade Pieper returning to Iowa leaves the draftable pool. consensus_rank stays the 4-tier talent board and expected_draft_slot stays mock-driven.';
   data.board_meta.top_risers = risers;
   data.board_meta.top_fallers = fallers;
   data.board_meta.sources_note = 'consensus_rank is rebuilt by tools/recalculate-rankings.js from data/sources.json. Tier 1 and Tier 2 talent boards set the board. expected_draft_slot is computed separately from the MDDB consensus mock, MDDB consensus board, and latest Tier 1 and Tier 2 analyst mocks. Tankathon is order only. Tier 3 sources are single-job only. Tier 4 sources stay dropped.';
   data.board_meta.methodology_note = 'consensus_rank = weighted average of available Tier 1 and Tier 2 boards, re-normalized over the boards that rank each player, then thin-sample damping: shrunk = (n / (n + 6)) * raw + (1 - n / (n + 6)) * prior. expected_draft_slot = 55% MDDB consensus mock + 20% MDDB consensus board + 25% latest Tier 1 and Tier 2 analyst mocks, re-normalized over the slot inputs that exist for each player. Draftable ranks are contiguous 1..N.';
-  data.board_meta.order_note = 'Full 7-round order follows live Tankathon as of Dec 25, 2026: MIA 1, LAC 2, TEN 3, PHI 4, NYJ via IND 5, NYJ via DAL 10, DAL via GB 16, CLE 17, CLE via LAR 18, PHI via JAX 26, TEN via CHI 30. Dallas also holds Round 7 No. 241 via NE from the Aug. 30, 2026 Nathan Thomas trade, which Tankathon still lists as HOU.';
+  data.board_meta.order_note = 'Full 7-round order follows live Tankathon as of Dec 26, 2026: MIA 1, LAC 2, TEN 3, PHI 4, NYJ via IND 5, NYJ via DAL 10, CLE via LAR 16, DAL via GB 17, CLE 18, PHI via JAX 26, TEN via CHI 30. Dallas also holds Round 7 No. 241 via NE from the Aug. 30, 2026 Nathan Thomas trade, which Tankathon still lists as HOU.';
   data.board_meta.pool_note = `${draftable.length} draftable prospects. ${held} returning or transfer-portal players stay in data.json and are excluded from draftPool().`;
   data.board_meta.sources_updated = sources.updated;
 }
@@ -83,7 +83,7 @@ function updateNewsRanks(prospects) {
   if (!fs.existsSync(file)) return;
   const feed = JSON.parse(fs.readFileSync(file, 'utf8'));
   const byName = new Map(prospects.map(p => [p.name, p]));
-  for (const brief of feed.briefs || []) {
+  for (const brief of [...(feed.briefs || []), ...(feed.blogs || [])]) {
     for (const link of brief.prospect_links || []) {
       const p = byName.get(link.name);
       if (!p) continue;
