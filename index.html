@@ -3575,7 +3575,7 @@ function scoutingCardFor(p,s){
  if((card.player_name&&!namesMatch(card.player_name,p.name))||(card.slug&&card.slug!==slug)||(card.player_id&&card.player_id!==slug))return {mismatch:true};
  return card;
 }
-let __scoutP=null;function loadScouting(){return __scoutP||(__scoutP=fetch('scouting.json?v=20261225pff',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
+let __scoutP=null;function loadScouting(){return __scoutP||(__scoutP=fetch('scouting.json?v=20261225watch',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
 function pffAnalyticsHtml(sr){
  let a=sr&&sr.pff_analytics;if(!a||typeof a!=='object')return '';
  let label=a.overall_label==='DEF'?'DEF':'OFF';
@@ -3596,17 +3596,22 @@ function scoutPortraitHtml(p){let initials=prospectInitials(p&&p.name);let url=p
 function formatFortyTime(raw){let t=String(raw||'').trim();if(!t)return '';if(/s$/i.test(t)&&!/\d\s*-\s*\d/.test(t))return t;return t.replace(/(\d+(?:\.\d+)?)(?!\s*s\b)/gi,'$1s')}
 function fortyDashLabel(p){if(!p||p.forty_time==null||String(p.forty_time).trim()==='')return '';let status=String(p.forty_status||'estimated');let label=status==='combine'?'Combine 40':status==='pro_day'?'Pro Day 40':'Est. 40';return label+': '+formatFortyTime(p.forty_time)}
 function fortyDashHtml(p){let text=fortyDashLabel(p);if(!text)return '';return '<span class="scoutfortywrap"> · <span class="scoutforty">'+escHtml(text)+'</span></span>'}
-window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(p.has_scouting&&!p.sr){let s=await loadScouting();p.sr=scoutingCardFor(p,s)}let sr=p.sr||{};
- let links=(sr.media_links||sr.links||[]).map(l=>typeof l=='string'?`<a href="${l}" target="_blank">${l}</a>`:`<a href="${l.url}" target="_blank">${l.label||l.title||l.url}</a>`).join('<br>');
+window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(!p.sr){let s=await loadScouting();p.sr=scoutingCardFor(p,s)}let sr=p.sr||{};
+ let mediaLinks=(sr.media_links||sr.links||[]).filter(l=>l&&typeof l=='object'&&l.url);
+ let videoLink=mediaLinks.find(l=>/(?:youtube\.com\/(?:watch\?[^"]*v=|shorts\/)|youtu\.be\/)[A-Za-z0-9_-]{11}/.test(l.url));
+ let videoId=videoLink?(videoLink.url.match(/(?:v=|shorts\/|youtu\.be\/)([A-Za-z0-9_-]{11})/)||[])[1]:'';
+ let watchHtml=videoId?`<div class="watchwrap"><div class="watchrow"><button type="button" class="watchbtn" data-video-id="${videoId}" aria-expanded="false" onclick="toggleCardVideo(this)">▶ Watch</button><a class="watchopen" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${videoId}">Open in YouTube</a></div><div class="watchplayer" hidden></div></div>`:'';
+ let links=mediaLinks.filter(l=>l!==videoLink&&!/youtube\.com\/results/.test(l.url)).map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${l.label||l.title||l.url}</a>`).join('<br>');
  let buzz=p.latest_buzz?`<div class="buzzbox"><h3>Weekly Stock &amp; Buzz ${stockPill(p)}</h3><p>${escHtml(p.latest_buzz)}</p><p class="small">${escHtml(p.buzz_date||'')} · ${escHtml(p.source||'')}</p></div>`:'';
  let bio=sr.mismatch?`<p class="small">Scouting card unavailable: stored profile did not match ${escHtml(p.name)}.</p>`:`${sr.broadcast_hook?`<p><b>${sr.broadcast_hook}</b></p>`:''}${sr.production?`<p>${sr.production}</p>`:''}${pffAnalyticsHtml(sr)}
  ${sr.strengths?`<h3>Strengths</h3><ul>${sr.strengths.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.weaknesses?`<h3>Weaknesses</h3><ul>${sr.weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.scheme_fit?`<p><b>Scheme fit:</b> ${sr.scheme_fit}</p>`:''}${links?`<p>${links}</p>`:''}`;
  $('card').innerHTML=`<div class="scouthead">${scoutPortraitHtml(p)}<div class="scoutheadcopy"><h2>#${p.consensus_rank} ${p.name} · ${p.position_rank} ${statusBadge(p)}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}${fortyDashHtml(p)}<br>${p.draft_status||''} · Projected ${p.projected_range||''}${p.realistic_range?' ('+p.realistic_range+')':''}<br><span class="small">Role: ${roleLabel(p)} · Consensus #${p.consensus_rank} · expected slot ${Math.round(expectedSlot(p))}</span></p></div></div>
- ${p.note?`<p class="small">${escHtml(p.note)}</p>`:''}${buzz}${bio}
+ ${watchHtml}${p.note?`<p class="small">${escHtml(p.note)}</p>`:''}${buzz}${bio}
  <button onclick="document.getElementById('card').close()">Close</button>`;let dlg=$('card');if(dlg.open)dlg.close();dlg.showModal();dlg.scrollTop=0;requestAnimationFrame(()=>{dlg.scrollTop=0;let h=dlg.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});dlg.scrollTop=0}});
 }
+window.toggleCardVideo=function(btn){let wrap=btn.closest('.watchwrap');if(!wrap)return;let player=wrap.querySelector('.watchplayer');let open=btn.getAttribute('aria-expanded')==='true';if(open){player.innerHTML='';player.hidden=true;btn.setAttribute('aria-expanded','false');btn.textContent='▶ Watch';return}let id=btn.dataset.videoId;if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return;let frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';frame.title='Player highlights video';frame.loading='lazy';frame.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;player.replaceChildren(frame);player.hidden=false;btn.setAttribute('aria-expanded','true');btn.textContent='✕ Close video'};
 function closePlayerCard(){let dlg=$('card');if(dlg&&dlg.open)dlg.close()}
 window.closePlayerCard=closePlayerCard;
 (function bindPlayerCardBackdropClose(){
@@ -3988,6 +3993,13 @@ window.bindWave3=function(){
 .enh{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.vote{display:flex;justify-content:space-between;gap:8px;margin:6px 0}.timer{font-size:34px;font-weight:900;color:#e8c766}body.safe .wrap{padding-left:24%;padding-right:4%}@media(max-width:900px){body.safe .wrap{padding:12px}}
 .avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;color:#fff;margin-bottom:8px}
 #card{overflow-x:hidden}
+.watchwrap{margin:10px 0;max-width:100%}
+.watchrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.watchbtn{background:#c8a84b;color:#071c31;border:0;border-radius:10px;padding:10px 18px;font-weight:900;font-size:15px;cursor:pointer;min-height:44px}
+.watchopen{font-size:12px;color:#9fc0e8}
+.watchplayer{margin-top:10px;aspect-ratio:16/9;width:100%;max-width:100%;background:#000;border-radius:12px;overflow:hidden}
+.watchplayer iframe{display:block;width:100%;height:100%;border:0}
+.watchplayer[hidden]{display:none}
 .scouthead{display:flex;align-items:flex-start;gap:12px;min-width:0;max-width:100%;margin:0 0 8px}
 .scoutheadcopy{min-width:0;flex:1}
 .scoutheadcopy h2{margin:0 0 6px;overflow-wrap:anywhere;line-height:1.2}
@@ -4160,7 +4172,7 @@ function maybeCpuTrade(pick){
 }
 // Media layer override player card
 let oldCard=window.card;
-window.card=async function(rank){await oldCard(rank);let p=D.prospects.find(x=>x.consensus_rank==rank);let q=encodeURIComponent(p.name+' '+p.school+' football');let media=`<p><b>Media layer</b><br><a target="_blank" href="https://www.youtube.com/results?search_query=${q}+highlights">Film / highlights search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+stats">Stats search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+news&tbm=nws">News search</a></p>${p.has_scouting?'':'<p class="small">Full scouting profile pending in data. Profile fill still needed for this rank.</p>'}`;let cardEl=document.getElementById('card');let head=cardEl.querySelector('.scouthead');if(head)head.insertAdjacentHTML('afterend',media);else cardEl.insertAdjacentHTML('afterbegin',media)};
+window.card=async function(rank){await oldCard(rank);let p=D.prospects.find(x=>x.consensus_rank==rank);let q=encodeURIComponent(p.name+' '+p.school+' football');let media=`<p><b>Media layer</b><br><a target="_blank" href="https://www.google.com/search?q=${q}+stats">Stats search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+news&tbm=nws">News search</a></p>${p.has_scouting?'':'<p class="small">Full scouting profile pending in data. Profile fill still needed for this rank.</p>'}`;let cardEl=document.getElementById('card');let head=cardEl.querySelector('.scouthead');if(head)head.insertAdjacentHTML('afterend',media);else cardEl.insertAdjacentHTML('afterbegin',media)};
 })();
 </script>
 
