@@ -1015,6 +1015,28 @@ body.news-open #preDraftBoard{display:none!important}
  #preDraftPos::-webkit-scrollbar{display:none}
  #preDraftPos button{flex:none}
 }
+</style>
+<style>
+/* Dec 26 2026: center mobile logo, fit top tabs, pad Setup selects */
+@media(max-width:768px){
+ .masthead{justify-content:center;text-align:center}
+ .masthead .dc-logo{display:flex;justify-content:center;width:100%}
+ .masthead .dc-logo img{margin:0 auto;object-position:center}
+ .dc-toptabs{gap:6px;padding:6px 8px;overflow-x:hidden;width:100%;max-width:100%}
+ .dc-toptabs button{flex:1 1 0;min-width:0;padding:7px 4px;font-size:12px;letter-spacing:0;white-space:nowrap}
+ .settingsheet select{padding:0 42px 0 10px;background-position:right 12px center;text-transform:none;letter-spacing:0}
+}
+@media(max-width:640px){
+ .dc-toptabs{gap:5px;padding:6px}
+ .dc-toptabs button{padding:7px 3px;font-size:12px}
+}
+@media(max-width:390px){
+ .dc-toptabs{gap:4px;padding:6px}
+ .dc-toptabs button{padding:7px 2px;font-size:11px}
+ .settingsheet select{padding:0 40px 0 8px;background-position:right 10px center}
+}
+</style>
+<style>
 @media(max-width:768px){
  #preDraftBoard table{display:none}
  #preDraftCards{display:block}
