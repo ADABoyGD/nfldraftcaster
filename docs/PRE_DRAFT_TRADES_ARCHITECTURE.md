@@ -50,6 +50,8 @@ Pre-Draft Trades is the top-nav workspace before Pick 1. Users can trade 2027 pi
 
 The Live Trade Room uses the same player and pick ledger after Start Draft. Both surfaces share search, position pills, partner chips, and Undo.
 
+Stored player `value` stays the public chart number on every chip and package total. AI acceptance can weigh team need, roster window, future-year timing, and package shape. Those modifiers stay inside the evaluator. Do not publish the private math.
+
 League Trade Block lists the 22 rumored players from `on_trade_block`, with `rumor_note` on each row.
 
 AI incoming player offers can appear during the live draft. They prefer `on_trade_block` players, especially when `interested_teams` includes the user team or the player fits a need. The three untouchable quarterbacks are not offered cheaply.

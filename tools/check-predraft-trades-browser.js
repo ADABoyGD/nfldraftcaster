@@ -240,6 +240,48 @@ async function main() {
     assert(loaded.mahomes && loaded.mahomes.franchise_overpay, 'Mahomes should be franchise_overpay');
     assert(loaded.search && loaded.pills >= 12, 'Trade Room should include search and position pills');
 
+    const engine = await evaluate(page, `(() => {
+      const st = window.__preDraftDebug();
+      const star = (st.vetAssets || []).find(v => v.owner !== 'DAL' && v.tier === 'Star' && !v.franchise_overpay);
+      const mahomes = (st.vetAssets || []).find(v => v.id === 'vet-kc-patrick-mahomes');
+      const late = (st.picks || []).filter(p => p.team === 'DAL' && p.r >= 4).map(p => p.o);
+      const futs = (st.futureAssets || []).filter(a => a.owner === 'DAL').sort((a, b) => b.round - a.round).map(a => a.id);
+      const pileGivePicks = late.slice(0, 1);
+      const pileGiveFutures = futs.slice(0, Math.max(0, 3 - pileGivePicks.length));
+      const pile = {
+        from: star && star.owner,
+        givePicks: pileGivePicks,
+        giveFutures: pileGiveFutures,
+        giveVets: [],
+        getPicks: [],
+        getFutures: [],
+        getVets: star ? [star.id] : []
+      };
+      const pileWill = star && (pileGivePicks.length + pileGiveFutures.length) >= 3 ? roomTradeWillingness(pile) : { band: 'missing' };
+      const qbDeal = {
+        from: 'KC',
+        givePicks: (st.picks || []).filter(p => p.team === 'DAL').map(p => p.o),
+        giveFutures: (st.futureAssets || []).filter(a => a.owner === 'DAL').map(a => a.id),
+        giveVets: [],
+        getPicks: [],
+        getFutures: [],
+        getVets: mahomes ? [mahomes.id] : []
+      };
+      const qbWill = mahomes ? roomTradeWillingness(qbDeal) : { band: 'missing' };
+      const lamb = (st.vetAssets || []).find(v => v.id === 'vet-dal-ceedee-lamb');
+      return {
+        star: star && star.name,
+        pileBand: pileWill.band,
+        pileNote: pileWill.note,
+        qbBand: qbWill.band,
+        lambValue: lamb && lamb.value,
+        future: typeof futurePickVal === 'function' ? futurePickVal('2028-R1-DAL') : 0
+      };
+    })()`);
+    assert(engine.lambValue === 652, 'Pre-Draft Trades should show the refreshed CeeDee Lamb value: ' + JSON.stringify(engine));
+    assert(engine.pileBand === 'reject', 'a pile of late picks should not buy a star player: ' + JSON.stringify(engine));
+    assert(engine.qbBand === 'reject', 'Mahomes should still require a massive overpay: ' + JSON.stringify(engine));
+
     await evaluate(page, 'document.getElementById("preDraftLeagueBlockBtn").click()');
     await waitFor(page, '!document.getElementById("preDraftLeagueBlock").hidden');
     const league = await evaluate(page, `document.querySelectorAll('#preDraftLeagueBlock [data-league-vet]').length`);
@@ -320,6 +362,24 @@ async function main() {
     })()`);
     assert(live.team === 'DAL' && live.trades >= 1, 'Start Draft should carry pre-draft trades into the live room: ' + JSON.stringify(live));
     assert(live.owner === 'DAL', 'live draft should keep the acquired rostered player: ' + JSON.stringify(live));
+    const liveMeter = await evaluate(page, `(() => {
+      if (typeof renderTradeRoom === 'function') renderTradeRoom();
+      const give = document.querySelector('#tradeRoom .tradechip[data-kind="future"]');
+      const partner = document.querySelector('#tradeRoom [data-partner]');
+      if (partner) partner.click();
+      const get = document.querySelector('#tradeRoom .tradechip[data-kind="pick"], #tradeRoom .tradechip[data-kind="future"]');
+      if (give) give.click();
+      if (get) get.click();
+      const root = document.getElementById('tradeRoom');
+      return {
+        give: root && root.querySelector('#tradeRoomGivePts') && root.querySelector('#tradeRoomGivePts').textContent,
+        recv: root && root.querySelector('#tradeRoomGetPts') && root.querySelector('#tradeRoomGetPts').textContent,
+        note: root && root.querySelector('#tradeRoomWillNote') && root.querySelector('#tradeRoomWillNote').textContent,
+        leftover: document.querySelectorAll('#preDraftTradeRoom #tradeRoomGivePts').length
+      };
+    })()`);
+    assert(liveMeter.leftover === 0, 'closing Pre-Draft Trades should clear leftover meter ids: ' + JSON.stringify(liveMeter));
+    assert(liveMeter.give !== '0' || liveMeter.recv !== '0', 'live Trade Room meter should update after a Pre-Draft Trades visit: ' + JSON.stringify(liveMeter));
 
     await evaluate(page, `(() => {
       const jump = document.getElementById('jump');
@@ -339,8 +399,9 @@ async function main() {
       const s = window.__dcGetState();
       if (s && !s.paused) document.getElementById('pause').click();
       const pick = s.picks[s.idx];
-      const vet = (s.vetAssets || []).find(v => v.on_trade_block && v.owner !== 'DAL' && !v.franchise_overpay);
-      if (!vet) throw new Error('no trade-block veteran available');
+      const pickVal = typeof chartVal === 'function' ? chartVal(pick.o) : 0;
+      const vet = (s.vetAssets || []).find(v => v.on_trade_block && v.owner !== 'DAL' && !v.franchise_overpay && pickVal > 0 && (v.value / pickVal) >= 0.88);
+      if (!vet) throw new Error('no trade-block veteran available at a workable chart value');
       const offer = {
         from: vet.owner, give: pick.o, givePicks: [pick.o], get: [], getPicks: [], future: 0, futures: [],
         getVets: [vet.id], giveVets: [], playerOffer: true, rumorNote: vet.rumor_note || 'Trade rumor',
