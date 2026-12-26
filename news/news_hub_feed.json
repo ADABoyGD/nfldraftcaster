@@ -4,7 +4,7 @@
   "byline_format": "By DraftCaster Staff | NFL Draft News",
   "edition": "Dec. 26 Edition",
   "edition_date": "2026-12-26",
-  "generated_at": "2026-12-26T16:20:00-06:00",
+  "generated_at": "2026-12-26T16:45:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -19,10 +19,121 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 25 Pieper and Lutmer return items verified against ESPN and Sports Illustrated reporting on Dec. 25, 2026, plus ESPN's Dec. 22 report that Pieper was still undecided. Dec. 24 items verified against Draft Wire, NBC Sports and Pro Football Rumors reporting on Dec. 24, 2026. Earlier Dec. 20 items were verified live at launch. Every story links its original source. Embeds are added only when a real public post or video is verified.",
-    "verified_count": 16
+    "method": "Dec. 25 Woodyard declaration verified against the Columbia Missourian, PFN Declarations Tracker, Missouri athletics bio and Aaron Ladd's Dec. 25 post. Dec. 24 Eagles order story verified against the Eagles recap, ESPN, Bleacher Report, GBN Report and the Dec. 26 Tankathon order in this repo. Dec. 25 Pieper and Lutmer return items verified against ESPN, Sports Illustrated and Eliot Clough's Dec. 25 post. Earlier items were verified live at launch. Every story links its original source. Every story includes a verified player headshot, a real embedded tweet, or both.",
+    "verified_count": 18
   },
   "briefs": [
+    {
+      "id": "2026-12-25-02",
+      "category": "Declaration",
+      "headline": "Mizzou LB Woodyard Declares for 2027 Draft",
+      "source": "Columbia Missourian",
+      "url": "https://www.columbiamissourian.com/sports/mizzou_football/mizzou-linebacker-robert-woodyard-jr-declares-for-nfl-draft/article_a3b510c6-f35c-45c4-ade6-ef2c350b852a.html",
+      "published": "2026-12-25",
+      "event_date": "2026-12-25",
+      "brief": "Missouri linebacker Robert Woodyard Jr. declared for the 2027 NFL Draft on Christmas Day in an Instagram post, the Columbia Missourian reported. PFN's declarations tracker lists him as Declared, a senior at Missouri, and not ranked on the PFN Big Board. Missouri's official bio says the Auburn transfer started all 12 games, made 84 tackles, forced two fumbles and returned an interception 27 yards to set up a touchdown at Kansas. He accepted a Hula Bowl invite on Dec. 13.",
+      "prospects": [
+        "Robert Woodyard Jr."
+      ],
+      "also_verified": [
+        "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
+        "https://mutigers.com/sports/football/roster/player/robert-woodyard-jr"
+      ],
+      "byline": "By DraftCaster Staff | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Robert Woodyard Jr.",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Robert Woodyard Jr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4685604.png",
+            "alt": "Robert Woodyard Jr. Missouri headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/aaronladdtv/status/2136559800272007194",
+            "author": "@aaronladdtv",
+            "caption": "Aaron Ladd on Robert Woodyard Jr. declaring for the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      },
+      "draft_context": "Woodyard is not in the DraftCaster top-300 tracked file, so he has no consensus_rank. He goes on the next board review list. Missouri lists 84 tackles; ESPN's unofficial total is 82."
+    },
+    {
+      "id": "2026-12-24-02",
+      "category": "Draft Order",
+      "headline": "Eagles Jump to No. 4 After Christmas Eve Loss",
+      "source": "Bleacher Report",
+      "url": "https://bleacherreport.com/articles/25548843-updated-2027-nfl-draft-order-after-eagles-loss-texans-week-16-result-shakes-top-5",
+      "published": "2026-12-24T22:30:00-06:00",
+      "event_date": "2026-12-24",
+      "brief": "Houston beat Philadelphia 17-13 on Christmas Eve at Lincoln Financial Field in the rain. C.J. Stroud threw a 29-yard touchdown to Marvin Harrison Jr. with 46 seconds left, and the Eagles fell to 4-11. Bleacher Report and Tankathon moved them from No. 6 to No. 4, behind Miami, the Chargers and Tennessee. DraftCaster's Dec. 26 Tankathon order still has Philadelphia at No. 4, plus No. 26 via Jacksonville.",
+      "prospects": [
+        "Jordan Seaton",
+        "Leonard Moore",
+        "Dylan Stewart"
+      ],
+      "also_verified": [
+        "https://www.philadelphiaeagles.com/news/game-recap-texans-vs-eagles-nfl-week-16-2026-thursday-night-football-christmas-eve",
+        "https://www.espn.com/nfl/story/_/id/50874851/2026-nfl-philadelphia-eagles-houston-texans-christmas-eve",
+        "https://gbnreport.com/"
+      ],
+      "byline": "By DraftCaster Staff | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Jordan Seaton",
+          "consensus_rank": 10,
+          "on_board": true
+        },
+        {
+          "name": "Leonard Moore",
+          "consensus_rank": 2,
+          "on_board": true
+        },
+        {
+          "name": "Dylan Stewart",
+          "consensus_rank": 5,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Jordan Seaton",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079682.png",
+            "alt": "Jordan Seaton LSU headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Leonard Moore",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079629.png",
+            "alt": "Leonard Moore Notre Dame headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Dylan Stewart",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079709.png",
+            "alt": "Dylan Stewart South Carolina headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      },
+      "draft_context": "Philadelphia's top DraftCaster need is OT at Critical, then DT at High. LSU tackle Jordan Seaton is No. 10 overall. The No. 4 slot can still move this weekend if the 4-10 teams lose."
+    },
     {
       "id": "2026-12-25-01",
       "category": "Return",
@@ -60,10 +171,32 @@
         }
       ],
       "embeds": {
-        "tweets": [],
+        "tweets": [
+          {
+            "url": "https://x.com/EliotClough/status/2136530868420407374",
+            "author": "@EliotClough",
+            "caption": "HawkeyeInsider reporter Eliot Clough on Kade Pieper and Zach Lutmer announcing their 2027 returns."
+          }
+        ],
         "videos": []
       },
-      "draft_context": "Pieper was No. 24 overall and IOL2 on the DraftCaster board. He is now excluded from the 2027 draftable pool, which sits at 295 prospects. Greg Johnson remains IOL1 at No. 19, and Anthonie Knapp is now IOL2 at No. 45."
+      "draft_context": "Pieper was No. 24 overall and IOL2 on the DraftCaster board. He is now excluded from the 2027 draftable pool, which sits at 295 prospects. Greg Johnson remains IOL1 at No. 19, and Anthonie Knapp is now IOL2 at No. 45.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Kade Pieper",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5112633.png",
+            "alt": "Kade Pieper Iowa headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Zach Lutmer",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5067875.png",
+            "alt": "Zach Lutmer Iowa headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-24-01",
@@ -95,7 +228,23 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Our talent board has Smith at No. 1 and Mestemaker at No. 4 after the Dec 25 4-tier recalc. Mock-driven expected slot still has Mestemaker going first, so Sunday can still flip the top of every mock."
+      "draft_context": "Our talent board has Smith at No. 1 and Mestemaker at No. 4 after the Dec 25 4-tier recalc. Mock-driven expected slot still has Mestemaker going first, so Sunday can still flip the top of every mock.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Drew Mestemaker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5219834.png",
+            "alt": "Drew Mestemaker Oklahoma State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-23-01",
@@ -113,7 +262,23 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "No tank talk from the podium, but the standings do the talking. Tankathon order in DraftCaster keeps Miami first and Los Angeles second until Sunday settles it."
+      "draft_context": "No tank talk from the podium, but the standings do the talking. Tankathon order in DraftCaster keeps Miami first and Los Angeles second until Sunday settles it.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Drew Mestemaker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5219834.png",
+            "alt": "Drew Mestemaker Oklahoma State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-22-02",
@@ -131,7 +296,23 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Three Jets first-rounders makes New York the trade-up team to watch in every DraftCaster run."
+      "draft_context": "Three Jets first-rounders makes New York the trade-up team to watch in every DraftCaster run.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Leonard Moore",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079629.png",
+            "alt": "Leonard Moore Notre Dame headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Darian Mensah",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5121169.png",
+            "alt": "Darian Mensah Miami (FL) headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-22-01",
@@ -154,10 +335,26 @@
         }
       ],
       "embeds": {
-        "tweets": [],
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2135137089088078308",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel on Ty Benefield declaring for the 2027 NFL Draft."
+          }
+        ],
         "videos": []
       },
-      "draft_context": "Benefield sits at No. 41 on our board with first-round mock buzz, so his declaration locks in one of the safety class headliners."
+      "draft_context": "Benefield sits at No. 41 on our board with first-round mock buzz, so his declaration locks in one of the safety class headliners.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Ty Benefield",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5117455.png",
+            "alt": "Ty Benefield LSU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-07",
@@ -204,7 +401,23 @@
           }
         ]
       },
-      "draft_context": "Mestemaker announced his intention to enter the draft on Dec 12 per NFL.com, and Smith is still deciding."
+      "draft_context": "Mestemaker announced his intention to enter the draft on Dec 12 per NFL.com, and Smith is still deciding.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Drew Mestemaker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5219834.png",
+            "alt": "Drew Mestemaker Oklahoma State headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-11",
@@ -236,7 +449,17 @@
         ],
         "videos": []
       },
-      "draft_context": "Beebe is not on the Draftcaster 300 yet; Mobile week is where backs like him earn a look."
+      "draft_context": "Beebe is not on the Draftcaster 300 yet; Mobile week is where backs like him earn a look.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Lee Beebe Jr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5091725.png",
+            "alt": "Lee Beebe Jr. Indiana headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-04",
@@ -266,7 +489,17 @@
           }
         ]
       },
-      "draft_context": "Neither starting quarterback is on the current Draftcaster 300, so this one is about the bracket, not the board."
+      "draft_context": "Neither starting quarterback is on the current Draftcaster 300, so this one is about the bracket, not the board.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Bear Bachmeier",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5141367.png",
+            "alt": "Bear Bachmeier BYU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-06",
@@ -316,7 +549,29 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Holmes is 38th on the Draftcaster board (DT4) and Lee is 284th; Buffington and Lane are not on the 300 yet, so they go on the next board review list."
+      "draft_context": "Holmes is 38th on the Draftcaster board (DT4) and Lee is 284th; Buffington and Lane are not on the 300 yet, so they go on the next board review list.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Ryan Wingo",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5218633.png",
+            "alt": "Ryan Wingo Texas headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "A.J. Holmes Jr",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4702828.png",
+            "alt": "A.J. Holmes Jr Texas Tech headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Deshaun Lee",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4831986.png",
+            "alt": "Deshaun Lee Iowa headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-08",
@@ -354,7 +609,17 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Smith is No. 1 on the DraftCaster talent board after the Dec 25 4-tier recalc. Eleven Warriors still says it would be stunning if he does not declare."
+      "draft_context": "Smith is No. 1 on the DraftCaster talent board after the Dec 25 4-tier recalc. Eleven Warriors still says it would be stunning if he does not declare.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-01",
@@ -409,7 +674,23 @@
           }
         ]
       },
-      "draft_context": "Iowa tackle Trevor Lauck is No. 18 on the DraftCaster board and still deciding. Interior lineman Kade Pieper announced a 2027 return on Dec. 25 and is out of the draftable pool. Notre Dame is Iowa's next showcase on Jan. 1."
+      "draft_context": "Iowa tackle Trevor Lauck is No. 18 on the DraftCaster board and still deciding. Interior lineman Kade Pieper announced a 2027 return on Dec. 25 and is out of the draftable pool. Notre Dame is Iowa's next showcase on Jan. 1.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Hank Brown",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5089314.png",
+            "alt": "Hank Brown Iowa headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Trevor Lauck",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4920139.png",
+            "alt": "Trevor Lauck Iowa headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-02",
@@ -459,7 +740,23 @@
           }
         ]
       },
-      "draft_context": "Mensah (19), Moten (56) and Lightfoot (160) are all on the Draftcaster 300."
+      "draft_context": "Mensah (19), Moten (56) and Lightfoot (160) are all on the Draftcaster 300.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Darian Mensah",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5121169.png",
+            "alt": "Darian Mensah Miami (FL) headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Ahmad Moten Sr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4916996.png",
+            "alt": "Ahmad Moten Sr. Miami (FL) headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-03",
@@ -517,7 +814,23 @@
           }
         ]
       },
-      "draft_context": "Wingo (68), Cam Coleman (31) and Arch Manning (32) all live on the Draftcaster board, and the Rose Bowl is a tougher test."
+      "draft_context": "Wingo (68), Cam Coleman (31) and Arch Manning (32) all live on the Draftcaster board, and the Rose Bowl is a tougher test.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Ryan Wingo",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5218633.png",
+            "alt": "Ryan Wingo Texas headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Arch Manning",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870906.png",
+            "alt": "Arch Manning Texas headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-10",
@@ -535,7 +848,17 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "A 2028 name to file away, not a 2027 board change."
+      "draft_context": "A 2028 name to file away, not a 2027 board change.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Vernell Brown III",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5295811.png",
+            "alt": "Vernell Brown III Florida headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-05",
@@ -561,7 +884,17 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Manning sits 32nd on the Draftcaster board (QB6). On Dec 10"
+      "draft_context": "Manning sits 32nd on the Draftcaster board (QB6). On Dec 10",
+      "media": {
+        "headshots": [
+          {
+            "name": "Arch Manning",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870906.png",
+            "alt": "Arch Manning Texas headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-09",
@@ -587,10 +920,26 @@
         }
       ],
       "embeds": {
-        "tweets": [],
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2133940090401701965",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel on Kelley Jones declaring for the 2027 NFL Draft."
+          }
+        ],
         "videos": []
       },
-      "draft_context": "Jones is 25th on the DraftCaster board (CB4), and PFN's board logs him at No. 25."
+      "draft_context": "Jones is 25th on the DraftCaster board (CB4), and PFN's board logs him at No. 25.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Kelley Jones",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5076950.png",
+            "alt": "Kelley Jones Mississippi State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     }
   ],
   "blogs": [
@@ -644,8 +993,36 @@
         }
       ],
       "embeds": {
-        "tweets": [],
+        "tweets": [
+          {
+            "url": "https://x.com/EliotClough/status/2136530868420407374",
+            "author": "@EliotClough",
+            "caption": "HawkeyeInsider reporter Eliot Clough on Kade Pieper and Zach Lutmer announcing their 2027 returns."
+          }
+        ],
         "videos": []
+      },
+      "media": {
+        "headshots": [
+          {
+            "name": "Kade Pieper",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5112633.png",
+            "alt": "Kade Pieper Iowa headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Greg Johnson",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5090565.png",
+            "alt": "Greg Johnson Minnesota headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Anthonie Knapp",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5139001.png",
+            "alt": "Anthonie Knapp Notre Dame headshot",
+            "credit": "ESPN"
+          }
+        ]
       }
     },
     {
@@ -717,6 +1094,22 @@
             "channel": "ESPN College Football"
           }
         ]
+      },
+      "media": {
+        "headshots": [
+          {
+            "name": "Trevor Lauck",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4920139.png",
+            "alt": "Trevor Lauck Iowa headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "A.J. Holmes Jr",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4702828.png",
+            "alt": "A.J. Holmes Jr Texas Tech headshot",
+            "credit": "ESPN"
+          }
+        ]
       }
     },
     {
@@ -773,6 +1166,28 @@
             "youtube_id": "VnzV4nHVhYM",
             "title": "CFP First Round: Boise State Broncos vs. Texas Longhorns Full Game Highlights",
             "channel": "ESPN College Football"
+          }
+        ]
+      },
+      "media": {
+        "headshots": [
+          {
+            "name": "Drew Mestemaker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5219834.png",
+            "alt": "Drew Mestemaker Oklahoma State headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Arch Manning",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870906.png",
+            "alt": "Arch Manning Texas headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
           }
         ]
       }

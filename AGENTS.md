@@ -4,6 +4,14 @@ Our Mission: Be an incredible source for NFL Draft and college football news, le
 
 Canonical repo ADABoyGD/nfldraftcaster main for nfldraftcaster.com only. How Bout Wow remains ADABoyGD/howboutwow-site. Tankathon draft order. No em dashes in public copy. No team/NFL logos. Our Verdict only. Mobile no clipping, Restart visible.
 
+## DraftCaster News production rule
+Every DraftCaster news story, including briefs and DraftCaster Staff columns in `news/news_hub_feed.json`, must include at least one verified player headshot or a real embedded tweet for production value.
+
+- Headshot field: `media.headshots[{name, url, alt, credit}]`. Use a verified ESPN college headshot URL of the form `https://a.espncdn.com/i/headshots/college-football/players/full/{espn_id}.png`. Confirm the image returns HTTP 200 before publishing.
+- Tweet field: `embeds.tweets[{url, author, caption}]`. Use a real public `https://x.com/{user}/status/{id}` URL. Keep the fallback card so the story still reads if widgets are blocked.
+- Writing and SEO: sharp click-worthy titles under about 60 characters, meta descriptions 120-155 characters, no em dashes, verified facts only. Do not invent quotes, stats, tweet URLs, ranks, or image URLs.
+- `npm run check` fails if a brief or column is missing both a verified headshot and a real tweet.
+
 ## Rankings and data refresh
 Read `README.md` section **Rankings, Data Refresh & Bot Operating Rules** and `data/sources.json` before editing prospects, statuses, notes, or picks.
 

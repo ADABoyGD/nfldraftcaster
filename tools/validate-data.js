@@ -224,4 +224,49 @@ if (!html.includes('Est. 40') || !html.includes('Combine 40') || !html.includes(
   fail('player card renderer must label Est. 40, Combine 40, and Pro Day 40');
 }
 
+const newsPath = 'news/news_hub_feed.json';
+const newsRaw = fs.readFileSync(newsPath, 'utf8');
+if (newsRaw.includes('\u2014')) fail('em dash found in news_hub_feed.json');
+let news;
+try {
+  news = JSON.parse(newsRaw);
+} catch (e) {
+  fail('news_hub_feed.json is not valid JSON: ' + e.message);
+}
+const tweetOk = url => /^https:\/\/(x|twitter)\.com\/[^/]+\/status\/\d+/.test(String(url || ''));
+const headshotOk = url => /^https:\/\/a\.espncdn\.com\/i\/headshots\/college-football\/players\/full\/\d+\.png$/.test(String(url || ''));
+function checkNewsStory(item, label) {
+  if (!item || typeof item !== 'object') fail(label + ' is not an object');
+  const shots = (((item.media || {}).headshots) || []);
+  const tweets = (((item.embeds || {}).tweets) || []);
+  const validShots = shots.filter(h => h && headshotOk(h.url));
+  const validTweets = tweets.filter(t => t && tweetOk(t.url));
+  if (!validShots.length && !validTweets.length) {
+    fail(label + ' must include at least one verified player headshot or real embedded tweet');
+  }
+  for (const h of shots) {
+    if (!h || typeof h !== 'object') fail(label + ' headshot row is not an object');
+    if (!headshotOk(h.url)) fail(label + ' headshot URL is not a verified ESPN college headshot: ' + (h.url || ''));
+    if (!h.name || typeof h.name !== 'string') fail(label + ' headshot missing name');
+    if (!h.alt || typeof h.alt !== 'string') fail(label + ' headshot missing alt');
+    if (JSON.stringify(h).includes('\u2014')) fail(label + ' headshot contains an em dash');
+  }
+  for (const t of tweets) {
+    if (!t || !tweetOk(t.url)) fail(label + ' tweet URL is not a real x.com or twitter.com status URL');
+  }
+  const blob = JSON.stringify(item);
+  if (blob.includes('\u2014')) fail(label + ' contains an em dash');
+}
+if (!Array.isArray(news.briefs) || !news.briefs.length) fail('news_hub_feed.json briefs missing');
+if (!Array.isArray(news.blogs) || !news.blogs.length) fail('news_hub_feed.json blogs missing');
+for (const b of news.briefs) checkNewsStory(b, 'news brief ' + (b && b.id));
+for (const b of news.blogs) checkNewsStory(b, 'news column ' + (b && b.id));
+if (!news.briefs.some(b => b.id === '2026-12-25-02')) fail('Woodyard declaration brief missing');
+if (!news.briefs.some(b => b.id === '2026-12-24-02')) fail('Eagles draft-order brief missing');
+const newsJs = fs.readFileSync('js/news-central.js', 'utf8');
+if (!newsJs.includes('media.headshots') && !newsJs.includes('headshotsHtml')) {
+  fail('news-central.js must render story headshots');
+}
+if (!newsJs.includes('embedsHtml')) fail('news-central.js must render embedded tweets');
+
 console.log('OK 32 teams 257 picks 308 tracked', draftable.length, 'draftable Tankathon order scouting keys', Object.keys(s).length, 'veterans', veterans.length);
