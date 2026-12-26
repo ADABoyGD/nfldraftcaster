@@ -162,7 +162,9 @@
     document.querySelectorAll('.dc-toptabs button').forEach(b => b.classList.toggle('sel', b.dataset.dcTab === name));
     document.body.classList.toggle('news-open', name === 'news');
     document.body.classList.toggle('board-open', name === 'board');
+    document.body.classList.toggle('trades-open', name === 'trades');
     if (name !== 'board' && typeof window.closePreDraftBoard === 'function') window.closePreDraftBoard();
+    if (name !== 'trades' && typeof window.closePreDraftTrades === 'function') window.closePreDraftTrades();
     if (name === 'news') {
       loadNews().then(() => {
         const h = currentHash();
@@ -194,6 +196,19 @@
     if (window.matchMedia('(max-width:768px)').matches) window.scrollTo(0, 0);
   }
 
+  function openTrades(){
+    if (draftHasStarted()) {
+      openSim();
+      if (typeof window.showRoom === 'function') window.showRoom('trade');
+      return;
+    }
+    openBlog = null;
+    setHash('');
+    setTab('trades');
+    if (typeof window.openPreDraftTrades === 'function') window.openPreDraftTrades();
+    window.scrollTo(0, 0);
+  }
+
   function openBoard(){
     if (!draftHasStarted() && typeof window.openPreDraftBoard === 'function') {
       openBlog = null;
@@ -221,6 +236,7 @@
       if (!b) return;
       if (b.dataset.dcTab === 'news') openNews();
       else if (b.dataset.dcTab === 'board') openBoard();
+      else if (b.dataset.dcTab === 'trades') openTrades();
       else openSim();
     });
     $('newsCentral')?.addEventListener('click', e => {

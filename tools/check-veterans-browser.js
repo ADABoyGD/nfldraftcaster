@@ -196,7 +196,7 @@ async function main() {
   if (html.includes('\u2014') || vetsRaw.includes('\u2014')) throw new Error('em dash found in changed files');
   if (html.includes('alert(')) throw new Error('alert() found in index.html');
   const vets = JSON.parse(vetsRaw);
-  assert(vets.length === 128, 'veterans.json should list 128 players');
+  assert(vets.length === 1613, 'veterans.json should list 1613 players');
   assert(new Set(vets.map(v => v.team)).size === 32, 'veterans.json should cover 32 teams');
 
   const port = await listen();
@@ -236,8 +236,8 @@ async function main() {
       teams: new Set(list.map(v => v.team)).size,
       lamb: list.find(v => v.id === 'vet-dal-ceedee-lamb')
     }))`);
-    assert(loaded.count === 128 && loaded.teams === 32, 'veterans.json should load 128 players across 32 teams: ' + JSON.stringify(loaded));
-    assert(loaded.lamb && loaded.lamb.value === 440, 'CeeDee Lamb should load with Rich Hill value 440');
+    assert(loaded.count === 1613 && loaded.teams === 32, 'veterans.json should load 1613 players across 32 teams: ' + JSON.stringify(loaded));
+    assert(loaded.lamb && loaded.lamb.value === 790, 'CeeDee Lamb should load with Rich Hill value 790');
 
     await startDraft(page, 'DAL', 7);
     await evaluate(page, `(() => {
@@ -246,7 +246,7 @@ async function main() {
       return true;
     })()`);
     let state = await debug(page);
-    assert((state.vetAssets || []).length === 128, 'draft start should clone 128 veteran assets');
+    assert((state.vetAssets || []).length === 1613, 'draft start should clone 1613 veteran assets');
     assert(ownerOf(state, 'vet-dal-ceedee-lamb') === 'DAL', 'CeeDee Lamb should start on DAL');
 
     await evaluate(page, 'openTradeUpBuilder()');
@@ -257,8 +257,8 @@ async function main() {
       return {recv, give, recvText: document.getElementById('tradeUpReceive').innerText, giveText: document.getElementById('tradeUpGive').innerText};
     })()`);
     assert(lists.give.includes('vet-dal-ceedee-lamb'), 'Trade-Up You Give should list DAL veterans');
-    assert(lists.recv.length === 4, 'Trade-Up You Receive should list the partner team veterans: ' + lists.recv.join(','));
-    assert(/CeeDee Lamb/.test(lists.giveText) && /WR/.test(lists.giveText) && /440/.test(lists.giveText), 'veteran rows should show name, position, and chart points');
+    assert(lists.recv.length >= 40, 'Trade-Up You Receive should list the partner team roster: ' + lists.recv.length);
+    assert(/CeeDee Lamb/.test(lists.giveText) && /WR/.test(lists.giveText) && /790/.test(lists.giveText), 'veteran rows should show name, position, and chart points');
 
     const beforeGive = await evaluate(page, `(() => {
       const deal = readTradeUpDeal();
@@ -283,7 +283,7 @@ async function main() {
       };
     })()`);
     assert(afterGive.vets.includes('vet-dal-ceedee-lamb'), 'checking a veteran should add it to the trade-up deal');
-    assert(afterGive.give >= beforeGive + 439, `checking CeeDee Lamb should add 440 chart points, before ${beforeGive} after ${afterGive.give}`);
+    assert(afterGive.give >= beforeGive + 789, `checking CeeDee Lamb should add 790 chart points, before ${beforeGive} after ${afterGive.give}`);
     assert(/You give/.test(afterGive.chart), 'trade chart should update live: ' + afterGive.chart);
     assert(afterGive.will && afterGive.will !== '-', 'GM Willingness should stay live after checking a veteran, was ' + willBefore);
 
@@ -438,7 +438,7 @@ async function main() {
       };
     })()`);
     assert(counterAfter.vets.includes('vet-dal-ceedee-lamb'), 'counter deal should include the checked veteran');
-    assert(counterAfter.give >= counterBefore + 439, `counter chart should add CeeDee Lamb value, before ${counterBefore} after ${counterAfter.give}`);
+    assert(counterAfter.give >= counterBefore + 789, `counter chart should add CeeDee Lamb value, before ${counterBefore} after ${counterAfter.give}`);
     await evaluate(page, 'closeCounterModal()');
 
     for (const vp of [[1280, 800, false], [390, 720, true], [360, 720, true]]) {

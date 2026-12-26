@@ -1,4 +1,5 @@
 # Image binaries are generated at build time from .b64 sources (see tools/decode-assets.js)
 assets/*.jpg
 assets/*.png
+assets/*.webp
 node_modules/
