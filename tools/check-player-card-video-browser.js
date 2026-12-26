@@ -178,6 +178,10 @@ async function videoState(page) {
       fsActive: !!(card && card.classList.contains('watch-fs-active')),
       expanded: !!(player && player.classList.contains('watchfs-expanded')),
       nativeFs: !!(document.fullscreenElement || document.webkitFullscreenElement),
+      rotated: !!(player && player.classList.contains('pc-video-rotated')),
+      playerOffset: player ? { width: player.offsetWidth, height: player.offsetHeight } : null,
+      iframeOffset: iframe ? { width: iframe.offsetWidth, height: iframe.offsetHeight } : null,
+      playerTransform: player ? getComputedStyle(player).transform : '',
       playerHidden: !player || player.hidden,
       iframeSrc: src,
       allow,
@@ -269,9 +273,12 @@ async function runMobileRotate(page) {
   assert(state.fsActive && state.expanded, '812x375: landscape should expand the video stage');
   assert(coversViewport(state.card, state.vw, state.vh), '812x375: dialog should fill the landscape viewport, got ' + JSON.stringify(state.card));
   assert(coversViewport(state.player, state.vw, state.vh), '812x375: video stage should cover ~100% of 812x375, got ' + JSON.stringify(state.player));
+  assert(!state.rotated, '812x375: auto landscape must not apply CSS 90-degree rotation');
+  assert(state.playerOffset && state.playerOffset.width > state.playerOffset.height, '812x375: landscape stage should stay upright, got ' + JSON.stringify(state.playerOffset));
   assert(state.exitBtn && state.exitBtn.width >= 44 && /Back to Card/.test(state.exitText), '812x375: Back to Card should be visible');
   assert(!state.headingVisible, '812x375: card chrome should hide so it cannot clip the video');
   await saveShot(page, 'player-card-video-812x375.png');
+  await saveShot(page, 'player-card-video-fs-812x375.png');
 
   await tapSelector(page, '#card .watchfsexit');
   await sleep(120);
@@ -294,18 +301,45 @@ async function runPortraitButton(page) {
   await sleep(200);
   await openVideoCard(page);
   await tapSelector(page, '#card .watchfsbtn');
-  await sleep(250);
+  await sleep(350);
   let state = await videoState(page);
   assert(state.open, '375x812 button: Fullscreen tap should keep the modal open');
   assert(state.fsActive && state.expanded, '375x812 button: Fullscreen tap should enter the full-viewport stage');
-  assert(coversViewport(state.player, state.vw, state.vh, 12), '375x812 button: video stage should fill the portrait viewport');
+  assert(state.rotated, '375x812 button: portrait Fullscreen should apply the 90-degree horizontal stage when the OS stays portrait');
+  assert(state.iframe && state.iframe.height >= 700 && state.iframe.width >= 350, '375x812 button: rotated video should span the long axis of the phone, got ' + JSON.stringify(state.iframe));
+  assert(!(state.iframe.width <= 380 && state.iframe.height <= 220), '375x812 button: video must not stay a tiny 375x211 portrait box, got ' + JSON.stringify(state.iframe));
+  assert(state.iframeOffset && state.iframeOffset.width >= 700 && state.iframeOffset.height >= 350, '375x812 button: iframe layout should be landscape edge-to-edge, got ' + JSON.stringify(state.iframeOffset));
+  assert(state.playerOffset && state.playerOffset.width > state.playerOffset.height, '375x812 button: rotated stage layout should be wider than tall, got ' + JSON.stringify(state.playerOffset));
   assert(state.exitBtn && /Back to Card/.test(state.exitText), '375x812 button: Exit control should be visible');
+  assert(state.exitBtn.width >= 40 && state.exitBtn.height >= 40, '375x812 button: Back to Card should stay tappable in the rotated stage, got ' + JSON.stringify(state.exitBtn));
+  await saveShot(page, 'player-card-video-fs-375x812.png');
+
+  await setViewport(page, 812, 375, true);
+  await sleep(450);
+  state = await videoState(page);
+  assert(state.open && state.fsActive, '812x375 after portrait Fullscreen: landscape should keep fullscreen');
+  assert(!state.rotated, '812x375 after portrait Fullscreen: .pc-video-rotated must be removed so the video is not double-rotated');
+  assert(coversViewport(state.player, state.vw, state.vh, 12), '812x375 after portrait Fullscreen: video should fill 812x375 upright, got ' + JSON.stringify(state.player));
+  assert(state.playerOffset && state.playerOffset.width > state.playerOffset.height, '812x375 after portrait Fullscreen: stage should be landscape without CSS rotation, got ' + JSON.stringify(state.playerOffset));
+  await saveShot(page, 'player-card-video-fs-812x375-from-portrait.png');
+
+  await setViewport(page, 375, 812, true);
+  await sleep(450);
+  state = await videoState(page);
+  assert(state.open && state.fsActive && state.rotated, '375x812: rotating back to portrait during manual fullscreen should restore the 90-degree stage');
+  assert(state.iframe && state.iframe.height >= 700 && state.iframe.width >= 350, '375x812: restored rotated video should again span the long axis, got ' + JSON.stringify(state.iframe));
 
   await tapSelector(page, '#card .watchfsexit');
   await sleep(200);
   state = await videoState(page);
   assert(state.open, '375x812 button: Exit should return to the player card without closing it');
-  assert(!state.fsActive && state.headingVisible, '375x812 button: Exit should restore card chrome');
+  assert(!state.fsActive && !state.rotated && state.headingVisible, '375x812 button: Exit should restore card chrome and clear rotation');
+
+  await page.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await waitFor(page, '!document.getElementById("card").open');
+  state = await videoState(page);
+  assert(!state.open && !state.rotated, '375x812: Escape should close the player card cleanly');
 }
 
 async function runDesktopAndBackdrop(page) {
@@ -321,10 +355,13 @@ async function runDesktopAndBackdrop(page) {
   await sleep(250);
   state = await videoState(page);
   assert(state.open && state.fsActive, '1280x800: Fullscreen button should enter the video stage');
+  assert(!state.rotated, '1280x800: desktop Fullscreen must not apply CSS 90-degree rotation');
+  assert(coversViewport(state.player, state.vw, state.vh, 16), '1280x800: desktop Fullscreen should fill the viewport, got ' + JSON.stringify(state.player));
+  await saveShot(page, 'player-card-video-fs-1280x800.png');
   await tapSelector(page, '#card .watchfsexit');
   await sleep(200);
   state = await videoState(page);
-  assert(state.open && !state.fsActive, '1280x800: Exit should restore the desktop player card');
+  assert(state.open && !state.fsActive && !state.rotated, '1280x800: Exit should restore the desktop player card');
 
   const backdrop = await evaluate(page, `(() => {
     const card = document.getElementById('card');
@@ -348,8 +385,11 @@ async function main() {
   const html = readFileSync(join(root, 'index.html'), 'utf8');
   if (html.includes('\u2014')) throw new Error('em dash found in UI files');
   if (!/watch-fs-active/.test(html)) throw new Error('player card fullscreen dialog class missing');
+  if (!/pc-video-rotated/.test(html)) throw new Error('mobile portrait 90-degree fullscreen class missing');
   if (!/playsinline=1/.test(html) || !/fs=1/.test(html)) throw new Error('YouTube embed is missing playsinline=1 or fs=1');
   if (/watchEnterFs\(player,true\)/.test(html)) throw new Error('rotation still calls the old requestFullscreen helper');
+  if (/stage=dlg\|\|player/.test(html)) throw new Error('Fullscreen still requests native fullscreen on the dialog');
+  if (/watchRequestStageFs\(player\)/.test(html)) throw new Error('Fullscreen still requests native fullscreen on the rotated player');
 
   const port = await listen();
   const origin = `http://127.0.0.1:${port}`;
@@ -402,7 +442,7 @@ async function main() {
 
     page.close();
     browser.close();
-    console.log('ok    player card video: portrait Fullscreen button, landscape rotate takeover, Exit restores the card, backdrop close still works');
+    console.log('ok    player card video: portrait Fullscreen rotates edge-to-edge, landscape stays upright, Exit restores the card, desktop Fullscreen has no CSS rotation');
   } catch (e) {
     errors.push(String(e.stack || e.message || e));
   } finally {
