@@ -116,7 +116,7 @@ This second Dec 25 pass replaces that split with the 4-tier credibility model:
 - `consensus_rank` is a talent board from Tier 1 and Tier 2 boards.
 - `expected_draft_slot` is mock-driven and recomputed for every player.
 - Day 3 ranks 101-300 now come from live deep boards: Drafttek 668, PFN 340, CBS 200, Scouting Grade 288, and WalterFootball 100.
-- Tankathon stays the 257-pick order source. The 17 returning or portal exclusions and the declaration or injury notes stay intact.
+- Tankathon stays the 257-pick order source. The 18 returning or portal exclusions and the declaration or injury notes stay intact.
 
 `gm_need_vs_bpa_2027.json` is still not in this repo. GM need-versus-BPA values live on `teams[].params.bpa_vs_need_bias`.
 
@@ -225,7 +225,7 @@ Spring: add a current Grinding the Mocks 2027 table at 10% of `expected_draft_sl
 
 `draftPool()` in `index.html` calls `isOutOfDraft()` and drops any prospect whose `draft_status` contains `returning to school` or `transfer portal`. Best Available, CPU picks, availability odds, and CSV export all use that pool.
 
-Excluded players, 17 total. The draftable pool is 413 of 430 tracked prospects:
+Excluded players, 18 total. The draftable pool is 412 of 430 tracked prospects:
 
 - Quincy Rhodes Jr. (returning per his Dec 15 post / Dec 25 tracker)
 - Mario Craver
@@ -244,6 +244,7 @@ Excluded players, 17 total. The draftable pool is 413 of 430 tracked prospects:
 - Jesse Perry (returning to Tennessee, announced Dec 24, 2026)
 - J'Koby Williams (returning to Texas Tech, announced Dec 24, 2026)
 - Jalen Thompson (returning to Arizona State, announced Dec 24, 2026)
+- Sam Leavitt (entering the transfer portal, reported Dec 12, 2026)
 
 Do not remove Anthony Smith of Minnesota EDGE. He is a different player from the 2026 ECU WR.
 

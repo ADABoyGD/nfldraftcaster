@@ -1,0 +1,99 @@
+{
+  "fetched": "2026-12-27",
+  "sources": [
+    {
+      "id": "drafttek",
+      "file": "data/snapshots/drafttek-2026-12-27.json",
+      "fetch_status": "live",
+      "count": 666,
+      "updated": "2026-12-23",
+      "note": "Fetched live Drafttek text board on Dec 27, 2026. Returning players Kade Pieper and Zach Lutmer were no longer listed."
+    },
+    {
+      "id": "pfn-board",
+      "file": "data/snapshots/pfn-board-2026-12-27.json",
+      "fetch_status": "live",
+      "count": 385,
+      "updated": "2026-12-27",
+      "note": "Fetched live PFN board on Dec 27, 2026. Page listed 385 players."
+    },
+    {
+      "id": "cbs-renner",
+      "file": "data/snapshots/cbs-renner-2026-12-27.json",
+      "fetch_status": "live",
+      "count": 200,
+      "updated": "2026-12-09",
+      "note": "Fetched live board on Dec 27, 2026. Ranks matched the Dec 25 snapshot."
+    },
+    {
+      "id": "walterfootball",
+      "file": "data/snapshots/walterfootball-2026-12-27.json",
+      "fetch_status": "live",
+      "count": 100,
+      "updated": "2026-12-23",
+      "note": "Fetched live board on Dec 27, 2026. Ranks matched the Dec 25 snapshot."
+    },
+    {
+      "id": "scouting-grade",
+      "file": "data/snapshots/scouting-grade-2026-12-27.json",
+      "fetch_status": "live",
+      "count": 288,
+      "updated": "2026-12-23",
+      "note": "Fetched live board on Dec 27, 2026. Ranks matched the Dec 25 snapshot."
+    },
+    {
+      "id": "fox-rang",
+      "file": "data/snapshots/fox-rang-2026-12-27.json",
+      "fetch_status": "live",
+      "count": 50,
+      "updated": "2026-12-17",
+      "note": "Fetched live board on Dec 27, 2026. Ranks matched the Dec 25 snapshot."
+    },
+    {
+      "id": "yahoo-edholm",
+      "file": "data/snapshots/yahoo-edholm-2026-12-27.json",
+      "fetch_status": "live",
+      "count": 50,
+      "updated": "2026-12-18",
+      "note": "Fetched live board on Dec 27, 2026. Ranks matched the Dec 25 snapshot."
+    },
+    {
+      "id": "si-manzano",
+      "file": "data/snapshots/si-manzano-2026-12-25.json",
+      "fetch_status": "cached",
+      "count": 50,
+      "updated": "2026-12-08",
+      "note": "Live HTML parse on Dec 27, 2026 returned 39 of 50 ranks. Kept the dated Dec 25 snapshot."
+    },
+    {
+      "id": "espn-reid",
+      "file": "data/snapshots/espn-reid-2026-12-25.json",
+      "fetch_status": "cached",
+      "count": 50,
+      "note": "Kept the dated Dec 25 snapshot. Live ESPN pages on Dec 27 still showed the Dec 23 Reid board and Dec 4 Kiper board."
+    },
+    {
+      "id": "espn-kiper",
+      "file": "data/snapshots/espn-kiper-2026-12-25.json",
+      "fetch_status": "cached",
+      "count": 25,
+      "note": "Kept the dated Dec 25 snapshot. Live ESPN pages on Dec 27 still showed the Dec 23 Reid board and Dec 4 Kiper board."
+    },
+    {
+      "id": "mddb-consensus",
+      "file": "data/snapshots/mddb-consensus-2026-12-27.json",
+      "fetch_status": "live",
+      "count": 100,
+      "updated": "2026-12-27",
+      "note": "Plain curl is Cloudflare-blocked. Public board captured Dec 27, 2026. Jesse Perry player page 130. Sam Leavitt player page 185."
+    },
+    {
+      "id": "mddb-consensus-mock",
+      "file": "data/snapshots/mddb-consensus-mock-2026-12-27.json",
+      "fetch_status": "live",
+      "count": 32,
+      "updated": "2026-12-27",
+      "note": "Plain curl is Cloudflare-blocked. Round 1 consensus mock captured Dec 27, 2026. Round 2 names were not published."
+    }
+  ]
+}

@@ -24,7 +24,7 @@ const rankErrors = validateRanks(d.prospects);
 if (rankErrors.length) fail(rankErrors.join('; '));
 
 const excluded = sources.draftable_pool.dec25_excluded;
-if (excluded.length !== 17) fail('excluded list must contain 17 players, got ' + excluded.length);
+if (excluded.length !== 18) fail('excluded list must contain 18 players, got ' + excluded.length);
 for (const name of excluded) {
   const p = d.prospects.find(x => x.name === name);
   if (!p) fail('missing excluded prospect ' + name);
@@ -38,9 +38,11 @@ if (!lutmer || lutmer.draft_status !== 'Returning to school (announced Dec 25, 2
 const perry = d.prospects.find(p => p.name === 'Jesse Perry' && p.school === 'Tennessee');
 const jkoby = d.prospects.find(p => p.name === "J'Koby Williams" && p.school === 'Texas Tech');
 const thompson = d.prospects.find(p => p.name === 'Jalen Thompson' && p.school === 'Arizona State' && p.position === 'EDGE');
+const leavitt = d.prospects.find(p => p.name === 'Sam Leavitt');
 if (!perry || perry.draft_status !== 'Returning to school (announced Dec 24, 2026)') fail('Jesse Perry must be marked returning to school');
 if (!jkoby || jkoby.draft_status !== 'Returning to school (announced Dec 24, 2026)') fail("J'Koby Williams must be marked returning to school");
 if (!thompson || thompson.draft_status !== 'Returning to school (announced Dec 24, 2026)') fail('Jalen Thompson must be marked returning to school');
+if (!leavitt || leavitt.draft_status !== 'Entering transfer portal (Dec 12, 2026)') fail('Sam Leavitt must be marked entering the transfer portal');
 const robertsMs = d.prospects.find(p => p.slug === 'ben-roberts-michigan-state');
 const robertsTt = d.prospects.find(p => p.slug === 'ben-roberts');
 if (!robertsMs || robertsMs.school !== 'Michigan State' || robertsMs.position !== 'DT') fail('Michigan State DT Ben Roberts missing');
@@ -57,7 +59,7 @@ const draftable = d.prospects.filter(p => !isOutOfDraft(p));
 if (draftable.length !== d.prospects.length - excluded.length) {
   fail('draftable pool ' + draftable.length + ' != tracked minus excluded ' + (d.prospects.length - excluded.length));
 }
-if (draftable.length !== 413) fail('draftable pool must be 413, got ' + draftable.length);
+if (draftable.length !== 412) fail('draftable pool must be 412, got ' + draftable.length);
 
 const orderSnapPath = sources.sources.find(x => x.id === 'tankathon-order').snapshot;
 if (fs.existsSync(orderSnapPath)) {
