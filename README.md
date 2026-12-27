@@ -275,7 +275,7 @@ Vercel Web Analytics is enabled on the `nfldraftcaster` project. Because this is
 <script defer src="/_vercel/insights/script.js"></script>
 ```
 
-That covers `index.html`, `news/index.html`, and the About, Privacy, Terms, and Contact pages. Big board, draft order, prospect cards, and news stories are rendered inside those HTML pages. `tools/adapt-standalone.py` keeps the same snippet if `index.html` is regenerated. `js/analytics.js` queues `window.va` and injects the insights script only when a page is missing the HTML snippet. `npm run check` fails when a public HTML file is missing the snippet. `vercel.json` does not set a Content-Security-Policy, so `/_vercel/insights/script.js` and `/_vercel/insights/*` beacons stay reachable.
+That covers `index.html`, `news/index.html`, and the About, Privacy, Terms, Contact, and Feedback pages. Big board, draft order, prospect cards, and news stories are rendered inside those HTML pages. `tools/adapt-standalone.py` keeps the same snippet if `index.html` is regenerated. `js/analytics.js` queues `window.va` and injects the insights script only when a page is missing the HTML snippet. `npm run check` fails when a public HTML file is missing the snippet. `vercel.json` does not set a Content-Security-Policy, so `/_vercel/insights/script.js` and `/_vercel/insights/*` beacons stay reachable.
 
 ## Monthly Google Search Console harvest
 
