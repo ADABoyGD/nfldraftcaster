@@ -2,9 +2,9 @@
   "hub": "NFL Draft News",
   "reporter": "DraftCaster Staff",
   "byline_format": "By DraftCaster Staff | NFL Draft News",
-  "edition": "Dec. 26 Edition",
-  "edition_date": "2026-12-26",
-  "generated_at": "2026-12-26T18:00:00-06:00",
+  "edition": "Dec. 27 Edition",
+  "edition_date": "2026-12-27",
+  "generated_at": "2026-12-27T07:05:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -23,6 +23,157 @@
     "verified_count": 20
   },
   "briefs": [
+    {
+      "id": "2026-12-27-01",
+      "category": "Declaration",
+      "headline": "Indiana WR Nick Marsh Declares for 2027 NFL Draft",
+      "source": "ESPN",
+      "url": "https://www.espn.com/college-football/story/_/id/50887926/indiana-nick-marsh-leaves-hoosiers-declares-nfl-draft",
+      "published": "2026-12-26T19:20:00-06:00",
+      "event_date": "2026-12-26",
+      "brief": "Indiana wide receiver Nick Marsh officially declared for the 2027 NFL Draft on Saturday night after one breakout season in Bloomington. The former Michigan State transfer earned second-team All-Big Ten honors with 50 catches, 861 yards, and 10 touchdowns in 2026, finishing his college career with 150 receptions, 2,172 yards, and 19 scores. Marsh joins teammate Charlie Becker in the 2027 class and sits at No. 21 overall and WR3 on the DraftCaster Consensus Big Board, where his simulator draft_status is now updated to Declared (Dec 26, 2026).",
+      "prospects": [
+        "Nick Marsh",
+        "Charlie Becker"
+      ],
+      "also_verified": [
+        "https://www.foxsports.com/stories/nfl/2027-nfl-draft-declarations-tracker-missouri-qb-austin-simmons-declares",
+        "https://x.com/PeteThamel/status/2136985869441753410",
+        "https://x.com/dpbrugler/status/2136988722956833062"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Nick Marsh",
+          "consensus_rank": 21,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Nick Marsh",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079600.png",
+            "alt": "Nick Marsh Indiana headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2136985869441753410",
+            "author": "@PeteThamel",
+            "caption": "ESPN's Pete Thamel reporting Indiana WR Nick Marsh has declared for the 2027 NFL Draft."
+          },
+          {
+            "url": "https://x.com/dpbrugler/status/2136988722956833062",
+            "author": "@dpbrugler",
+            "caption": "The Athletic's Dane Brugler noting Nick Marsh's projected first-round stock as one of the youngest players in the 2027 class."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=atujpiso2e8",
+            "title": "UCLA vs. Indiana | Extended Highlights | 2026 Big Ten Football Championship",
+            "channel": "Big Ten Football"
+          }
+        ]
+      },
+      "draft_context": "Marsh is No. 21 overall and WR3 on the DraftCaster Consensus Big Board (6-3, 210), giving the 2027 receiver class another verified first-round entrant alongside Indiana teammate Charlie Becker."
+    },
+    {
+      "id": "2026-12-27-02",
+      "category": "Stock Watch",
+      "headline": "Bucky Irving Signals Exit From Tampa Bay, Placed on Trade Block",
+      "source": "ESPN",
+      "url": "https://www.espn.com/nfl/story/_/id/50890541/sources-bucky-irving-not-expected-play-again-season",
+      "published": "2026-12-27T06:32:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "ESPN's Adam Schefter reported Sunday morning that Buccaneers running back Bucky Irving is not expected to play again this season. Irving also posted on Instagram Sunday morning that he will not be playing for Tampa Bay again and that nobody in this world can change how he feels. With the 24-year-old starter signaling a split from Tampa Bay, DraftCaster has moved Irving onto the trade block while Tampa Bay's backfield outlook shifts heading into the 2027 offseason.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137164639897342312",
+        "https://x.com/AdamSchefter/status/2137156773295403173"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137164639897342312",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter relaying Bucky Irving's Sunday morning Instagram post stating he will not play for Tampa Bay again."
+          },
+          {
+            "url": "https://x.com/AdamSchefter/status/2137156773295403173",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reporting Buccaneers RB Bucky Irving is not expected to play again this season."
+          }
+        ],
+        "videos": []
+      },
+      "draft_context": "Irving is now flagged on the trade block (TB, RB), and Tampa Bay could become a bigger factor for veteran or 2027 draft running backs if the sides part ways."
+    },
+    {
+      "id": "2026-12-27-03",
+      "category": "Draft Order",
+      "headline": "Ravens Expected to Shut Down Lamar Jackson as Historic 2027 QB Carousel Looms",
+      "source": "ESPN",
+      "url": "https://www.espn.com/nfl/story/_/id/50885832/nfl-braces-historically-busy-offseason-qbs",
+      "published": "2026-12-27T06:51:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "ESPN's Adam Schefter reported Sunday morning that with three games left and Baltimore eliminated from playoff contention, league sources do not expect the Ravens to play Lamar Jackson again this season. Entering the final year of his deal with an $84.3 million cap hit, a no-trade clause, and a no-tag clause, Jackson holds leverage to push for an extension or a trade while Baltimore eyes a top-10 pick. Schefter also flagged Philadelphia's Jalen Hurts ($22 million guaranteed in 2027 with the Eagles picking in the top five), Matthew Stafford's retirement question, and a crowded group of QB-needy teams including the Jets, Cardinals, Falcons, Colts, Saints, and Steelers, putting 2027 prospects like Drew Mestemaker, CJ Carr, and Austin Simmons squarely in the spotlight.",
+      "prospects": [
+        "Drew Mestemaker",
+        "CJ Carr",
+        "Austin Simmons"
+      ],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137169603881206023",
+        "https://x.com/AdamSchefter/status/2137168629879722324"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Drew Mestemaker",
+          "consensus_rank": 4,
+          "on_board": true
+        },
+        {
+          "name": "CJ Carr",
+          "consensus_rank": 7,
+          "on_board": true
+        },
+        {
+          "name": "Austin Simmons",
+          "consensus_rank": 11,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137169603881206023",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reporting sources do not expect the Ravens to play Lamar Jackson again this season."
+          },
+          {
+            "url": "https://x.com/AdamSchefter/status/2137168629879722324",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter previewing a potentially historic 2027 NFL offseason of quarterback trades, extensions, and draft intrigue."
+          }
+        ],
+        "videos": []
+      },
+      "draft_context": "DraftCaster has updated the trade-block rumor notes for Lamar Jackson (BAL) and Jalen Hurts (PHI) in veterans.json as both franchises weigh top-10 draft capital alongside major 2027 quarterback decisions."
+    },
     {
       "id": "2026-12-26-01",
       "category": "Declaration",

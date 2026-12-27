@@ -1772,9 +1772,9 @@
     "note": "Young or prime franchise quarterback, valued on role, age, contract, and track record.",
     "franchise_overpay": false,
     "on_trade_block": true,
-    "rumor_note": "Jason La Canfora reported in December 2026 that Lamar Jackson could leave Baltimore and named six possible suitors.",
-    "rumor_updated": "2026-12-26",
-    "rumor_source": "Jason La Canfora, via The Spun/Yahoo Sports, Dec 12, 2026; FanSided, Dec 19, 2026",
+    "rumor_note": "Adam Schefter reported Dec 27, 2026 that the Ravens are not expected to play Lamar Jackson again this season and that he enters the final year of his deal with an $84.3M cap hit, no-trade clause, and no-tag clause, giving him leverage to seek an extension or trade.",
+    "rumor_updated": "2026-12-27",
+    "rumor_source": "Adam Schefter, ESPN, Dec 27, 2026",
     "interested_teams": [
       "ATL",
       "MIA",
@@ -20199,9 +20199,9 @@
     "note": "Young or prime franchise quarterback, valued on role, age, contract, and track record.",
     "franchise_overpay": false,
     "on_trade_block": true,
-    "rumor_note": "Jason La Canfora wrote on Dec 19, 2026 that it would be shocking if Jalen Hurts continued his career in Philadelphia.",
-    "rumor_updated": "2026-12-26",
-    "rumor_source": "Jason La Canfora, FanSided, Dec 19, 2026",
+    "rumor_note": "Adam Schefter reported Dec 27, 2026 that Jalen Hurts has $22M guaranteed in 2027 amid an NFL/NFLPA review of his blood-clot treatment while Philadelphia heads toward a top-five draft pick.",
+    "rumor_updated": "2026-12-27",
+    "rumor_source": "Adam Schefter, ESPN, Dec 27, 2026",
     "interested_teams": []
   },
   {
@@ -23926,10 +23926,10 @@
     "tier": "Starter",
     "note": "Quality RB starter, starter-level trade value.",
     "franchise_overpay": false,
-    "on_trade_block": false,
-    "rumor_note": "",
-    "rumor_updated": "",
-    "rumor_source": "",
+    "on_trade_block": true,
+    "rumor_note": "Adam Schefter reported Dec 27, 2026 that Bucky Irving is not expected to play again this season after Irving posted on Instagram that he will not be playing for Tampa Bay again.",
+    "rumor_updated": "2026-12-27",
+    "rumor_source": "Adam Schefter, ESPN, Dec 27, 2026",
     "interested_teams": []
   },
   {
