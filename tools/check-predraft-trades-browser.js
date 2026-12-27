@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Headless Chrome checks for Pre-Draft Trades, roster search, and player offers.
+// Headless Chrome checks for unified pre-draft Propose Trade, roster search, and player offers.
 const { spawn } = require('child_process');
 const { existsSync, mkdirSync, writeFileSync } = require('fs');
 const { createServer } = require('http');
@@ -137,7 +137,7 @@ async function tabFit(page) {
     const nav = document.querySelector('.dc-toptabs');
     const tabs = [...document.querySelectorAll('.dc-toptabs button')].map(b => {
       const r = b.getBoundingClientRect();
-      return { text: b.innerText.replace(/\\s+/g, ' ').trim(), label: b.getAttribute('aria-label') || b.textContent.trim(), left: r.left, right: r.right, width: r.width, height: r.height };
+      return { text: b.innerText.replace(/\\s+/g, ' ').trim(), label: b.getAttribute('aria-label') || b.textContent.trim(), left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
     });
     const logo = document.querySelector('.masthead .dc-logo img');
     const lr = logo && logo.getBoundingClientRect();
@@ -185,40 +185,58 @@ async function main() {
     await page.send('Page.enable');
     await setViewport(page, 1280, 800, false);
     await page.send('Page.navigate', { url: origin + '/' });
-    await waitFor(page, 'document.getElementById("startSettings") && document.getElementById("startSettings").textContent === "Start Draft" && typeof openPreDraftTrades === "function"');
+    await waitFor(page, 'document.getElementById("startSettings") && document.getElementById("startSettings").textContent === "Start Draft" && typeof openTradeDesk === "function"');
     await evaluate(page, 'window.__consoleErrors=[]; window.addEventListener("error", e => window.__consoleErrors.push(String(e.message||e.error||e)));');
 
     const desktopTabs = await tabFit(page);
-    assert(desktopTabs.tabs.length === 4, 'desktop should show 4 top-nav tabs: ' + JSON.stringify(desktopTabs.tabs));
-    assert(desktopTabs.tabs.some(t => /Pre-Draft Trades/.test(t.label + t.text)), 'Pre-Draft Trades tab missing');
+    assert(desktopTabs.tabs.length === 3, 'desktop should show 3 top-nav tabs: ' + JSON.stringify(desktopTabs.tabs));
+    assert(!desktopTabs.tabs.some(t => /Pre-Draft Trades/.test(t.label + t.text)), 'Pre-Draft Trades tab should be gone');
+    assert(desktopTabs.tabs.every(t => t.right <= desktopTabs.width + 1 && t.left >= -1 && t.top >= -1 && t.height > 20), 'desktop tabs should not clip: ' + JSON.stringify(desktopTabs.tabs));
 
-    for (const vp of [[360, 720, true], [375, 720, true]]) {
+    for (const vp of [[390, 844, true], [360, 720, true]]) {
       await setViewport(page, vp[0], vp[1], vp[2]);
       await sleep(200);
       const fit = await tabFit(page);
       assert(!fit.overflowX, `horizontal overflow at ${vp[0]}px`);
-      assert(fit.tabs.length === 4, `4 tabs should remain at ${vp[0]}px`);
-      assert(fit.tabs.every(t => t.right <= fit.width + 1 && t.left >= -1 && t.width > 20), `tabs clipped at ${vp[0]}px: ` + JSON.stringify(fit.tabs));
+      assert(fit.tabs.length === 3, `3 tabs should remain at ${vp[0]}px`);
+      assert(fit.tabs.every(t => t.right <= fit.width + 1 && t.left >= -1 && t.width > 20 && t.top >= -1), `tabs clipped at ${vp[0]}px: ` + JSON.stringify(fit.tabs));
       assert(fit.logoCentered, `mobile logo should stay centered at ${vp[0]}px`);
       await screenshot(page, `predraft-tabs-${vp[0]}.png`);
     }
     await setViewport(page, 1280, 800, false);
     await sleep(150);
 
+    await page.send('Page.navigate', { url: origin + '/#trades' });
+    await waitFor(page, 'document.getElementById("startSettings") && typeof openTradeDesk === "function"');
+    await waitFor(page, 'document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && !document.getElementById("v2").classList.contains("roomhidden")');
+    const legacy = await evaluate(page, `({
+      tabs: document.querySelectorAll('.dc-toptabs button').length,
+      room: document.getElementById('v2') && document.getElementById('v2').dataset.room,
+      hash: location.hash
+    })`);
+    assert(legacy.tabs === 3 && legacy.room === 'trade', 'old #trades links should open the unified Trade Room: ' + JSON.stringify(legacy));
+    await evaluate(page, 'window.__consoleErrors=[]; window.addEventListener("error", e => window.__consoleErrors.push(String(e.message||e.error||e))); if (typeof closeRoom === "function") closeRoom();');
+
     await evaluate(page, `(() => {
       const team = document.getElementById('team');
       team.value = 'DAL';
       team.dispatchEvent(new Event('change'));
-      document.querySelector('.dc-toptabs button[data-dc-tab="trades"]').click();
+      document.getElementById('proposeBtn').click();
       return true;
     })()`);
-    await waitFor(page, 'document.body.classList.contains("predraft-trades-open") && document.querySelectorAll("#preDraftTradeRoom .tradechip[data-kind=vet]").length >= 20');
-    for (const vp of [[360, 720, true], [375, 720, true]]) {
+    await waitFor(page, 'document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && document.querySelectorAll("#tradeRoom .tradechip[data-kind=vet]").length >= 20');
+    for (const vp of [[390, 844, true], [360, 720, true]]) {
       await setViewport(page, vp[0], vp[1], vp[2]);
       await sleep(200);
       const fit = await tabFit(page);
-      assert(!fit.overflowX, `Pre-Draft Trades overflow at ${vp[0]}px`);
-      assert(fit.logoCentered, `mobile logo should stay centered on Pre-Draft Trades at ${vp[0]}px`);
+      const room = await evaluate(page, `(() => {
+        const el = document.getElementById('v2');
+        const r = el && el.getBoundingClientRect();
+        return { overflowX: document.documentElement.scrollWidth > window.innerWidth + 1, left: r && r.left, right: r && r.right, width: window.innerWidth };
+      })()`);
+      assert(!fit.overflowX && !room.overflowX, `setup Trade Room overflow at ${vp[0]}px`);
+      assert(room.left >= -1 && room.right <= room.width + 1, `setup Trade Room clipped at ${vp[0]}px: ` + JSON.stringify(room));
+      assert(fit.logoCentered, `mobile logo should stay centered on setup Trade Room at ${vp[0]}px`);
       await screenshot(page, `predraft-workspace-${vp[0]}.png`);
     }
     await setViewport(page, 1280, 800, false);
@@ -231,14 +249,16 @@ async function main() {
         dal: st && st.vetAssets ? st.vetAssets.filter(v => v.owner === 'DAL').length : 0,
         rumors: st && st.vetAssets ? st.vetAssets.filter(v => v.on_trade_block).length : 0,
         mahomes: st && st.vetAssets && st.vetAssets.find(v => v.id === 'vet-kc-patrick-mahomes'),
-        search: !!document.querySelector('#preDraftTradeRoom [data-trade-search="get"]'),
-        pills: document.querySelectorAll('#preDraftTradeRoom [data-trade-pos="get"]').length,
+        search: !!document.querySelector('#tradeRoom [data-trade-search="get"]'),
+        pills: document.querySelectorAll('#tradeRoom [data-trade-pos="get"]').length,
+        partnerSelects: document.querySelectorAll('#tradeRoom [data-trade-partner-select], #preDraftTradesPartner, #preDraftTradesTeam').length,
       };
     })()`);
-    assert(loaded.vets === 1613, 'Pre-Draft Trades should load 1613 players: ' + JSON.stringify(loaded));
+    assert(loaded.vets === 1613, 'setup Trade Room should load 1613 players: ' + JSON.stringify(loaded));
     assert(loaded.rumors === 22, 'ledger should include 22 rumor-tagged players');
     assert(loaded.mahomes && loaded.mahomes.franchise_overpay, 'Mahomes should be franchise_overpay');
     assert(loaded.search && loaded.pills >= 12, 'Trade Room should include search and position pills');
+    assert(loaded.partnerSelects === 0, 'duplicate partner pickers should be gone: ' + JSON.stringify(loaded));
 
     const engine = await evaluate(page, `(() => {
       const st = window.__preDraftDebug();
@@ -278,17 +298,17 @@ async function main() {
         future: typeof futurePickVal === 'function' ? futurePickVal('2028-R1-DAL') : 0
       };
     })()`);
-    assert(engine.lambValue === 652, 'Pre-Draft Trades should show the refreshed CeeDee Lamb value: ' + JSON.stringify(engine));
+    assert(engine.lambValue === 652, 'setup Trade Room should show the refreshed CeeDee Lamb value: ' + JSON.stringify(engine));
     assert(engine.pileBand === 'reject', 'a pile of late picks should not buy a star player: ' + JSON.stringify(engine));
     assert(engine.qbBand === 'reject', 'Mahomes should still require a massive overpay: ' + JSON.stringify(engine));
 
-    await evaluate(page, 'document.getElementById("preDraftLeagueBlockBtn").click()');
-    await waitFor(page, '!document.getElementById("preDraftLeagueBlock").hidden');
-    const league = await evaluate(page, `document.querySelectorAll('#preDraftLeagueBlock [data-league-vet]').length`);
+    await evaluate(page, 'document.getElementById("leagueTradeBlockBtn").click()');
+    await waitFor(page, '!document.getElementById("leagueTradeBlock").hidden');
+    const league = await evaluate(page, `document.querySelectorAll('#leagueTradeBlock [data-league-vet]').length`);
     assert(league === 22, 'League Trade Block should list 22 rumored players, got ' + league);
 
     await evaluate(page, `(() => {
-      const search = document.querySelector('#preDraftTradeRoom [data-trade-search="give"]');
+      const search = document.querySelector('#tradeRoom [data-trade-search="give"]');
       search.value = 'CeeDee';
       search.dispatchEvent(new Event('input', { bubbles: true }));
       return true;
@@ -299,10 +319,10 @@ async function main() {
     assert(!/Dak Prescott/.test(searched), 'search should hide non-matching DAL players');
 
     await evaluate(page, `(() => {
-      const search = document.querySelector('#preDraftTradeRoom [data-trade-search="give"]');
+      const search = document.querySelector('#tradeRoom [data-trade-search="give"]');
       search.value = '';
       search.dispatchEvent(new Event('input', { bubbles: true }));
-      document.querySelector('#preDraftTradeRoom [data-trade-pos="give"][data-pos="QB"]').click();
+      document.querySelector('#tradeRoom [data-trade-pos="give"][data-pos="QB"]').click();
       return true;
     })()`);
     await sleep(120);
@@ -310,8 +330,8 @@ async function main() {
     assert(qbOnly.length >= 1 && qbOnly.every(p => p === 'QB'), 'QB pill should filter rostered players: ' + qbOnly.join(','));
 
     const deal = await evaluate(page, `(() => {
-      document.querySelector('#preDraftTradeRoom [data-trade-pos="give"][data-pos="All"]').click();
-      const partner = document.querySelector('#preDraftTradeRoom [data-partner="LV"]') || document.querySelector('#preDraftTradeRoom [data-partner]');
+      document.querySelector('#tradeRoom [data-trade-pos="give"][data-pos="All"]').click();
+      const partner = document.querySelector('#tradeRoom [data-partner="LV"]') || document.querySelector('#tradeRoom [data-partner]');
       if (partner) partner.click();
       const givePick = document.querySelector('#tradeRoomGive .tradechip[data-kind="pick"]');
       const getVet = [...document.querySelectorAll('#tradeRoomGet .tradechip[data-kind="vet"]')].find(ch => ch.dataset.block === '1')
@@ -336,12 +356,12 @@ async function main() {
       const st = window.__preDraftDebug();
       const vet = st.vetAssets.find(v => v.id === ${JSON.stringify(deal.vet)});
       const pick = st.picks.find(p => p.o === ${deal.deal.givePicks[0] || 0});
-      return { owner: vet && vet.owner, pickTeam: pick && pick.team, log: document.getElementById('preDraftTradeLogList').innerText, trades: st.userTrades.length };
+      return { owner: vet && vet.owner, pickTeam: pick && pick.team, log: document.getElementById('tradeRoom').innerText, trades: st.userTrades.length };
     })()`);
     assert(after.trades >= 1, 'pre-draft trade should land in the completed log');
     assert(after.owner === 'DAL', 'acquired rostered player should move to DAL: ' + JSON.stringify(after));
     if (deal.deal.givePicks[0]) assert(after.pickTeam && after.pickTeam !== 'DAL', 'traded 2027 pick should leave DAL: ' + JSON.stringify(after));
-    assert(/TRADE:/.test(after.log), 'Completed Pre-Draft Trades log should show the deal: ' + after.log);
+    assert(/TRADE:/.test(after.log), 'Trade Room should show the completed pre-draft deal: ' + after.log);
 
     await screenshot(page, 'predraft-trades-1280.png');
 
@@ -349,7 +369,8 @@ async function main() {
       const speed = document.getElementById('speed');
       if (speed) speed.value = '0';
       if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
-      document.getElementById('preDraftTradesStartBtn').click();
+      if (typeof closeRoom === 'function') closeRoom();
+      document.getElementById('startSettings').click();
       return true;
     })()`);
     await waitFor(page, 'window.__draftDebug && window.__draftDebug() && document.body.classList.contains("draft-started")');
@@ -375,11 +396,11 @@ async function main() {
         give: root && root.querySelector('#tradeRoomGivePts') && root.querySelector('#tradeRoomGivePts').textContent,
         recv: root && root.querySelector('#tradeRoomGetPts') && root.querySelector('#tradeRoomGetPts').textContent,
         note: root && root.querySelector('#tradeRoomWillNote') && root.querySelector('#tradeRoomWillNote').textContent,
-        leftover: document.querySelectorAll('#preDraftTradeRoom #tradeRoomGivePts').length
+        leftover: document.querySelectorAll('#tradeRoomGivePts').length
       };
     })()`);
-    assert(liveMeter.leftover === 0, 'closing Pre-Draft Trades should clear leftover meter ids: ' + JSON.stringify(liveMeter));
-    assert(liveMeter.give !== '0' || liveMeter.recv !== '0', 'live Trade Room meter should update after a Pre-Draft Trades visit: ' + JSON.stringify(liveMeter));
+    assert(liveMeter.leftover === 1, 'live Trade Room should keep a single meter: ' + JSON.stringify(liveMeter));
+    assert(liveMeter.give !== '0' || liveMeter.recv !== '0', 'live Trade Room meter should update after a setup trade: ' + JSON.stringify(liveMeter));
 
     await evaluate(page, `(() => {
       const jump = document.getElementById('jump');
@@ -436,7 +457,7 @@ async function main() {
     assert(undone.owner !== 'DAL', 'Undo should restore the rostered player: ' + JSON.stringify(undone));
     assert(undone.pickTeam === 'DAL', 'Undo should restore the user pick: ' + JSON.stringify(undone));
 
-    for (const vp of [[360, 720, true], [375, 720, true]]) {
+    for (const vp of [[390, 844, true], [360, 720, true]]) {
       await setViewport(page, vp[0], vp[1], vp[2]);
       await sleep(200);
       const restart = await evaluate(page, `(() => {
@@ -450,12 +471,28 @@ async function main() {
       await screenshot(page, `predraft-live-${vp[0]}.png`);
     }
 
+    await page.send('Page.navigate', { url: origin + '/?from=howboutwow' });
+    await waitFor(page, 'document.getElementById("startSettings") && document.querySelector(".dc-toptabs")');
+    await setViewport(page, 1280, 800, false);
+    await sleep(250);
+    const hbwDesktop = await tabFit(page);
+    assert(hbwDesktop.tabs.length === 3, 'howboutwow desktop should show 3 tabs: ' + JSON.stringify(hbwDesktop.tabs));
+    assert(hbwDesktop.tabs.every(t => t.right <= hbwDesktop.width + 1 && t.left >= -1 && t.top >= -1 && t.height > 20), 'howboutwow desktop tabs should not clip: ' + JSON.stringify(hbwDesktop.tabs));
+    await screenshot(page, 'predraft-hbw-1280.png');
+    await setViewport(page, 390, 844, true);
+    await sleep(250);
+    const hbwMobile = await tabFit(page);
+    assert(hbwMobile.tabs.length === 3, 'howboutwow mobile should show 3 tabs: ' + JSON.stringify(hbwMobile.tabs));
+    assert(!hbwMobile.overflowX, 'howboutwow mobile overflow');
+    assert(hbwMobile.tabs.every(t => t.right <= hbwMobile.width + 1 && t.left >= -1 && t.top >= -1 && t.width > 20), 'howboutwow mobile tabs should not clip: ' + JSON.stringify(hbwMobile.tabs));
+    await screenshot(page, 'predraft-hbw-390.png');
+
     const cons = await evaluate(page, 'window.__consoleErrors || []');
     assert(!cons.length, 'console errors: ' + cons.join(' | '));
 
     page.close();
     browser.close();
-    console.log('ok    predraft trades browser: tabs, 1613 roster, league block, carry into draft, player offers, undo');
+    console.log('ok    predraft trades browser: 3 tabs, unified Propose Trade, 1613 roster, league block, carry into draft, player offers, undo');
   } catch (e) {
     errors.push(String(e.stack || e.message || e));
   } finally {

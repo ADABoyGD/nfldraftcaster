@@ -26,4 +26,4 @@ Read `README.md` section **Rankings, Data Refresh & Bot Operating Rules** and `d
 - Refresh snapshots with `npm run fetch-snapshots`. If a live fetch fails, keep the dated snapshot and do not invent ranks.
 
 ## Pre-Draft Trades
-Read `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` before editing `veterans.json`, Pre-Draft Trades, the Trade Room, rumor tags, or `assets/war-room-bg.*`. Keep the public 14-key roster schema. Do not publish valuation formulas in this repo.
+Read `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` before editing `veterans.json`, pre-draft trading, the Trade Room, rumor tags, or `assets/war-room-bg.*`. Keep the public 14-key roster schema. Do not publish valuation formulas in this repo.

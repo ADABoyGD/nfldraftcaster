@@ -288,6 +288,8 @@ async function main() {
 
     await chooseTeam(page, 'CLE', 7);
     await evaluate(page, 'document.getElementById("proposeBtn").click()');
+    await waitFor(page, 'document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && !document.getElementById("v2").classList.contains("roomhidden")');
+    await evaluate(page, 'document.getElementById("counter").click()');
     await waitFor(page, 'document.getElementById("tradeUpModal") && document.getElementById("tradeUpModal").open');
     let pre = await builderSnapshot(page);
     assert(!pre.started, 'pre-draft Trade-Up Builder should open before Start Draft');

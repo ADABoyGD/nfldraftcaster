@@ -169,6 +169,8 @@ async function offersSnapshot(page) {
       head: (el.querySelector('.offerhead') || {}).textContent || '',
       pkg: (el.querySelector('.offerpkg') || {}).textContent || '',
       chart: (el.querySelector('.offerchart') || {}).textContent || '',
+      why: (el.querySelector('.offerwhy') || {}).textContent || '',
+      comp: (el.querySelector('.offercomp') || {}).textContent || '',
       accept: !![...el.querySelectorAll('button')].find(b => b.textContent === 'Accept'),
       decline: !![...el.querySelectorAll('button')].find(b => b.textContent === 'Decline'),
       counter: !![...el.querySelectorAll('button')].find(b => b.textContent === 'Counter')
@@ -257,16 +259,50 @@ async function main() {
         throw new Error('partner lead pick cannot equal the shopped pick: ' + JSON.stringify(o));
       }
     });
+    const expectedComps = await evaluate(page, `(() => {
+      const offers = (window.__preDraftDebug() && window.__preDraftDebug().offers) || [];
+      return offers.map(o => {
+        const lead = Math.min.apply(null, o.get || []);
+        const userLead = Math.min.apply(null, (o.givePicks && o.givePicks.length) ? o.givePicks : [o.give]);
+        const higher = Math.min(lead, userLead);
+        return {
+          higher,
+          higherLine: (typeof compFor === 'function' && (compFor(higher) || {}).on_screen_line) || '',
+          shopLine: (typeof compFor === 'function' && (compFor(userLead) || {}).on_screen_line) || ''
+        };
+      });
+    })()`);
     snap.offers.forEach((card, i) => {
       const o = generated[i];
       if (!o) return;
       const lead = Math.min.apply(null, o.get || []);
-      if (lead < o.give) {
+      const userLead = Math.min.apply(null, (o.givePicks && o.givePicks.length) ? o.givePicks : [o.give]);
+      const expected = expectedComps[i] || {};
+      if (lead < userLead) {
         assert(/They send #/.test(card.pkg) && / for #/.test(card.pkg), 'trade-down offer should show both sides of the package: ' + card.pkg);
         const giveNums = [...String(card.pkg).split(' for ')[1].matchAll(/#(\d+)/g)].map(m => +m[1]);
         assert(giveNums.includes(o.give) && giveNums.length + ((o.giveFutures || []).length) >= 2, 'visible trade-down package must include user pick plus extra capital: ' + card.pkg);
+        assert(!/wants to move up/i.test(card.why), 'rival trade-down copy must not say the GM wants to move up: ' + card.why);
+        assert(/move down|trade back|trading back/i.test(card.why), 'rival trade-down copy should say the GM is moving down or trading back: ' + card.why);
+        assert(/move up|trade up/i.test(card.why), 'rival trade-down copy should invite the user to move up: ' + card.why);
+        assert(card.comp && card.comp === expected.higherLine, 'trade-down comp should match the higher pick #' + lead + ': ' + card.comp);
+        if (expected.shopLine && expected.shopLine !== expected.higherLine) {
+          assert(card.comp !== expected.shopLine, 'trade-down comp must not reuse the shopped-pick comp for #' + userLead + ': ' + card.comp);
+        }
+      } else if (lead > userLead) {
+        assert(/wants to move up|move up for your pick|wants your slot/i.test(card.why), 'rival trade-up copy should say the GM wants to move up: ' + card.why);
+        assert(!/looking to move down|wants to trade back|offering to move down/i.test(card.why), 'rival trade-up copy must not say the GM is moving down: ' + card.why);
+        assert(card.comp && card.comp === expected.higherLine, 'trade-up comp should match the user pick #' + userLead + ': ' + card.comp);
       }
     });
+    assert(snap.offers.some((card, i) => {
+      const o = generated[i];
+      return o && Math.min.apply(null, o.get || []) < o.give;
+    }), 'CLE should show at least one rival trade-down offer card');
+    assert(snap.offers.some((card, i) => {
+      const o = generated[i];
+      return o && Math.min.apply(null, o.get || []) > o.give;
+    }), 'CLE should show at least one rival trade-up offer card');
     await screenshot(page, 'predraft-trade-offers.png');
 
     const first = snap.pre.offers[0];
@@ -320,6 +356,50 @@ async function main() {
       started: document.body.classList.contains('draft-started')
     })`);
     assert(mid.started && !mid.predraftOpen && mid.desk, 'mid-draft Trade offers should keep the live trade desk path: ' + JSON.stringify(mid));
+
+    await evaluate(page, `(() => {
+      const s = window.__dcGetState();
+      if (s && !s.paused) document.getElementById('pause').click();
+      const teams = s.userTeams || [s.team];
+      const pick = (s.picks || []).find(p => teams.includes(p.team) && p.r === 1) || s.picks[s.idx];
+      const downLead = Math.max(1, pick.o - 3);
+      s.offers = [
+        { from: 'HOU', give: pick.o, givePicks: [pick.o], get: [downLead], getPicks: [downLead], future: 0, futures: [], kind: 'trade-down', diff: 0 },
+        { from: 'ARI', give: pick.o, givePicks: [pick.o], get: [pick.o + 8, pick.o + 40], getPicks: [pick.o + 8, pick.o + 40], future: 0, futures: [], kind: 'trade-up', diff: 0 }
+      ];
+      if (typeof renderOfferDesk === 'function') renderOfferDesk(true);
+      return pick.o;
+    })()`);
+    const liveCopy = await evaluate(page, `([...document.querySelectorAll('#offers .offer')].map(el => ({
+      why: (el.querySelector('.offerwhy') || {}).textContent || '',
+      comp: (el.querySelector('.offercomp') || {}).textContent || '',
+      pkg: (el.querySelector('.offerpkg') || {}).textContent || ''
+    })))`);
+    assert(liveCopy.length >= 2, 'live offer desk should render both injected offers: ' + JSON.stringify(liveCopy));
+    const livePick = await evaluate(page, `(() => {
+      const s = window.__dcGetState();
+      return s && s.offers && s.offers[0] && s.offers[0].give;
+    })()`);
+    const liveExpected = await evaluate(page, `(() => {
+      const pick = window.__dcGetState().offers[0].give;
+      const downLead = Math.max(1, pick - 3);
+      return {
+        down: (typeof compFor === 'function' && (compFor(downLead) || {}).on_screen_line) || '',
+        up: (typeof compFor === 'function' && (compFor(pick) || {}).on_screen_line) || ''
+      };
+    })()`);
+    const liveDown = liveCopy.find(o => /move down|trade back/i.test(o.why));
+    const liveUp = liveCopy.find(o => /wants to move up|move up for your pick|wants your slot/i.test(o.why));
+    if (livePick > 3 && livePick - 3 !== livePick) {
+      assert(liveDown, 'live rival trade-down offer should say the GM is moving down: ' + JSON.stringify(liveCopy));
+      assert(!/wants to move up/i.test(liveDown.why), 'live rival trade-down copy must not say the GM wants to move up: ' + liveDown.why);
+      assert(liveDown.comp === liveExpected.down, 'live trade-down comp should match the higher pick: ' + liveDown.comp);
+      if (liveExpected.up && liveExpected.up !== liveExpected.down) {
+        assert(liveDown.comp !== liveExpected.up, 'live trade-down comp must not reuse the shopped-pick comp: ' + liveDown.comp);
+      }
+    }
+    assert(liveUp, 'live rival trade-up offer should say the GM wants to move up: ' + JSON.stringify(liveCopy));
+    assert(liveUp.comp === liveExpected.up, 'live trade-up comp should match the user pick: ' + liveUp.comp);
 
     await evaluate(page, 'document.getElementById("restartBtn").click()');
     await waitFor(page, '!document.body.classList.contains("draft-started") && document.getElementById("startSettings")');

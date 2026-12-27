@@ -4,13 +4,13 @@ Public handoff for Muse and other bots. This repo is public. Keep player-value f
 
 ## Files that power this feature
 
-- `index.html`: Pre-Draft Trades tab and workspace, shared Trade Room, League Trade Block, AI incoming player offers, War Room styling, and the `veterans.json` fetch.
-- `veterans.json`: public 1,613-player roster used by Pre-Draft Trades and the live Trade Room.
+- `index.html`: unified Propose Trade and Trade Offers flow, shared Trade Room, League Trade Block, AI incoming player offers, War Room styling, and the `veterans.json` fetch.
+- `veterans.json`: public 1,613-player roster used by pre-draft trading and the live Trade Room.
 - `assets/war-room-bg.webp.b64` and `assets/war-room-bg.jpg.b64`: War Room artwork stored as text.
 - `tools/decode-assets.js`: decodes those `.b64` files to `assets/war-room-bg.webp` and `assets/war-room-bg.jpg` during `npm run build`.
 - `tools/validate-data.js`: checks the public roster schema, counts, rumor tags, and untouchable flags.
 
-The feature name is Pre-Draft Trades. Do not rename it.
+The feature name is Pre-Draft Trades. Do not rename the ledger, rumor tags, or public roster. The old top-nav Pre-Draft Trades tab is gone. Users open the same Propose Trade and Trade Offers UI from Setup before Pick 1, and from the live draft while paused.
 
 ## Public `veterans.json` schema
 
@@ -46,9 +46,13 @@ Do not add extra keys to this public file.
 
 ## How the trade surfaces fit together
 
-Pre-Draft Trades is the top-nav workspace before Pick 1. Users can trade 2027 picks, 2028 future picks, and rostered players, then start the draft with those deals applied.
+The top navigation has three tabs: Simulator, Big Board, and NFL Draft News.
 
-The Live Trade Room uses the same player and pick ledger after Start Draft. Both surfaces share search, position pills, partner chips, and Undo.
+Before Pick 1, Setup Propose trade opens the same Trade Room used in the live draft. Users can trade 2027 picks, 2028 future picks, and rostered players. Setup Trade offers still opens the incoming-offer modal. Completed deals update pick and player inventories immediately and carry into Start Draft.
+
+The Live Trade Room uses the same player and pick ledger after Start Draft. Both moments share search, position pills, partner chips, League Trade Block, and Undo.
+
+Old links such as `#trades`, `#pre-draft-trades`, `?tab=trades`, and `?view=trades` open Simulator and the unified Trade Room.
 
 Stored player `value` stays the public chart number on every chip and package total. AI acceptance can weigh team need, roster window, future-year timing, and package shape. Those modifiers stay inside the evaluator. Do not publish the private math.
 
@@ -56,9 +60,9 @@ League Trade Block lists the 22 rumored players from `on_trade_block`, with `rum
 
 AI incoming player offers can appear during the live draft. They prefer `on_trade_block` players, especially when `interested_teams` includes the user team or the player fits a need. The three untouchable quarterbacks are not offered cheaply.
 
-Reload-only `sessionStorage` persistence stays in place. A reload restores the in-progress session. A fresh visit starts clean.
+Reload-only `sessionStorage` persistence stays in place. A reload restores the in-progress session. A fresh visit starts clean. Leaving the draft room and returning starts over at Step 1 Setup.
 
-War Room artwork sits behind Pre-Draft Trades, the Trade-Up Builder, and the live Trade Room. CSS uses the WebP file with a JPG fallback.
+War Room artwork sits behind the Trade-Up Builder and the unified Trade Room. CSS uses the WebP file with a JPG fallback.
 
 ## Bot ownership
 
