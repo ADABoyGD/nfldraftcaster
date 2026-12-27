@@ -181,7 +181,7 @@ Add Daniel Jeremiah and Lance Zierlein once their 2027 boards publish, around la
    `shrunk = (n / (n + 6)) * raw + (1 - n / (n + 6)) * prior`
    Prior is the MDDB rank when present, otherwise the previous DraftCaster rank, otherwise 250.
 4. Sort draftable players by score and assign contiguous `consensus_rank` 1..N.
-5. Returning and transfer-portal players keep a record in `data.json` and receive ranks N+1..322. They never enter `draftPool()`.
+5. Returning and transfer-portal players keep a record in `data.json` and receive ranks N+1..352. They never enter `draftPool()`.
 
 `expected_draft_slot`:
 
@@ -225,7 +225,7 @@ Spring: add a current Grinding the Mocks 2027 table at 10% of `expected_draft_sl
 
 `draftPool()` in `index.html` calls `isOutOfDraft()` and drops any prospect whose `draft_status` contains `returning to school` or `transfer portal`. Best Available, CPU picks, availability odds, and CSV export all use that pool.
 
-Excluded players, 14 total. The draftable pool is 308 of 322 tracked prospects:
+Excluded players, 14 total. The draftable pool is 338 of 352 tracked prospects:
 
 - Quincy Rhodes Jr. (returning per his Dec 15 post / Dec 25 tracker)
 - Mario Craver
@@ -254,7 +254,7 @@ These rules apply to Profiler/Draftcaster, Lil Webby, Muse, and every other bot 
 - Tankathon is the draft-order source. Do not hardcode a single week's pick numbers such as Jets No. 11 or Dallas No. 18.
 - Do not use Tier 3 or Tier 4 sources as ranking weights. Do not re-add dropped boards.
 - Keep `consensus_rank` as the talent board and `expected_draft_slot` as the mock-driven slot.
-- Keep 32 teams, 257 picks, and 322 tracked prospects unless a documented board rebuild changes those counts.
+- Keep 32 teams, 257 picks, and 352 tracked prospects unless a documented board rebuild changes those counts.
 - Role details stay in the UI. Never restore mock/thin/count labels. Grading label is Our Verdict.
 - Share links are origin-based `/#r=...`.
 - Neutral all-32 default: query team, saved team, How Bout Wow referrer Dallas, otherwise No. 1 pick team.

@@ -214,8 +214,8 @@ async function main() {
   }
 
   const data = JSON.parse(dataRaw);
-  if (!Array.isArray(data.prospects) || data.prospects.length !== 322) {
-    throw new Error('data.json must list 322 prospects');
+  if (!Array.isArray(data.prospects) || data.prospects.length !== 352) {
+    throw new Error('data.json must list 352 prospects');
   }
   const statuses = new Set(['estimated', 'combine', 'pro_day']);
   for (const p of data.prospects) {
@@ -264,7 +264,7 @@ async function main() {
     await waitFor(page, 'typeof D !== "undefined" && D && D.prospects && D.prospects.length && document.getElementById("startSettings") && !document.getElementById("startSettings").disabled');
 
     const loaded = await evaluate(page, 'D.prospects.filter(p => typeof p.forty_time === "string" && p.forty_time && ["estimated","combine","pro_day"].includes(p.forty_status)).length');
-    assert(loaded === 322, 'loaded data.json should include 322 forty times, got ' + loaded);
+    assert(loaded === 352, 'loaded data.json should include 352 forty times, got ' + loaded);
 
     const labels = await evaluate(page, `(() => ({
       estimated: fortyDashLabel({ forty_time: '4.32', forty_status: 'estimated' }),
@@ -283,7 +283,7 @@ async function main() {
 
     page.close();
     browser.close();
-    console.log('ok    forty: 322 estimated times, Jeremiah Smith Est. 40: 4.32s, desktop and mobile fit');
+    console.log('ok    forty: 352 estimated times, Jeremiah Smith Est. 40: 4.32s, desktop and mobile fit');
   } catch (e) {
     errors.push(String(e.stack || e.message || e));
   } finally {
