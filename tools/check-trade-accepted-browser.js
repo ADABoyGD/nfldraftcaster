@@ -167,7 +167,12 @@ async function assertCelebration(page, label) {
   return snap;
 }
 
+async function waitForSetupReady(page) {
+  await waitFor(page, 'document.getElementById("startSettings") && document.getElementById("startSettings").textContent === "Start Draft" && typeof D !== "undefined" && D && typeof openTradeDesk === "function" && document.getElementById("team") && document.getElementById("team").options.length === 32');
+}
+
 async function openSetupTradeRoom(page, team) {
+  await waitForSetupReady(page);
   await evaluate(page, `(() => {
     localStorage.clear();
     sessionStorage.clear();
@@ -283,6 +288,7 @@ async function main() {
     await page.send('Page.enable');
     await setViewport(page, 1280, 800, false);
     await page.send('Page.navigate', { url: origin + '/' });
+    await waitForSetupReady(page);
     await waitFor(page, 'document.getElementById("proposeBtn") && typeof proposeTradeRoom === "function" && typeof showTradeAcceptedPop === "function"');
     await evaluate(page, 'window.__consoleErrors=[]; window.addEventListener("error", e => window.__consoleErrors.push(String(e.message||e.error||e)));');
 
@@ -336,7 +342,7 @@ async function main() {
       if (typeof restartDraft === 'function') restartDraft();
       return true;
     })()`);
-    await waitFor(page, 'document.getElementById("proposeBtn")');
+    await waitForSetupReady(page);
     await setViewport(page, 390, 844, true);
     await sleep(150);
     await openSetupTradeRoom(page, 'DAL');
@@ -473,6 +479,7 @@ async function main() {
     await evaluate(page, 'hideTradeAcceptedPop()');
 
     await page.send('Page.navigate', { url: origin + '/?from=howboutwow' });
+    await waitForSetupReady(page);
     await waitFor(page, 'document.getElementById("proposeBtn") && document.querySelector(".dc-toptabs")');
     await setViewport(page, 1280, 800, false);
     await sleep(200);
