@@ -280,7 +280,7 @@ That covers `index.html`, `news/index.html`, and the About, Privacy, Terms, Cont
 
 ## Monthly Google Search Console harvest
 
-Read `docs/SEARCH_CONSOLE_HARVEST.md` before a monthly search harvest. Property: `sc-domain:nfldraftcaster.com`. Save a dated snapshot under `data/search-console/`, copy it to `latest.json`, and run `npm run harvest-gsc`. Do not invent clicks, impressions, queries, or index status. If a live pull fails, keep the previous dated snapshot. The GitHub workflow `.github/workflows/monthly-search-console.yml` fails on the 2nd of each month when the latest harvest is older than 40 days.
+Read `docs/SEARCH_CONSOLE_HARVEST.md` before a monthly search harvest. Property: `sc-domain:nfldraftcaster.com`. Grok Bot harvests Search Console and Vercel Web Analytics on the 3rd of each month, around 9 AM PT. Save a dated snapshot under `data/search-console/`, copy it to `latest.json`, and run `npm run harvest-gsc`. Do not invent clicks, impressions, queries, or index status. If a live pull fails, keep the previous dated snapshot. The GitHub workflow `.github/workflows/monthly-search-console.yml` fails when the latest harvest is older than 40 days. Muse handoff notes for this repo live in `MUSE.md`.
 
 ## Assets
 JPG and WebP assets are stored as `assets/*.jpg.b64` and `assets/*.webp.b64` text and decoded to real image files

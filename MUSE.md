@@ -1,0 +1,57 @@
+# Muse handoff for DraftCaster
+
+Read this file first when Muse works in `ADABoyGD/nfldraftcaster` for nfldraftcaster.com.
+
+Repo rules live in `AGENTS.md`, `README.md`, and `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md`. Those files stay the source of truth if anything here drifts. Rankings weights, snapshot paths, and refresh commands stay in `README.md` and `data/sources.json`.
+
+The main `howboutwow.com` daily job lives in `MUSE.md` in `ADABoyGD/howboutwow-site`. DraftCaster is maintained only in this repo. How Bout Wow site work stays in `ADABoyGD/howboutwow-site`.
+
+## Standing Rules & Active Routines (as of Dec. 27, 2026)
+
+- Every DraftCaster news story, including briefs and DraftCaster Staff columns in `news/news_hub_feed.json`, must include at least one verified player headshot or a real embedded tweet. `npm run check` enforces that rule.
+- Every public HTML page must keep the Vercel Web Analytics snippet that queues `window.va` and loads `/_vercel/insights/script.js`. Do not add a Content-Security-Policy or rewrite that blocks `/_vercel/insights/*`.
+- Trade-value formulas stay private. Never publish valuation formulas, multipliers, weights, age curves, or dead-cap math in this repo. Keep the public 14-key `veterans.json` schema.
+- No em dashes in public copy. No team or NFL logos. Grading label is Our Verdict only.
+- After any status, note, prospect, or order edit, run `npm run recalc-rankings`, `npm run check`, `npm test`, and `npm run build`. Never put returning or transfer-portal players back into `draftPool()`.
+
+### Active bot routines
+
+- Draftcaster bot: 3x daily news sweeps at 7 AM, 12 PM, and 6 PM CT. Twice-weekly Monday and Thursday PFF Premium plus SumerSports draft updates. Newbear CFB email watch at `1newbear@gmail.com`. Milestone trade-value PRs in 2027.
+- Grok Bot: rankings freshness check every 2 days. Monthly Google Search Console plus Vercel Web Analytics harvest on the 3rd of each month, around 9 AM PT. Follow `docs/SEARCH_CONSOLE_HARVEST.md`. Save `data/search-console/harvest-YYYY-MM-DD.json` and `latest.json`, then run `npm run harvest-gsc`. Do not invent Search Console metrics.
+
+## Recent Changes Shipped (Dec. 25 to Dec. 27, 2026)
+
+Work below is from Grok Bot, @Draftcaster, and @howboutwow.com unless noted.
+
+### Rankings and pool
+
+- 4-tier source model: `consensus_rank` is the talent board. `expected_draft_slot` is mock-driven and separate. Rebuild both with `npm run recalc-rankings`.
+- Pool expanded to 413 draftable of 430 tracked: 14 Day 3 QBs (#53), 30 fan favorites (#56), 78 PFF gap fills (#59), plus returning and transfer-portal exclusions.
+- College headshots on prospect cards (#17). 300 rewritten scouting cards in DraftCaster voice (#18). 2026 final-season PFF Premium analytics (#20). Estimated 40 times on prospect profiles (#21).
+- Dec 27 Tankathon order plus MDDB refresh opened as PR #58. That PR is still open and needs a rebase onto current `main` after the 413-player pool landed. Current `main` still uses the latest merged Tankathon snapshot.
+
+### Trades and gameplay
+
+- 1,613-player veteran trade values, v2.3.1 (#41). Public chart values only. Formulas stay private.
+- Pre-Draft Trades folded into Propose Trade and Trade Offers, with vetted realistic offers (#34, #38, #43, #46, #48, #52).
+- Acquired veterans appear in Draft Haul and recap (#49).
+- Live User ADP, private lobbies, and inline board Undo (#14).
+- Partial recaps show remaining 2027 picks and Continue to Rd X (#39, #54).
+- Setup shows 7 Latest Headlines (#25).
+
+### UX, video, and site
+
+- Mobile fullscreen Watch video fixes, building on Muse's player-card video embeds (#30, #31).
+- Mobile draft-room Back returns to Available (#32).
+- Sticky Draft button fix (#45).
+- `?from=howboutwow` shows the How Bout Wow header (#23).
+- Feedback tab at `/feedback/`, FormSubmit to `gavindawson22@gmail.com` (#57).
+- Vercel Web Analytics on all pages (#44).
+
+### Cross-site (`howboutwow.com`)
+
+These ships live in `ADABoyGD/howboutwow-site`. Do not edit a duplicate DraftCaster game there.
+
+- DraftCaster has its own menu slot and homepage top tab, tagged `?from=howboutwow` (howboutwow-site #15, #16).
+- Talent tab renamed `Dawson&Newbear` (howboutwow-site #17).
+- Homepage portraits fixed to stay uncropped and moved into the top bar (howboutwow-site #18).

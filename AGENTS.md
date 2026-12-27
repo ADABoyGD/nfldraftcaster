@@ -2,6 +2,8 @@
 
 Our Mission: Be an incredible source for NFL Draft and college football news, leverage that news to power the livest draft simulator in the sport, and build better, more intuitive tools than the competition.
 
+Muse and other bots: start with `MUSE.md` for the Dec. 27, 2026 handoff. This file, `README.md`, and `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` stay the source of truth for repo rules. The main `howboutwow.com` daily job lives in `MUSE.md` in `ADABoyGD/howboutwow-site`.
+
 Canonical repo ADABoyGD/nfldraftcaster main for nfldraftcaster.com only. How Bout Wow remains ADABoyGD/howboutwow-site. Tankathon draft order. No em dashes in public copy. No team/NFL logos. Our Verdict only. Mobile no clipping, Restart visible.
 
 ## DraftCaster News production rule
@@ -29,7 +31,7 @@ Read `README.md` section **Rankings, Data Refresh & Bot Operating Rules** and `d
 Every public HTML page must include the official static snippet that queues `window.va` and loads `/_vercel/insights/script.js`. Keep that snippet in HTML generators such as `tools/adapt-standalone.py`. Do not add a Content-Security-Policy or rewrite that blocks `/_vercel/insights/*`.
 
 ## Monthly Google Search Console harvest
-Harvest `sc-domain:nfldraftcaster.com` once a month. Follow `docs/SEARCH_CONSOLE_HARVEST.md`. Save `data/search-console/harvest-YYYY-MM-DD.json` and `latest.json`, then run `npm run harvest-gsc`. Do not invent Search Console metrics.
+Harvest `sc-domain:nfldraftcaster.com` on the 3rd of each month, around 9 AM PT. Follow `docs/SEARCH_CONSOLE_HARVEST.md`. Save `data/search-console/harvest-YYYY-MM-DD.json` and `latest.json`, then run `npm run harvest-gsc`. Do not invent Search Console metrics.
 
 ## Pre-Draft Trades
 Read `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` before editing `veterans.json`, pre-draft trading, the Trade Room, rumor tags, or `assets/war-room-bg.*`. Keep the public 14-key roster schema. Do not publish valuation formulas in this repo.
