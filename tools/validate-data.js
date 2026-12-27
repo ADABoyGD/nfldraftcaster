@@ -9,7 +9,7 @@ const fail = m => { console.error(m); process.exit(1); };
 
 if (Object.keys(d.teams).length !== 32) fail('teams !=32');
 if (d.picks.length !== 257) fail('picks !=257');
-if (d.prospects.length !== 352) fail('prospects !=352');
+if (d.prospects.length !== 430) fail('prospects !=430');
 if (new Set(d.picks.map(p => p.o)).size !== 257) fail('duplicate picks');
 for (let i = 1; i <= 257; i++) {
   const pick = d.picks.find(p => p.o === i);
@@ -24,7 +24,7 @@ const rankErrors = validateRanks(d.prospects);
 if (rankErrors.length) fail(rankErrors.join('; '));
 
 const excluded = sources.draftable_pool.dec25_excluded;
-if (excluded.length !== 14) fail('excluded list must contain 14 players, got ' + excluded.length);
+if (excluded.length !== 17) fail('excluded list must contain 17 players, got ' + excluded.length);
 for (const name of excluded) {
   const p = d.prospects.find(x => x.name === name);
   if (!p) fail('missing excluded prospect ' + name);
@@ -35,6 +35,16 @@ const lutmer = d.prospects.find(p => p.name === 'Zach Lutmer');
 const jefferson = d.prospects.find(p => p.name === 'Jett Jefferson');
 if (!pieper || pieper.draft_status !== 'Returning to school (announced Dec 25, 2026)') fail('Kade Pieper must be marked returning to school');
 if (!lutmer || lutmer.draft_status !== 'Returning to school (announced Dec 25, 2026)') fail('Zach Lutmer must be marked returning to school');
+const perry = d.prospects.find(p => p.name === 'Jesse Perry' && p.school === 'Tennessee');
+const jkoby = d.prospects.find(p => p.name === "J'Koby Williams" && p.school === 'Texas Tech');
+const thompson = d.prospects.find(p => p.name === 'Jalen Thompson' && p.school === 'Arizona State' && p.position === 'EDGE');
+if (!perry || perry.draft_status !== 'Returning to school (announced Dec 24, 2026)') fail('Jesse Perry must be marked returning to school');
+if (!jkoby || jkoby.draft_status !== 'Returning to school (announced Dec 24, 2026)') fail("J'Koby Williams must be marked returning to school");
+if (!thompson || thompson.draft_status !== 'Returning to school (announced Dec 24, 2026)') fail('Jalen Thompson must be marked returning to school');
+const robertsMs = d.prospects.find(p => p.slug === 'ben-roberts-michigan-state');
+const robertsTt = d.prospects.find(p => p.slug === 'ben-roberts');
+if (!robertsMs || robertsMs.school !== 'Michigan State' || robertsMs.position !== 'DT') fail('Michigan State DT Ben Roberts missing');
+if (!robertsTt || robertsTt.school !== 'Texas Tech' || robertsTt.position !== 'LB') fail('Texas Tech LB Ben Roberts missing');
 if (!jefferson || isOutOfDraft(jefferson)) fail('Jett Jefferson must stay draftable');
 if (!jefferson.draft_status || !/Decision pending/.test(jefferson.draft_status)) fail('Jett Jefferson must stay Decision pending');
 const azzopardi = d.prospects.find(p => p.name === 'Drew Azzopardi');
@@ -47,7 +57,7 @@ const draftable = d.prospects.filter(p => !isOutOfDraft(p));
 if (draftable.length !== d.prospects.length - excluded.length) {
   fail('draftable pool ' + draftable.length + ' != tracked minus excluded ' + (d.prospects.length - excluded.length));
 }
-if (draftable.length !== 338) fail('draftable pool must be 338, got ' + draftable.length);
+if (draftable.length !== 413) fail('draftable pool must be 413, got ' + draftable.length);
 
 const orderSnapPath = sources.sources.find(x => x.id === 'tankathon-order').snapshot;
 if (fs.existsSync(orderSnapPath)) {
@@ -214,6 +224,10 @@ for (const p of d.prospects) {
 const fortyStatuses = new Set(['estimated', 'combine', 'pro_day']);
 for (const p of d.prospects) {
   const who = p.name || p.slug || 'prospect';
+  if (p.slug === 'jaylen-robinson' && (p.forty_time == null || p.forty_time === '')) {
+    if (p.forty_status != null) fail(who + ' forty_status must stay empty when no public forty_time exists');
+    continue;
+  }
   if (typeof p.forty_time !== 'string' || !p.forty_time.trim()) fail(who + ' missing forty_time');
   if (!fortyStatuses.has(p.forty_status)) fail(who + ' forty_status must be estimated, combine, or pro_day');
   if (Object.prototype.hasOwnProperty.call(p, 'forty_source') && (typeof p.forty_source !== 'string' || !p.forty_source.trim())) {
@@ -275,4 +289,4 @@ if (!newsJs.includes('media.headshots') && !newsJs.includes('headshotsHtml')) {
 }
 if (!newsJs.includes('embedsHtml')) fail('news-central.js must render embedded tweets');
 
-console.log('OK 32 teams 257 picks 352 tracked', draftable.length, 'draftable Tankathon order scouting keys', Object.keys(s).length, 'veterans', veterans.length);
+console.log('OK 32 teams 257 picks 430 tracked', draftable.length, 'draftable Tankathon order scouting keys', Object.keys(s).length, 'veterans', veterans.length);

@@ -116,7 +116,7 @@ This second Dec 25 pass replaces that split with the 4-tier credibility model:
 - `consensus_rank` is a talent board from Tier 1 and Tier 2 boards.
 - `expected_draft_slot` is mock-driven and recomputed for every player.
 - Day 3 ranks 101-300 now come from live deep boards: Drafttek 668, PFN 340, CBS 200, Scouting Grade 288, and WalterFootball 100.
-- Tankathon stays the 257-pick order source. The 14 returning or portal exclusions and the declaration or injury notes stay intact.
+- Tankathon stays the 257-pick order source. The 17 returning or portal exclusions and the declaration or injury notes stay intact.
 
 `gm_need_vs_bpa_2027.json` is still not in this repo. GM need-versus-BPA values live on `teams[].params.bpa_vs_need_bias`.
 
@@ -181,7 +181,7 @@ Add Daniel Jeremiah and Lance Zierlein once their 2027 boards publish, around la
    `shrunk = (n / (n + 6)) * raw + (1 - n / (n + 6)) * prior`
    Prior is the MDDB rank when present, otherwise the previous DraftCaster rank, otherwise 250.
 4. Sort draftable players by score and assign contiguous `consensus_rank` 1..N.
-5. Returning and transfer-portal players keep a record in `data.json` and receive ranks N+1..352. They never enter `draftPool()`.
+5. Returning and transfer-portal players keep a record in `data.json` and receive ranks N+1..430. They never enter `draftPool()`.
 
 `expected_draft_slot`:
 
@@ -225,7 +225,7 @@ Spring: add a current Grinding the Mocks 2027 table at 10% of `expected_draft_sl
 
 `draftPool()` in `index.html` calls `isOutOfDraft()` and drops any prospect whose `draft_status` contains `returning to school` or `transfer portal`. Best Available, CPU picks, availability odds, and CSV export all use that pool.
 
-Excluded players, 14 total. The draftable pool is 338 of 352 tracked prospects:
+Excluded players, 17 total. The draftable pool is 413 of 430 tracked prospects:
 
 - Quincy Rhodes Jr. (returning per his Dec 15 post / Dec 25 tracker)
 - Mario Craver
@@ -241,6 +241,9 @@ Excluded players, 14 total. The draftable pool is 338 of 352 tracked prospects:
 - Corey Myrick
 - Kade Pieper (returning to Iowa, announced Dec 25, 2026)
 - Zach Lutmer (returning to Iowa, announced Dec 25, 2026)
+- Jesse Perry (returning to Tennessee, announced Dec 24, 2026)
+- J'Koby Williams (returning to Texas Tech, announced Dec 24, 2026)
+- Jalen Thompson (returning to Arizona State, announced Dec 24, 2026)
 
 Do not remove Anthony Smith of Minnesota EDGE. He is a different player from the 2026 ECU WR.
 
@@ -254,7 +257,7 @@ These rules apply to Profiler/Draftcaster, Lil Webby, Muse, and every other bot 
 - Tankathon is the draft-order source. Do not hardcode a single week's pick numbers such as Jets No. 11 or Dallas No. 18.
 - Do not use Tier 3 or Tier 4 sources as ranking weights. Do not re-add dropped boards.
 - Keep `consensus_rank` as the talent board and `expected_draft_slot` as the mock-driven slot.
-- Keep 32 teams, 257 picks, and 352 tracked prospects unless a documented board rebuild changes those counts.
+- Keep 32 teams, 257 picks, and 430 tracked prospects unless a documented board rebuild changes those counts.
 - Role details stay in the UI. Never restore mock/thin/count labels. Grading label is Our Verdict.
 - Share links are origin-based `/#r=...`.
 - Neutral all-32 default: query team, saved team, How Bout Wow referrer Dallas, otherwise No. 1 pick team.

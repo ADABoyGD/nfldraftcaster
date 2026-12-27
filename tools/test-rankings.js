@@ -31,14 +31,18 @@ assert.ok(smith.big_boards_counted >= 10, 'Smith should be on the live talent bo
 
 const perry = data.prospects.find(p => p.name === 'Jesse Perry');
 assert.ok(perry, 'Jesse Perry missing');
-assert.ok(perry.consensus_rank > 100, 'Jesse Perry must stay on Day 3');
+assert.ok(isOutOfDraft(perry), 'Jesse Perry must be marked returning to school');
 assert.ok(perry.big_boards_counted >= 2, 'Jesse Perry should now be ranked by live deep boards');
+const jkoby = data.prospects.find(p => p.name === "J'Koby Williams");
+assert.ok(jkoby && isOutOfDraft(jkoby), "J'Koby Williams must be marked returning to school");
+const thompson = data.prospects.find(p => p.name === 'Jalen Thompson' && p.school === 'Arizona State');
+assert.ok(thompson && isOutOfDraft(thompson), 'Jalen Thompson must be marked returning to school');
 
 const day3 = data.prospects.filter(p => !isOutOfDraft(p) && p.consensus_rank >= 101 && p.consensus_rank <= 200);
 assert.ok(day3.filter(p => p.big_boards_counted >= 3).length >= 60, 'Day 3 ranks 101-200 should be driven by live deep boards');
 
 const excluded = sources.draftable_pool.dec25_excluded;
-assert.strictEqual(excluded.length, 14);
+assert.strictEqual(excluded.length, 17);
 for (const name of excluded) {
   const p = data.prospects.find(x => x.name === name);
   assert.ok(p, name + ' should remain in data.json');
@@ -46,6 +50,9 @@ for (const name of excluded) {
 }
 assert.ok(excluded.includes('Kade Pieper'));
 assert.ok(excluded.includes('Zach Lutmer'));
+assert.ok(excluded.includes('Jesse Perry'));
+assert.ok(excluded.includes("J'Koby Williams"));
+assert.ok(excluded.includes('Jalen Thompson'));
 assert.ok(!excluded.includes('Jett Jefferson'));
 assert.strictEqual(data.prospects.find(p => p.name === 'Kade Pieper').draft_status, 'Returning to school (announced Dec 25, 2026)');
 assert.strictEqual(data.prospects.find(p => p.name === 'Zach Lutmer').draft_status, 'Returning to school (announced Dec 25, 2026)');
@@ -65,9 +72,9 @@ assert.ok(!html.includes('function draftPool(){return (D&&D.prospects||[]).slice
 const draftable = data.prospects.filter(p => !isOutOfDraft(p));
 assert.strictEqual(draftable.length, data.prospects.length - excluded.length);
 assert.deepStrictEqual(validateRanks(data.prospects), []);
-assert.strictEqual(draftable.length, 338);
-assert.ok(draftable.every(p => p.consensus_rank >= 1 && p.consensus_rank <= 338));
-assert.ok(data.prospects.filter(isOutOfDraft).every(p => p.consensus_rank >= 339));
+assert.strictEqual(draftable.length, 413);
+assert.ok(draftable.every(p => p.consensus_rank >= 1 && p.consensus_rank <= 413));
+assert.ok(data.prospects.filter(isOutOfDraft).every(p => p.consensus_rank >= 414));
 assert.ok(draftable.every(p => p.expected_draft_slot != null));
 
 const cheeks = data.prospects.find(p => p.name === 'Sebastian Cheeks');
