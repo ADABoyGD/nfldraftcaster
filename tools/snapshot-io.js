@@ -5,7 +5,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SNAP_DIR = path.join(ROOT, 'data', 'snapshots');
-const FETCH_DATE = '2026-12-25';
+const FETCH_DATE = '2026-12-27';
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });

@@ -194,6 +194,10 @@ async function main() {
         craverInPool: names.includes('Mario Craver'),
         pieperInPool: names.includes('Kade Pieper'),
         lutmerInPool: names.includes('Zach Lutmer'),
+        perryInPool: names.includes('Jesse Perry'),
+        williamsInPool: names.includes("J'Koby Williams"),
+        thompsonInPool: names.includes('Jalen Thompson'),
+        leavittInPool: names.includes('Sam Leavitt'),
         jeffersonInPool: names.includes('Jett Jefferson'),
         anthonyInPool: names.includes('Anthony Smith'),
         ticker: document.getElementById('dcTickerTrack') ? document.getElementById('dcTickerTrack').innerText : ''
@@ -201,17 +205,17 @@ async function main() {
     })()`);
 
     assert(top.tracked === 430, 'tracked prospects != 430');
-    assert(top.pool === 413, 'draftPool != 413, got ' + top.pool);
+    assert(top.pool === 412, 'draftPool != 412, got ' + top.pool);
     assert(top.first === 'Jeremiah Smith', 'top of board is ' + top.first);
     assert(/Jeremiah Smith/.test(top.rows[0] || ''), 'Best Available first row is not Jeremiah Smith: ' + top.rows[0]);
-    assert(top.pick4.team === 'PHI', 'pick 4 should be PHI, got ' + JSON.stringify(top.pick4));
+    assert(top.pick4.team === 'NYJ' && top.pick4.orig === 'IND', 'pick 4 should be NYJ via IND, got ' + JSON.stringify(top.pick4));
     assert(top.pick10.team === 'NYJ' && top.pick10.orig === 'DAL', 'pick 10 should be NYJ via DAL');
     assert(top.pick16.team === 'CLE' && top.pick16.orig === 'LAR', 'pick 16 should be CLE via LAR');
     assert(top.pick17.team === 'DAL' && top.pick17.orig === 'GB', 'pick 17 should be DAL via GB');
     assert(top.pick18.team === 'CLE' && top.pick18.orig === 'CLE', 'pick 18 should be CLE');
     assert(JSON.stringify(top.dalPicks) === JSON.stringify([17, 45, 122, 241]), 'Dallas should hold picks 17, 45, 122, and 241, got ' + JSON.stringify(top.dalPicks));
     assert(top.pick241.team === 'DAL' && top.pick241.orig === 'NE', 'pick 241 should be DAL via NE');
-    assert(!top.quincyInPool && !top.craverInPool && !top.pieperInPool && !top.lutmerInPool, 'returning/portal players leaked into draftPool');
+    assert(!top.quincyInPool && !top.craverInPool && !top.pieperInPool && !top.lutmerInPool && !top.perryInPool && !top.williamsInPool && !top.thompsonInPool && !top.leavittInPool, 'returning/portal players leaked into draftPool');
     assert(top.jeffersonInPool, 'Jett Jefferson missing from draftPool');
     assert(top.anthonyInPool, 'Anthony Smith Minnesota EDGE missing from draftPool');
     await evaluate(page, `document.querySelector('.bestscroll').scrollIntoView({block:'start'}); document.querySelector('#board tr').scrollIntoView({block:'center'});`);
@@ -265,7 +269,7 @@ async function main() {
     })`);
     assert(!mobile.overflowX, 'mobile horizontal overflow');
     assert(mobile.restart, 'mobile Restart control missing');
-    assert(mobile.pool === 413, 'mobile draftPool != 413');
+    assert(mobile.pool === 412, 'mobile draftPool != 412');
     await evaluate(page, `document.getElementById('startSettings').click()`);
     await waitFor(page, `document.body.classList.contains('draft-started')`);
     const started = await evaluate(page, `({
@@ -274,12 +278,12 @@ async function main() {
       quincy: draftPool().some(p => p.name === 'Quincy Rhodes Jr.')
     })`);
     assert(started.restartVisible, 'mobile Restart is clipped or missing after Start Draft');
-    assert(started.pool === 413 && !started.quincy, 'started draft pool still includes returning players');
+    assert(started.pool === 412 && !started.quincy, 'started draft pool still includes returning players');
     await screenshot(page, 'mobile_started_restart.png');
 
     page.close();
     browser.close();
-    console.log('ok    board browser: Jeremiah Smith top, Tankathon pick 4 PHI, DAL picks 17/45/122/241, returning players excluded, Anthony Smith kept');
+    console.log('ok    board browser: Jeremiah Smith top, Tankathon pick 4 NYJ via IND, DAL picks 17/45/122/241, returning players excluded, Anthony Smith kept');
   } catch (e) {
     errors.push(String(e.message || e));
   } finally {
