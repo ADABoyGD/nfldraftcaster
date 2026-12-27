@@ -141,7 +141,7 @@ for (const team of Object.keys(d.teams)) {
   if (!vetTeams.has(team)) fail('veterans.json missing team ' + team);
   if ((vetCounts[team] || 0) < 40) fail('veterans.json team ' + team + ' has ' + vetCounts[team] + ' players, expected a full roster');
 }
-if (rumorCount !== 23) fail('veterans.json must list 23 trade-rumor players, got ' + rumorCount);
+if (rumorCount !== 22) fail('veterans.json must list 22 trade-rumor players, got ' + rumorCount);
 const franchiseNames = franchiseOverpay.slice().sort().join('|');
 if (franchiseNames !== 'Joe Burrow|Josh Allen|Patrick Mahomes') fail('franchise_overpay must be Mahomes, Allen, and Burrow, got ' + franchiseOverpay.join(', '));
 const vetRaw = fs.readFileSync('veterans.json', 'utf8');

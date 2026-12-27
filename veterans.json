@@ -12966,10 +12966,10 @@
     "tier": "Franchise",
     "note": "Young or prime franchise quarterback, valued on role, age, contract, and track record.",
     "franchise_overpay": false,
-    "on_trade_block": true,
-    "rumor_note": "December 2026 reporting said teams are expected to inquire on Justin Herbert, while the Chargers have refused periodic trade calls.",
-    "rumor_updated": "2026-12-26",
-    "rumor_source": "Jason La Canfora, FanSided, Dec 19, 2026; Tom Pelissero, The Sweep",
+    "on_trade_block": false,
+    "rumor_note": "Outside teams were expected to inquire in December 2026, but ESPN's Adam Schefter reported Dec 27 that trading Justin Herbert has never come up in the Chargers organization and he holds a no-trade clause.",
+    "rumor_updated": "2026-12-27",
+    "rumor_source": "Adam Schefter, ESPN / NBC Sports, Dec 27, 2026",
     "interested_teams": []
   },
   {
