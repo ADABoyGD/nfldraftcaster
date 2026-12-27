@@ -255,7 +255,7 @@ async function main() {
       };
     })()`);
     assert(loaded.vets === 1613, 'setup Trade Room should load 1613 players: ' + JSON.stringify(loaded));
-    assert(loaded.rumors === 23, 'ledger should include 23 rumor-tagged players');
+    assert(loaded.rumors === 22, 'ledger should include 22 rumor-tagged players');
     assert(loaded.mahomes && loaded.mahomes.franchise_overpay, 'Mahomes should be franchise_overpay');
     assert(loaded.search && loaded.pills >= 12, 'Trade Room should include search and position pills');
     assert(loaded.partnerSelects === 0, 'duplicate partner pickers should be gone: ' + JSON.stringify(loaded));
@@ -305,7 +305,7 @@ async function main() {
     await evaluate(page, 'document.getElementById("leagueTradeBlockBtn").click()');
     await waitFor(page, '!document.getElementById("leagueTradeBlock").hidden');
     const league = await evaluate(page, `document.querySelectorAll('#leagueTradeBlock [data-league-vet]').length`);
-    assert(league === 23, 'League Trade Block should list 23 rumored players, got ' + league);
+    assert(league === 22, 'League Trade Block should list 22 rumored players, got ' + league);
 
     await evaluate(page, `(() => {
       const search = document.querySelector('#tradeRoom [data-trade-search="give"]');

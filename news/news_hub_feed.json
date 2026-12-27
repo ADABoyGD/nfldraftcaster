@@ -4,7 +4,7 @@
   "byline_format": "By DraftCaster Staff | NFL Draft News",
   "edition": "Dec. 27 Edition",
   "edition_date": "2026-12-27",
-  "generated_at": "2026-12-27T07:05:00-06:00",
+  "generated_at": "2026-12-27T12:00:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -23,6 +23,188 @@
     "verified_count": 20
   },
   "briefs": [
+    {
+      "id": "2026-12-27-07",
+      "category": "Declaration",
+      "headline": "Alabama Safety Bray Hubbard Declares for 2027 NFL Draft",
+      "source": "Alabama Football / Beat Reports",
+      "url": "https://x.com/BrettGreenberg_/status/2137244648158495024",
+      "published": "2026-12-27T11:50:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Alabama senior safety and team captain Bray Hubbard officially declared for the 2027 NFL Draft on Sunday. Over four seasons in Tuscaloosa, Hubbard totaled 203 tackles, 3 sacks, 6 forced fumbles, 13 pass deflections, and 9 interceptions. He sits at No. 87 overall and S7 on the DraftCaster Consensus Big Board, where his simulator draft_status is now updated to Declared (Dec 27, 2026).",
+      "prospects": [
+        "Bray Hubbard"
+      ],
+      "also_verified": [
+        "https://x.com/BrettGreenberg_/status/2137244648158495024",
+        "https://x.com/RollTideMedia/status/2137245248044568799"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Bray Hubbard",
+          "consensus_rank": 87,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Bray Hubbard",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5077638.png",
+            "alt": "Bray Hubbard Alabama headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/BrettGreenberg_/status/2137244648158495024",
+            "author": "@BrettGreenberg_",
+            "caption": "Report confirming Alabama senior safety and captain Bray Hubbard has officially declared for the 2027 NFL Draft."
+          },
+          {
+            "url": "https://x.com/RollTideMedia/status/2137245248044568799",
+            "author": "@RollTideMedia",
+            "caption": "Career stat breakdown for Alabama safety Bray Hubbard following his Sunday draft declaration."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-27-06",
+      "category": "Declaration",
+      "headline": "Texas Tech CB Brice Pollock Declares for 2027 NFL Draft",
+      "source": "Texas Tech Athletics / On3 / CBS Sports",
+      "url": "https://texastech.com/news/2026/12/27/football-pollock-declares-for-2027-nfl-draft",
+      "published": "2026-12-27T11:30:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Texas Tech cornerback Brice Pollock announced Sunday he will forgo his final year of eligibility and enter the 2027 NFL Draft. A two-time All-Big 12 selection who transferred from Mississippi State ahead of 2025, Pollock started all 28 games over two seasons with the Red Raiders, tallied 7 interceptions, and helped lead Texas Tech to back-to-back College Football Playoff appearances. He checks in at No. 102 overall and CB14 on the DraftCaster Consensus Big Board, with his simulator draft_status updated to Declared (Dec 27, 2026).",
+      "prospects": [
+        "Brice Pollock"
+      ],
+      "also_verified": [
+        "https://texastech.com/news/2026/12/27/football-pollock-declares-for-2027-nfl-draft",
+        "https://x.com/PeteNakos/status/2137239594747703800",
+        "https://x.com/mzenitz/status/2137240372505956398"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Brice Pollock",
+          "consensus_rank": 102,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Brice Pollock",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5075540.png",
+            "alt": "Brice Pollock Texas Tech headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteNakos/status/2137239594747703800",
+            "author": "@PeteNakos",
+            "caption": "On3's Pete Nakos reporting Texas Tech CB Brice Pollock is forgoing his final season to enter the 2027 NFL Draft."
+          },
+          {
+            "url": "https://x.com/mzenitz/status/2137240372505956398",
+            "author": "@mzenitz",
+            "caption": "CBS Sports' Matt Zenitz confirming Texas Tech cornerback Brice Pollock is entering the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-27-05",
+      "category": "Declaration Watch",
+      "headline": "Miami Readies Lucrative NIL Push to Keep QB Darian Mensah Out of 2027 Draft",
+      "source": "ESPN / Yahoo Sports",
+      "url": "https://sports.yahoo.com/college-football/articles/report-miami-expected-offer-enough-150212947.html",
+      "published": "2026-12-27T09:37:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Miami is expected to offer quarterback Darian Mensah enough NIL money to return to the Hurricanes in 2027 to make him seriously weigh staying in school, ESPN's Adam Schefter reported Sunday morning. Mensah, a Heisman finalist and potential top-10 pick, remains undecided on his 2027 NFL Draft status. He currently sits at No. 17 overall and QB4 on the DraftCaster Consensus Big Board, where his draft_status has been updated to reflect Miami's Dec 27 retention push.",
+      "prospects": [
+        "Darian Mensah"
+      ],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137211294843322463",
+        "https://sports.yahoo.com/college-football/articles/report-miami-expected-offer-enough-150212947.html"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Darian Mensah",
+          "consensus_rank": 17,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Darian Mensah",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5121169.png",
+            "alt": "Darian Mensah Miami headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137211294843322463",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reporting Miami is expected to offer Darian Mensah enough money to seriously consider returning to school."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=u4SUZ5cd6rY",
+            "title": "Darian Mensah spins out of trouble, throws spectacular TD in ACC title game | ESPN College Football",
+            "channel": "ESPN College Football"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-27-04",
+      "category": "Stock Watch",
+      "headline": "Chargers Pour Cold Water on Justin Herbert Trade Rumors",
+      "source": "ESPN / NBC Sports",
+      "url": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/schefter-herbert-trade-has-never-come-up-in-la",
+      "published": "2026-12-27T10:30:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Despite a 2-12 season entering Sunday's pivotal No. 1 pick showdown in Miami, ESPN's Adam Schefter reported Sunday that the idea of trading Justin Herbert has never come up or been uttered inside the Chargers organization. Herbert owns a no-trade clause and would trigger a massive dead-cap hit if moved, cooling outside quarterback trade speculation. In DraftCaster's Pre-Draft Trades pool, Justin Herbert has been removed from on_trade_block while his rumor note is updated to reflect the Dec 27 pushback.",
+      "prospects": [],
+      "also_verified": [
+        "https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/schefter-herbert-trade-has-never-come-up-in-la",
+        "https://www.espn.com/nfl/story/_/id/50885832/nfl-braces-historically-busy-offseason-qbs"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137168629879722324",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter previewing a potentially historic 2027 NFL offseason of quarterback trades, extensions, and draft intrigue."
+          }
+        ],
+        "videos": []
+      }
+    },
     {
       "id": "2026-12-27-01",
       "category": "Declaration",
