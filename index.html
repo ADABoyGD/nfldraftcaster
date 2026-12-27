@@ -529,6 +529,12 @@ html,body{overflow-x:hidden;max-width:100%}
 .pickgradetable .pg-pick{width:6.2em}
 .pickgradetable .pg-pos{width:3.6em}
 .pickgradetable .pg-grade{width:4.2em}
+.pickgradeupcomingtable{table-layout:auto;margin-top:2px}
+.pickgradeupcomingtable .pg-grade{width:auto;min-width:9.2em;white-space:normal}
+.pickgradeupcomingtable .pg-pick{width:6.2em}
+.pickgradeupcomingtable .pg-player{min-width:8.5em}
+.pickgradeupcomingtable .pg-value{min-width:6.8em}
+.pickgradeupcomingtable .pg-school{min-width:7.2em}
 .pickgradetable .pg-player{width:24%}
 .pickgradetable .pg-school{width:20%}
 .pickgradetable .pg-pick,.pickgradetable .pg-pos,.pickgradetable .pg-grade,.pickgradetable th.pg-pick,.pickgradetable th.pg-pos,.pickgradetable th.pg-grade{white-space:nowrap}
@@ -543,6 +549,16 @@ html,body{overflow-x:hidden;max-width:100%}
 .pickgradename::after{content:' ·';color:#bcd0ea;font-weight:700}
 .pickgrademeta{color:#bcd0ea;font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap}
 .pickgradecard-bot{margin-top:6px;color:#dbe7f5;font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:break-word;word-break:normal}
+.pickgraderemainlbl{margin:10px 0 8px;color:#e8c766;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.pickgradetable tr.pg-remainhead td{padding-top:12px;color:#e8c766;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid #23456e;background:transparent}
+.pickgradetable tr.pg-upcoming td{background:#0d2744;color:#dbe7f5}
+.pickgradetable tr.pg-upcoming .pg-player,.pickgradetable tr.pg-upcoming .pg-school,.pickgradetable tr.pg-upcoming .pg-value{color:#bcd0ea}
+.pickgradetable tr.pg-upcoming .pg-grade{white-space:normal}
+.pickgradeupcoming{border-style:dashed;border-color:#8fc1ff;background:#0b243f}
+.pickgradeupcoming .pickgradename::after{content:none}
+.pickgradeupcomingtag{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:2px 10px;border-radius:8px;border:1px solid #8fc1ff;background:#102b46;color:#e8c766;font-weight:900;font-size:12px;line-height:1.2;white-space:nowrap;letter-spacing:.03em}
+.pickgradecontinue,.draftcomplete .pickgradecontinue,#recapModal .pickgradecontinue{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 8px;border:0;border-radius:8px;background:#c8a84b;color:#111;font-size:11px;font-weight:800;letter-spacing:0;line-height:1.2;text-transform:none;white-space:nowrap;width:100%;max-width:100%;box-shadow:none}
+.pickgradeupcoming .pickgradecontinue,.draftcomplete .pickgradeupcoming .pickgradecontinue,#recapModal .pickgradeupcoming .pickgradecontinue{min-height:44px;margin-top:2px;font-size:13px;padding:8px 10px}
 .capitalchips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .capitalchips span{border:1px solid #8fc1ff;border-radius:8px;padding:4px 8px;background:#102b46;color:#eef4ff;font-weight:800;font-size:12px;white-space:nowrap}
 .dcfuturecapital p,.dchaul p,#recapFutureCapital p,.recapinsights p,.needsfilled li,.verdictbox p,.haulrecaprow{overflow-wrap:break-word;word-break:normal;hyphens:none}
@@ -559,10 +575,11 @@ html,body{overflow-x:hidden;max-width:100%}
 }
 @media(max-width:640px){
  .dcpickgrades,#recapPickGrades{overflow-x:hidden}
- .pickgradetable{display:none}
+ .pickgradetable,.pickgraderemaindesk{display:none}
  .pickgradecards{display:flex}
  .pickgrademeta,.pickgradecard-bot{white-space:normal}
- .dcactions button,.dcactions button.restartkeep,.addrounds button{white-space:normal;line-height:1.2}
+ .dcactions button,.dcactions button.restartkeep,.addrounds button,.pickgradecontinue{white-space:normal;line-height:1.2}
+ .pickgradecontinue,.draftcomplete .pickgradecontinue,#recapModal .pickgradecontinue{min-height:44px;font-size:13px;padding:8px 10px;width:100%}
 }
 #tradeUpModal{max-width:760px;width:94%;max-height:calc(100dvh - 20px);padding:14px;background:#0b213d;color:#eef4ff;border:1px solid #c8a84b;border-radius:14px;overflow-x:hidden;overflow-y:auto}
 #tradeUpModal h2{margin:0;color:#e8c766;font-family:Oswald,Impact,sans-serif;letter-spacing:.4px}
@@ -4503,8 +4520,43 @@ function futureCapitalSummary(st){
  let sent=m.sent.map(a=>'2028 R'+a.round+(a.owner&&a.owner!=='OUT'?' to '+a.owner:''));
  return {moves:m,acquired:acq,sent:sent,net:m.acquired.length-m.sent.length};
 }
+function remainingUpcoming2027Picks(st){
+ st=st||state;
+ if(!st||!D||!st.done)return [];
+ let maxR=st.picks&&st.picks.length?st.picks.reduce((m,p)=>Math.max(m,p.r||0),0):0;
+ if(maxR>=7)return [];
+ let teams=Array.isArray(st.userTeams)&&st.userTeams.length?st.userTeams:[st.team];
+ return laterRoundPicks(st).filter(p=>teams.includes(p.team)).sort((a,b)=>a.o-b.o||a.r-b.r);
+}
+function upcomingPickViaText(p){
+ let via=typeof currentPickVia==='function'?currentPickVia(p,p&&p.team):'';
+ return via?via.trim():'';
+}
+function continueRoundBtnHtml(round){
+ return `<button type="button" class="pickgradecontinue" data-continue-round="${round}">Continue to Rd ${round}</button>`;
+}
+function remainingPickGradesHtml(upcoming){
+ if(!upcoming||!upcoming.length)return {cards:'',table:''};
+ let cards=`<p class="pickgraderemainlbl">Remaining 2027 picks</p>`+upcoming.map(p=>{
+  let via=upcomingPickViaText(p);
+  let meta=`2027 Round ${p.r}${via?' '+via:''}`;
+  return `<article class="pickgradecard pickgradeupcoming"><div class="pickgradecard-top"><span class="pickgradebadge">R${p.r} #${p.o}</span><span class="pickgradeupcomingtag">Upcoming</span></div><div class="pickgradecard-mid"><b class="pickgradename">Not yet drafted</b><span class="pickgrademeta">${escHtml(meta)}</span></div><div class="pickgradecard-bot">${continueRoundBtnHtml(p.r)}</div></article>`;
+ }).join('');
+ let rows=upcoming.map(p=>{
+  let via=upcomingPickViaText(p);
+  let player=via?`Upcoming ${via}`:'Upcoming';
+  return `<tr class="pg-upcoming"><td class="pg-pick">R${p.r} #${p.o}</td><td class="pg-player">${escHtml(player)}</td><td class="pg-pos">-</td><td class="pg-school">Not yet drafted</td><td class="pg-value">Still to come</td><td class="pg-grade">${continueRoundBtnHtml(p.r)}</td></tr>`;
+ }).join('');
+ let table=`<p class="pickgraderemainlbl pickgraderemaindesk">Remaining 2027 picks</p><table class="pickgradetable pickgradeupcomingtable"><thead class="sr-only"><tr><th>Pick</th><th>Player</th><th>Pos</th><th>School</th><th>Value</th><th>Grade</th></tr></thead><tbody>${rows}</tbody></table>`;
+ return {cards,table};
+}
 function pickGradeRowsHtml(){
- if(!state||!state.haul.length)return '<p class="small">No user picks yet.</p>';
+ let upcoming=remainingUpcoming2027Picks(state);
+ let remain=remainingPickGradesHtml(upcoming);
+ if(!state||!state.haul.length){
+  if(!upcoming.length)return '<p class="small">No user picks yet.</p>';
+  return `<div class="pickgradecards">${remain.cards}</div>${remain.table}`;
+ }
  let cards=state.haul.map(x=>{
   let score=x.score??pickScore(x.pick,x.player,x.need),grade=pickLetterGrade(score),spots=x.pick-x.player.consensus_rank;
   let value=`Consensus #${x.player.consensus_rank} vs #${x.pick} (${spots>=0?'+':''}${spots})`;
@@ -4514,7 +4566,7 @@ function pickGradeRowsHtml(){
   let score=x.score??pickScore(x.pick,x.player,x.need),grade=pickLetterGrade(score),spots=x.pick-x.player.consensus_rank;
   return `<tr><td class="pg-pick">R${x.round} #${x.pick}</td><td class="pg-player">${escHtml(x.player.name)}</td><td class="pg-pos">${escHtml(x.player.position)}</td><td class="pg-school">${escHtml(x.player.school)}</td><td class="pg-value">Consensus #${x.player.consensus_rank} vs #${x.pick} (${spots>=0?'+':''}${spots})</td><td class="pg-grade"><b>${grade}</b></td></tr>`;
  }).join('');
- return `<div class="pickgradecards">${cards}</div><table class="pickgradetable"><thead><tr><th class="pg-pick">Pick</th><th class="pg-player">Player</th><th class="pg-pos">Pos</th><th class="pg-school">School</th><th class="pg-value">Value</th><th class="pg-grade">Grade</th></tr></thead><tbody>${rows}</tbody></table>`;
+ return `<div class="pickgradecards">${cards}${remain.cards}</div><table class="pickgradetable"><thead><tr><th class="pg-pick">Pick</th><th class="pg-player">Player</th><th class="pg-pos">Pos</th><th class="pg-school">School</th><th class="pg-value">Value</th><th class="pg-grade">Grade</th></tr></thead><tbody>${rows}</tbody></table>${remain.table||''}`;
 }
 function futureCapitalHtml(){
  let sum=futureCapitalSummary(state);
@@ -4529,10 +4581,24 @@ function futureCapitalHtml(){
  if(!sum.acquired.length&&!sum.sent.length&&!sum.moves.vetsIn.length&&!sum.moves.vetsOut.length)return '<h3>2028 Draft Capital</h3><p class="small">No 2028 picks or veterans changed hands in this draft.</p>'+roster;
  return `<h3>2028 Draft Capital</h3>${net}${acq}${sent}${vets}<p class="small">Net 2028 picks: ${sum.net>=0?'+':''}${sum.net}.</p>${roster}`;
 }
+function bindContinueRoundClicks(el){
+ if(!el||el.dataset.continueBound)return;
+ el.dataset.continueBound='1';
+ el.addEventListener('click',e=>{
+  let btn=e.target.closest('[data-continue-round]');
+  if(!btn||!el.contains(btn))return;
+  e.preventDefault();
+  if(typeof extendDraft==='function')extendDraft(+btn.dataset.continueRound);
+ });
+}
 function paintGradeRecap(){
  let picks=pickGradeRowsHtml(),cap=futureCapitalHtml();
  paintHaulRecap();
- ['dcPickGrades','recapPickGrades'].forEach(id=>{let el=$(id);if(el)el.innerHTML='<h3>Pick-by-Pick Grades</h3>'+picks});
+ ['dcPickGrades','recapPickGrades'].forEach(id=>{
+  let el=$(id);if(!el)return;
+  el.innerHTML='<h3>Pick-by-Pick Grades</h3>'+picks;
+  bindContinueRoundClicks(el);
+ });
  ['dcFutureCapital','recapFutureCapital'].forEach(id=>{let el=$(id);if(el)el.innerHTML=cap});
 }
 function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
