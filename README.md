@@ -43,6 +43,7 @@ DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of t
 npm run check
 npm test
 npm run build
+npm run harvest-gsc
 ```
 
 `npm test` runs data validation, ranking tests, SEO checks, and the headless Chrome suites, including `tools/check-wave3-browser.js` for Live User ADP, private lobbies, inline board-row Undo, and mobile Restart fit, plus `tools/check-phone-back-browser.js` for mobile draft-room Back behavior.
@@ -259,6 +260,23 @@ These rules apply to Profiler/Draftcaster, Lil Webby, Muse, and every other bot 
 - Neutral all-32 default: query team, saved team, How Bout Wow referrer Dallas, otherwise No. 1 pick team.
 - No em dashes in public copy. No team or NFL logos.
 - Read `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` before editing `veterans.json`, pre-draft trading, Trade Room rumor tags, or War Room artwork. Keep the public 14-key roster schema.
+
+## Vercel Web Analytics
+
+Vercel Web Analytics is enabled on the `nfldraftcaster` project. Because this is a static HTML site, every public page loads the official snippet:
+
+```html
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+```
+
+That covers `index.html`, `news/index.html`, and the About, Privacy, Terms, and Contact pages. Big board, draft order, prospect cards, and news stories are rendered inside those HTML pages. `tools/adapt-standalone.py` keeps the same snippet if `index.html` is regenerated. `js/analytics.js` queues `window.va` and injects the insights script only when a page is missing the HTML snippet. `npm run check` fails when a public HTML file is missing the snippet. `vercel.json` does not set a Content-Security-Policy, so `/_vercel/insights/script.js` and `/_vercel/insights/*` beacons stay reachable.
+
+## Monthly Google Search Console harvest
+
+Read `docs/SEARCH_CONSOLE_HARVEST.md` before a monthly search harvest. Property: `sc-domain:nfldraftcaster.com`. Save a dated snapshot under `data/search-console/`, copy it to `latest.json`, and run `npm run harvest-gsc`. Do not invent clicks, impressions, queries, or index status. If a live pull fails, keep the previous dated snapshot. The GitHub workflow `.github/workflows/monthly-search-console.yml` fails on the 2nd of each month when the latest harvest is older than 40 days.
 
 ## Assets
 JPG and WebP assets are stored as `assets/*.jpg.b64` and `assets/*.webp.b64` text and decoded to real image files

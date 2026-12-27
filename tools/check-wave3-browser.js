@@ -517,7 +517,15 @@ async function main() {
       assert(lobbyUi.ok, `Lobby controls should be usable at ${vp[0]}x${vp[1]}: ` + JSON.stringify(lobbyUi));
 
       await evaluate(page, `window.setPhoneTab && window.setPhoneTab('picks')`);
-      await sleep(200);
+      await waitFor(page, `(() => {
+        if (document.body.dataset.phoneTab !== 'picks') return false;
+        const el = document.getElementById('phoneStatus');
+        if (!el) return true;
+        const st = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return st.display === 'none' || r.height === 0;
+      })()`);
+      await sleep(150);
       const lobbyPicksStrip = await evaluate(page, `(() => {
         const el = document.getElementById('phoneStatus');
         if (!el) return { visible: false };

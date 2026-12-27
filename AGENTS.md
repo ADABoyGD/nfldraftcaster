@@ -25,5 +25,11 @@ Read `README.md` section **Rankings, Data Refresh & Bot Operating Rules** and `d
 - Update `board_meta` and source dates honestly. Do not hardcode stale Week 15 pick numbers.
 - Refresh snapshots with `npm run fetch-snapshots`. If a live fetch fails, keep the dated snapshot and do not invent ranks.
 
+## Vercel Web Analytics
+Every public HTML page must include the official static snippet that queues `window.va` and loads `/_vercel/insights/script.js`. Keep that snippet in HTML generators such as `tools/adapt-standalone.py`. Do not add a Content-Security-Policy or rewrite that blocks `/_vercel/insights/*`.
+
+## Monthly Google Search Console harvest
+Harvest `sc-domain:nfldraftcaster.com` once a month. Follow `docs/SEARCH_CONSOLE_HARVEST.md`. Save `data/search-console/harvest-YYYY-MM-DD.json` and `latest.json`, then run `npm run harvest-gsc`. Do not invent Search Console metrics.
+
 ## Pre-Draft Trades
 Read `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` before editing `veterans.json`, pre-draft trading, the Trade Room, rumor tags, or `assets/war-room-bg.*`. Keep the public 14-key roster schema. Do not publish valuation formulas in this repo.
