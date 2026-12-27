@@ -15,7 +15,7 @@ h1{font-family:Oswald,Impact,sans-serif;margin:0;letter-spacing:.5px} .sub{color
 .grid{display:grid;grid-template-columns:1fr 360px;gap:12px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
 label{font-size:12px;color:#bcd0ea;display:block}select,input{width:100%;padding:9px;border-radius:8px;border:1px solid #335b87;background:#071a30;color:#fff}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-button{background:#c8a84b;color:#111;border:0;padding:10px 14px;border-radius:9px;font-weight:800;cursor:pointer}button.ghost{background:#17365c;color:#fff}button:disabled{opacity:.45}
+button{background:#c8a84b;color:#111;border:0;padding:10px 14px;border-radius:9px;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button.ghost{background:#17365c;color:#fff}button:disabled{opacity:.45}
 .clock{font-size:22px;font-weight:900}.gold{color:#e8c766}.small{font-size:12px;color:#bcd0ea}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px;border-bottom:1px solid #1d3d63;text-align:left}tr:hover{background:#102c4e}
 .badge{background:#17365c;color:#fff;font-weight:800;padding:2px 7px;border-radius:99px;font-size:11px;white-space:nowrap}.need{background:#7a1f1f;color:#fff}.crit{background:#a11;color:#fff}
@@ -786,7 +786,8 @@ html,body{overflow-x:hidden;max-width:100%}
 .setupsliders input[type=range]{width:100%;height:18px;margin:2px 0 0;accent-color:#d3b56b;background:transparent}
 .setupactions{display:flex;gap:8px;align-items:center;margin-top:8px}
 .setupactions #startSettings{width:100%;min-height:44px;padding:10px 16px;background:#d3b56b;color:#071c31;border:0;border-radius:8px;font-size:16px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
-.setupactions #startSettings:hover,.setupactions #startSettings:focus-visible{background:#e8c766}
+.setupactions #startSettings:focus-visible{background:#e8c766}
+@media(hover:hover){.setupactions #startSettings:hover{background:#e8c766}}
 .setuphelp{display:block;margin:8px 0 0;color:#9fb6cf;font-size:12px;line-height:1.35}
 .setuperror{margin:8px 0 0;color:#ffb4b4;font-size:12px;font-weight:800;line-height:1.35}
 .setuperror[hidden]{display:none}
@@ -1524,7 +1525,7 @@ function saveDraftState(){
   let rounds=state.picks&&state.picks.length?state.picks.reduce((m,p)=>Math.max(m,p.r||0),0):(+$('rounds').value||7);
   ensureFutureAssets(state);
   ensureVetAssets(state);
-  let blob={v:DRAFT_SAVE_VER,fp:dataFingerprint(),team:state.team,userTeams:userTeamsList(),rounds,speed:$('speed')?$('speed').value:'1650',needW:+$('needW').value,chaos:+$('chaos').value,picks:state.picks,idx:state.idx,taken:[...(state.taken||[])],log:slimPickLog(state.log),haul:slimPickLog(state.haul),paused:!!state.paused,done:!!state.done,grades:Array.isArray(state.grades)?state.grades:[],seed:state.seed>>>0,cpuTrades:state.cpuTrades||[],userTrades:state.userTrades||[],offOwner:state.offOwner||{},cpuFutureSent:state.cpuFutureSent||[],userFutureSent:state.userFutureSent||[],futurePicks:state.futurePicks||[],futureAssets:state.futureAssets||[],vetAssets:state.vetAssets||[],offers:Array.isArray(state.offers)?state.offers:null,autoShowOffers:autoShowOffersOn()};
+  let blob={v:DRAFT_SAVE_VER,fp:dataFingerprint(),team:state.team,userTeams:userTeamsList(),rounds,speed:$('speed')?$('speed').value:'1650',needW:+$('needW').value,chaos:+$('chaos').value,picks:state.picks,idx:state.idx,taken:[...(state.taken||[])],log:slimPickLog(state.log),haul:slimPickLog(state.haul),paused:!!state.paused,done:!!state.done,grades:Array.isArray(state.grades)?state.grades:[],seed:state.seed>>>0,cpuTrades:state.cpuTrades||[],userTrades:state.userTrades||[],offOwner:state.offOwner||{},cpuFutureSent:state.cpuFutureSent||[],userFutureSent:state.userFutureSent||[],futurePicks:state.futurePicks||[],futureAssets:state.futureAssets||[],vetOwners:packVetOwners(state.vetAssets),offers:Array.isArray(state.offers)?state.offers:null,autoShowOffers:autoShowOffersOn()};
   ssSet(DRAFT_SAVE_KEY,JSON.stringify(blob));
  }catch(e){}
 }
@@ -1574,6 +1575,28 @@ function persistUndoStack(){
   try{ssSet(UNDO_SAVE_KEY,JSON.stringify({v:1,fp:dataFingerprint(),stack:undoStack.slice(-8)}))}catch(_){}
  }
 }
+function packVetOwners(list){
+ let owners={};
+ (list||[]).forEach(v=>{if(v&&v.id&&v.owner&&v.orig&&v.owner!==v.orig)owners[v.id]=v.owner});
+ return owners;
+}
+function applyVetOwners(owners,fullList){
+ if(Array.isArray(fullList)&&fullList.length)return fullList;
+ let list=initVetAssets();
+ if(owners&&typeof owners==='object')list.forEach(v=>{if(v&&owners[v.id])v.owner=owners[v.id]});
+ return list;
+}
+function packFutureOwners(list){
+ let owners={};
+ (list||[]).forEach(a=>{if(a&&a.id&&a.owner&&a.orig&&a.owner!==a.orig)owners[a.id]=a.owner});
+ return owners;
+}
+function applyFutureOwners(owners,fullList){
+ if(Array.isArray(fullList)&&fullList.length)return fullList;
+ let list=initFutureAssets();
+ if(owners&&typeof owners==='object')list.forEach(a=>{if(a&&owners[a.id])a.owner=owners[a.id]});
+ return list;
+}
 function loadUndoStack(){
  undoStack=[];
  let raw=ssGet(UNDO_SAVE_KEY);if(!raw||!D){syncUndoButtons();return}
@@ -1589,13 +1612,14 @@ function captureUndoSnapshot(){
  if(!state||!D)return null;
  ensureFutureAssets(state);
  ensureVetAssets(state);
- return {picks:state.picks.map(p=>({...p})),idx:state.idx,taken:[...(state.taken||[])],log:slimPickLog(state.log),haul:slimPickLog(state.haul),grades:Array.isArray(state.grades)?state.grades.slice():[],paused:!!state.paused,done:!!state.done,seed:state.seed>>>0,cpuTrades:JSON.parse(JSON.stringify(state.cpuTrades||[])),userTrades:JSON.parse(JSON.stringify(state.userTrades||[])),offOwner:JSON.parse(JSON.stringify(state.offOwner||{})),cpuFutureSent:JSON.parse(JSON.stringify(state.cpuFutureSent||[])),userFutureSent:(state.userFutureSent||[]).slice(),futurePicks:JSON.parse(JSON.stringify(state.futurePicks||[])),futureAssets:JSON.parse(JSON.stringify(state.futureAssets||[])),vetAssets:JSON.parse(JSON.stringify(state.vetAssets||[])),offers:Array.isArray(state.offers)?JSON.parse(JSON.stringify(state.offers)):[],team:state.team,userTeams:userTeamsList()};
+ return {picks:state.picks.map(p=>({...p})),idx:state.idx,taken:[...(state.taken||[])],log:slimPickLog(state.log),haul:slimPickLog(state.haul),grades:Array.isArray(state.grades)?state.grades.slice():[],paused:!!state.paused,done:!!state.done,seed:state.seed>>>0,cpuTrades:JSON.parse(JSON.stringify(state.cpuTrades||[])),userTrades:JSON.parse(JSON.stringify(state.userTrades||[])),offOwner:JSON.parse(JSON.stringify(state.offOwner||{})),cpuFutureSent:JSON.parse(JSON.stringify(state.cpuFutureSent||[])),userFutureSent:(state.userFutureSent||[]).slice(),futurePicks:JSON.parse(JSON.stringify(state.futurePicks||[])),futureOwners:packFutureOwners(state.futureAssets),vetOwners:packVetOwners(state.vetAssets),offers:Array.isArray(state.offers)?JSON.parse(JSON.stringify(state.offers)):[],team:state.team,userTeams:userTeamsList()};
 }
-function pushUndoSnapshot(){
+function pushUndoSnapshot(opts){
  let snap=captureUndoSnapshot();if(!snap)return;
  undoStack.push(snap);
  if(undoStack.length>UNDO_CAP)undoStack=undoStack.slice(-UNDO_CAP);
- persistUndoStack();syncUndoButtons();
+ if(!opts||opts.persist!==false)persistUndoStack();
+ syncUndoButtons();
 }
 function syncUndoButtons(){
  let empty=!undoStack.length||!state;
@@ -1623,10 +1647,11 @@ function restoreUndoSnapshot(snap){
  state.cpuFutureSent=Array.isArray(snap.cpuFutureSent)?snap.cpuFutureSent:[];
  state.userFutureSent=Array.isArray(snap.userFutureSent)?snap.userFutureSent:[];
  state.futurePicks=Array.isArray(snap.futurePicks)?snap.futurePicks:[];
- state.futureAssets=Array.isArray(snap.futureAssets)?snap.futureAssets:[];
+ state.futureAssets=applyFutureOwners(snap.futureOwners,snap.futureAssets);
  ensureFutureAssets(state);
- state.vetAssets=Array.isArray(snap.vetAssets)?snap.vetAssets:[];
+ state.vetAssets=applyVetOwners(snap.vetOwners,snap.vetAssets);
  ensureVetAssets(state);
+ invalidateVetNeedCache();
  state.offers=Array.isArray(snap.offers)?snap.offers:[];
  if(snap.team&&D.teams[snap.team])state.team=snap.team;
  state.userTeams=Array.isArray(snap.userTeams)&&snap.userTeams.length?snap.userTeams.filter(t=>D.teams[t]):[state.team];
@@ -1720,11 +1745,12 @@ function restoreDraftSession(){
  if(!s){clearDraftState();return false}
  try{
   applySavedControls(s);
-  state={team:s.team,userTeams:Array.isArray(s.userTeams)&&s.userTeams.length?s.userTeams.slice():[s.team],picks:s.picks.map(p=>({...p})),idx:s.idx,taken:s.taken,log:s.log,haul:s.haul,paused:!!s.paused,done:!!s.done,grades:Array.isArray(s.grades)?s.grades.slice():s.haul.map(x=>x.score),seed:(s.seed>>>0),cpuTrades:Array.isArray(s.cpuTrades)?s.cpuTrades:[],userTrades:Array.isArray(s.userTrades)?s.userTrades:[],offOwner:s.offOwner&&typeof s.offOwner=='object'?s.offOwner:{},cpuFutureSent:Array.isArray(s.cpuFutureSent)?s.cpuFutureSent:[],userFutureSent:Array.isArray(s.userFutureSent)?s.userFutureSent:[],futurePicks:Array.isArray(s.futurePicks)?s.futurePicks:[],futureAssets:Array.isArray(s.futureAssets)?s.futureAssets:[],vetAssets:Array.isArray(s.vetAssets)?s.vetAssets:[],offers:Array.isArray(s.offers)?s.offers:[],counter:null};
+  state={team:s.team,userTeams:Array.isArray(s.userTeams)&&s.userTeams.length?s.userTeams.slice():[s.team],picks:s.picks.map(p=>({...p})),idx:s.idx,taken:s.taken,log:s.log,haul:s.haul,paused:!!s.paused,done:!!s.done,grades:Array.isArray(s.grades)?s.grades.slice():s.haul.map(x=>x.score),seed:(s.seed>>>0),cpuTrades:Array.isArray(s.cpuTrades)?s.cpuTrades:[],userTrades:Array.isArray(s.userTrades)?s.userTrades:[],offOwner:s.offOwner&&typeof s.offOwner=='object'?s.offOwner:{},cpuFutureSent:Array.isArray(s.cpuFutureSent)?s.cpuFutureSent:[],userFutureSent:Array.isArray(s.userFutureSent)?s.userFutureSent:[],futurePicks:Array.isArray(s.futurePicks)?s.futurePicks:[],futureAssets:Array.isArray(s.futureAssets)?s.futureAssets:[],vetAssets:applyVetOwners(s.vetOwners,s.vetAssets),offers:Array.isArray(s.offers)?s.offers:[],counter:null};
   applyUserTeamsUi(state.userTeams);
   if(s.autoShowOffers===false){let t=$('autoShowOffers');if(t)t.checked=false;lsSet('nfldraftcasterAutoShowOffers','off')}
   ensureFutureAssets(state);
   ensureVetAssets(state);
+  invalidateVetNeedCache();
   closeCounterModal();closeTradeUpModal(false);loadUndoStack();
   if(window.__syncFutureUsed)window.__syncFutureUsed();
   lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);clearTimeout(timer);
@@ -1756,9 +1782,9 @@ function restoreDraftSession(){
     syncActingTeam();
     if(window.__tab=='order')renderDraftBoard();
     $('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;
-    if(Array.isArray(s.offers)){state.offers=s.offers;renderOfferDesk(false)}
-    else tradeOffers();
     renderBoard();arriveOnClock(pick);
+    if(Array.isArray(s.offers)){state.offers=s.offers;renderOfferDesk(false)}
+    else scheduleTradeOffers(pick.o);
    }else run(false);
    if(pick&&typeof scrollBoardToPick=='function')scrollBoardToPick(pick.o);
   }
@@ -1808,7 +1834,8 @@ $('team').onchange=()=>{lsSet('nfldraftcasterTeam',$('team').value);if(!D)return
 if($('rounds'))$('rounds').onchange=()=>{if(!state&&typeof initPreDraftLedger==='function'){initPreDraftLedger(true);renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining();if(typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen()}};
 function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=boardScroller();if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
 function resumeBoardFollow(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs()}
-function start(){if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.closePreDraftTrades==='function')window.closePreDraftTrades();if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();if(typeof window.leaveLobbySession==='function'&&!window.__lobbyLive)window.leaveLobbySession(true);let carry=preDraft&&Array.isArray(preDraft.userTrades)&&preDraft.userTrades.length?JSON.parse(JSON.stringify(preDraft)):null;clearDraftState();let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
+let startLock=false;
+function start(){if(startLock)return;if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}startLock=true;try{if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.closePreDraftTrades==='function')window.closePreDraftTrades();if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();if(typeof window.leaveLobbySession==='function'&&!window.__lobbyLive)window.leaveLobbySession(true);let carry=preDraft&&Array.isArray(preDraft.userTrades)&&preDraft.userTrades.length?JSON.parse(JSON.stringify(preDraft)):null;clearDraftState();let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
  let teams=setupUserTeams();
  state={team:teams[0]||$('team').value,userTeams:teams,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[],seed:(Math.random()*4294967296)>>>0,cpuTrades:[],userTrades:[],offOwner:{},cpuFutureSent:[],userFutureSent:[],futurePicks:[],futureAssets:initFutureAssets(),vetAssets:initVetAssets(),counter:null};
@@ -1821,7 +1848,7 @@ function start(){if(!D){let msg='DraftCaster is still loading. One second, then 
  syncDraftControls();
  saveDraftState();
  renderAll();run(false);if(window.syncPhoneDraft)syncPhoneDraft();
-}
+}finally{startLock=false}}
 function cur(){return state?.picks[state.idx]}
 function isOutOfDraft(p){
  let s=String(p&&p.draft_status||'').toLowerCase();
@@ -1884,20 +1911,30 @@ function lastTeamPick(team){if(!state||!state.log)return null;for(let i=state.lo
 function teamJustSelected(team){let last=state&&state.log&&state.log[state.log.length-1];return !!(last&&last.team==team)}
 function teamTradedUpInRound(team,round){if(!state)return false;if((state.cpuTrades||[]).some(x=>x.buyer==team&&x.round==round))return true;if((state.userTrades||[]).some(x=>x.buyer==team&&x.round==round))return true;return false}
 function vetNeedPosKey(pos){return pos==='DL'?'DT':pos}
-function vetNeedAdjust(team,pos){
- let st=activeTradeState();if(!st||!team)return 0;
- ensureVetAssets(st);
- let key=vetNeedPosKey(pos),delta=0;
+let vetNeedCache=null,vetNeedEpoch=1;
+function invalidateVetNeedCache(){vetNeedEpoch++;vetNeedCache=null}
+function rebuildVetNeedCache(st){
+ let map=new Map();
  (st.vetAssets||[]).forEach(v=>{
   if(!v)return;
-  let vpos=vetNeedPosKey(v.position);
-  if(vpos!==key&&v.position!==pos)return;
+  let key=vetNeedPosKey(v.position);
   let tier=v.tier||'';
   let swing=tier==='Franchise'?42:tier==='Star'?28:tier==='Starter'?16:0;
   if(!swing)return;
-  if(v.owner===team&&v.orig!==team)delta-=swing;
-  if(v.orig===team&&v.owner!==team)delta+=swing;
+  if(v.owner&&v.orig&&v.owner!==v.orig){
+   map.set(v.owner+'|'+key,(map.get(v.owner+'|'+key)||0)-swing);
+   map.set(v.orig+'|'+key,(map.get(v.orig+'|'+key)||0)+swing);
+  }
  });
+ vetNeedCache={list:st.vetAssets,epoch:vetNeedEpoch,map};
+}
+function vetNeedAdjust(team,pos){
+ let st=activeTradeState();if(!st||!team)return 0;
+ ensureVetAssets(st);
+ if(!vetNeedCache||vetNeedCache.list!==st.vetAssets||vetNeedCache.epoch!==vetNeedEpoch)rebuildVetNeedCache(st);
+ let key=vetNeedPosKey(pos);
+ let delta=vetNeedCache.map.get(team+'|'+key)||0;
+ if(pos!==key)delta+=vetNeedCache.map.get(team+'|'+pos)||0;
  return delta;
 }
 function liveNeed(team,pos){
@@ -2034,14 +2071,14 @@ function tickerLine(rec,pick){
   return fillCopy(tpl,{T,P,pos,d,n:runN});
 }
 function makePick(player,pick,byUser=false,quiet=false){
- pushUndoSnapshot();
+ pushUndoSnapshot({persist:!quiet});
  ensureTakenSet().add(player.consensus_rank);
  let value=Math.round(pick.o-expectedSlot(player)), need=needWeight(pick.team,player.position);
  let score=pickScore(pick.o,player,need); let grade=letterGrade(score);
  let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need,score};if(pick.tradeNote)rec.trade=pick.tradeNote;
  state.log.push(rec); if(isUserTeam(pick.team)){state.haul.push(rec);state.grades.push(score)}
  state.idx++; lastLitPick=pick.o; window.__lastPickAt=Date.now();
- saveDraftState();
+ if(!quiet)saveDraftState();
  if(quiet)return;
  if(byUser)resumeBoardFollow();
  renderAll(); if(!isUserTeam(pick.team)&&typeof tickerLine=='function'){let tl=tickerLine(rec,pick);if(tl){let se=$('status');if(se)se.textContent='Pick '+pick.o+': '+tl}} playPickSound(isUserTeam(pick.team)); if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o); clearTimeout(litTimer); litTimer=setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;let row=$('draftBoard')?.querySelector(`[data-pick="${pick.o}"]`);if(row)row.classList.remove('lit')}},1250);
@@ -2076,7 +2113,7 @@ function flashFastJump(){
 function landAfterCpu(){
  let pick=cur();
  if(!pick){finish();return}
- if(isUserTeam(pick.team)){syncActingTeam();if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
+ if(isUserTeam(pick.team)){syncActingTeam();if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;renderBoard();arriveOnClock(pick);scheduleTradeOffers(pick.o);return}
 }
 function runFastJump(){
  clearTimeout(timer); if(!state||state.paused||state.done)return;
@@ -2091,6 +2128,8 @@ function runFastJump(){
   jumped++;
  }
  if(jumped){
+  persistUndoStack();
+  saveDraftState();
   window.__fastJumpCount=(window.__fastJumpCount||0)+1;
   renderAll();
   playTurboSound();
@@ -2106,10 +2145,10 @@ function run(jump){
  if(isFastSpeed()){runFastJump();return}
  let pick=cur();
  if(!pick){finish();return}
- if(isUserTeam(pick.team)){syncActingTeam();if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
+ if(isUserTeam(pick.team)){syncActingTeam();if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;renderBoard();arriveOnClock(pick);scheduleTradeOffers(pick.o);return}
  if(window.maybeCpuTrade)window.maybeCpuTrade(pick);pick=cur();
  if(!pick){finish();return}
- if(isUserTeam(pick.team)){syncActingTeam();if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
+ if(isUserTeam(pick.team)){syncActingTeam();if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;renderBoard();arriveOnClock(pick);scheduleTradeOffers(pick.o);return}
  clearTradeOffers();$('status').textContent=`Pick ${pick.o}: ${D.teams[pick.team].name} (${D.teams[pick.team].gm}) is picking...`;
  if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o);
  let delay=jump?180:cpuPaceMs();
@@ -2153,6 +2192,7 @@ function ensureVetAssets(st){
  st=st||state;if(!st)return;
  if(vetLedgerReady(st.vetAssets))return;
  st.vetAssets=initVetAssets();
+ invalidateVetNeedCache();
 }
 function vetAssetById(id,st){
  st=st||activeTradeState();if(!st||!id)return null;
@@ -2183,6 +2223,7 @@ function transferVetAssets(ids,fromTeam,toTeam){
   if(!v||v.owner!==fromTeam)return;
   v.owner=toTeam;moved.push(v);
  });
+ if(moved.length)invalidateVetNeedCache();
  return moved;
 }
 function vetsOwnedBy(ids,team){
@@ -2554,6 +2595,17 @@ function tradeOffers(){
  state.offers=offers;
  renderOfferDesk(autoShowOffersOn());
  saveDraftState();
+}
+let tradeOfferTimer=null;
+function scheduleTradeOffers(pickO){
+ clearTimeout(tradeOfferTimer);
+ tradeOfferTimer=setTimeout(()=>{
+  tradeOfferTimer=null;
+  if(!state||state.done||state.paused)return;
+  let pick=cur();
+  if(!pick||pick.o!=pickO||!isUserTeam(pick.team))return;
+  tradeOffers();
+ },0);
 }
 function clearTradeOffers(){
  if(state){state.offers=[];state.counter=null}
@@ -3006,6 +3058,7 @@ function executeRoomTrade(deal){
  deal.giveFutures.forEach(id=>{let a=futureAssetById(id,st);if(a&&isUserTeam(a.owner))a.owner=deal.from});
  deal.getVets.forEach(id=>{let v=vetAssetById(id,st);if(v&&v.owner===deal.from)v.owner=userTeam});
  deal.giveVets.forEach(id=>{let v=vetAssetById(id,st);if(v&&isUserTeam(v.owner))v.owner=deal.from});
+ invalidateVetNeedCache();
  syncLegacyFutureState(st);
  resetTradeRoomSel();
  tradeRoomMsg='Trade accepted. Updated picks are ready for another deal.';
@@ -3015,7 +3068,7 @@ function executeRoomTrade(deal){
   clearTradeOffers();
   saveDraftState();renderAll();renderTradeRoom();
   let now=cur();
-  if(now&&isUserTeam(now.team)){syncActingTeam();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[now.team].name} · Pick ${now.o} (Round ${now.r})`;tradeOffers()}
+  if(now&&isUserTeam(now.team)){syncActingTeam();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[now.team].name} · Pick ${now.o} (Round ${now.r})`;renderBoard();scheduleTradeOffers(now.o)}
   else if(now)$('status').innerHTML=`<span class="gold">PAUSED:</span> Draft stopped before Pick ${now.o} (${D.teams[now.team].name}). Hit RESUME DRAFT to keep going.`;
  }else{
   savePreDraftState();
@@ -4427,7 +4480,7 @@ function renderBoard(){
  $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a>${stockPill(p)}${statusBadge(p)}${adpPill(p)}<br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${roleLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${canDraft?`<button type="button" class="draftbtn" data-draft-rank="${p.consensus_rank}" onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('')||`<tr><td colspan="7" class="small">No matching prospects on this filter.</td></tr>`;
  let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>`<article class="bestcard" data-rank="${p.consensus_rank}"><div class="rank">${p.consensus_rank}</div><div class="main"><span class="name">${escHtml(p.name)}${stockPill(p)}${statusBadge(p)}</span><span class="meta">${p.position} \u00b7 ${escHtml(p.school)}${adpPill(p)}</span></div>${canDraft?`<button type="button" class="draftbtn" data-draft-rank="${p.consensus_rank}" onclick="event.stopPropagation();draft(${p.consensus_rank})">Draft</button>`:''}</article>`).join('')||'<p class="small" style="padding:12px">No matching prospects on this filter.</p>';
 }
-let boardRenderHold=0,boardRenderQueued=false;
+let boardRenderHold=0,boardRenderQueued=false,boardHoldTimer=null;
 const renderBoardNow=renderBoard;
 renderBoard=function(){
  if(boardRenderHold){boardRenderQueued=true;return}
@@ -4440,15 +4493,83 @@ function releaseBoardRender(){
  boardRenderHold=0;
  if(boardRenderQueued){boardRenderQueued=false;renderBoardNow()}
 }
+function releaseBoardRenderSoon(){
+ clearTimeout(boardHoldTimer);
+ boardHoldTimer=setTimeout(releaseBoardRender,0);
+}
+function draftButtonFromEvent(e){
+ return e&&e.target&&e.target.closest?e.target.closest('.draftbtn,button[data-draft-rank],button[onclick*="draft("]'):null;
+}
+function draftRankFromButton(btn){
+ if(!btn)return 0;
+ if(btn.dataset&&btn.dataset.draftRank)return +btn.dataset.draftRank||0;
+ let m=String(btn.getAttribute('onclick')||'').match(/draft\((\d+)\)/);
+ if(m)return +m[1]||0;
+ let row=btn.closest('[data-rank]');
+ return row?+row.dataset.rank||0:0;
+}
+let draftPress=null,draftFallbackTimer=null,draftIgnoreClick=false;
 function bindDraftRenderHold(root){
  if(!root||root.dataset.draftHoldBound==='1')return;
  root.dataset.draftHoldBound='1';
- root.addEventListener('pointerdown',e=>{if(e.target.closest('.draftbtn,button[data-draft-rank]'))holdBoardRender()});
+}
+function finishDraftPress(rank){
+ clearTimeout(draftFallbackTimer);
+ draftFallbackTimer=null;
+ draftPress=null;
+ if(rank&&typeof window.draft==='function')window.draft(rank);
+ releaseBoardRenderSoon();
+}
+function ignoreDraftClickSoon(){
+ draftIgnoreClick=true;
+ setTimeout(()=>{draftIgnoreClick=false},900);
 }
 bindDraftRenderHold(document.getElementById('boardCards'));
 bindDraftRenderHold(document.getElementById('board'));
-addEventListener('pointerup',releaseBoardRender);
-addEventListener('pointercancel',releaseBoardRender);
+bindDraftRenderHold(document.getElementById('draftBoard'));
+document.addEventListener('pointerdown',e=>{
+ let btn=draftButtonFromEvent(e);
+ if(!btn)return;
+ let rank=draftRankFromButton(btn);
+ if(!rank)return;
+ clearTimeout(draftFallbackTimer);
+ draftPress={rank,x:e.clientX,y:e.clientY,id:e.pointerId};
+ holdBoardRender();
+});
+document.addEventListener('pointerup',e=>{
+ if(!draftPress||(e.pointerId!=null&&draftPress.id!=null&&e.pointerId!==draftPress.id)){releaseBoardRenderSoon();return}
+ let press=draftPress;
+ let dx=Math.abs((e.clientX||0)-(press.x||0)),dy=Math.abs((e.clientY||0)-(press.y||0));
+ if(dx>14||dy>14){draftPress=null;releaseBoardRenderSoon();return}
+ clearTimeout(draftFallbackTimer);
+ draftFallbackTimer=setTimeout(()=>{finishDraftPress(press.rank);ignoreDraftClickSoon()},700);
+});
+document.addEventListener('pointercancel',()=>{clearTimeout(draftFallbackTimer);draftPress=null;releaseBoardRenderSoon()});
+document.addEventListener('click',e=>{
+ if(draftIgnoreClick){
+  draftIgnoreClick=false;
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
+  return;
+ }
+ if(draftPress){
+  let rank=draftPress.rank;
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
+  finishDraftPress(rank);
+  return;
+ }
+ let btn=draftButtonFromEvent(e);
+ if(!btn)return;
+ let rank=draftRankFromButton(btn);
+ if(!rank)return;
+ e.preventDefault();
+ e.stopPropagation();
+ e.stopImmediatePropagation();
+ if(typeof window.draft==='function')window.draft(rank);
+},true);
 let __lastMobile=innerWidth<=768;addEventListener('resize',()=>{let m=innerWidth<=768;if(m!==__lastMobile){__lastMobile=m;if(window.D)renderBoard()}});
 let draftPickLock=false;
 window.draft=function(rank){
@@ -5289,7 +5410,7 @@ function renderTab(){
  let el=document.getElementById('draftBoard');if(!el||!window.D&&typeof D=='undefined')return;
  if(window.__tab=='order'){renderDraftBoard();return}
  if(window.__tab=='mine'){el.innerHTML=(state?.haul?.length?state.haul.map(x=>`<div class="brow mine" data-player-rank="${x.player.consensus_rank}" title="View ${x.player.name} profile"><div class="num">${x.pick}</div><div class="tm">${x.team}<div class="meta">Round ${x.round}</div></div><div><span class="pl"><button type="button" class="boardplayer" aria-label="View profile for ${x.player.name}">${x.player.name}</button></span><div class="meta">${x.player.position} · ${x.player.school}</div></div><div><span class="badge">${x.grade}</span></div></div>`).join(''):'<p class="small">No picks yet. Your picks will land here.</p>');return}
- if(window.__tab=='queue'){let qs=[...window.__queue].map(r=>D.prospects.find(p=>p.consensus_rank==r)).filter(Boolean);el.innerHTML=qs.length?qs.map(p=>`<div class="brow"><div class="num">${p.consensus_rank}</div><div class="tm">${p.position}</div><div><span class="pl">${p.name}</span><div class="meta">${p.school} · ${p.projected_range||''}</div></div><div>${state&&isUserTeam(cur()?.team)?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</div></div>`).join(''):'<p class="small">Queue is empty. Tap + next to a prospect in Best Available.</p>';return}
+ if(window.__tab=='queue'){let qs=[...window.__queue].map(r=>D.prospects.find(p=>p.consensus_rank==r)).filter(Boolean);el.innerHTML=qs.length?qs.map(p=>`<div class="brow"><div class="num">${p.consensus_rank}</div><div class="tm">${p.position}</div><div><span class="pl">${p.name}</span><div class="meta">${p.school} · ${p.projected_range||''}</div></div><div>${state&&isUserTeam(cur()?.team)?`<button type="button" class="draftbtn" data-draft-rank="${p.consensus_rank}" onclick="draft(${p.consensus_rank})">Draft</button>`:''}</div></div>`).join(''):'<p class="small">Queue is empty. Tap + next to a prospect in Best Available.</p>';return}
  if(window.__tab=='depth'){let t=D.teams[document.getElementById('team').value];el.innerHTML='<p class="small"><b>'+t.name+' needs</b></p>'+t.needs.map(n=>`<div class="brow"><div class="num">${n.weight??n.w}</div><div class="tm">${n.pos}</div><div><span class="pl">Need weight</span><div class="meta">${(n.weight??n.w)>75?'Critical need':(n.weight??n.w)>50?'Real need':'Depth'}</div></div><div></div></div>`).join('')+'<p class="small">'+(t.tend||[]).join(' ')+'</p>';return}
 }
 document.addEventListener('click',e=>{

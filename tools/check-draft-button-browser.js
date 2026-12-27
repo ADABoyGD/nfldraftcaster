@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Headless Chrome checks that Draft stays responsive across rapid picks, pause, undo, trades, and reload.
 const { spawn } = require('child_process');
-const { existsSync } = require('fs');
+const { existsSync, mkdirSync, writeFileSync } = require('fs');
 const { createServer } = require('http');
 const { readFile } = require('fs/promises');
 const { extname, join, normalize } = require('path');
@@ -128,13 +128,46 @@ async function setViewport(page, width, height, mobile) {
   await page.send('Emulation.setDeviceMetricsOverride', {
     width, height, deviceScaleFactor: 1, mobile: !!mobile,
   });
+  await page.send('Emulation.setTouchEmulationEnabled', {
+    enabled: !!mobile, maxTouchPoints: mobile ? 5 : 1,
+  });
+}
+
+async function boxCenter(page, selector) {
+  return evaluate(page, `(() => {
+    const el = document.querySelector(${JSON.stringify(selector)});
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const top = document.elementFromPoint(x, y);
+    return { x, y, w: r.width, h: r.height, visible: r.width > 0 && r.height > 0, hit: !!(top && (top === el || el.contains(top))) };
+  })()`);
+}
+
+async function tapPoint(page, x, y, mobile) {
+  if (mobile) {
+    await page.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    await sleep(35);
+    await page.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  } else {
+    await page.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
+    await page.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+  }
+}
+
+async function screenshot(page, name) {
+  try {
+    mkdirSync('/opt/cursor/artifacts', { recursive: true });
+    const shot = await page.send('Page.captureScreenshot', { format: 'png' });
+    writeFileSync('/opt/cursor/artifacts/' + name, Buffer.from(shot.data, 'base64'));
+  } catch {}
 }
 
 async function startDraft(page, mobile) {
   await evaluate(page, `(() => {
     localStorage.clear();
     const team = document.getElementById('team');
-    team.value = 'DAL';
+    team.value = 'MIA';
     team.dispatchEvent(new Event('change'));
     document.getElementById('rounds').value = '7';
     document.getElementById('speed').value = '0';
@@ -153,7 +186,8 @@ async function waitUntilClock(page) {
     if (s.paused && typeof togglePause === 'function') togglePause();
     if (s.done) return true;
     return !!(s.cur && (s.userTeams || [s.team]).includes(s.cur.team));
-  })()`, 25000);
+  })()`, 40000);
+  await sleep(40);
 }
 
 async function clickDraft(page) {
@@ -212,21 +246,112 @@ async function main() {
     await setViewport(page, 1280, 800, false);
     await page.send('Page.navigate', { url: origin + '/?from=direct' });
     await waitFor(page, 'typeof D !== "undefined" && D && document.getElementById("start") && document.getElementById("start").textContent === "Start Draft"');
-    await startDraft(page, false);
+    await evaluate(page, `(() => {
+      localStorage.clear();
+      const team = document.getElementById('team');
+      team.value = 'MIA';
+      team.dispatchEvent(new Event('change'));
+      document.getElementById('rounds').value = '7';
+      document.getElementById('speed').value = '0';
+      if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
+      return true;
+    })()`);
+    const deskStart = await boxCenter(page, '#startSettings');
+    assert(deskStart && deskStart.visible && deskStart.hit, 'desktop Start Draft should be tappable: ' + JSON.stringify(deskStart));
+    await tapPoint(page, deskStart.x, deskStart.y, false);
+    await waitFor(page, 'window.__draftDebug && window.__draftDebug() && document.body.classList.contains("draft-started")');
     await waitUntilClock(page);
     for (let i = 0; i < 3; i++) {
       await waitUntilClock(page);
-      const picked = await clickDraft(page);
-      assert(picked.ok, 'desktop rapid Draft click ' + (i + 1) + ' failed: ' + JSON.stringify(picked));
+      const btn = await boxCenter(page, '#board .draftbtn, #board button[data-draft-rank]');
+      assert(btn && btn.visible && btn.hit, 'desktop Draft button should be clickable: ' + JSON.stringify(btn));
+      const before = (await debug(page)).haul.length;
+      await tapPoint(page, btn.x, btn.y, false);
+      await sleep(40);
+      const after = (await debug(page)).haul.length;
+      assert(after === before + 1, 'desktop rapid Draft click ' + (i + 1) + ' failed: ' + JSON.stringify({ before, after, btn }));
     }
+    await screenshot(page, 'draft-button-desktop.png');
 
     await evaluate(page, 'typeof restartDraft === "function" && restartDraft()');
     await setViewport(page, 390, 844, true);
     await page.send('Page.navigate', { url: origin + '/?from=direct' });
     await waitFor(page, 'typeof D !== "undefined" && D && document.getElementById("startSettings") && !document.getElementById("startSettings").disabled');
-    await startDraft(page, true);
+    await evaluate(page, `(() => {
+      localStorage.clear();
+      const team = document.getElementById('team');
+      team.value = 'MIA';
+      team.dispatchEvent(new Event('change'));
+      document.getElementById('rounds').value = '7';
+      document.getElementById('speed').value = '0';
+      if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
+      return true;
+    })()`);
+    const phoneStart = await boxCenter(page, '#startSettings');
+    assert(phoneStart && phoneStart.visible && phoneStart.hit, 'mobile Start Draft should be tappable: ' + JSON.stringify(phoneStart));
+    await tapPoint(page, phoneStart.x, phoneStart.y, true);
+    await waitFor(page, 'window.__draftDebug && window.__draftDebug() && document.body.classList.contains("draft-started")');
     await waitFor(page, 'document.body.classList.contains("phone-draft")');
     await waitUntilClock(page);
+    const phoneDraft = await boxCenter(page, '#boardCards .draftbtn');
+    assert(phoneDraft && phoneDraft.visible && phoneDraft.hit, 'mobile Draft button should be tappable: ' + JSON.stringify(phoneDraft));
+    const phoneBefore = (await debug(page)).haul.length;
+    await tapPoint(page, phoneDraft.x, phoneDraft.y, true);
+    await sleep(60);
+    const phoneAfter = (await debug(page)).haul.length;
+    assert(phoneAfter === phoneBefore + 1, 'mobile touch Draft should register on the first tap: ' + JSON.stringify({ phoneBefore, phoneAfter, phoneDraft }));
+    const undoBytes = await evaluate(page, '(sessionStorage.getItem("nfldraftcasterUndo") || "").length');
+    assert(undoBytes < 900000, 'undo persistence should stay compact after CPU picks, got ' + undoBytes + ' bytes');
+    await evaluate(page, `(() => { if (!window.__draftDebug().paused) togglePause(); return true; })()`);
+    const haulBeforeReload = (await debug(page)).haul.length;
+    await evaluate(page, 'window.__beforeReload = 1');
+    await page.send('Page.reload');
+    await sleep(200);
+    await waitFor(page, '!window.__beforeReload && typeof D !== "undefined" && D && window.__draftDebug && window.__draftDebug()');
+    await waitFor(page, 'document.body.classList.contains("phone-draft")');
+    await waitUntilClock(page);
+    const restored = await debug(page);
+    assert(restored && restored.haul.length === haulBeforeReload, 'reload should restore the in-progress draft');
+    const restorePick = await clickDraft(page);
+    assert(restorePick.ok, 'Draft should work after reloading a saved draft: ' + JSON.stringify(restorePick));
+    await waitUntilClock(page);
+    const pausedPick = await evaluate(page, `(() => {
+      togglePause();
+      const paused = window.__draftDebug().paused;
+      const before = window.__draftDebug().haul.length;
+      const btn = document.querySelector('#boardCards .draftbtn');
+      if (btn) btn.click();
+      const after = window.__draftDebug();
+      return { paused, ok: after.haul.length === before + 1, haul: after.haul.length };
+    })()`);
+    assert(pausedPick.paused && pausedPick.ok, 'Draft should work while paused on the clock: ' + JSON.stringify(pausedPick));
+    if ((await debug(page)).done || !(await evaluate(page, '!!document.querySelector("#boardCards .draftbtn")'))) {
+      await undoBackToUserPick(page);
+    }
+    await evaluate(page, `(() => {
+      document.getElementById('speed').value = '1650';
+      if (typeof setDraftSpeed === 'function') setDraftSpeed('1650');
+      if (window.__draftDebug().paused) togglePause();
+      return true;
+    })()`);
+    await waitUntilClock(page);
+    const liveDraft = await boxCenter(page, '#boardCards .draftbtn');
+    assert(liveDraft && liveDraft.visible && liveDraft.hit, 'mobile Draft should stay tappable after CPU picks: ' + JSON.stringify(liveDraft));
+    const liveBefore = (await debug(page)).haul.length;
+    await tapPoint(page, liveDraft.x, liveDraft.y, true);
+    await sleep(60);
+    const liveAfter = (await debug(page)).haul.length;
+    assert(liveAfter === liveBefore + 1, 'mobile Draft tap should work after CPU timers and renders: ' + JSON.stringify({ liveBefore, liveAfter, liveDraft }));
+    await screenshot(page, 'draft-button-mobile.png');
+
+    await evaluate(page, `(() => {
+      document.getElementById('speed').value = '0';
+      if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
+      return true;
+    })()`);
+    await waitFor(page, 'document.body.classList.contains("phone-draft")');
+    await waitUntilClock(page);
+    if (!(await evaluate(page, '!!document.querySelector("#boardCards .draftbtn")'))) await undoBackToUserPick(page);
 
     const hold = await evaluate(page, `(() => {
       const btn = document.querySelector('#boardCards .draftbtn');
@@ -242,30 +367,6 @@ async function main() {
       return { ok: after.haul.length === before + 1, survived: !!same, haul: after.haul.length };
     })()`);
     assert(hold.ok && hold.survived, 'Draft should survive a board re-render during pointer down: ' + JSON.stringify(hold));
-
-    await waitUntilClock(page);
-    const pausedPick = await evaluate(page, `(() => {
-      togglePause();
-      const paused = window.__draftDebug().paused;
-      const before = window.__draftDebug().haul.length;
-      const btn = document.querySelector('#boardCards .draftbtn');
-      if (btn) btn.click();
-      const after = window.__draftDebug();
-      return { paused, ok: after.haul.length === before + 1, haul: after.haul.length };
-    })()`);
-    assert(pausedPick.paused && pausedPick.ok, 'Draft should work while paused on the clock: ' + JSON.stringify(pausedPick));
-
-    await evaluate(page, `(() => { if (!window.__draftDebug().paused) togglePause(); return true; })()`);
-    const haulBeforeReload = (await debug(page)).haul.length;
-    await evaluate(page, 'window.__beforeReload = 1');
-    await page.send('Page.reload');
-    await sleep(200);
-    await waitFor(page, '!window.__beforeReload && typeof D !== "undefined" && D && window.__draftDebug && window.__draftDebug()');
-    await waitUntilClock(page);
-    const restored = await debug(page);
-    assert(restored && restored.haul.length === haulBeforeReload, 'reload should restore the in-progress draft');
-    const restorePick = await clickDraft(page);
-    assert(restorePick.ok, 'Draft should work after reloading a saved draft: ' + JSON.stringify(restorePick));
 
     await waitUntilClock(page);
     const beforeUndo = await debug(page);
@@ -299,7 +400,7 @@ async function main() {
 
     page.close();
     browser.close();
-    console.log('ok    draft button: rapid picks, pointer-hold re-render, pause, undo, trade, reload');
+    console.log('ok    draft button: desktop click, mobile touch, CPU clock, pointer-hold re-render, pause, undo, trade, reload');
   } catch (e) {
     errors.push(String(e.stack || e.message || e));
   } finally {
