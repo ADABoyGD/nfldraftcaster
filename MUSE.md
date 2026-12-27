@@ -26,9 +26,9 @@ Work below is from Grok Bot, @Draftcaster, and @howboutwow.com unless noted.
 ### Rankings and pool
 
 - 4-tier source model: `consensus_rank` is the talent board. `expected_draft_slot` is mock-driven and separate. Rebuild both with `npm run recalc-rankings`.
-- Pool expanded to 413 draftable of 430 tracked: 14 Day 3 QBs (#53), 30 fan favorites (#56), 78 PFF gap fills (#59), plus returning and transfer-portal exclusions.
+- Pool expanded, then settled at 412 draftable of 430 tracked: 14 Day 3 QBs (#53), 30 fan favorites (#56), 78 PFF gap fills (#59), plus returning and transfer-portal exclusions. PR #58 then marked Sam Leavitt out with the other Dec 27 exclusions.
 - College headshots on prospect cards (#17). 300 rewritten scouting cards in DraftCaster voice (#18). 2026 final-season PFF Premium analytics (#20). Estimated 40 times on prospect profiles (#21).
-- Dec 27 Tankathon order plus MDDB refresh opened as PR #58. That PR is still open and needs a rebase onto current `main` after the 413-player pool landed. Current `main` still uses the latest merged Tankathon snapshot.
+- Dec 27 Tankathon Week 16 order plus MDDB board and mock refresh (#58). Ranks and slots were rebuilt from those snapshots. Current `main` uses that order.
 
 ### Trades and gameplay
 
