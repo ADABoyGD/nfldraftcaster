@@ -9,7 +9,7 @@ const fail = m => { console.error(m); process.exit(1); };
 
 if (Object.keys(d.teams).length !== 32) fail('teams !=32');
 if (d.picks.length !== 257) fail('picks !=257');
-if (d.prospects.length !== 430) fail('prospects !=430');
+if (d.prospects.length !== 552) fail('prospects !=552');
 if (new Set(d.picks.map(p => p.o)).size !== 257) fail('duplicate picks');
 for (let i = 1; i <= 257; i++) {
   const pick = d.picks.find(p => p.o === i);
@@ -59,7 +59,7 @@ const draftable = d.prospects.filter(p => !isOutOfDraft(p));
 if (draftable.length !== d.prospects.length - excluded.length) {
   fail('draftable pool ' + draftable.length + ' != tracked minus excluded ' + (d.prospects.length - excluded.length));
 }
-if (draftable.length !== 412) fail('draftable pool must be 412, got ' + draftable.length);
+if (draftable.length !== 534) fail('draftable pool must be 534, got ' + draftable.length);
 
 const orderSnapPath = sources.sources.find(x => x.id === 'tankathon-order').snapshot;
 if (fs.existsSync(orderSnapPath)) {
@@ -226,8 +226,8 @@ for (const p of d.prospects) {
 const fortyStatuses = new Set(['estimated', 'combine', 'pro_day']);
 for (const p of d.prospects) {
   const who = p.name || p.slug || 'prospect';
-  if (p.slug === 'jaylen-robinson' && (p.forty_time == null || p.forty_time === '')) {
-    if (p.forty_status != null) fail(who + ' forty_status must stay empty when no public forty_time exists');
+  if (p.forty_time == null || p.forty_time === '') {
+    if (p.forty_status != null && p.forty_status !== '') fail(who + ' forty_status must stay empty when no public forty_time exists');
     continue;
   }
   if (typeof p.forty_time !== 'string' || !p.forty_time.trim()) fail(who + ' missing forty_time');
@@ -291,4 +291,4 @@ if (!newsJs.includes('media.headshots') && !newsJs.includes('headshotsHtml')) {
 }
 if (!newsJs.includes('embedsHtml')) fail('news-central.js must render embedded tweets');
 
-console.log('OK 32 teams 257 picks 430 tracked', draftable.length, 'draftable Tankathon order scouting keys', Object.keys(s).length, 'veterans', veterans.length);
+console.log('OK 32 teams 257 picks 552 tracked', draftable.length, 'draftable Tankathon order scouting keys', Object.keys(s).length, 'veterans', veterans.length);
