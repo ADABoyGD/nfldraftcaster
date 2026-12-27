@@ -4,7 +4,7 @@ Harvest Search Console data for `sc-domain:nfldraftcaster.com` once a month. Kee
 
 ## Cadence
 
-- Run on the first available day of each month, and any time a rankings or news refresh needs a fresh search baseline.
+- Run on the 3rd of each month, around 9 AM PT, and any time a rankings or news refresh needs a fresh search baseline.
 - Finalized Search Console days lag 2 to 3 days. Use `dataState: all` when the current month is still open, and record `firstIncompleteDate` when Google returns it.
 - After saving a snapshot, run `npm run harvest-gsc`.
 
@@ -12,7 +12,7 @@ Harvest Search Console data for `sc-domain:nfldraftcaster.com` once a month. Kee
 
 - Property: `sc-domain:nfldraftcaster.com`
 - Sitemap: `https://nfldraftcaster.com/sitemap.xml`
-- Inspect every sitemap URL: `/`, `/news/`, `/about/`, `/privacy/`, `/terms/`, `/contact/`
+- Inspect every sitemap URL: `/`, `/news/`, `/about/`, `/privacy/`, `/terms/`, `/contact/`, `/feedback/`
 
 ## Required pulls
 
