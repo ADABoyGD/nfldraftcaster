@@ -38,7 +38,7 @@ Validation rules in `tools/validate-data.js`:
 - Unique ids, known teams, allowed positions and tiers
 - Positive integer `value` and `age`
 - Boolean rumor and franchise flags
-- Exactly 22 `on_trade_block` players
+- Exactly 23 `on_trade_block` players
 - Franchise overpay names must be Joe Burrow, Josh Allen, and Patrick Mahomes
 - Zero em dashes
 
@@ -56,7 +56,7 @@ Old links such as `#trades`, `#pre-draft-trades`, `?tab=trades`, and `?view=trad
 
 Stored player `value` stays the public chart number on every chip and package total. AI acceptance can weigh team need, roster window, future-year timing, and package shape. Those modifiers stay inside the evaluator. Do not publish the private math.
 
-League Trade Block lists the 22 rumored players from `on_trade_block`, with `rumor_note` on each row.
+League Trade Block lists the 23 rumored players from `on_trade_block`, with `rumor_note` on each row.
 
 Incoming pick offers and rostered-player offers, both pre-draft and on the clock, go through one mandatory vetting choke point before they are stored or rendered on the Trade Desk, the phone offer sheet, or the setup offers modal. Pick-only, pick-plus-player, player-only, and rumor or trade-block packages all use that same final check. Rival packages stay inside realistic Rich Hill bands for the pick value, round, and jump size. Extra picks are trimmed once the chart gap is already covered. A named target is attached only when that prospect is draftable, fits a real team need, and is projected in range of the acquired pick. If no name fits, the card uses team-need phrasing instead. Rostered-player cards describe the veteran being sent and never use draft-target "Eyeing" copy for that outgoing player. A team does not trade up into a slot sitting just behind a pick it already holds, and it cannot offer a pick it does not own. Move-up and move-down direction copy plus historical comps stay aligned with the higher pick in the deal.
 
