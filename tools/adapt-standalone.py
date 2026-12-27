@@ -25,7 +25,7 @@ s=s.replace('src="news-central.js"','src="/js/news-central.js"')
 extra='''<style>html,body{max-width:100%;overflow-x:clip}*,*::before,*::after{box-sizing:border-box}img,iframe,video,canvas{max-width:100%}.wrap{margin-left:auto;margin-right:auto}.sitefoot{max-width:1600px;margin:0 auto;padding:18px 14px 28px;text-align:center;color:#536578;font-size:13px;line-height:1.6}.sitefoot a{color:#10283e;font-weight:700}@media(max-width:768px){.wrap{width:100%;padding-left:8px;padding-right:8px}.masthead img{max-width:100%}.clockstrip,.toolbar,.settingsheet{max-width:100%}}</style>'''
 if '</head>' in s: s=s.replace('</head>',extra+'</head>',1)
 else: s=s.replace('<body>',extra+'<body>',1)
-foot='''<footer class="sitefoot"><nav><a href="/">Simulator</a> · <a href="/#news">Draft News</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></nav><div>DraftCaster is an independent fan simulator, not affiliated with the NFL or any team. Built by <a href="https://howboutwow.com/">How Bout Wow</a>.</div></footer><script src="/js/analytics.js" defer></script>
+foot='''<footer class="sitefoot"><nav><a href="/">Simulator</a> · <a href="/#news">Draft News</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/feedback/">Feedback</a></nav><div>DraftCaster is an independent fan simulator, not affiliated with the NFL or any team. Built by <a href="https://howboutwow.com/">How Bout Wow</a>.</div></footer><script src="/js/analytics.js" defer></script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
