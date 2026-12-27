@@ -246,8 +246,8 @@ async function main() {
   if (html.includes('alert(')) throw new Error('alert() found in index.html');
 
   const data = JSON.parse(dataRaw);
-  if (!Array.isArray(data.prospects) || data.prospects.length !== 352) {
-    throw new Error('data.json must list 352 prospects');
+  if (!Array.isArray(data.prospects) || data.prospects.length !== 430) {
+    throw new Error('data.json must list 430 prospects');
   }
   for (const p of data.prospects) {
     if (typeof p.headshot !== 'string' || !p.headshot.startsWith('https://')) {
@@ -291,7 +291,7 @@ async function main() {
     await waitFor(page, 'typeof D !== "undefined" && D && D.prospects && D.prospects.length && document.getElementById("startSettings") && !document.getElementById("startSettings").disabled');
 
     const loaded = await evaluate(page, 'D.prospects.filter(p => typeof p.headshot === "string" && p.headshot.startsWith("https://")).length');
-    assert(loaded === 352, 'loaded data.json should include 352 https headshot URLs, got ' + loaded);
+    assert(loaded === 430, 'loaded data.json should include 430 https headshot URLs, got ' + loaded);
 
     await runViewport(page, 1280, 800, false, expectedUrl);
     await runViewport(page, 390, 720, true, expectedUrl);
@@ -299,7 +299,7 @@ async function main() {
 
     page.close();
     browser.close();
-    console.log('ok    headshots: 352 https URLs, Jeremiah Smith card portrait, onerror initials fallback, no overflow');
+    console.log('ok    headshots: 430 https URLs, Jeremiah Smith card portrait, onerror initials fallback, no overflow');
   } catch (e) {
     errors.push(String(e.stack || e.message || e));
   } finally {
