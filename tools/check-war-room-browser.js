@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Headless Chrome checks for the DraftCaster War Room artwork on all three trade surfaces.
+// Headless Chrome checks for the DraftCaster War Room artwork on the unified trade surfaces.
 const { spawn } = require('child_process');
 const { existsSync, mkdirSync, writeFileSync, readFileSync } = require('fs');
 const { createServer } = require('http');
@@ -191,22 +191,22 @@ async function main() {
     await page.send('Page.enable');
     await setViewport(page, 1280, 800, false);
     await page.send('Page.navigate', { url: origin + '/' });
-    await waitFor(page, 'document.getElementById("startSettings") && document.getElementById("startSettings").textContent === "Start Draft" && typeof openPreDraftTrades === "function"');
+    await waitFor(page, 'document.getElementById("startSettings") && document.getElementById("startSettings").textContent === "Start Draft" && typeof openTradeDesk === "function"');
 
-    await evaluate(page, `document.querySelector('.dc-toptabs button[data-dc-tab="trades"]').click()`);
-    await waitFor(page, 'document.body.classList.contains("predraft-trades-open") && document.querySelectorAll("#preDraftTradeRoom .tradechip").length >= 8');
-    const predraft = await evaluate(page, surfaceCheck('#preDraftTrades'));
-    assert(predraft.ok, 'Pre-Draft Trades should use the war-room artwork: ' + JSON.stringify(predraft));
-    assert(!predraft.overflowX, 'Pre-Draft Trades should not overflow on desktop');
-    const predraftGlass = await evaluate(page, `getComputedStyle(document.querySelector('#preDraftTrades .tradecol')).backgroundColor`);
-    assert(/rgba\(7,\s*18,\s*38,\s*0\.84\)/.test(predraftGlass), 'Pre-Draft Trades cards should use translucent navy glass: ' + predraftGlass);
+    await evaluate(page, `document.getElementById('proposeBtn').click()`);
+    await waitFor(page, 'document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && document.querySelectorAll("#tradeRoom .tradechip").length >= 8');
+    const predraft = await evaluate(page, surfaceCheck('#v2'));
+    assert(predraft.ok, 'Setup Propose Trade should use the war-room artwork: ' + JSON.stringify(predraft));
+    assert(!predraft.overflowX, 'Setup Propose Trade should not overflow on desktop');
+    const predraftGlass = await evaluate(page, `getComputedStyle(document.querySelector('#v2[data-room="trade"] .tradecol')).backgroundColor`);
+    assert(/rgba\(7,\s*18,\s*38,\s*0\.84\)/.test(predraftGlass), 'Setup Trade Room cards should use translucent navy glass: ' + predraftGlass);
     await screenshot(page, 'war-room-predraft-1280.png');
 
     for (const vp of [[360, 720, true], [375, 720, true]]) {
       await setViewport(page, vp[0], vp[1], vp[2]);
       await sleep(200);
-      const fit = await evaluate(page, surfaceCheck('#preDraftTrades'));
-      assert(fit.ok && !fit.overflowX && fit.right <= fit.innerWidth + 1, `Pre-Draft Trades war-room layout clipped at ${vp[0]}px: ` + JSON.stringify(fit));
+      const fit = await evaluate(page, surfaceCheck('#v2'));
+      assert(fit.ok && !fit.overflowX && fit.right <= fit.innerWidth + 1, `Setup Trade Room war-room layout clipped at ${vp[0]}px: ` + JSON.stringify(fit));
       await screenshot(page, `war-room-predraft-${vp[0]}.png`);
     }
 
@@ -218,7 +218,8 @@ async function main() {
       document.getElementById('rounds').value = '7';
       document.getElementById('speed').value = '0';
       if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
-      document.getElementById('preDraftTradesStartBtn').click();
+      if (typeof closeRoom === 'function') closeRoom();
+      document.getElementById('startSettings').click();
       return true;
     })()`);
     await waitFor(page, 'window.__draftDebug && window.__draftDebug() && document.body.classList.contains("draft-started")');

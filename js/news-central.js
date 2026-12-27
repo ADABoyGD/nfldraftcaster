@@ -187,9 +187,9 @@
     document.querySelectorAll('.dc-toptabs button').forEach(b => b.classList.toggle('sel', b.dataset.dcTab === name));
     document.body.classList.toggle('news-open', name === 'news');
     document.body.classList.toggle('board-open', name === 'board');
-    document.body.classList.toggle('trades-open', name === 'trades');
+    document.body.classList.toggle('trades-open', false);
     if (name !== 'board' && typeof window.closePreDraftBoard === 'function') window.closePreDraftBoard();
-    if (name !== 'trades' && typeof window.closePreDraftTrades === 'function') window.closePreDraftTrades();
+    if (typeof window.closePreDraftTrades === 'function') window.closePreDraftTrades();
     if (name === 'news') {
       loadNews().then(() => {
         const h = currentHash();
@@ -222,16 +222,10 @@
   }
 
   function openTrades(){
-    if (draftHasStarted()) {
-      openSim();
-      if (typeof window.showRoom === 'function') window.showRoom('trade');
-      return;
-    }
-    openBlog = null;
-    setHash('');
-    setTab('trades');
-    if (typeof window.openPreDraftTrades === 'function') window.openPreDraftTrades();
-    window.scrollTo(0, 0);
+    openSim();
+    if (typeof window.openTradeDesk === 'function') window.openTradeDesk();
+    else if (typeof window.openPreDraftTrades === 'function') window.openPreDraftTrades();
+    else if (typeof window.showRoom === 'function') window.showRoom('trade');
   }
 
   function openBoard(){
@@ -261,7 +255,6 @@
       if (!b) return;
       if (b.dataset.dcTab === 'news') openNews();
       else if (b.dataset.dcTab === 'board') openBoard();
-      else if (b.dataset.dcTab === 'trades') openTrades();
       else openSim();
     });
     $('newsCentral')?.addEventListener('click', e => {
@@ -279,6 +272,7 @@
   function bootFromHash(){
     const h = currentHash();
     if (h === 'news' || h.startsWith('news/')) openNews(h.startsWith('news/') ? decodeURIComponent(h.slice(5)) : '');
+    else if (h === 'trades' || h === 'pre-draft-trades' || h === 'predraft-trades' || h === 'predraft') openTrades();
   }
 
   function newsForProspect(rank){
