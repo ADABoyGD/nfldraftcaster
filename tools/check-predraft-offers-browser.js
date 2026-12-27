@@ -371,11 +371,37 @@ async function main() {
       if (s && !s.paused) document.getElementById('pause').click();
       const teams = s.userTeams || [s.team];
       const pick = (s.picks || []).find(p => teams.includes(p.team) && p.r === 1) || s.picks[s.idx];
-      const downLead = Math.max(1, pick.o - 3);
-      s.offers = [
-        { from: 'HOU', give: pick.o, givePicks: [pick.o], get: [downLead], getPicks: [downLead], future: 0, futures: [], kind: 'trade-down', diff: 0 },
-        { from: 'ARI', give: pick.o, givePicks: [pick.o], get: [pick.o + 8, pick.o + 40], getPicks: [pick.o + 8, pick.o + 40], future: 0, futures: [], kind: 'trade-up', diff: 0 }
-      ];
+      const userLater = (s.picks || []).filter(p => teams.includes(p.team) && p.o !== pick.o);
+      let down = null;
+      for (let n = pick.o - 1; n >= Math.max(1, pick.o - 8) && !down; n--) {
+        const leadPick = (s.picks || []).find(p => p.o === n);
+        if (!leadPick || teams.includes(leadPick.team)) continue;
+        const extras = [null].concat(userLater.slice(0, 4));
+        for (const extra of extras) {
+          const givePicks = extra ? [pick.o, extra.o] : [pick.o];
+          const paid = givePicks.reduce((sum, o) => sum + chartVal(o), 0);
+          const recv = chartVal(n);
+          const ratio = recv / paid;
+          const jump = pick.o - n;
+          const band = typeof tradeDownRatioBand === 'function' ? tradeDownRatioBand(jump) : { min: 0.88, max: 1.12 };
+          if (ratio < band.min || ratio > band.max) continue;
+          const built = { from: leadPick.team, give: pick.o, givePicks, get: [n], getPicks: [n], future: 0, futures: [], kind: 'trade-down', diff: Math.round(recv - paid), ratio };
+          const vetted = typeof vetIncomingOffer === 'function' ? vetIncomingOffer(JSON.parse(JSON.stringify(built))) : built;
+          if (vetted) { down = vetted; break; }
+        }
+      }
+      let up = null;
+      for (let n = pick.o + 1; n <= pick.o + 16 && !up; n++) {
+        const leadPick = (s.picks || []).find(p => p.o === n);
+        if (!leadPick || teams.includes(leadPick.team)) continue;
+        const sweet = (s.picks || []).find(p => p.team === leadPick.team && p.o > n);
+        if (!sweet) continue;
+        const built = { from: leadPick.team, give: pick.o, givePicks: [pick.o], get: [n, sweet.o], getPicks: [n, sweet.o], future: 0, futures: [], kind: 'trade-up' };
+        const vetted = typeof vetIncomingOffer === 'function' ? vetIncomingOffer(JSON.parse(JSON.stringify(built))) : null;
+        if (vetted) up = vetted;
+      }
+      if (!down || !up) throw new Error('could not build vetted live directional offers for copy checks');
+      s.offers = [down, up];
       if (typeof renderOfferDesk === 'function') renderOfferDesk(true);
       return pick.o;
     })()`);
@@ -390,8 +416,11 @@ async function main() {
       return s && s.offers && s.offers[0] && s.offers[0].give;
     })()`);
     const liveExpected = await evaluate(page, `(() => {
-      const pick = window.__dcGetState().offers[0].give;
-      const downLead = Math.max(1, pick - 3);
+      const offers = window.__dcGetState().offers || [];
+      const down = offers.find(o => Math.min.apply(null, o.get || []) < o.give) || offers[0];
+      const up = offers.find(o => Math.min.apply(null, o.get || []) > o.give) || offers[1];
+      const pick = (up && up.give) || (down && down.give);
+      const downLead = down ? Math.min.apply(null, down.get || []) : Math.max(1, pick - 3);
       return {
         down: (typeof compFor === 'function' && (compFor(downLead) || {}).on_screen_line) || '',
         up: (typeof compFor === 'function' && (compFor(pick) || {}).on_screen_line) || ''
