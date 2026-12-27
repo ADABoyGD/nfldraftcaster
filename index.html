@@ -442,6 +442,18 @@ html,body{overflow-x:hidden;max-width:100%}
 #haul .haulplayer,.brow .pl .boardplayer{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:#e8c76688;text-underline-offset:3px}
 #haul .haulplayer:hover,.brow .pl .boardplayer:hover{color:#ffe9a8;text-decoration-color:#e8c766}
 #haul .haulplayer:focus-visible,.brow .pl .boardplayer:focus-visible{outline:2px solid #e8c766;outline-offset:2px;border-radius:3px}
+.vetacqbadge{display:inline-block;margin:0 4px 2px 0;padding:1px 6px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.03em;background:#8a4b12;color:#fff8e6;white-space:nowrap;vertical-align:middle}
+#haul .pick.haulvet{background:#fff4dc;padding:7px 6px;border-radius:6px;margin:4px 0;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+#haul .pick.haulvet b,#haul .pick.haulvet .small,.brow.haulvet .meta,.brow.haulvet .pl{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.rightrail .haulpanel h2{overflow-wrap:anywhere;line-height:1.25}
+.brow.haulvet{align-items:flex-start}
+.draftcomplete .vetacqbadge,#recapModal .vetacqbadge{background:#d3b56b;color:#071c31}
+.dchaul{width:100%;background:#0a2138;border:1px solid #23456e;border-radius:10px;padding:10px;min-width:0}
+.dchaul[hidden]{display:none!important}
+.dchaul h3{margin:0 0 8px;color:#e8c766;font-size:14px}
+.haulrecaprow{padding:7px 0;border-bottom:1px solid #1d3d63;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.haulrecaprow:last-child{border-bottom:0}
+.haulrecaprow .small{display:block;margin-top:3px;color:#bcd0ea;font-weight:700}
 </style><style>/* Gavin Dec 20: trade offers visible in right rail on the clock */
 .rightrail.offerslive .haulpanel .gradecard{padding:4px 12px 0}.rightrail.offerslive .gradecard .big{height:34px;width:40px;font-size:19px}
 .rightrail.offerslive .haulmeta{padding-bottom:6px}.rightrail.offerslive #haul{max-height:52px;margin-top:4px}
@@ -1423,19 +1435,19 @@ body.predraft-board-open #preDraftTrades{display:none!important}
 </section>
 <section class="lobbylive" id="lobbyLiveBar" hidden aria-live="polite"><div id="lobbyLiveText">Multiplayer lobby</div><button type="button" id="leaveLobbyBtn">Leave Lobby</button></section>
 <section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick any of the 32 teams. The war room is yours.</div><div id="intel" class="small"></div><button type="button" id="pause" hidden disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" hidden aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" hidden style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
-<section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="verdictbox" id="verdictBox"><div class="lbl">OUR VERDICT</div><p id="verdictText">Our verdict lands as soon as the last pick is in.</p></div><div class="dcrecapgrid"><div class="dcpickgrades" id="dcPickGrades"></div><div class="dcfuturecapital" id="dcFutureCapital"></div></div><div class="dcactions"><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" id="shareRecapBtn">Share Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div><div class="addrounds" id="dcAddRounds" hidden><button type="button" id="dcAddOneRound">Add 1 Round</button><button type="button" id="dcAddToRound7">Continue through Round 7</button></div><p class="inlinestatus" id="shareStatus" aria-live="polite"></p><p class="inlinestatus" id="adpCompleteStatus" aria-live="polite"></p></section>
+<section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="verdictbox" id="verdictBox"><div class="lbl">OUR VERDICT</div><p id="verdictText">Our verdict lands as soon as the last pick is in.</p></div><div class="dchaul" id="dcHaul" hidden></div><div class="dcrecapgrid"><div class="dcpickgrades" id="dcPickGrades"></div><div class="dcfuturecapital" id="dcFutureCapital"></div></div><div class="dcactions"><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" id="shareRecapBtn">Share Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div><div class="addrounds" id="dcAddRounds" hidden><button type="button" id="dcAddOneRound">Add 1 Round</button><button type="button" id="dcAddToRound7">Continue through Round 7</button></div><p class="inlinestatus" id="shareStatus" aria-live="polite"></p><p class="inlinestatus" id="adpCompleteStatus" aria-live="polite"></p></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll" tabindex="0" aria-label="Live draft board picks, scrollable"></div></aside><section class="panel bestpanel" id="bestPanel"><div class="besthead"><h2>BEST AVAILABLE</h2>
 <div class="weeklypulse" id="weeklyPulse">Updated</div>
 <label class="bestsearch"><span class="sr-only">Search</span><input id="q" type="search" placeholder="Search prospects" autocomplete="off"></label></div>
 <input type="hidden" id="pos" value="">
 <div class="poschipwrap" id="groupChips" role="group" aria-label="Position and need filters"><div class="poschips" id="posChips"></div><span class="chipfade" aria-hidden="true"></span></div>
-<div class="scroll bestscroll" tabindex="0" aria-label="Best available players, scrollable"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining" tabindex="0" aria-label="Remaining picks"></div><div id="haul" class="stripscroll" tabindex="0" aria-label="Your draft haul, scrollable">No picks yet.</div></div></section>
+<div class="scroll bestscroll" tabindex="0" aria-label="Best available players, scrollable"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2 id="haulTitle">YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining" tabindex="0" aria-label="Remaining picks"></div><div id="haul" class="stripscroll" tabindex="0" aria-label="Your draft haul, scrollable">No picks yet.</div></div></section>
 <section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite" tabindex="0" aria-label="Trade desk offers, scrollable"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
 <p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: DraftCaster consensus board, team needs, GM tendencies and trade pricing. Built by 32Nation.</p>
 </div>
 <dialog id="card"></dialog>
-<dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><canvas id="recapCanvas" width="1200" height="675"></canvas><div id="recapTeamPick" hidden><label>Needs team <select id="recapTeamSelect" aria-label="Team for needs filled"></select></label></div><div class="needsfilled" id="needsFilled"></div><div class="recapinsights" id="draftInsights"></div><div id="recapPickGrades"></div><div id="recapFutureCapital"></div><p class="inlinestatus" id="adpRecapStatus" aria-live="polite"></p><div class="addrounds" id="recapAddRounds" hidden><button type="button" id="recapAddOneRound">Add 1 Round</button><button type="button" id="recapAddToRound7">Continue through Round 7</button></div><div class="recapbtns"><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" id="shareRecapModalBtn">Share Recap</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div><p class="inlinestatus" id="recapShareStatus" aria-live="polite"></p></dialog>
+<dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><canvas id="recapCanvas" width="1200" height="675"></canvas><div id="recapTeamPick" hidden><label>Needs team <select id="recapTeamSelect" aria-label="Team for needs filled"></select></label></div><div class="needsfilled" id="needsFilled"></div><div class="recapinsights" id="draftInsights"></div><div class="dchaul" id="recapHaul" hidden></div><div id="recapPickGrades"></div><div id="recapFutureCapital"></div><p class="inlinestatus" id="adpRecapStatus" aria-live="polite"></p><div class="addrounds" id="recapAddRounds" hidden><button type="button" id="recapAddOneRound">Add 1 Round</button><button type="button" id="recapAddToRound7">Continue through Round 7</button></div><div class="recapbtns"><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" id="shareRecapModalBtn">Share Recap</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div><p class="inlinestatus" id="recapShareStatus" aria-live="polite"></p></dialog>
 <dialog id="rankModal" aria-label="Ranking Updates"><div class="rankhead"><h2>Ranking Updates</h2><button type="button" class="rankx" id="rankCloseX" aria-label="Close Ranking Updates">×</button></div><div id="rankBody"></div><button type="button" class="rankclose" id="rankCloseBtn">Close</button></dialog>
 <dialog id="counterModal" aria-label="Counter offer builder"><h2>Counter Offer</h2><p id="counterLead" class="small"></p><div class="countergrid"><div class="countercol"><h3>You Receive</h3><div id="counterReceive"></div></div><div class="countercol"><h3>You Give</h3><div id="counterGive"></div></div></div><div class="countermeta"><div class="counterstat"><div class="small">TRADE CHART</div><div id="counterChart">Select picks to price the deal.</div></div><div class="counterstat"><div class="willrow"><span class="small">GM WILLINGNESS</span><b id="counterWillLabel">-</b></div><div class="willbar" aria-hidden="true"><span id="counterWillBar" style="width:0%"></span></div><div class="small" id="counterWillNote">Live chart math updates as you toggle picks.</div></div></div><div id="counterMsg" aria-live="polite"></div><div class="counteracts"><button type="button" id="sendCounterBtn">Send Counter</button><button type="button" id="acceptRevisedBtn" hidden>Accept Revised Offer</button><button type="button" class="ghost" id="backCounterBtn">Back / Cancel</button></div></dialog>
 <dialog id="tradeUpModal" aria-label="Trade-up builder"><div class="tradeuphead"><h2>Trade-Up Builder</h2><button type="button" class="tradeupx" id="tradeUpCloseX" aria-label="Close Trade-Up Builder">×</button></div><p id="tradeUpLead" class="small"></p><label class="tradeuptargetlbl">Target pick<select id="tradeUpTarget" aria-label="Target pick to trade up for"></select></label><p id="tradeUpAsk" class="small"></p><div class="countergrid"><div class="countercol"><h3>You Receive</h3><div id="tradeUpReceive"></div></div><div class="countercol"><h3>You Give</h3><div id="tradeUpGive"></div></div></div><div class="countermeta"><div class="counterstat"><div class="small">TRADE CHART</div><div id="tradeUpChart">Select picks to price the deal.</div></div><div class="counterstat"><div class="willrow"><span class="small">GM WILLINGNESS</span><b id="tradeUpWillLabel">-</b></div><div class="willbar" aria-hidden="true"><span id="tradeUpWillBar" style="width:0%"></span></div><div class="small" id="tradeUpWillNote">Live chart math updates as you toggle picks.</div></div></div><div id="tradeUpMsg" aria-live="polite"></div><div class="counteracts"><button type="button" id="sendTradeUpBtn" disabled>Send Offer</button><button type="button" id="acceptTradeUpCounterBtn" hidden>Accept Counter</button><button type="button" class="ghost" id="cancelTradeUpBtn">Cancel</button></div></dialog>
@@ -4403,6 +4415,62 @@ function futureCapitalMoves(st){
   vetsOut:(st.vetAssets||[]).filter(v=>teams.includes(v.orig)&&!teams.includes(v.owner))
  };
 }
+function acquiredVeterans(st){
+ return futureCapitalMoves(st).vetsIn;
+}
+function vetAcquisitionTrade(v,st){
+ st=st||state;if(!v||!st)return null;
+ let trades=st.userTrades||[];
+ for(let i=trades.length-1;i>=0;i--){
+  if((trades[i].getVets||[]).includes(v.id))return trades[i];
+ }
+ return null;
+}
+function vetHaulDetail(v,st){
+ let from=(v&&(v.orig||v.team))||'';
+ let trade=vetAcquisitionTrade(v,st);
+ let detail=trade&&trade.line?trade.line:('Acquired from '+from);
+ return {from,detail,trade};
+}
+function haulHasContent(st){
+ st=st||state;
+ return !!(st&&((st.haul&&st.haul.length)||acquiredVeterans(st).length));
+}
+function haulCountLabel(st){
+ st=st||state;if(!st)return '';
+ let rookies=(st.haul||[]).length,vets=acquiredVeterans(st).length;
+ if(!vets)return '';
+ return rookies+' '+(rookies===1?'rookie':'rookies')+', '+vets+' veteran acquisition'+(vets===1?'':'s');
+}
+function haulVetRowHtml(v,st){
+ let info=vetHaulDetail(v,st);
+ return `<div class="pick haulvet" data-vet-id="${escHtml(v.id)}"><span class="vetacqbadge">VETERAN ACQUISITION</span> <b>${escHtml(v.name)}</b> (${escHtml(v.position)})<br><span class="small">From ${escHtml(info.from)}. ${escHtml(info.detail)}</span></div>`;
+}
+function haulVetBoardHtml(v,st){
+ let info=vetHaulDetail(v,st);
+ return `<div class="brow mine haulvet" data-vet-id="${escHtml(v.id)}"><div class="num">VET</div><div class="tm">${escHtml(v.owner||'')}<div class="meta">From ${escHtml(info.from)}</div></div><div><span class="pl">${escHtml(v.name)}</span><div class="meta">${escHtml(v.position)} · <span class="vetacqbadge">VETERAN ACQUISITION</span></div><div class="meta">${escHtml(info.detail)}</div></div><div></div></div>`;
+}
+function haulRecapHtml(st){
+ st=st||state;if(!st)return '';
+ let vets=acquiredVeterans(st);
+ if(!vets.length)return '';
+ let rookies=st.haul||[];
+ let count=haulCountLabel(st);
+ let rows=rookies.map(x=>`<div class="haulrecaprow"><b>R${x.round} #${x.pick}</b> ${escHtml(x.player.name)} (${escHtml(x.player.position)}, ${escHtml(x.player.school)})</div>`).join('');
+ rows+=vets.map(v=>{
+  let info=vetHaulDetail(v,st);
+  return `<div class="haulrecaprow haulvet"><span class="vetacqbadge">VETERAN ACQUISITION</span> <b>${escHtml(v.name)}</b> (${escHtml(v.position)}, from ${escHtml(info.from)})<span class="small">${escHtml(info.detail)}</span></div>`;
+ }).join('');
+ return `<h3>Draft Haul</h3><p class="small">${escHtml(count)}.</p>${rows}`;
+}
+function paintHaulRecap(){
+ let html=haulRecapHtml(state);
+ ['dcHaul','recapHaul'].forEach(id=>{
+  let el=$(id);if(!el)return;
+  if(!html){el.hidden=true;el.innerHTML='';return}
+  el.hidden=false;el.innerHTML=html;
+ });
+}
 function futureCapitalSummary(st){
  let m=futureCapitalMoves(st);
  let acq=m.acquired.map(a=>'2028 R'+a.round+' (via '+a.orig+')');
@@ -4411,10 +4479,11 @@ function futureCapitalSummary(st){
 }
 function pickGradeRowsHtml(){
  if(!state||!state.haul.length)return '<p class="small">No user picks yet.</p>';
- return `<table class="pickgradetable"><thead><tr><th>Pick</th><th>Player</th><th>Pos</th><th>School</th><th>Value</th><th>Grade</th></tr></thead><tbody>${state.haul.map(x=>{
+ let rows=state.haul.map(x=>{
   let score=x.score??pickScore(x.pick,x.player,x.need),grade=pickLetterGrade(score),spots=x.pick-x.player.consensus_rank;
   return `<tr><td>R${x.round} #${x.pick}</td><td>${escHtml(x.player.name)}</td><td>${escHtml(x.player.position)}</td><td>${escHtml(x.player.school)}</td><td>Consensus #${x.player.consensus_rank} vs #${x.pick} (${spots>=0?'+':''}${spots})</td><td><b>${grade}</b></td></tr>`;
- }).join('')}</tbody></table>`;
+ }).join('');
+ return `<table class="pickgradetable"><thead><tr><th>Pick</th><th>Player</th><th>Pos</th><th>School</th><th>Value</th><th>Grade</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function futureCapitalHtml(){
  let sum=futureCapitalSummary(state);
@@ -4431,6 +4500,7 @@ function futureCapitalHtml(){
 }
 function paintGradeRecap(){
  let picks=pickGradeRowsHtml(),cap=futureCapitalHtml();
+ paintHaulRecap();
  ['dcPickGrades','recapPickGrades'].forEach(id=>{let el=$(id);if(el)el.innerHTML='<h3>Pick-by-Pick Grades</h3>'+picks});
  ['dcFutureCapital','recapFutureCapital'].forEach(id=>{let el=$(id);if(el)el.innerHTML=cap});
 }
@@ -4463,17 +4533,28 @@ function ourVerdict(st){
  if(trades.moved)out.push(fillCopy(copySeedPick(COPY.vTrade,'vt'+st.team),{gain:trades.gained.length?'pick'+(trades.gained.length===1?' ':'s ')+trades.gained.join(', '):'no new picks',lost:trades.lost.join(', ')||'nothing'}));
  let vetLines=(st.userTrades||[]).filter(t=>(t.getVets&&t.getVets.length)||(t.giveVets&&t.giveVets.length)).map(t=>t.line).filter(Boolean);
  if(vetLines.length)out.push('Veteran trades: '+vetLines.join(' '));
+ let vetsNow=acquiredVeterans(st);
+ if(vetsNow.length)out.push('Veteran acquisitions in the haul: '+vetsNow.map(v=>v.name+' ('+v.position+', from '+v.orig+')').join(', ')+'.');
  let cap=futureCapitalSummary(st);
  if(cap.acquired.length)out.push('2028 capital gained: '+cap.acquired.join(', ')+'. That extra future stock helps the overall class outlook.');
  else if(cap.sent.length)out.push('2028 capital sent out: '+cap.sent.join(', ')+'.');
  return out.join(' ').replace(/\u2014/g,', ');
 }
 function recapText(){
- if(!state||!state.haul.length)return '';
+ if(!haulHasContent(state))return '';
  let team=D.teams[state.team].name,score=Math.round(classScore()),lines=[`${team} 2027 DraftCaster Recap`,`Class Grade: ${classGrade()} (${score})`,`Our Verdict: ${ourVerdict(state)}`,''];
+ let count=haulCountLabel(state);
+ if(count)lines.push('Draft haul: '+count,'');
  lines.push('Pick-by-pick grades');
  state.haul.forEach(x=>{let g=pickLetterGrade(x.score??pickScore(x.pick,x.player,x.need));lines.push(`R${x.round} #${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) consensus #${x.player.consensus_rank} ${g}`)});
  let cap=futureCapitalSummary(state);
+ if(cap.moves.vetsIn.length){
+  lines.push('','Veteran acquisitions');
+  cap.moves.vetsIn.forEach(v=>{
+   let info=vetHaulDetail(v,state);
+   lines.push('VETERAN ACQUISITION '+v.name+' ('+v.position+', from '+v.orig+'). '+info.detail);
+  });
+ }
  lines.push('','2028 Picks Picked Up: '+(cap.acquired.length?cap.acquired.join(', '):'none'));
  if(cap.sent.length)lines.push('2028 picks traded away: '+cap.sent.join(', '));
  if(cap.moves.vetsIn.length)lines.push('Veterans acquired: '+cap.moves.vetsIn.map(v=>v.name).join(', '));
@@ -4492,7 +4573,8 @@ function paintDraftComplete(){
  let teams=userTeamsList();
  let label=teams.length>1?(teams.length===32?'All 32 teams':teams.length+' teams'):D.teams[state.team].name;
  let score=Math.round(classScore()),cap=futureCapitalSummary(state);
- let s=$('dcSummary');if(s)s.textContent=`${label} class is in. Grade ${classGrade()||'-'} (${score}). ${cap.acquired.length?'2028 picks picked up: '+cap.acquired.join(', ')+'.':'No 2028 picks acquired.'}`;
+ let count=haulCountLabel(state);
+ let s=$('dcSummary');if(s)s.textContent=`${label} class is in. Grade ${classGrade()||'-'} (${score}). ${count?'Haul: '+count+'. ':''}${cap.acquired.length?'2028 picks picked up: '+cap.acquired.join(', ')+'.':'No 2028 picks acquired.'}`;
  let v=$('verdictText');if(v)v.textContent=ourVerdict(state);
  paintGradeRecap();
  syncAddRoundsUi();
@@ -4560,15 +4642,31 @@ async function drawCard(w,h,name,targetCanvas){
  x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.015)}px Arial`;x.fillText('OUR VERDICT',pad+w*.015,verdictY+h*.034);
  x.fillStyle='#fff';x.font=`600 ${Math.round(w*(portrait?.024:.0155))}px Arial`;
  wrapCanvasText(x,state&&state.haul.length?ourVerdict(state):'Start a draft, make picks, then download your recap.',pad+w*.015,verdictY+h*.066,contentW-w*.03,h*.034,portrait?4:3);
- let haul=state?.haul||[],show=haul.slice(0,10),extra=Math.max(0,haul.length-10);
+ let haul=state?.haul||[],vets=acquiredVeterans(state),vetShow=vets.slice(0,portrait?3:2);
+ let rookieSlots=Math.max(0,(portrait?10:10)-vetShow.length);
+ let show=haul.slice(0,rookieSlots),extra=Math.max(0,haul.length-show.length);
  let labelY=verdictY+verdictH+h*.040;
- x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.015)}px Arial`;x.fillText('PICK BY PICK',pad,labelY);
+ x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.015)}px Arial`;x.fillText(vetShow.length?'DRAFT HAUL':'PICK BY PICK',pad,labelY);
  let footerH=h*.075,top=labelY+h*.018,availH=h-footerH-top;
  let cols=portrait?1:2,rows=portrait?10:5;
  let colW=portrait?contentW:w*.45,rowH=availH/rows;
- show.forEach((p,i)=>{
+ let cards=show.map(p=>({kind:'pick',p})).concat(vetShow.map(v=>({kind:'vet',v})));
+ cards.forEach((card,i)=>{
   let col=portrait?0:(i<5?0:1),row=portrait?i:i%5,px=pad+col*(colW+w*.02),py=top+row*rowH;
   x.fillStyle=i%2?'#0d273f':'#102b46';x.fillRect(px,py,colW,rowH-5);
+  if(card.kind==='vet'){
+   let v=card.v,info=vetHaulDetail(v,state);
+   x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.013)}px Arial`;x.fillText('VET',px+10,py+rowH*.46);
+   x.fillStyle='#fff';x.font=`800 ${Math.round(w*(portrait?.026:.0155))}px Arial`;
+   let label=v.name;let maxLabel=colW*(portrait?.68:.58);
+   if(x.measureText(label).width>maxLabel){while(label.length&&x.measureText(label+'...').width>maxLabel)label=label.slice(0,-1);label+='...'}
+   x.fillText(label,px+w*.048,py+rowH*.44);
+   x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*(portrait?.021:.0125))}px Arial`;x.fillText(`${v.position} · from ${info.from}`,px+w*.048,py+rowH*.74);
+   x.fillStyle='#d3b56b';x.fillRect(px+colW-42,py+8,34,24);
+   x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.011)}px Arial`;x.textAlign='center';x.fillText('ACQ',px+colW-25,py+25);x.textAlign='left';
+   return;
+  }
+  let p=card.p;
   x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.016)}px Arial`;x.fillText('#'+p.pick,px+10,py+rowH*.46);
   x.fillStyle='#fff';x.font=`800 ${Math.round(w*(portrait?.026:.0155))}px Arial`;
   let label=p.player.name;let maxLabel=colW*(portrait?.68:.58);
@@ -4579,12 +4677,12 @@ async function drawCard(w,h,name,targetCanvas){
   x.fillStyle=gradeColor(pg);x.fillRect(px+colW-42,py+8,34,24);
   x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.013)}px Arial`;x.textAlign='center';x.fillText(pg,px+colW-25,py+25);x.textAlign='left';
  });
- if(!show.length){x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*.018)}px Arial`;x.fillText('No picks yet.',pad,top+h*.05)}
+ if(!cards.length){x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*.018)}px Arial`;x.fillText('No picks yet.',pad,top+h*.05)}
  let footY=h-h*.038;
  x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*(portrait?.027:.017))}px Arial`;x.fillText('NFLDRAFTCASTER.COM',pad,footY);
  x.fillStyle='#dbe7f5';x.font=`700 ${Math.round(w*(portrait?.020:.013))}px Arial`;
  let cap=futureCapitalSummary(state);
- let tag='Built by 32Nation. The most powerful seat in the war room.'+(extra?`  +${extra} more picks`:'')+(cap.acquired.length?'  2028: '+cap.acquired.slice(0,3).join(', '):'');
+ let tag='Built by 32Nation. The most powerful seat in the war room.'+(extra?`  +${extra} more picks`:'')+(vets.length?'  Vets: '+vets.slice(0,2).map(v=>v.name).join(', '):'')+(cap.acquired.length?'  2028: '+cap.acquired.slice(0,3).join(', '):'');
  if(portrait)x.fillText(tag,pad,footY+h*.030);
  else{x.textAlign='right';x.fillText(tag,w-pad,footY);x.textAlign='left'}
  if(name){let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
@@ -4632,14 +4730,16 @@ function paintRecapExtras(){
  syncAddRoundsUi();
 }
 function recapShareText(){
- if(!state||!state.haul.length)return '';
+ if(!haulHasContent(state))return '';
  let team=D.teams[recapFocusTeam()]?D.teams[recapFocusTeam()].name:D.teams[state.team].name;
- let top=state.haul.slice(0,3).map(x=>x.player.name).join(', ');
+ let top=state.haul.slice(0,3).map(x=>x.player.name).join(', ')||'none';
  let cap=futureCapitalSummary(state);
- return `${team} 2027 DraftCaster recap. Class grade ${classGrade()||'-'} (${Math.round(classScore())}). Top picks: ${top}. 2028 picks picked up: ${cap.acquired.length?cap.acquired.join(', '):'none'}. Rostered Players Acquired: ${cap.moves.vetsIn.length?cap.moves.vetsIn.map(v=>v.name).join(', '):'none'}. Rostered Players Traded Away: ${cap.moves.vetsOut.length?cap.moves.vetsOut.map(v=>v.name).join(', '):'none'}. https://nfldraftcaster.com`;
+ let count=haulCountLabel(state);
+ let vetBit=cap.moves.vetsIn.length?cap.moves.vetsIn.map(v=>v.name+' ('+v.position+', from '+v.orig+')').join(', '):'none';
+ return `${team} 2027 DraftCaster recap. Class grade ${classGrade()||'-'} (${Math.round(classScore())}). ${count?'Haul: '+count+'. ':''}Top picks: ${top}. 2028 picks picked up: ${cap.acquired.length?cap.acquired.join(', '):'none'}. Rostered Players Acquired: ${vetBit}. Rostered Players Traded Away: ${cap.moves.vetsOut.length?cap.moves.vetsOut.map(v=>v.name).join(', '):'none'}. https://nfldraftcaster.com`;
 }
 async function shareRecap(){
- if(!state||!state.haul.length){setInlineStatus('shareStatus','Finish a draft to share the recap.');setInlineStatus('recapShareStatus','Finish a draft to share the recap.');return}
+ if(!haulHasContent(state)){setInlineStatus('shareStatus','Finish a draft to share the recap.');setInlineStatus('recapShareStatus','Finish a draft to share the recap.');return}
  paintDraftComplete();
  let canvas=$('recapCanvas');
  await drawCard(1200,675,null,canvas);
@@ -4742,14 +4842,14 @@ function bindTier1Ui(){
  if(typeof renderRemaining==='function')renderRemaining();
 }
 function openRecapModal(){
- if(!state||!state.haul.length){setInlineStatus('shareStatus','Finish a draft to open the recap card.');return}
+ if(!haulHasContent(state)){setInlineStatus('shareStatus','Finish a draft to open the recap card.');return}
  paintDraftComplete();
  paintRecapExtras();
  let canvas=$('recapCanvas');drawCard(1200,675,null,canvas);
  let dlg=$('recapModal');if(dlg.open)dlg.close();dlg.showModal();
 }
 async function copyTextRecap(btn){
- if(!state||!state.haul.length){setInlineStatus('shareStatus','Finish a draft to copy the recap.');return}
+ if(!haulHasContent(state)){setInlineStatus('shareStatus','Finish a draft to copy the recap.');return}
  let txt=recapText();
  try{await navigator.clipboard.writeText(txt)}catch(e){let ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
  let b=btn||$('copyRecapBtn');if(b){let old=b.textContent;b.textContent='Copied!';setTimeout(()=>{b.textContent=old},1600)}
@@ -5149,9 +5249,13 @@ window.closePlayerCard=closePlayerCard;
  });
 })();
 function renderHaul(){
- if(!state||!state.haul.length){$('haul').textContent='No picks yet.';$('grade').textContent='';return}
- $('grade').textContent='Class grade '+classGrade();
- $('haul').innerHTML=state.haul.map(x=>`<div class="pick" data-player-rank="${x.player.consensus_rank}" title="View ${escHtml(x.player.name)} profile"><b>R${x.round} #${x.pick}</b> <button type="button" class="haulplayer" aria-label="View profile for ${escHtml(x.player.name)}">${escHtml(x.player.name)}</button> (${x.player.position}) <span class="badge">${x.grade}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('');
+ let vets=state?acquiredVeterans(state):[];
+ let title=$('haulTitle');
+ if(title)title.textContent='YOUR HAUL';
+ if(!state||(!state.haul.length&&!vets.length)){$('haul').textContent='No picks yet.';$('grade').textContent='';return}
+ $('grade').textContent=state.haul.length?('Class grade '+classGrade()):'';
+ let count=vets.length?`<div class="small haulcount">${escHtml(haulCountLabel(state))}</div>`:'';
+ $('haul').innerHTML=count+state.haul.map(x=>`<div class="pick" data-player-rank="${x.player.consensus_rank}" title="View ${escHtml(x.player.name)} profile"><b>R${x.round} #${x.pick}</b> <button type="button" class="haulplayer" aria-label="View profile for ${escHtml(x.player.name)}">${escHtml(x.player.name)}</button> (${x.player.position}) <span class="badge">${x.grade}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('')+vets.map(v=>haulVetRowHtml(v,state)).join('');
 }
 function share(){
  if(!state||!state.done)return;
@@ -5769,10 +5873,10 @@ window.__resetFuturePicks=()=>futureUsed.clear();
 window.__syncFutureUsed=()=>{futureUsed.clear();((state&&state.userFutureSent)||[]).forEach(r=>futureUsed.add(r))};
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replaceAll('-','+').replaceAll('_','/')))));
-function payload(){return {t:state?.team||document.getElementById('team').value,g:typeof classGrade=='function'?classGrade():'',h:(state?.haul||[]).map(x=>[x.pick,x.player.consensus_rank,x.grade]),d:new Date().toISOString().slice(0,10)}}
+function payload(){let vets=typeof acquiredVeterans==='function'?acquiredVeterans(state):[];return {t:state?.team||document.getElementById('team').value,g:typeof classGrade=='function'?classGrade():'',h:(state?.haul||[]).map(x=>[x.pick,x.player.consensus_rank,x.grade]),v:vets.map(v=>[v.name,v.position,v.orig]),d:new Date().toISOString().slice(0,10)}}
 function shareURL(){return location.origin+'/#r='+enc(payload())}
-document.getElementById('shareLink').onclick=async()=>{await navigator.clipboard.writeText(shareURL());let box=document.getElementById('sharedRecap');if(box)box.innerHTML='<b>Share link copied.</b> It encodes team, picks and grades in the URL.';};
-if(location.hash.startsWith('#r=')){try{let r=dec(location.hash.slice(3));let names=r.h.map(x=>{let p=D?.prospects.find(y=>y.consensus_rank==x[1]);return `#${x[0]} ${p?p.name+' ('+p.position+', '+p.school+')':'Rank '+x[1]} ${x[2]}`});document.getElementById('sharedRecap').innerHTML='<b>Shared recap:</b> '+r.t+' grade '+(r.g||'-')+'<br>'+names.join('<br>')}catch(e){}}
+document.getElementById('shareLink').onclick=async()=>{await navigator.clipboard.writeText(shareURL());let box=document.getElementById('sharedRecap');if(box)box.innerHTML='<b>Share link copied.</b> It encodes team, picks, grades, and veteran acquisitions in the URL.';};
+if(location.hash.startsWith('#r=')){try{let r=dec(location.hash.slice(3));let names=r.h.map(x=>{let p=D?.prospects.find(y=>y.consensus_rank==x[1]);return `#${x[0]} ${p?p.name+' ('+p.position+', '+p.school+')':'Rank '+x[1]} ${x[2]}`});(r.v||[]).forEach(x=>names.push('VETERAN ACQUISITION '+x[0]+' ('+x[1]+', from '+x[2]+')'));document.getElementById('sharedRecap').innerHTML='<b>Shared recap:</b> '+r.t+' grade '+(r.g||'-')+'<br>'+names.join('<br>')}catch(e){}}
 document.getElementById('card169').onclick=()=>drawCard(1920,1080,'draftcaster-16x9.png');
 document.getElementById('card916').onclick=()=>drawCard(1080,1920,'draftcaster-9x16.png');
 // Ledger + voting refresh
@@ -5780,7 +5884,8 @@ setInterval(()=>{
  if(!state)return;
  let next=state.picks.slice(state.idx).find(p=>isUserTeam(p.team));
  let odds=next?avail().slice(0,8).map(p=>{let gap=next.o-expectedSlot(p);let scarcity=draftPool().filter(q=>q.position==p.position&&!state.taken.has(q.consensus_rank)).length;let pct=Math.max(2,Math.min(98,Math.round(88-gap*5-(p.position=='QB'?12:0))));return `${p.name}: ${pct}% to reach #${next.o} (${scarcity} ${p.position} left)`}).join('<br>'):'Draft complete.';
- document.getElementById('ledger').innerHTML=(state.haul.length?state.haul.map(x=>{let exp=Math.round(expectedSlot(x.player));let surplus=Math.round(exp-x.pick);return `<b>#${x.pick} ${x.player.name} ${x.grade}</b> consensus #${x.player.consensus_rank}, expected slot ${exp}, ${surplus>=0?'steal +'+surplus:'reach '+surplus}, need weight ${x.need}, value ${x.value>=0?'+':''}${x.value}. Grade starts at 80 for an at-slot pick, then adds steal/reach, need, and positional value.`}).join('<br>'):'No user picks yet.')+'<hr><b>Availability odds</b><br>'+odds;
+ let vetLedger=typeof acquiredVeterans==='function'?acquiredVeterans(state):[];
+ document.getElementById('ledger').innerHTML=(state.haul.length?state.haul.map(x=>{let exp=Math.round(expectedSlot(x.player));let surplus=Math.round(exp-x.pick);return `<b>#${x.pick} ${x.player.name} ${x.grade}</b> consensus #${x.player.consensus_rank}, expected slot ${exp}, ${surplus>=0?'steal +'+surplus:'reach '+surplus}, need weight ${x.need}, value ${x.value>=0?'+':''}${x.value}. Grade starts at 80 for an at-slot pick, then adds steal/reach, need, and positional value.`}).join('<br>'):'No user picks yet.')+(vetLedger.length?'<hr><b>Veteran acquisitions</b><br>'+vetLedger.map(v=>{let info=typeof vetHaulDetail==='function'?vetHaulDetail(v,state):{from:v.orig,detail:''};return `<b>VETERAN ACQUISITION ${escHtml(v.name)}</b> ${escHtml(v.position)}, from ${escHtml(info.from)}. ${escHtml(info.detail)}`}).join('<br>'):'')+'<hr><b>Availability odds</b><br>'+odds;
  let pick=cur();
  if(pick&&isUserTeam(pick.team)){let top=avail().slice(0,5);document.getElementById('votes').innerHTML='<b>Audience vote: who should we draft?</b>'+top.map(p=>`<div class="vote"><span>#${p.consensus_rank} ${p.name} (${p.position})</span><span><button class="ghost" onclick="window.__vote(${p.consensus_rank})">Vote</button> ${votes[p.consensus_rank]||0}</span></div>`).join('')}
 },1200);
@@ -5888,7 +5993,7 @@ window.toggleQueue=function(r){window.__queue.has(r)?window.__queue.delete(r):wi
 function renderTab(){
  let el=document.getElementById('draftBoard');if(!el||!window.D&&typeof D=='undefined')return;
  if(window.__tab=='order'){renderDraftBoard();return}
- if(window.__tab=='mine'){el.innerHTML=(state?.haul?.length?state.haul.map(x=>`<div class="brow mine" data-player-rank="${x.player.consensus_rank}" title="View ${x.player.name} profile"><div class="num">${x.pick}</div><div class="tm">${x.team}<div class="meta">Round ${x.round}</div></div><div><span class="pl"><button type="button" class="boardplayer" aria-label="View profile for ${x.player.name}">${x.player.name}</button></span><div class="meta">${x.player.position} · ${x.player.school}</div></div><div><span class="badge">${x.grade}</span></div></div>`).join(''):'<p class="small">No picks yet. Your picks will land here.</p>');return}
+ if(window.__tab=='mine'){let vets=state&&typeof acquiredVeterans==='function'?acquiredVeterans(state):[];let rookies=state?.haul||[];el.innerHTML=((rookies.length||vets.length)?(rookies.map(x=>`<div class="brow mine" data-player-rank="${x.player.consensus_rank}" title="View ${x.player.name} profile"><div class="num">${x.pick}</div><div class="tm">${x.team}<div class="meta">Round ${x.round}</div></div><div><span class="pl"><button type="button" class="boardplayer" aria-label="View profile for ${x.player.name}">${x.player.name}</button></span><div class="meta">${x.player.position} · ${x.player.school}</div></div><div><span class="badge">${x.grade}</span></div></div>`).join('')+vets.map(v=>haulVetBoardHtml(v,state)).join('')):'<p class="small">No picks yet. Your picks will land here.</p>');return}
  if(window.__tab=='queue'){let qs=[...window.__queue].map(r=>D.prospects.find(p=>p.consensus_rank==r)).filter(Boolean);el.innerHTML=qs.length?qs.map(p=>`<div class="brow"><div class="num">${p.consensus_rank}</div><div class="tm">${p.position}</div><div><span class="pl">${p.name}</span><div class="meta">${p.school} · ${p.projected_range||''}</div></div><div>${state&&isUserTeam(cur()?.team)?`<button type="button" class="draftbtn" data-draft-rank="${p.consensus_rank}" onclick="draft(${p.consensus_rank})">Draft</button>`:''}</div></div>`).join(''):'<p class="small">Queue is empty. Tap + next to a prospect in Best Available.</p>';return}
  if(window.__tab=='depth'){let t=D.teams[document.getElementById('team').value];el.innerHTML='<p class="small"><b>'+t.name+' needs</b></p>'+t.needs.map(n=>`<div class="brow"><div class="num">${n.weight??n.w}</div><div class="tm">${n.pos}</div><div><span class="pl">Need weight</span><div class="meta">${(n.weight??n.w)>75?'Critical need':(n.weight??n.w)>50?'Real need':'Depth'}</div></div><div></div></div>`).join('')+'<p class="small">'+(t.tend||[]).join(' ')+'</p>';return}
 }
