@@ -28,12 +28,13 @@
     "check:persist": "node tools/check-persist-browser.js",
     "check:phone-back": "node tools/check-phone-back-browser.js",
     "check:predraft-trades": "node tools/check-predraft-trades-browser.js",
+    "check:trade-accepted": "node tools/check-trade-accepted-browser.js",
     "check:war-room": "node tools/check-war-room-browser.js",
     "check:haul-veterans": "node tools/check-haul-veterans-browser.js",
     "fetch-snapshots": "node tools/fetch-rankings-snapshots.js",
     "recalc-rankings": "node tools/recalculate-rankings.js",
     "refresh-order": "node tools/fetch-tankathon-order.js && node tools/recalculate-rankings.js --refresh-order",
-    "test": "node tools/validate-data.js && node tools/test-rankings.js && node tools/check-seo.js && node tools/check-undo-browser.js && node tools/check-board-browser.js && node tools/check-tier1-browser.js && node tools/check-veterans-browser.js && node tools/check-wave3-browser.js && node tools/check-setup-bigboard-browser.js && node tools/check-headshots-browser.js && node tools/check-player-card-close-browser.js && node tools/check-player-card-video-browser.js && node tools/check-forty-browser.js && node tools/check-pff-analytics-browser.js && node tools/check-hbw-header-browser.js && node tools/check-trade-room-browser.js && node tools/check-trade-up-browser.js && node tools/check-predraft-offers-browser.js && node tools/check-predraft-offer-vetting-browser.js && node tools/check-remaining-picks-browser.js && node tools/check-draft-button-browser.js && node tools/check-persist-browser.js && node tools/check-phone-back-browser.js && node tools/check-predraft-trades-browser.js && node tools/check-war-room-browser.js && node tools/check-haul-veterans-browser.js",
+    "test": "node tools/validate-data.js && node tools/test-rankings.js && node tools/check-seo.js && node tools/check-undo-browser.js && node tools/check-board-browser.js && node tools/check-tier1-browser.js && node tools/check-veterans-browser.js && node tools/check-wave3-browser.js && node tools/check-setup-bigboard-browser.js && node tools/check-headshots-browser.js && node tools/check-player-card-close-browser.js && node tools/check-player-card-video-browser.js && node tools/check-forty-browser.js && node tools/check-pff-analytics-browser.js && node tools/check-hbw-header-browser.js && node tools/check-trade-room-browser.js && node tools/check-trade-up-browser.js && node tools/check-predraft-offers-browser.js && node tools/check-predraft-offer-vetting-browser.js && node tools/check-remaining-picks-browser.js && node tools/check-draft-button-browser.js && node tools/check-persist-browser.js && node tools/check-phone-back-browser.js && node tools/check-predraft-trades-browser.js && node tools/check-trade-accepted-browser.js && node tools/check-war-room-browser.js && node tools/check-haul-veterans-browser.js",
     "build": "node tools/decode-assets.js"
   },
   "dependencies": {

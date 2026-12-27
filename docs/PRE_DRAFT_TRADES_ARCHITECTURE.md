@@ -48,7 +48,7 @@ Do not add extra keys to this public file.
 
 The top navigation has three tabs: Simulator, Big Board, and NFL Draft News.
 
-Before Pick 1, Setup Propose trade opens the same Trade Room used in the live draft. Users can trade 2027 picks, 2028 future picks, and rostered players. Setup Trade offers still opens the incoming-offer modal. Completed deals update pick and player inventories immediately and carry into Start Draft.
+Before Pick 1, Setup Propose trade opens the same Trade Room used in the live draft. Users can trade 2027 picks, 2028 future picks, and rostered players. Setup Trade offers still opens the incoming-offer modal. Completed deals update pick and player inventories immediately and carry into Start Draft. A short TRADE ACCEPTED banner confirms the deal, then auto-dismisses so the user can keep moving. Declined or countered proposals show an immediate on-screen response.
 
 The Live Trade Room uses the same player and pick ledger after Start Draft. Both moments share search, position pills, partner chips, League Trade Block, and Undo.
 

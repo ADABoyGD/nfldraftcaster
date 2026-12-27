@@ -578,6 +578,30 @@ html,body{overflow-x:hidden;max-width:100%}
  #preDraftOffersModal{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 16px);padding:12px}
  #preDraftOffersModal .offeracts button,#preDraftOffersActs button{flex:1 1 120px}
 }
+#tradeAcceptedConfetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#tradeAcceptedPop,#tradeResponsePop{position:fixed;inset:auto;left:50%;top:12px;right:auto;bottom:auto;transform:translateX(-50%);z-index:250;width:min(560px,calc(100vw - 16px));max-width:min(560px,calc(100vw - 16px));height:auto;margin:0;padding:10px 14px 11px;border-radius:12px;cursor:pointer;box-shadow:0 10px 28px #000a;overflow:visible}
+#tradeAcceptedPop{background:linear-gradient(180deg,#12325a,#071c31);color:#fff;border:2px solid #e8c766}
+#tradeAcceptedPop:not(:popover-open),#tradeResponsePop:not(:popover-open),#tradeAcceptedConfetti[hidden]{display:none!important}
+#tradeAcceptedPop:popover-open,#tradeResponsePop:popover-open{display:block}
+#tradeAcceptedPop.show{animation:tradeAcceptedPulse 1.7s ease-out}
+#tradeAcceptedKicker{margin:0;color:#e8c766;font-size:11px;font-weight:800;letter-spacing:.12em}
+#tradeAcceptedTitle{display:block;margin:1px 0 3px;color:#fffefa;font-family:Oswald,Impact,sans-serif;font-size:26px;line-height:1;letter-spacing:.6px}
+#tradeAcceptedLine{margin:0;color:#eef4ff;font-size:14px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+#tradeResponsePop{background:#3a2208;color:#fff6d8;border:2px solid #e8c766}
+#tradeResponseText{margin:0;font-size:14px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+#tradeRoomMsg{min-height:1.35em;margin:8px 0 0;padding:8px 10px;border-radius:8px;color:#ffe9a8;font-weight:800;line-height:1.35}
+#tradeRoomMsg:empty{min-height:0;margin:0;padding:0}
+#tradeRoomMsg:not(:empty){background:#071a30;border:1px solid #e8c766}
+@keyframes tradeAcceptedPulse{0%{transform:translateX(-50%) scale(.96);box-shadow:0 0 0 0 #e8c76600,0 10px 28px #000a}28%{transform:translateX(-50%) scale(1.03);box-shadow:0 0 0 6px #e8c76666,0 0 28px #e8c766aa}100%{transform:translateX(-50%) scale(1);box-shadow:0 10px 28px #000a}}
+@media(max-width:760px){
+ #tradeAcceptedPop,#tradeResponsePop{top:8px;width:calc(100vw - 16px);padding:9px 12px 10px}
+ #tradeAcceptedTitle{font-size:24px}
+ #tradeAcceptedLine,#tradeResponseText{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #tradeAcceptedPop.show{animation:none}
+ #tradeAcceptedConfetti{display:none!important}
+}
 .vetgroup{margin-top:8px;border-top:1px solid #1d3d63;padding-top:6px}
 .vetgroup summary{cursor:pointer;color:#e8c766;font-weight:800;font-size:13px;list-style:none}
 .vetgroup summary::-webkit-details-marker{display:none}
@@ -1428,6 +1452,8 @@ body.predraft-board-open #preDraftTrades{display:none!important}
 <dialog id="counterModal" aria-label="Counter offer builder"><h2>Counter Offer</h2><p id="counterLead" class="small"></p><div class="countergrid"><div class="countercol"><h3>You Receive</h3><div id="counterReceive"></div></div><div class="countercol"><h3>You Give</h3><div id="counterGive"></div></div></div><div class="countermeta"><div class="counterstat"><div class="small">TRADE CHART</div><div id="counterChart">Select picks to price the deal.</div></div><div class="counterstat"><div class="willrow"><span class="small">GM WILLINGNESS</span><b id="counterWillLabel">-</b></div><div class="willbar" aria-hidden="true"><span id="counterWillBar" style="width:0%"></span></div><div class="small" id="counterWillNote">Live chart math updates as you toggle picks.</div></div></div><div id="counterMsg" aria-live="polite"></div><div class="counteracts"><button type="button" id="sendCounterBtn">Send Counter</button><button type="button" id="acceptRevisedBtn" hidden>Accept Revised Offer</button><button type="button" class="ghost" id="backCounterBtn">Back / Cancel</button></div></dialog>
 <dialog id="tradeUpModal" aria-label="Trade-up builder"><div class="tradeuphead"><h2>Trade-Up Builder</h2><button type="button" class="tradeupx" id="tradeUpCloseX" aria-label="Close Trade-Up Builder">×</button></div><p id="tradeUpLead" class="small"></p><label class="tradeuptargetlbl">Target pick<select id="tradeUpTarget" aria-label="Target pick to trade up for"></select></label><p id="tradeUpAsk" class="small"></p><div class="countergrid"><div class="countercol"><h3>You Receive</h3><div id="tradeUpReceive"></div></div><div class="countercol"><h3>You Give</h3><div id="tradeUpGive"></div></div></div><div class="countermeta"><div class="counterstat"><div class="small">TRADE CHART</div><div id="tradeUpChart">Select picks to price the deal.</div></div><div class="counterstat"><div class="willrow"><span class="small">GM WILLINGNESS</span><b id="tradeUpWillLabel">-</b></div><div class="willbar" aria-hidden="true"><span id="tradeUpWillBar" style="width:0%"></span></div><div class="small" id="tradeUpWillNote">Live chart math updates as you toggle picks.</div></div></div><div id="tradeUpMsg" aria-live="polite"></div><div class="counteracts"><button type="button" id="sendTradeUpBtn" disabled>Send Offer</button><button type="button" id="acceptTradeUpCounterBtn" hidden>Accept Counter</button><button type="button" class="ghost" id="cancelTradeUpBtn">Cancel</button></div></dialog>
 <dialog id="preDraftOffersModal" aria-label="Pre-draft trade offers"><div class="tradeuphead"><h2>Pre-draft trade offers</h2><button type="button" class="tradeupx" id="preDraftOffersCloseX" aria-label="Close pre-draft trade offers">×</button></div><p id="preDraftOffersLead" class="small"></p><div id="preDraftOffersBody"></div><p id="preDraftOffersMsg" aria-live="polite"></p><div class="counteracts" id="preDraftOffersActs"><button type="button" class="ghost" id="preDraftOffersCloseBtn">Close</button></div></dialog>
+<div id="tradeAcceptedPop" popover="manual" role="status" aria-live="assertive" aria-label="Trade accepted"><canvas id="tradeAcceptedConfetti" hidden aria-hidden="true"></canvas><p id="tradeAcceptedKicker">DRAFTCASTER WIRE</p><strong id="tradeAcceptedTitle">TRADE ACCEPTED!</strong><p id="tradeAcceptedLine"></p></div>
+<div id="tradeResponsePop" popover="manual" role="status" aria-live="assertive" aria-label="Trade response"><p id="tradeResponseText"></p></div>
 <script>
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -1838,7 +1864,7 @@ function openTradeDesk(){
  if(typeof showRoom==='function')showRoom('trade');
 }
 window.openTradeDesk=openTradeDesk;
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.querySelector('dialog[open]'))return;let panel=$('v2');if(panel&&!panel.classList.contains('roomhidden'))closeRoom()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(typeof tradeAcceptedPopOpen==='function'&&tradeAcceptedPopOpen()){hideTradeAcceptedPop();return}if(typeof tradeResponsePopOpen==='function'&&tradeResponsePopOpen()){hideTradeResponsePop();return}if(document.querySelector('dialog[open]'))return;let panel=$('v2');if(panel&&!panel.classList.contains('roomhidden'))closeRoom()});
 addEventListener('resize',()=>placeRoom());
 function renderTeamSnapshot(){let el=$('teamSnapshot');if(!el||!D)return;let code=$('team').value,t=D.teams[code];if(!t)return;let src=(preDraft&&preDraft.picks&&preDraft.picks.length)?preDraft.picks:D.picks;let picks=src.filter(x=>x.team==code).slice().sort((a,b)=>a.o-b.o);let first=picks[0];let needs=(t.needs||[]).slice().map(n=>({pos:n.pos,weight:typeof liveNeed==='function'?liveNeed(code,n.pos):(n.weight??n.w??0)})).sort((a,b)=>(b.weight||0)-(a.weight||0)).slice(0,4);el.innerHTML=`<div class="teamsnap-head"><span>Team snapshot</span><strong>${t.name}</strong></div><div class="teamsnap-stats"><div><small>First pick</small><b>${first?'#'+first.o:'None'}</b><span>${first?'Round '+first.r+(first.orig&&first.orig!=code?' via '+first.orig:''):'No picks owned'}</span></div><div><small>Picks owned</small><b>${picks.length}</b><span>${picks.filter(x=>x.r==1).length} in Round 1</span></div><div><small>Top need</small><b>${needs[0]?needs[0].pos:'-'}</b><span>${needs[0]?'Need '+needs[0].weight:''}</span></div></div><div class="teamsnap-row"><span class="teamsnap-lbl">Picks</span><div class="teamsnap-picks">${picks.map(x=>`<span title="Round ${x.r}${x.orig&&x.orig!=code?' via '+x.orig:''}">#${x.o}${x.orig&&x.orig!=code?' via '+x.orig:''}</span>`).join('')||'<span>None</span>'}</div></div><div class="teamsnap-row"><span class="teamsnap-lbl">Top needs</span><div class="teamsnap-needs">${needs.map(n=>{let w=n.weight??0;return `<div class="teamsnap-need"><span>${n.pos}</span><i><em style="width:${Math.min(100,w)}%"></em></i><b>${w}</b></div>`}).join('')}</div></div>`}
 function intel(){let code=actingTeam()||$('team').value;let t=D.teams[code];if(!t)return;$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>{let w=typeof liveNeed==='function'?liveNeed(code,n.pos):(n.weight??n.w);return `<span class="badge ${w>75?'crit':''}">${n.pos} ${w}</span>`}).join(' ')}`}
@@ -3227,6 +3253,108 @@ function roomOwnsDeal(deal){
  if(!deal.getVets.every(id=>{let v=vetAssetById(id);return v&&v.owner===deal.from}))return false;
  return !!userTeam;
 }
+let tradeAcceptedTimer=null,tradeAcceptedAnim=null,tradeResponseTimer=null;
+function prefersReducedMotion(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+function tradePopOpen(pop){return !!(pop&&pop.matches&&pop.matches(':popover-open'))}
+function tradeAcceptedPopOpen(){return tradePopOpen($('tradeAcceptedPop'))}
+function tradeResponsePopOpen(){return tradePopOpen($('tradeResponsePop'))}
+function hideTradePop(pop){
+ if(!pop)return;
+ pop.classList.remove('show');
+ try{if(tradePopOpen(pop))pop.hidePopover()}catch(e){}
+}
+function hideTradeAcceptedPop(){
+ if(tradeAcceptedTimer){clearTimeout(tradeAcceptedTimer);tradeAcceptedTimer=null}
+ if(tradeAcceptedAnim){cancelAnimationFrame(tradeAcceptedAnim);tradeAcceptedAnim=null}
+ hideTradePop($('tradeAcceptedPop'));
+ let canvas=$('tradeAcceptedConfetti');
+ if(canvas){canvas.hidden=true;let ctx=canvas.getContext('2d');if(ctx)ctx.clearRect(0,0,canvas.width,canvas.height)}
+}
+function hideTradeResponsePop(){
+ if(tradeResponseTimer){clearTimeout(tradeResponseTimer);tradeResponseTimer=null}
+ hideTradePop($('tradeResponsePop'));
+}
+function burstTradeConfetti(){
+ if(prefersReducedMotion())return;
+ let canvas=$('tradeAcceptedConfetti');if(!canvas)return;
+ canvas.hidden=false;
+ let dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.floor(window.innerWidth*dpr);
+ canvas.height=Math.floor(window.innerHeight*dpr);
+ canvas.style.width=window.innerWidth+'px';
+ canvas.style.height=window.innerHeight+'px';
+ let ctx=canvas.getContext('2d');if(!ctx)return;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ let colors=['#e8c766','#fffefa','#d3b56b','#ffffff'];
+ let bits=[];
+ for(let i=0;i<34;i++)bits.push({x:window.innerWidth/2+(Math.random()-0.5)*160,y:108,vx:(Math.random()-0.5)*7.2,vy:Math.random()*-3.2-0.4,g:.16+Math.random()*.08,w:3.5+Math.random()*4,h:5.5+Math.random()*5,rot:Math.random()*6,vr:(Math.random()-0.5)*.28,c:colors[i%colors.length]});
+ let start=performance.now();
+ function frame(now){
+  let t=(now-start)/1600;
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+  if(t>=1){tradeAcceptedAnim=null;canvas.hidden=true;return}
+  bits.forEach(b=>{
+   b.vy+=b.g;b.x+=b.vx;b.y+=b.vy;b.rot+=b.vr;
+   ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.globalAlpha=Math.max(0,1-t);ctx.fillStyle=b.c;ctx.fillRect(-b.w/2,-b.h/2,b.w,b.h);ctx.restore();
+  });
+  tradeAcceptedAnim=requestAnimationFrame(frame);
+ }
+ tradeAcceptedAnim=requestAnimationFrame(frame);
+}
+function tradeAcceptedSummary(userTeam,partner,givePicks,giveFutures,giveVets,getPicks,getFutures,getVets){
+ return userTeam+' gets '+packageLabel(getPicks,getFutures,getVets,partner)+' for '+packageLabel(givePicks,giveFutures,giveVets,userTeam);
+}
+function showTradeAcceptedPop(summary){
+ hideTradeResponsePop();
+ let pop=$('tradeAcceptedPop'),line=$('tradeAcceptedLine');
+ if(!pop)return;
+ if(line)line.textContent=summary||'';
+ pop.classList.remove('show');
+ try{if(tradePopOpen(pop))pop.hidePopover();pop.showPopover()}catch(e){pop.setAttribute('open','')}
+ void pop.offsetWidth;
+ pop.classList.add('show');
+ burstTradeConfetti();
+ if(tradeAcceptedTimer)clearTimeout(tradeAcceptedTimer);
+ tradeAcceptedTimer=setTimeout(hideTradeAcceptedPop,2400);
+}
+function showTradeResponsePop(msg){
+ if(!msg)return;
+ hideTradeAcceptedPop();
+ let pop=$('tradeResponsePop'),text=$('tradeResponseText');
+ if(!pop)return;
+ if(text)text.textContent=msg;
+ try{if(tradePopOpen(pop))pop.hidePopover();pop.showPopover()}catch(e){pop.setAttribute('open','')}
+ pop.classList.add('show');
+ if(tradeResponseTimer)clearTimeout(tradeResponseTimer);
+ tradeResponseTimer=setTimeout(hideTradeResponsePop,2800);
+}
+function revealTradeFeedback(el){
+ if(!el)return;
+ let go=()=>{
+  try{el.scrollIntoView({behavior:prefersReducedMotion()?'auto':'smooth',block:'center'})}catch(e){}
+  let room=$('v2');
+  if(room&&!room.classList.contains('roomhidden')){
+   let er=el.getBoundingClientRect(),rr=room.getBoundingClientRect();
+   if(er.bottom>rr.bottom-8||er.top<rr.top+8)room.scrollTop+=er.top-rr.top-Math.max(24,rr.height*0.35);
+  }
+ };
+ go();
+ if(typeof requestAnimationFrame==='function')requestAnimationFrame(go);
+}
+function bindTradePops(){
+ let acc=$('tradeAcceptedPop');
+ if(acc){
+  acc.addEventListener('click',hideTradeAcceptedPop);
+ }
+ let resp=$('tradeResponsePop');
+ if(resp){
+  resp.addEventListener('click',hideTradeResponsePop);
+ }
+}
+bindTradePops();
+window.hideTradeAcceptedPop=hideTradeAcceptedPop;
+window.showTradeAcceptedPop=showTradeAcceptedPop;
+window.showTradeResponsePop=showTradeResponsePop;
 function executeRoomTrade(deal){
  let st=activeTradeState();
  if(!st||!deal||!roomOwnsDeal(deal))return false;
@@ -3235,6 +3363,7 @@ function executeRoomTrade(deal){
  else if(preDraft){preDraft._undoStack=preDraft._undoStack||[];preDraft._undoStack.push(JSON.parse(JSON.stringify({picks:preDraft.picks,futureAssets:preDraft.futureAssets,vetAssets:preDraft.vetAssets,userTrades:preDraft.userTrades,offOwner:preDraft.offOwner||{}})))}
  st.userTrades=st.userTrades||[];
  let line=`TRADE: ${userTeam} sends ${packageLabel(deal.givePicks,deal.giveFutures,deal.giveVets,userTeam)} to ${deal.from} for ${packageLabel(deal.getPicks,deal.getFutures,deal.getVets,deal.from)}`+acquiredVetNeedNote(userTeam,deal.getVets);
+ let acceptedLine=tradeAcceptedSummary(userTeam,deal.from,deal.givePicks,deal.giveFutures,deal.giveVets,deal.getPicks,deal.getFutures,deal.getVets);
  st.userTrades.push({round:pick?pick.r:1,buyer:userTeam,seller:deal.from,pick:deal.getPicks[0]||deal.givePicks[0]||0,givePicks:deal.givePicks.slice(),getPicks:deal.getPicks.slice(),giveFutures:deal.giveFutures.slice(),getFutures:deal.getFutures.slice(),giveVets:deal.giveVets.slice(),getVets:deal.getVets.slice(),line});
  deal.givePicks.forEach(o=>moveCtxPick(st,o,deal.from,isUserTeam));
  deal.getPicks.forEach(o=>moveCtxPick(st,o,userTeam,team=>team===deal.from));
@@ -3260,17 +3389,20 @@ function executeRoomTrade(deal){
   intel();renderTeamSnapshot();
   if(typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen();
  }
+ showTradeAcceptedPop(acceptedLine);
  return true;
 }
 function proposeTradeRoom(){
- if(!activeTradeState()){tradeRoomMsg='Pick a team, then open Propose Trade or start a draft.';renderTradeRoom();return}
+ if(!activeTradeState()){tradeRoomMsg='Pick a team, then open Propose Trade or start a draft.';renderTradeRoom();revealTradeFeedback(tradeRoomEl('tradeRoomMsg'));showTradeResponsePop(tradeRoomMsg);return}
  let deal=readTradeRoomDeal();
- if(!roomOwnsDeal(deal)){tradeRoomMsg='Those assets are no longer available. Refresh the Trade Room and try again.';renderTradeRoom();return}
+ if(!roomOwnsDeal(deal)){tradeRoomMsg='Those assets are no longer available. Refresh the Trade Room and try again.';renderTradeRoom();revealTradeFeedback(tradeRoomEl('tradeRoomMsg'));showTradeResponsePop(tradeRoomMsg);return}
  let w=roomTradeWillingness(deal),gm=D.teams[deal.from];
  if(w.band==='accept'){executeRoomTrade(deal);return}
- if(w.band==='close'){tradeRoomMsg=`${gm.gm}: Close. You are at ${Math.round((w.ratio||0)*100)}% of a workable chart. Add or remove a pick and send it again.`;renderTradeRoom();return}
+ if(w.band==='close'){tradeRoomMsg=`${gm.gm}: Close. You are at ${Math.round((w.ratio||0)*100)}% of a workable chart. Add or remove a pick and send it again.`;renderTradeRoom();revealTradeFeedback(tradeRoomEl('tradeRoomMsg'));showTradeResponsePop(tradeRoomMsg);return}
  tradeRoomMsg=`${gm.gm} passes. ${w.note}`;
  renderTradeRoom();
+ revealTradeFeedback(tradeRoomEl('tradeRoomMsg'));
+ showTradeResponsePop(tradeRoomMsg);
 }
 window.renderTradeRoom=renderTradeRoom;
 window.proposeTradeRoom=proposeTradeRoom;
@@ -3349,6 +3481,7 @@ function executeTradeDown(o){
  host.userTrades=host.userTrades||[];
  let giveFutures=resolveFutureIds(deal.giveFutures,host.team),getFutures=resolveFutureIds(deal.getFutures,o.from);
  let line=`TRADE: ${host.team} sends ${packageLabel(givePicks,giveFutures,giveVets,host.team)} to ${o.from} for ${packageLabel(getPicks,getFutures,getVets,o.from)}`+acquiredVetNeedNote(host.team,getVets);
+ let acceptedLine=tradeAcceptedSummary(host.team,o.from,givePicks,giveFutures,giveVets,getPicks,getFutures,getVets);
  host.userTrades.push({round:pick.r,buyer:o.from,seller:host.team,pick:o.give,givePicks,getPicks,giveFutures,getFutures,giveVets,getVets,target:o.targetName,targetPos:o.targetPos,line});
  givePicks.forEach(n=>moveCtxPick(host,n,o.from));
  getPicks.forEach(n=>moveCtxPick(host,n,host.team));
@@ -3365,11 +3498,13 @@ function executeTradeDown(o){
   renderTeamSnapshot();
   if(typeof renderRemaining==='function')renderRemaining();
   if($('status'))$('status').textContent='Pre-draft trade accepted. It will apply when you start the draft.';
-  if(typeof renderPreDraftOffersModal==='function')renderPreDraftOffersModal('Trade accepted. Your setup pick list is updated.');
+  if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();
+  showTradeAcceptedPop(acceptedLine);
   return true;
  }
  if(state.paused){state.paused=false;syncPauseBtn()}
  clearTradeOffers();saveDraftState();renderAll();if(typeof renderTradeRoom==='function')renderTradeRoom();run(false);
+ showTradeAcceptedPop(acceptedLine);
  return true;
 }
 window.acceptOffer=function(i){let host=offerHost(),o=host&&host.offers&&host.offers[i],pick=offerClockPick(o);if(!o||!pick)return;if(state){if(!validTradeUpOffer(o))return}else if(!validPreDraftIncomingOffer(o))return;executeTradeDown(o)}
@@ -3516,6 +3651,7 @@ function walkOffer(i,msg){
  closeCounterModal();
  if(state){renderOfferDesk(false);saveDraftState()}
  else if(typeof renderPreDraftOffersModal==='function')renderPreDraftOffersModal(msg||'');
+ if(msg)showTradeResponsePop(msg);
 }
 window.sendCounter=function(){
  let host=offerHost();
@@ -3525,10 +3661,12 @@ window.sendCounter=function(){
  let gm=D.teams[o.from];
  if(!dealHasGive(deal)||!dealHasGet(deal)){
   $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterInvalid,'ci'+o.from+o.negRounds),{G:gm.gm});
+  revealTradeFeedback($('counterMsg'));showTradeResponsePop($('counterMsg').textContent);
   return;
  }
  if(!deal.givePicks.includes(o.give)){
   $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterClock,'cc'+o.from),{G:gm.gm});
+  revealTradeFeedback($('counterMsg'));showTradeResponsePop($('counterMsg').textContent);
   return;
  }
  o.negRounds=(o.negRounds||0)+1;
@@ -3539,11 +3677,13 @@ window.sendCounter=function(){
  if(deal.getPicks.length<2&&!deal.getFutures.length&&!(deal.getVets||[]).length){
   if(o.negRounds>=MAX_COUNTER_ROUNDS){walkOffer(c.index,fillCopy(copySeedPick(COPY.counterWalk,'cw'+o.from+pick.o+'b'),{G:gm.gm}));return}
   $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterBare,'cb'+o.from+o.negRounds),{G:gm.gm});
+  revealTradeFeedback($('counterMsg'));showTradeResponsePop($('counterMsg').textContent);
   return;
  }
  if(packageChartValue(deal.getPicks,deal.getFutures,deal.getVets)<chartVal(o.give)){
   if(o.negRounds>=MAX_COUNTER_ROUNDS){walkOffer(c.index,fillCopy(copySeedPick(COPY.counterWalk,'cw'+o.from+pick.o+'c'),{G:gm.gm}));return}
   $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterChart,'ch'+o.from+o.negRounds),{G:gm.gm});
+  revealTradeFeedback($('counterMsg'));showTradeResponsePop($('counterMsg').textContent);
   return;
  }
  let recv=packageChartValue(deal.getPicks,deal.getFutures,deal.getVets),give=packageChartValue(deal.givePicks,deal.giveFutures,deal.giveVets);
@@ -3566,9 +3706,11 @@ window.sendCounter=function(){
   fillCounterLists(mid);
   $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterBack,'ck'+o.from+o.negRounds),{G:gm.gm})+' Revised package: you get '+packageLabel(mid.getPicks,mid.getFutures,mid.getVets,o.from)+' for '+packageLabel(mid.givePicks,mid.giveFutures,mid.giveVets,host.team)+'.';
   let acc=$('acceptRevisedBtn');if(acc)acc.hidden=false;
+  revealTradeFeedback($('counterMsg'));showTradeResponsePop($('counterMsg').textContent);
  }else{
   $('counterMsg').textContent=fillCopy(copySeedPick(COPY.counterPush,'cp'+o.from+o.negRounds),{G:gm.gm});
   let acc=$('acceptRevisedBtn');if(acc)acc.hidden=true;
+  revealTradeFeedback($('counterMsg'));showTradeResponsePop($('counterMsg').textContent);
  }
  paintCounterMath();
  if(state)saveDraftState();
@@ -4018,6 +4160,7 @@ function executeTradeUp(deal){
  ctx.userTrades=ctx.userTrades||[];
  let giveFutures=resolveFutureIds(deal.giveFutures,ctx.team,ctx),getFutures=resolveFutureIds(deal.getFutures||[],deal.from,ctx);
  let line=`TRADE: ${ctx.team} sends ${packageLabel(deal.givePicks,giveFutures,giveVets,ctx.team)} to ${deal.from} for ${packageLabel(deal.getPicks,getFutures,getVets,deal.from)}`+acquiredVetNeedNote(ctx.team,getVets);
+ let acceptedLine=tradeAcceptedSummary(ctx.team,deal.from,deal.givePicks,giveFutures,giveVets,deal.getPicks,getFutures,getVets);
  ctx.userTrades.push({round:target.r,buyer:ctx.team,seller:deal.from,pick:deal.targetO,givePicks:deal.givePicks.slice(),getPicks:deal.getPicks.slice(),giveFutures:giveFutures.slice(),getFutures:getFutures.slice(),giveVets:giveVets.slice(),getVets:getVets.slice(),line});
  deal.givePicks.forEach(o=>moveCtxPick(ctx,o,deal.from));
  deal.getPicks.forEach(o=>moveCtxPick(ctx,o,ctx.team));
@@ -4038,10 +4181,12 @@ function executeTradeUp(deal){
   if(typeof renderDraftBoard==='function')renderDraftBoard();
   if(document.body.classList.contains('room-open')&&typeof renderTradeRoom==='function')renderTradeRoom();
   if($('status'))$('status').textContent='Pre-draft trade accepted. It will apply when you start the draft.';
+  showTradeAcceptedPop(acceptedLine);
   return true;
  }
  if(state.paused){state.paused=false;syncPauseBtn()}
  clearTradeOffers();saveDraftState();renderAll();if(typeof renderTradeRoom==='function')renderTradeRoom();run(false);
+ showTradeAcceptedPop(acceptedLine);
  return true;
 }
 function sendTradeUpOffer(){
@@ -4068,12 +4213,14 @@ function sendTradeUpOffer(){
   $('tradeUpMsg').textContent=`${gm.gm}: Close. We need ${need} to get this done. You are at ${(w.pctOf*100).toFixed(0)}% of our floor. Tweak the package or accept the counter.`;
   if(acc)acc.hidden=!tradeUpCounter;
   paintTradeUpMath();
+  revealTradeFeedback($('tradeUpMsg'));showTradeResponsePop($('tradeUpMsg').textContent);
   return;
  }
  tradeUpCounter=null;if(acc)acc.hidden=true;
  let comp=compFor(target.o)?.on_screen_line||'';
  $('tradeUpMsg').textContent=`${gm.gm} passes. Your offer is ${(w.pctOf*100).toFixed(0)}% of the GM floor for pick ${target.o} (chart ratio ${math.ratio.toFixed(2)}). Add more capital.${comp?' Historical comp: '+comp:''}`;
  paintTradeUpMath();
+ revealTradeFeedback($('tradeUpMsg'));showTradeResponsePop($('tradeUpMsg').textContent);
 }
 function acceptTradeUpCounter(){
  if(!tradeUpCounter)return;
@@ -4101,7 +4248,7 @@ window.__draftDebug=()=>{
  return {team:state.team,userTeams:userTeamsList(),idx:state.idx,paused:!!state.paused,done:!!state.done,rounds:currentRoundCount(),undo:undoStack.length,log:state.log.map(x=>({pick:x.pick,team:x.team,rank:x.player.consensus_rank,name:x.player.name,grade:x.grade})),haul:state.haul.map(x=>({pick:x.pick,rank:x.player.consensus_rank,name:x.player.name,grade:x.grade,team:x.team})),grades:Array.isArray(state.grades)?state.grades.slice():[],taken:[...(state.taken||[])],cur:pick?{o:pick.o,r:pick.r,team:pick.team}:null,picks:state.picks.map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),cpuTrades:(state.cpuTrades||[]).map(t=>t.line),userTrades:(state.userTrades||[]).map(t=>t.line),futureAssets:(state.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(state.vetAssets||[]).map(v=>({id:v.id,name:v.name,position:v.position,value:v.value,orig:v.orig,owner:v.owner}))};
 };
 function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(typeof window.syncBestFilterChips==='function')window.syncBestFilterChips();if(typeof closeRoom==='function')closeRoom();else{let room=$('v2');if(room){room.classList.add('roomhidden');room.dataset.room=''}$('tradeRoomBtn')?.classList.remove('roomactive')}paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}syncDraftControls();renderAll();saveDraftState();if(window.syncPhoneDraft)syncPhoneDraft();if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available');if(typeof window.submitLiveAdp==='function')window.submitLiveAdp()}
-function restartDraft(){if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.closePreDraftTrades==='function')window.closePreDraftTrades();if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();if(typeof window.leaveLobbySession==='function')window.leaveLobbySession(true);clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;clearDraftState();clearPreDraftState();if(typeof closeRoom==='function')closeRoom();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();closeTradeUpModal(false);let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings';$('status').textContent='Pick any of the 32 teams. The war room is yours.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}tradeRoomPartner=null;resetTradeRoomSel();tradeRoomMsg='';let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. Veterans can be packaged at full Rich Hill chart value. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;syncDraftControls();if(window.__resetFuturePicks)window.__resetFuturePicks();if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st){st.hidden=false;st.disabled=false;st.focus({preventScroll:true})}if(window.syncPhoneDraft)syncPhoneDraft()}
+function restartDraft(){if(typeof hideTradeAcceptedPop==='function')hideTradeAcceptedPop();if(typeof hideTradeResponsePop==='function')hideTradeResponsePop();if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.closePreDraftTrades==='function')window.closePreDraftTrades();if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();if(typeof window.leaveLobbySession==='function')window.leaveLobbySession(true);clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;clearDraftState();clearPreDraftState();if(typeof closeRoom==='function')closeRoom();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();closeTradeUpModal(false);let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings';$('status').textContent='Pick any of the 32 teams. The war room is yours.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}tradeRoomPartner=null;resetTradeRoomSel();tradeRoomMsg='';let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. Veterans can be packaged at full Rich Hill chart value. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;syncDraftControls();if(window.__resetFuturePicks)window.__resetFuturePicks();if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st){st.hidden=false;st.disabled=false;st.focus({preventScroll:true})}if(window.syncPhoneDraft)syncPhoneDraft()}
 function classScore(){if(!state?.haul?.length)return 0;let w=0,s=0;for(const x of state.haul){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=(x.score??pickScore(x.pick,x.player,x.need))*wt}return w?s/w:0}
 function classGrade(){if(!state?.haul?.length)return'';let a=classScore();return a>=88?'A':a>=75?'B':a>=62?'C':a>=48?'D':'F'}
 function futureCapitalMoves(st){
