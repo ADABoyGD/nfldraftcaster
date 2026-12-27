@@ -2434,6 +2434,77 @@ function futureYearDiscount(item){
 }
 function futurePickVal(round){let r=futureAssetRound(round)||round;let equiv={1:28,2:55,3:90,4:130,5:170,6:205,7:235}[r]||235;return chartVal(equiv)*futureYearDiscount(round)}
 function offerPackageValue(get,future){return (get||[]).reduce((s,n)=>s+chartVal(n),0)+(future?futurePickVal(future):0)}
+function playerOfferRatioBand(round){
+ if((round||2)<=1)return {min:0.92,max:1.10};
+ if(round===2)return {min:0.90,max:1.12};
+ return {min:0.88,max:1.14};
+}
+function offerGetVetValue(o){
+ return (o&&o.getVets||[]).reduce((s,id)=>s+vetChartValue(id),0);
+}
+function offerGiveVetValue(o){
+ return (o&&o.giveVets||[]).reduce((s,id)=>s+vetChartValue(id),0);
+}
+function playerOfferHasTradeableVets(o){
+ let ids=[].concat(o&&o.getVets||[],o&&o.giveVets||[]);
+ if(!ids.length)return false;
+ return ids.every(id=>{
+  let v=typeof vetAssetById==='function'?vetAssetById(id):null;
+  if(!v){let src=(typeof VETS!=='undefined'?VETS:[]).find(x=>x.id===id);v=src||null}
+  if(!v||v.franchise_overpay)return false;
+  if(typeof tradeableVet==='function'&&!tradeableVet(v)&&v.tier!=='Franchise')return false;
+  return true;
+ });
+}
+function tinyGapPlayerSweetener(o){
+ let playerPts=offerGetVetValue(o);
+ if(!(playerPts>0))return false;
+ let lead=offerLeadPick(o),acquired=offerUserLeadPick(o);
+ if(lead==null||acquired==null)return false;
+ let jump=Math.abs(lead-acquired);
+ let gap=Math.abs(chartVal(acquired)-chartVal(lead));
+ if(playerPts>=15&&jump<=3)return true;
+ if(chartVal(lead)>=chartVal(acquired)*0.95)return true;
+ if(gap>0&&playerPts>gap*1.5)return true;
+ return false;
+}
+function incomingPlayerOfferPassesVetting(o){
+ if(!o||!o.playerOffer||!o.from||!o.give)return false;
+ if(!(o.getVets||[]).length&&!(o.giveVets||[]).length)return false;
+ if(!playerOfferHasTradeableVets(o))return false;
+ if((o.getVets||[]).some(id=>{let v=vetAssetById(id);return v&&v.franchise_overpay}))return false;
+ if(typeof tradeCtx==='function'&&tradeCtx()){
+  if(typeof offerAssetsOwned==='function'&&!offerAssetsOwned(o))return false;
+  if(typeof offerVetsOwned==='function'&&!offerVetsOwned(o))return false;
+ }
+ let recv=packageChartValue(o.get||[],o.futures&&o.futures.length?o.futures:(o.future?[o.future]:[]),o.getVets||[]);
+ let paid=packageChartValue(offerGivePicks(o),offerGiveFutures(o),o.giveVets||[]);
+ if(!recv||!paid)return false;
+ let ratio=recv/paid,round=pickRoundOf(offerUserLeadPick(o)||o.give);
+ let band=playerOfferRatioBand(round);
+ if(ratio<band.min-1e-9||ratio>band.max+1e-9)return false;
+ if(tinyGapPlayerSweetener(o))return false;
+ let lead=offerLeadPick(o),acquired=offerUserLeadPick(o);
+ if(lead!=null&&acquired!=null&&lead!==acquired){
+  let jump=Math.abs(lead-acquired);
+  if(lead>acquired){
+   if(typeof buyerHoldsNearbyEarlierPick==='function'&&buyerHoldsNearbyEarlierPick(o.from,acquired))return false;
+   if((o.get||[]).some(n=>!(+n>acquired)))return false;
+   let over=recv-paid;
+   if(over<0)return false;
+   if(over>maxTradeUpOverpay(acquired,lead,jump,round,false)+0.51)return false;
+   if(ratio>maxTradeUpRatio(jump,round,false)+1e-9)return false;
+  }else{
+   if((o.get||[]).some(n=>!(+n<acquired)))return false;
+   let down=tradeDownRatioBand(jump);
+   if(ratio<down.min||ratio>down.max)return false;
+  }
+ }
+ let over=Math.abs(recv-paid);
+ let cap=round<=1?28:round===2?18:12;
+ if(over>cap+0.51&&ratio>1.08)return false;
+ return true;
+}
 function validPlayerTradeOffer(o){
   if(!o||!o.playerOffer||!o.from||!o.give)return false;
   let deal=typeof offerAsDeal==='function'?offerAsDeal(o):null;
@@ -2441,7 +2512,8 @@ function validPlayerTradeOffer(o){
   if((deal.getVets||[]).some(id=>{let v=vetAssetById(id);return v&&v.franchise_overpay}))return false;
   let recv=packageChartValue(deal.getPicks,deal.getFutures,deal.getVets);
   let give=packageChartValue(deal.givePicks,deal.giveFutures,deal.giveVets);
-  return give>0&&recv/give>=0.88;
+  if(!(give>0&&recv/give>=0.88))return false;
+  return incomingPlayerOfferPassesVetting(o);
 }
 function validTradeUpOffer(o){
   if(o&&o.playerOffer)return validPlayerTradeOffer(o);
@@ -2503,11 +2575,19 @@ function buyerHoldsNearbyEarlierPick(buyer,acquired){
  if(!buyer||acquired==null||typeof remainingCurrentPicks!=='function')return false;
  return remainingCurrentPicks(buyer).some(p=>p.o<+acquired&&(+acquired-p.o)<=3);
 }
+function offerVetsOwned(o){
+ let ctx=typeof tradeCtx==='function'?tradeCtx():(typeof activeTradeState==='function'?activeTradeState():null);
+ if(!ctx||!o||!o.from)return false;
+ if(typeof ensureVetAssets==='function')ensureVetAssets(ctx);
+ if(!(o.giveVets||[]).every(id=>{let v=vetAssetById(id,ctx);return v&&isUserTeam(v.owner)}))return false;
+ return (o.getVets||[]).every(id=>{let v=vetAssetById(id,ctx);return v&&v.owner===o.from});
+}
 function offerAssetsOwned(o){
  let ctx=typeof tradeCtx==='function'?tradeCtx():(typeof activeTradeState==='function'?activeTradeState():null);
  if(!ctx||!o||!o.from)return false;
  if(!offerGivePicks(o).every(n=>{let p=findCtxPick(n,ctx);return p&&isUserTeam(p.team)}))return false;
- return (o.get||[]).every(n=>{let p=findCtxPick(n,ctx);return p&&p.team===o.from});
+ if(!(o.get||[]).every(n=>{let p=findCtxPick(n,ctx);return p&&p.team===o.from}))return false;
+ return typeof offerVetsOwned==='function'?offerVetsOwned(o):true;
 }
 function maxTradeUpOverpay(acquired,lead,jump,round,qb){
  let gap=Math.max(0,chartVal(acquired)-chartVal(lead));
@@ -2594,7 +2674,8 @@ function pickOfferTarget(buyer,pickNo,round){
  return null;
 }
 function incomingOfferPassesVetting(o){
- if(!o||o.playerOffer)return true;
+ if(!o)return false;
+ if(o.playerOffer)return incomingPlayerOfferPassesVetting(o);
  if(!o.from||!o.give)return false;
  if(typeof offerAssetsOwned==='function'&&tradeCtx()&&!offerAssetsOwned(o))return false;
  let lead=offerLeadPick(o),acquired=offerUserLeadPick(o);
@@ -2627,13 +2708,17 @@ function incomingOfferPassesVetting(o){
 }
 function vetIncomingOffer(o){
  if(!o)return null;
- if(o.playerOffer)return validPlayerTradeOffer(o)?o:null;
+ if(o.playerOffer){
+  refreshOfferChart(o);
+  return validPlayerTradeOffer(o)&&incomingOfferPassesVetting(o)?o:null;
+ }
  if(offerRivalMovesUp(o))trimTradeUpOffer(o);
  sanitizeOfferTarget(o);
  refreshOfferChart(o);
  return incomingOfferPassesVetting(o)?o:null;
 }
 function validPreDraftIncomingOffer(o){
+  if(o&&o.playerOffer)return validPlayerTradeOffer(o);
   if(!o||!o.get||!o.get.length||!o.give||!o.from)return false;
   let lead=offerLeadPick(o);
   if(lead==null||lead===+o.give)return false;
@@ -2657,68 +2742,113 @@ function validPreDraftIncomingOffer(o){
 function tradeableVet(v){
  return !!(v&&!v.franchise_overpay&&(v.tier==='Star'||v.tier==='Starter'||v.tier==='Depth'||v.on_trade_block));
 }
-function buildPlayerTradeOffer(pick){
- if(!state||!pick)return null;
- ensureVetAssets(state);
- let wave=offerSeedRand('playerwave'+pick.o+(state.team||''));
+function playerOfferHost(){
+ if(typeof tradeCtx==='function'){let ctx=tradeCtx();if(ctx)return ctx}
+ return state||(typeof activeTradeState==='function'?activeTradeState():null);
+}
+function searchFairPlayerPackage(from,pick,vet,giveVets){
+ if(!from||!pick)return null;
+ let acquired=+pick.o,round=pick.r||pickRoundOf(acquired);
+ let paid=chartVal(acquired)+(giveVets||[]).reduce((s,id)=>s+vetChartValue(id),0);
+ if(!paid)return null;
+ let playerPts=vet?vetChartValue(vet.id):0;
+ let band=playerOfferRatioBand(round);
+ let later=remainingCurrentPicks(from).filter(p=>p.o!==acquired).sort((a,b)=>a.o-b.o);
+ let best=null;
+ function consider(getPicks,getVets){
+  let recv=packageChartValue(getPicks,[],getVets);
+  if(!recv)return;
+  let ratio=recv/paid;
+  if(ratio<band.min||ratio>band.max)return;
+  let lead=getPicks.length?Math.min.apply(null,getPicks):null;
+  if(lead!=null){
+   let jump=Math.abs(lead-acquired);
+   if(playerPts>=15&&jump<=3)return;
+   if(playerPts>0&&chartVal(lead)>=chartVal(acquired)*0.95)return;
+   let gap=Math.max(0,chartVal(acquired)-chartVal(lead));
+   if(playerPts>0&&gap>0&&playerPts>gap*1.5)return;
+   if(lead>acquired){
+    let over=recv-paid;
+    if(over<0)return;
+    if(over>maxTradeUpOverpay(acquired,lead,jump,round,false)+0.51)return;
+    if(ratio>maxTradeUpRatio(jump,round,false)+1e-9)return;
+   }else if(lead<acquired){
+    let down=tradeDownRatioBand(jump);
+    if(ratio<down.min||ratio>down.max)return;
+   }else return;
+  }
+  let extra=getPicks.length+(getVets.length?1:0);
+  let jumpPenalty=lead!=null&&Math.abs(lead-acquired)<=3?6:0;
+  let score=Math.abs(recv-paid)+extra*0.7+jumpPenalty;
+  if(!best||score<best.score)best={get:getPicks.slice().sort((a,b)=>a-b),getVets:(getVets||[]).slice(),recv,ratio,score};
+ }
+ if(vet&&!(giveVets&&giveVets.length))consider([],[vet.id]);
+ later.forEach(p=>consider(vet?[p.o]:[p.o],vet?[vet.id]:[]));
+ for(let i=0;i<later.length;i++){
+  for(let j=i+1;j<later.length&&j<i+7;j++){
+   consider(vet?[later[i].o,later[j].o]:[later[i].o,later[j].o],vet?[vet.id]:[]);
+  }
+ }
+ return best;
+}
+function assemblePlayerOffer(from,pick,pack,meta){
+ if(!from||!pick||!pack)return null;
+ let built={
+  from,give:pick.o,givePicks:[pick.o],giveVets:(meta&&meta.giveVets||[]).slice(),
+  get:(pack.get||[]).slice(),getPicks:(pack.get||[]).slice(),future:0,futures:[],
+  getVets:(pack.getVets||[]).slice(),playerOffer:true,
+  rumorNote:(meta&&meta.rumorNote)||'',needFit:(meta&&meta.needFit)||'',
+  ratio:pack.ratio,diff:Math.round(pack.recv-(chartVal(pick.o)+offerGiveVetValue({giveVets:meta&&meta.giveVets||[]}))),
+  targetName:(meta&&meta.targetName)||'',targetPos:(meta&&meta.targetPos)||'',
+  need:(meta&&meta.need)||0,jump:pack.get&&pack.get.length?Math.abs(Math.min.apply(null,pack.get)-pick.o):0,
+  kind:'player'
+ };
+ return vetIncomingOffer(built);
+}
+function buildPlayerTradeOffer(pick,opts){
+ let ctx=playerOfferHost();
+ if(!ctx||!pick)return null;
+ ensureVetAssets(ctx);
+ let force=!!(opts&&opts.force);
+ let wave=offerSeedRand('playerwave'+pick.o+(ctx.team||''));
  let chance=0.25+offerSeedRand('playerchance'+pick.o)*0.10;
- if(wave>chance)return null;
- let userTeam=state.team;
+ if(!force&&wave>chance)return null;
+ let userTeam=ctx.team;
  let needs=myNeedPositions(userTeam);
- let rumors=(state.vetAssets||[]).filter(v=>v.on_trade_block&&!isUserTeam(v.owner)&&!v.franchise_overpay);
+ let rumors=(ctx.vetAssets||[]).filter(v=>v.on_trade_block&&!isUserTeam(v.owner)&&!v.franchise_overpay&&tradeableVet(v));
  rumors.sort((a,b)=>{
   let as=((a.interested_teams||[]).includes(userTeam)?8:0)+(needs.has(a.position)||needs.has(vetNeedPos(a.position))?5:0)+(a.value||0)/200;
   let bs=((b.interested_teams||[]).includes(userTeam)?8:0)+(needs.has(b.position)||needs.has(vetNeedPos(b.position))?5:0)+(b.value||0)/200;
   return bs-as;
  });
  let kindRoll=offerSeedRand('playerkind'+pick.o);
- let userTradeable=(state.vetAssets||[]).filter(v=>isUserTeam(v.owner)&&tradeableVet(v)&&v.tier!=='Franchise').sort((a,b)=>(b.value||0)-(a.value||0));
+ let userTradeable=(ctx.vetAssets||[]).filter(v=>isUserTeam(v.owner)&&tradeableVet(v)&&v.tier!=='Franchise').sort((a,b)=>(b.value||0)-(a.value||0));
  if(kindRoll>0.82&&userTradeable.length){
   let want=userTradeable[Math.floor(offerSeedRand('askvet'+pick.o)*Math.min(6,userTradeable.length))];
   let buyerTeams=Object.keys(D.teams).filter(t=>!isUserTeam(t));
-  let from=buyerTeams[Math.floor(offerSeedRand('askfrom'+pick.o)*buyerTeams.length)]||'KC';
-  if(isUserTeam(from))return null;
-  let later=remainingCurrentPicks(from).filter(p=>p.o>pick.o).slice(0,3);
-  if(!later.length)return null;
-  let getPicks=later.slice(0,2).map(p=>p.o);
-  let recv=packageChartValue(getPicks,[],[]);
-  let give=chartVal(pick.o)+(+want.value||0);
-  if(recv<give*0.9){
-   let extra=later[2];
-   if(extra)getPicks.push(extra.o);
-   recv=packageChartValue(getPicks,[],[]);
+  let start=Math.floor(offerSeedRand('askfrom'+pick.o)*buyerTeams.length);
+  for(let n=0;n<buyerTeams.length;n++){
+   let from=buyerTeams[(start+n)%buyerTeams.length];
+   if(!from||isUserTeam(from))continue;
+   let pack=searchFairPlayerPackage(from,pick,null,[want.id]);
+   let offer=assemblePlayerOffer(from,pick,pack,{giveVets:[want.id],needFit:want.position,targetName:want.name,targetPos:want.position,need:liveNeed(from,want.position),rumorNote:'They want '+want.name+' ('+want.position+') in this package.'});
+   if(offer)return offer;
   }
-  if(recv<give*0.88)return null;
-  return {from,give:pick.o,givePicks:[pick.o],giveVets:[want.id],get:getPicks,getPicks,future:0,futures:[],getVets:[],playerOffer:true,needFit:want.position,ratio:give?recv/give:0,diff:Math.round(recv-give),targetName:want.name,targetPos:want.position,need:liveNeed(from,want.position),rumorNote:'They want '+want.name+' ('+want.position+') in this package.'};
+  return null;
  }
- let vet=rumors[0];
- if(!vet){
-  let pool=(state.vetAssets||[]).filter(v=>!isUserTeam(v.owner)&&tradeableVet(v)&&(v.tier==='Starter'||v.tier==='Depth')&&(needs.has(v.position)||needs.has(vetNeedPos(v.position))));
-  vet=pool.sort((a,b)=>(b.value||0)-(a.value||0))[0]||null;
+ let pool=rumors.slice();
+ if(!pool.length){
+  pool=(ctx.vetAssets||[]).filter(v=>!isUserTeam(v.owner)&&tradeableVet(v)&&(v.tier==='Starter'||v.tier==='Depth')&&(needs.has(v.position)||needs.has(vetNeedPos(v.position)))).sort((a,b)=>(b.value||0)-(a.value||0));
  }
- if(!vet||vet.franchise_overpay)return null;
- let from=vet.owner;
- let later=remainingCurrentPicks(from).filter(p=>p.o>pick.o);
- let needFit=(needs.has(vet.position)||needs.has(vetNeedPos(vet.position)))?vet.position:'';
- if(kindRoll>0.48&&later.length){
-  let extra=later[0];
-  let getPicks=[extra.o];
-  let recv=packageChartValue(getPicks,[],[vet.id]);
-  if(recv<chartVal(pick.o) && later[1]){getPicks.push(later[1].o);recv=packageChartValue(getPicks,[],[vet.id])}
-  if(recv<chartVal(pick.o)*0.95)return null;
-  return {from,give:pick.o,givePicks:[pick.o],get:getPicks,getPicks,future:0,futures:[],getVets:[vet.id],giveVets:[],playerOffer:true,rumorNote:vet.rumor_note||'',needFit,ratio:recv/chartVal(pick.o),diff:Math.round(recv-chartVal(pick.o)),targetName:vet.name,targetPos:vet.position,need:liveNeed(userTeam,vet.position),jump:extra.o-pick.o};
+ for(let vet of pool){
+  if(!vet||vet.franchise_overpay||!vet.owner||isUserTeam(vet.owner))continue;
+  let from=vet.owner;
+  let needFit=(needs.has(vet.position)||needs.has(vetNeedPos(vet.position)))?vet.position:'';
+  let pack=searchFairPlayerPackage(from,pick,vet,[]);
+  let offer=assemblePlayerOffer(from,pick,pack,{giveVets:[],needFit,rumorNote:vet.rumor_note||'',targetName:vet.name,targetPos:vet.position,need:liveNeed(userTeam,vet.position)});
+  if(offer)return offer;
  }
- let recv=vetChartValue(vet.id);
- let giveVal=chartVal(pick.o);
- if(recv<giveVal*0.88){
-  let sweet=remainingCurrentPicks(from).find(p=>p.o!==pick.o);
-  if(!sweet)return null;
-  let getPicks=[sweet.o];
-  recv=packageChartValue(getPicks,[],[vet.id]);
-  if(recv<giveVal*0.88)return null;
-  return {from,give:pick.o,givePicks:[pick.o],get:getPicks,getPicks,future:0,futures:[],getVets:[vet.id],giveVets:[],playerOffer:true,rumorNote:vet.rumor_note||'',needFit,ratio:recv/giveVal,diff:Math.round(recv-giveVal),targetName:vet.name,targetPos:vet.position,need:liveNeed(userTeam,vet.position)};
- }
- return {from,give:pick.o,givePicks:[pick.o],get:[],getPicks:[],future:0,futures:[],getVets:[vet.id],giveVets:[],playerOffer:true,rumorNote:vet.rumor_note||'',needFit,ratio:recv/giveVal,diff:Math.round(recv-giveVal),targetName:vet.name,targetPos:vet.position,need:liveNeed(userTeam,vet.position)};
+ return null;
 }
 function buildTradeOffers(pick){
  let ctx=typeof tradeCtx==='function'?tradeCtx():state;
@@ -2800,13 +2930,17 @@ function offerWhy(o){
  let bits=[];
  if(o.rumorNote)bits.push(o.rumorNote);
  else if(o.needFit)bits.push('Need fit: '+o.needFit+'.');
- if(o.targetName)bits.push(`Eyeing ${o.targetName} (${o.targetPos}) at a ${o.need>=80?'major':o.need>=60?'real':'possible'} need.`);
- else if(o.targetPos)bits.push(`Looking to fill a ${o.need>=80?'major':o.need>=60?'real':'possible'} need at ${o.targetPos}.`);
+ if(!o.playerOffer&&o.targetName)bits.push(`Eyeing ${o.targetName} (${o.targetPos}) at a ${o.need>=80?'major':o.need>=60?'real':'possible'} need.`);
+ else if(!o.playerOffer&&o.targetPos)bits.push(`Looking to fill a ${o.need>=80?'major':o.need>=60?'real':'possible'} need at ${o.targetPos}.`);
  if((o.giveVets||[]).length)bits.push('They are asking for '+ (o.giveVets||[]).map(id=>vetAssetLabel(id,true)).join(', ')+'.');
  return bits.length?' '+bits.join(' '):'';
 }
+function visibleIncomingOffers(list){
+ return (list||[]).filter(o=>!o||!o.playerOffer||(typeof incomingOfferPassesVetting==='function'&&incomingOfferPassesVetting(o)&&typeof validPlayerTradeOffer==='function'&&validPlayerTradeOffer(o)));
+}
 function renderOfferDesk(flash){
- let offers=(state&&state.offers)||[];
+ let offers=visibleIncomingOffers((state&&state.offers)||[]);
+ if(state)state.offers=offers;
  let pick=cur();
  if(!offers.length){
   $('offers').innerHTML='<p class="small">No trade-down offers on this pick. The phone stayed quiet.</p>';
@@ -2826,7 +2960,10 @@ function tradeOffers(){
  syncActingTeam();
  let offers=buildTradeOffers(pick).map(o=>vetIncomingOffer(o)).filter(o=>o&&validTradeUpOffer(o));
  let playerOffer=buildPlayerTradeOffer(pick);
- if(playerOffer&&validTradeUpOffer(playerOffer))offers.unshift(playerOffer);
+ if(playerOffer){
+  playerOffer=vetIncomingOffer(playerOffer);
+  if(playerOffer&&validTradeUpOffer(playerOffer)&&incomingOfferPassesVetting(playerOffer))offers.unshift(playerOffer);
+ }
  offers.forEach(o=>{o.negRounds=0;o.walked=false});
  state.offers=offers;
  renderOfferDesk(autoShowOffersOn());
@@ -3790,7 +3927,8 @@ function preDraftOfferStillValid(o){
  if(!give||!isUserTeam(give.team))return false;
  if(!validPreDraftIncomingOffer(o))return false;
  if(!offerGivePicks(o).every(n=>{let p=findCtxPick(n,ctx);return p&&isUserTeam(p.team)}))return false;
- return (o.get||[]).every(n=>{let p=findCtxPick(n,ctx);return p&&p.team===o.from});
+ if(!(o.get||[]).every(n=>{let p=findCtxPick(n,ctx);return p&&p.team===o.from}))return false;
+ return typeof offerVetsOwned==='function'?offerVetsOwned(o):true;
 }
 function buildPreDraftTradeDownOffers(pick){
  let ctx=ensurePreDraftBoard();
@@ -3868,12 +4006,23 @@ function generatePreDraftOffers(force){
    vetted.negRounds=0;vetted.walked=false;
    offers.push(vetted);
   });
+  let playerOffer=typeof buildPlayerTradeOffer==='function'?buildPlayerTradeOffer(pick):null;
+  if(playerOffer){
+   let vetted=vetIncomingOffer(playerOffer);
+   let key=(playerOffer.from||'')+'|'+pick.o+'|player';
+   if(vetted&&!seen.has(key)&&validPreDraftIncomingOffer(vetted)&&incomingOfferPassesVetting(vetted)){
+    seen.add(key);
+    vetted.negRounds=0;vetted.walked=false;
+    offers.push(vetted);
+   }
+  }
  });
- let ups=offers.filter(o=>offerLeadPick(o)>o.give),downs=offers.filter(o=>offerLeadPick(o)<o.give),mixed=[];
+ let ups=offers.filter(o=>!o.playerOffer&&offerLeadPick(o)>o.give),downs=offers.filter(o=>!o.playerOffer&&offerLeadPick(o)<o.give),players=offers.filter(o=>o.playerOffer),mixed=[];
  for(let i=0;mixed.length<6&&(i<ups.length||i<downs.length);i++){
   if(i<ups.length)mixed.push(ups[i]);
   if(mixed.length<6&&i<downs.length)mixed.push(downs[i]);
  }
+ players.slice(0,2).forEach(o=>mixed.push(o));
  ctx.offers=mixed;
  ctx.offersReady=true;
  ctx.counter=null;
@@ -3942,6 +4091,9 @@ window.closePreDraftOffersModal=closePreDraftOffersModal;
 window.generatePreDraftOffers=generatePreDraftOffers;
 window.vetIncomingOffer=vetIncomingOffer;
 window.incomingOfferPassesVetting=incomingOfferPassesVetting;
+window.incomingPlayerOfferPassesVetting=incomingPlayerOfferPassesVetting;
+window.buildPlayerTradeOffer=buildPlayerTradeOffer;
+window.validPlayerTradeOffer=validPlayerTradeOffer;
 window.prospectFitsOfferWindow=prospectFitsOfferWindow;
 window.checkPreDraftOffersAgain=checkPreDraftOffersAgain;
 function bindPreDraftOffersUi(){
@@ -4266,7 +4418,7 @@ bindTradeUpUi();
 window.paintTradeUpMath=paintTradeUpMath;
 window.sendTradeUpOffer=sendTradeUpOffer;
 window.upcomingTradeUpTargets=upcomingTradeUpTargets;
-window.__preDraftDebug=()=>preDraft?{key:preDraft.key,team:preDraft.team,userTeams:(preDraft.userTeams||[]).slice(),picks:(preDraft.picks||[]).map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),userTrades:(preDraft.userTrades||[]).map(t=>({line:t.line,givePicks:(t.givePicks||[]).slice(),getPicks:(t.getPicks||[]).slice(),giveVets:(t.giveVets||[]).slice(),getVets:(t.getVets||[]).slice()})),offers:(preDraft.offers||[]).map(o=>({from:o.from,give:o.give,get:(o.get||[]).slice(),future:o.future||0,futures:(o.futures||[]).slice(),givePicks:(o.givePicks&&o.givePicks.length?o.givePicks:[o.give]).slice(),giveFutures:(o.giveFutures||[]).slice(),diff:o.diff,ratio:o.ratio,kind:o.kind||'',targetName:o.targetName||'',targetPos:o.targetPos||'',need:o.need||0,jump:o.jump||0})),futureAssets:(preDraft.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(preDraft.vetAssets||[]).map(v=>({id:v.id,name:v.name,owner:v.owner,team:v.team,position:v.position,value:v.value,tier:v.tier,franchise_overpay:!!v.franchise_overpay,on_trade_block:!!v.on_trade_block,rumor_note:v.rumor_note||''}))}:null;
+window.__preDraftDebug=()=>preDraft?{key:preDraft.key,team:preDraft.team,userTeams:(preDraft.userTeams||[]).slice(),picks:(preDraft.picks||[]).map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),userTrades:(preDraft.userTrades||[]).map(t=>({line:t.line,givePicks:(t.givePicks||[]).slice(),getPicks:(t.getPicks||[]).slice(),giveVets:(t.giveVets||[]).slice(),getVets:(t.getVets||[]).slice()})),offers:(preDraft.offers||[]).map(o=>({from:o.from,give:o.give,get:(o.get||[]).slice(),future:o.future||0,futures:(o.futures||[]).slice(),givePicks:(o.givePicks&&o.givePicks.length?o.givePicks:[o.give]).slice(),giveFutures:(o.giveFutures||[]).slice(),giveVets:(o.giveVets||[]).slice(),getVets:(o.getVets||[]).slice(),playerOffer:!!o.playerOffer,diff:o.diff,ratio:o.ratio,kind:o.kind||'',targetName:o.targetName||'',targetPos:o.targetPos||'',need:o.need||0,jump:o.jump||0})),futureAssets:(preDraft.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(preDraft.vetAssets||[]).map(v=>({id:v.id,name:v.name,owner:v.owner,team:v.team,position:v.position,value:v.value,tier:v.tier,franchise_overpay:!!v.franchise_overpay,on_trade_block:!!v.on_trade_block,rumor_note:v.rumor_note||''}))}:null;
 window.__undoCount=()=>undoStack.length;
 window.__draftDebug=()=>{
  if(!state)return null;
@@ -6173,7 +6325,12 @@ function paintOfferSheet(){
     body.innerHTML='<p class="small">'+(onClock()?'No trade-down offers on this pick. Draft a player from Available, or wait for a call.':'Trade-down offers appear here when you are on the clock.')+'</p>';
     return;
   }
-  let offers=state.offers;
+  let offers=typeof visibleIncomingOffers==='function'?visibleIncomingOffers(state.offers):state.offers;
+  if(state)state.offers=offers;
+  if(!offers.length){
+    body.innerHTML='<p class="small">'+(onClock()?'No trade-down offers on this pick. Draft a player from Available, or wait for a call.':'Trade-down offers appear here when you are on the clock.')+'</p>';
+    return;
+  }
   body.innerHTML=offers.map((o,i)=>'<div class="offer"><div class="offerhead"><b>'+D.teams[o.from].name+'</b> · '+D.teams[o.from].gm+(o.playerOffer?' · Rostered player offer':'')+'</div><div class="offerpkg">They send '+(typeof offerLabel==='function'?offerLabel(o):'')+' for '+(typeof packageLabel==='function'?packageLabel(o.givePicks&&o.givePicks.length?o.givePicks:[o.give],o.giveFutures||[],o.giveVets||[],state.team):('your pick #'+o.give))+'</div><div class="offerchart">Chart: '+(o.diff>=0?'+':'')+o.diff+' for you</div><div class="offerwhy">'+(typeof offerIntroCopy==='function'?offerIntroCopy(o):'')+(typeof offerWhy==='function'?offerWhy(o):'')+'</div><div class="offercomp">'+(typeof offerCompLine==='function'?offerCompLine(o):'')+'</div><div class="offeracts"><button type="button" onclick="acceptOffer('+i+')">Accept</button><button type="button" class="ghost" onclick="counterOffer('+i+')">Counter</button><button type="button" class="ghost" onclick="declineOffer('+i+')">Decline</button></div></div>').join('');
 }
 function syncPause(){

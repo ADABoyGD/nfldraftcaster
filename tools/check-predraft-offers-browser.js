@@ -240,9 +240,14 @@ async function main() {
     assert(Math.abs((snap.scrollY || 0) - (beforeClick || 0)) < 40, 'pre-draft Trade offers should not just scroll to Start Draft');
     const generated = (snap.pre && snap.pre.offers) || [];
     assert(generated.length >= 1, 'debug state should include generated pre-draft offers');
-    assert(generated.some(o => Math.min.apply(null, o.get || []) > o.give), 'CLE should receive at least one trade-up offer from a team picking later');
-    assert(generated.some(o => Math.min.apply(null, o.get || []) < o.give), 'CLE should receive at least one trade-down offer from a team picking earlier');
+    const pickOffers = generated.filter(o => !o.playerOffer);
+    assert(pickOffers.some(o => Math.min.apply(null, o.get || []) > o.give), 'CLE should receive at least one trade-up offer from a team picking later');
+    assert(pickOffers.some(o => Math.min.apply(null, o.get || []) < o.give), 'CLE should receive at least one trade-down offer from a team picking earlier');
     generated.forEach(o => {
+      if (o.playerOffer) {
+        assert(typeof validPlayerTradeOffer === 'function' ? validPlayerTradeOffer(o) : true, 'CLE rostered-player offer must pass vetting: ' + JSON.stringify(o));
+        return;
+      }
       assert(o.give === 16 || o.give === 18, 'CLE offers should shop CLE Round 1 picks: ' + JSON.stringify(o));
       const lead = Math.min.apply(null, o.get || []);
       const givePicks = (o.givePicks && o.givePicks.length) ? o.givePicks : [o.give];
@@ -278,6 +283,7 @@ async function main() {
     snap.offers.forEach((card, i) => {
       const o = generated[i];
       if (!o) return;
+      if (o.playerOffer) return;
       const lead = Math.min.apply(null, o.get || []);
       const userLead = Math.min.apply(null, (o.givePicks && o.givePicks.length) ? o.givePicks : [o.give]);
       const expected = expectedComps[i] || {};
@@ -300,11 +306,11 @@ async function main() {
     });
     assert(snap.offers.some((card, i) => {
       const o = generated[i];
-      return o && Math.min.apply(null, o.get || []) < o.give;
+      return o && !o.playerOffer && Math.min.apply(null, o.get || []) < o.give;
     }), 'CLE should show at least one rival trade-down offer card');
     assert(snap.offers.some((card, i) => {
       const o = generated[i];
-      return o && Math.min.apply(null, o.get || []) > o.give;
+      return o && !o.playerOffer && Math.min.apply(null, o.get || []) > o.give;
     }), 'CLE should show at least one rival trade-up offer card');
     await screenshot(page, 'predraft-trade-offers.png');
 

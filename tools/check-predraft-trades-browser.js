@@ -420,17 +420,23 @@ async function main() {
       const s = window.__dcGetState();
       if (s && !s.paused) document.getElementById('pause').click();
       const pick = s.picks[s.idx];
-      const pickVal = typeof chartVal === 'function' ? chartVal(pick.o) : 0;
-      const vet = (s.vetAssets || []).find(v => v.on_trade_block && v.owner !== 'DAL' && !v.franchise_overpay && pickVal > 0 && (v.value / pickVal) >= 0.88);
-      if (!vet) throw new Error('no trade-block veteran available at a workable chart value');
-      const offer = {
-        from: vet.owner, give: pick.o, givePicks: [pick.o], get: [], getPicks: [], future: 0, futures: [],
-        getVets: [vet.id], giveVets: [], playerOffer: true, rumorNote: vet.rumor_note || 'Trade rumor',
-        ratio: 1.05, diff: 10, targetName: vet.name, targetPos: vet.position, need: 70
-      };
+      let offer = typeof buildPlayerTradeOffer === 'function' ? buildPlayerTradeOffer(pick, { force: true }) : null;
+      if (!offer || !(offer.getVets || []).length) {
+        const pickVal = typeof chartVal === 'function' ? chartVal(pick.o) : 0;
+        const vet = (s.vetAssets || []).find(v => !v.franchise_overpay && v.owner !== 'DAL' && (v.tier === 'Starter' || v.tier === 'Depth' || v.on_trade_block) && pickVal > 0 && Math.abs((v.value || 0) - pickVal) <= Math.max(12, pickVal * 0.12));
+        if (!vet) throw new Error('no rostered player available at a workable chart value');
+        offer = {
+          from: vet.owner, give: pick.o, givePicks: [pick.o], get: [], getPicks: [], future: 0, futures: [],
+          getVets: [vet.id], giveVets: [], playerOffer: true, rumorNote: vet.rumor_note || 'Trade rumor',
+          ratio: vet.value / pickVal, diff: Math.round(vet.value - pickVal), targetName: vet.name, targetPos: vet.position, need: 70
+        };
+      }
+      if (typeof vetIncomingOffer === 'function' && !vetIncomingOffer(JSON.parse(JSON.stringify(offer)))) {
+        throw new Error('injected rostered-player offer must pass vetting: ' + JSON.stringify(offer));
+      }
       s.offers = [offer];
       if (typeof renderOfferDesk === 'function') renderOfferDesk(true);
-      return { vet: vet.id, from: vet.owner, pick: pick.o };
+      return { vet: offer.getVets[0], from: offer.from, pick: pick.o };
     })()`);
     const offerUi = await evaluate(page, `document.getElementById('offers').innerText`);
     assert(/Rostered player offer/.test(offerUi), 'incoming offer card should mark a rostered-player offer: ' + offerUi);

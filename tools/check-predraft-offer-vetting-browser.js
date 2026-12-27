@@ -225,6 +225,9 @@ async function main() {
             targetPos: o.targetPos || '',
             need: o.need || 0,
             jump: o.jump || Math.abs(Math.min.apply(null, o.get || [0]) - o.give),
+            playerOffer: !!o.playerOffer,
+            getVets: (o.getVets || []).slice(),
+            giveVets: (o.giveVets || []).slice(),
             passes: typeof incomingOfferPassesVetting === 'function' ? incomingOfferPassesVetting(o) : false,
             valid: typeof validPreDraftIncomingOffer === 'function' ? validPreDraftIncomingOffer(o) : false
           })),
@@ -246,6 +249,11 @@ async function main() {
       for (const o of row.offers) {
         offerCount++;
         assert(o.passes && o.valid, row.team + ' offer failed vetting: ' + JSON.stringify(o));
+        if (o.playerOffer) {
+          assert((o.diff || 0) <= 18 || o.give <= 32, row.team + ' rostered-player offer overpaid: ' + JSON.stringify(o));
+          assert(!(o.get || []).includes(o.give + 1) || !(o.getVets || []).length, row.team + ' rostered-player offer attached a player to a 1-spot jump: ' + JSON.stringify(o));
+          continue;
+        }
         const lead = Math.min.apply(null, o.get || []);
         const jump = Math.abs(lead - o.give);
         if (lead > o.give) {
