@@ -9,7 +9,7 @@ const fail = m => { console.error(m); process.exit(1); };
 
 if (Object.keys(d.teams).length !== 32) fail('teams !=32');
 if (d.picks.length !== 257) fail('picks !=257');
-if (d.prospects.length !== 308) fail('prospects !=308');
+if (d.prospects.length !== 322) fail('prospects !=322');
 if (new Set(d.picks.map(p => p.o)).size !== 257) fail('duplicate picks');
 for (let i = 1; i <= 257; i++) {
   const pick = d.picks.find(p => p.o === i);
@@ -47,7 +47,7 @@ const draftable = d.prospects.filter(p => !isOutOfDraft(p));
 if (draftable.length !== d.prospects.length - excluded.length) {
   fail('draftable pool ' + draftable.length + ' != tracked minus excluded ' + (d.prospects.length - excluded.length));
 }
-if (draftable.length !== 294) fail('draftable pool must be 294, got ' + draftable.length);
+if (draftable.length !== 308) fail('draftable pool must be 308, got ' + draftable.length);
 
 const orderSnapPath = sources.sources.find(x => x.id === 'tankathon-order').snapshot;
 if (fs.existsSync(orderSnapPath)) {
@@ -275,4 +275,4 @@ if (!newsJs.includes('media.headshots') && !newsJs.includes('headshotsHtml')) {
 }
 if (!newsJs.includes('embedsHtml')) fail('news-central.js must render embedded tweets');
 
-console.log('OK 32 teams 257 picks 308 tracked', draftable.length, 'draftable Tankathon order scouting keys', Object.keys(s).length, 'veterans', veterans.length);
+console.log('OK 32 teams 257 picks 322 tracked', draftable.length, 'draftable Tankathon order scouting keys', Object.keys(s).length, 'veterans', veterans.length);

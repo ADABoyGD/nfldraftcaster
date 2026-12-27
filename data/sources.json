@@ -394,7 +394,7 @@
       "note": "Until GTM publishes a current public 2027 table, MDDB consensus mock stays at 55%. Re-normalize over the slot inputs that exist for each player. Recompute every player on every run."
     },
     "returning_players": "Kept in data.json for history and scouting, ranked after the draftable pool, and excluded from draftPool().",
-    "contiguous_ranks": "Draftable players receive consensus_rank 1..N with no duplicates. Returning and transfer-portal players receive N+1..308."
+    "contiguous_ranks": "Draftable players receive consensus_rank 1..N with no duplicates. Returning and transfer-portal players receive N+1..322."
   },
   "draftable_pool": {
     "exclude_status_substrings": ["returning to school", "transfer portal"],
