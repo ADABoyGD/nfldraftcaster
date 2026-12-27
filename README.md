@@ -46,7 +46,7 @@ npm run build
 npm run harvest-gsc
 ```
 
-`npm test` runs data validation, ranking tests, SEO checks, and the headless Chrome suites, including `tools/check-wave3-browser.js` for Live User ADP, private lobbies, inline board-row Undo, and mobile Restart fit, plus `tools/check-phone-back-browser.js` for mobile draft-room Back behavior and `tools/check-trade-accepted-browser.js` for the short TRADE ACCEPTED banner.
+`npm test` runs data validation, ranking tests, SEO checks, and the headless Chrome suites, including `tools/check-wave3-browser.js` for Live User ADP, private lobbies, inline board-row Undo, and mobile Restart fit, plus `tools/check-phone-back-browser.js` for mobile draft-room Back behavior, `tools/check-trade-accepted-browser.js` for the short TRADE ACCEPTED banner, and `tools/check-recap-mobile-browser.js` for readable post-draft pick grades on phone and desktop.
 
 ## Standing repo rules
 

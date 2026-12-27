@@ -364,7 +364,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .dcactions{display:flex;gap:10px;flex-wrap:wrap;width:100%}
 .dcactions button{font-size:15px;padding:10px 16px;letter-spacing:.02em;text-transform:none;min-height:44px;border-width:2px}
 .dcactions button.restartkeep{font-size:20px;padding:12px 28px;text-transform:uppercase;letter-spacing:1px}
-#recapModal{max-width:980px;width:94%;padding:14px;background:#0b213d;color:#fff;margin:12px auto}
+#recapModal{max-width:980px;width:94%;max-height:calc(100dvh - 24px);padding:14px;background:#0b213d;color:#fff;margin:12px auto;overflow-x:hidden;overflow-y:auto}
 #recapModal h2{margin:0 0 10px;color:#e8c766}
 #recapModal canvas{width:100%;height:auto;display:block;border:1px solid #c8a84b;border-radius:8px;background:#061527}
 #recapModal .recapbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -451,7 +451,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .dchaul{width:100%;background:#0a2138;border:1px solid #23456e;border-radius:10px;padding:10px;min-width:0}
 .dchaul[hidden]{display:none!important}
 .dchaul h3{margin:0 0 8px;color:#e8c766;font-size:14px}
-.haulrecaprow{padding:7px 0;border-bottom:1px solid #1d3d63;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.haulrecaprow{padding:7px 0;border-bottom:1px solid #1d3d63;font-size:13px;line-height:1.35;overflow-wrap:break-word;word-break:normal}
 .haulrecaprow:last-child{border-bottom:0}
 .haulrecaprow .small{display:block;margin-top:3px;color:#bcd0ea;font-weight:700}
 </style><style>/* Gavin Dec 20: trade offers visible in right rail on the clock */
@@ -523,12 +523,29 @@ html,body{overflow-x:hidden;max-width:100%}
 .dcrecapgrid{display:grid;grid-template-columns:1.4fr .8fr;gap:10px;width:100%}
 .dcpickgrades,.dcfuturecapital,#recapPickGrades,#recapFutureCapital{background:#0a2138;border:1px solid #23456e;border-radius:10px;padding:10px;min-width:0;overflow-x:auto}
 .dcpickgrades h3,.dcfuturecapital h3,#recapPickGrades h3,#recapFutureCapital h3{margin:0 0 8px;color:#e8c766;font-size:14px}
-.pickgradetable{width:100%;min-width:0;border-collapse:collapse;font-size:12px}
-.pickgradetable td,.pickgradetable th{overflow-wrap:anywhere}
-.pickgradetable th,.pickgradetable td{padding:5px 6px;border-bottom:1px solid #1d3d63;text-align:left;vertical-align:top}
+.pickgradetable{width:100%;min-width:0;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.pickgradetable th,.pickgradetable td{padding:6px 7px;border-bottom:1px solid #1d3d63;text-align:left;vertical-align:middle;overflow-wrap:break-word;word-break:normal;hyphens:none}
 .pickgradetable th{color:#e8c766;font-size:11px;letter-spacing:.04em}
+.pickgradetable .pg-pick{width:6.2em}
+.pickgradetable .pg-pos{width:3.6em}
+.pickgradetable .pg-grade{width:4.2em}
+.pickgradetable .pg-player{width:24%}
+.pickgradetable .pg-school{width:20%}
+.pickgradetable .pg-pick,.pickgradetable .pg-pos,.pickgradetable .pg-grade,.pickgradetable th.pg-pick,.pickgradetable th.pg-pos,.pickgradetable th.pg-grade{white-space:nowrap}
+.pickgradetable .pg-player,.pickgradetable .pg-school,.pickgradetable .pg-value{white-space:normal}
+.pickgradecards{display:none;flex-direction:column;gap:8px}
+.pickgradecard{background:#071a30;border:1px solid #23456e;border-radius:10px;padding:10px 12px;min-width:0}
+.pickgradecard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pickgradebadge{display:inline-block;background:#17365c;color:#fff;font-weight:800;padding:3px 9px;border-radius:99px;font-size:12px;letter-spacing:.02em;white-space:nowrap}
+.pickgradeletter{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:2px 10px;border-radius:8px;background:#d3b56b;color:#071c31;font-weight:900;font-size:16px;line-height:1.2;white-space:nowrap}
+.pickgradecard-mid{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:8px;min-width:0}
+.pickgradename{font-size:15px;font-weight:900;line-height:1.25;color:#fff;overflow-wrap:normal;word-break:normal;hyphens:none}
+.pickgradename::after{content:' ·';color:#bcd0ea;font-weight:700}
+.pickgrademeta{color:#bcd0ea;font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap}
+.pickgradecard-bot{margin-top:6px;color:#dbe7f5;font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:break-word;word-break:normal}
 .capitalchips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.capitalchips span{border:1px solid #8fc1ff;border-radius:8px;padding:4px 8px;background:#102b46;color:#eef4ff;font-weight:800;font-size:12px}
+.capitalchips span{border:1px solid #8fc1ff;border-radius:8px;padding:4px 8px;background:#102b46;color:#eef4ff;font-weight:800;font-size:12px;white-space:nowrap}
+.dcfuturecapital p,.dchaul p,#recapFutureCapital p,.recapinsights p,.needsfilled li,.verdictbox p,.haulrecaprow{overflow-wrap:break-word;word-break:normal;hyphens:none}
 @media(max-width:760px){
  .tradegrid,.dcrecapgrid{grid-template-columns:1fr}
  .tradecol{max-height:220px}
@@ -537,6 +554,15 @@ html,body{overflow-x:hidden;max-width:100%}
  .countercol{max-height:220px}
  .counteracts button{flex:1 1 140px}
  .rightrail .tradepanel .offer .offeracts button{flex:1 1 90px}
+ #recapModal{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:12px;overflow-x:hidden;overflow-y:auto}
+ #recapModal .recapbtns button,#recapModal .addrounds button{flex:1 1 140px;min-height:44px}
+}
+@media(max-width:640px){
+ .dcpickgrades,#recapPickGrades{overflow-x:hidden}
+ .pickgradetable{display:none}
+ .pickgradecards{display:flex}
+ .pickgrademeta,.pickgradecard-bot{white-space:normal}
+ .dcactions button,.dcactions button.restartkeep,.addrounds button{white-space:normal;line-height:1.2}
 }
 #tradeUpModal{max-width:760px;width:94%;max-height:calc(100dvh - 20px);padding:14px;background:#0b213d;color:#eef4ff;border:1px solid #c8a84b;border-radius:14px;overflow-x:hidden;overflow-y:auto}
 #tradeUpModal h2{margin:0;color:#e8c766;font-family:Oswald,Impact,sans-serif;letter-spacing:.4px}
@@ -4327,11 +4353,16 @@ function futureCapitalSummary(st){
 }
 function pickGradeRowsHtml(){
  if(!state||!state.haul.length)return '<p class="small">No user picks yet.</p>';
+ let cards=state.haul.map(x=>{
+  let score=x.score??pickScore(x.pick,x.player,x.need),grade=pickLetterGrade(score),spots=x.pick-x.player.consensus_rank;
+  let value=`Consensus #${x.player.consensus_rank} vs #${x.pick} (${spots>=0?'+':''}${spots})`;
+  return `<article class="pickgradecard"><div class="pickgradecard-top"><span class="pickgradebadge">R${x.round} #${x.pick}</span><span class="pickgradeletter">${escHtml(grade)}</span></div><div class="pickgradecard-mid"><b class="pickgradename">${escHtml(x.player.name)}</b><span class="pickgrademeta">${escHtml(x.player.position)} · ${escHtml(x.player.school)}</span></div><div class="pickgradecard-bot">${escHtml(value)}</div></article>`;
+ }).join('');
  let rows=state.haul.map(x=>{
   let score=x.score??pickScore(x.pick,x.player,x.need),grade=pickLetterGrade(score),spots=x.pick-x.player.consensus_rank;
-  return `<tr><td>R${x.round} #${x.pick}</td><td>${escHtml(x.player.name)}</td><td>${escHtml(x.player.position)}</td><td>${escHtml(x.player.school)}</td><td>Consensus #${x.player.consensus_rank} vs #${x.pick} (${spots>=0?'+':''}${spots})</td><td><b>${grade}</b></td></tr>`;
+  return `<tr><td class="pg-pick">R${x.round} #${x.pick}</td><td class="pg-player">${escHtml(x.player.name)}</td><td class="pg-pos">${escHtml(x.player.position)}</td><td class="pg-school">${escHtml(x.player.school)}</td><td class="pg-value">Consensus #${x.player.consensus_rank} vs #${x.pick} (${spots>=0?'+':''}${spots})</td><td class="pg-grade"><b>${grade}</b></td></tr>`;
  }).join('');
- return `<table class="pickgradetable"><thead><tr><th>Pick</th><th>Player</th><th>Pos</th><th>School</th><th>Value</th><th>Grade</th></tr></thead><tbody>${rows}</tbody></table>`;
+ return `<div class="pickgradecards">${cards}</div><table class="pickgradetable"><thead><tr><th class="pg-pick">Pick</th><th class="pg-player">Player</th><th class="pg-pos">Pos</th><th class="pg-school">School</th><th class="pg-value">Value</th><th class="pg-grade">Grade</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function futureCapitalHtml(){
  let sum=futureCapitalSummary(state);
