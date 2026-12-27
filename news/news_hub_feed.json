@@ -4,7 +4,7 @@
   "byline_format": "By DraftCaster Staff | NFL Draft News",
   "edition": "Dec. 26 Edition",
   "edition_date": "2026-12-26",
-  "generated_at": "2026-12-26T16:45:00-06:00",
+  "generated_at": "2026-12-26T18:00:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -19,10 +19,106 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 25 Woodyard declaration verified against the Columbia Missourian, PFN Declarations Tracker, Missouri athletics bio and Aaron Ladd's Dec. 25 post. Dec. 24 Eagles order story verified against the Eagles recap, ESPN, Bleacher Report, GBN Report and the Dec. 26 Tankathon order in this repo. Dec. 25 Pieper and Lutmer return items verified against ESPN, Sports Illustrated and Eliot Clough's Dec. 25 post. Earlier items were verified live at launch. Every story links its original source. Every story includes a verified player headshot, a real embedded tweet, or both.",
-    "verified_count": 18
+    "method": "Dec. 26 Azzopardi declaration verified against his X post and attached graphic, plus the Washington athletics bio. Dec. 26 Lutmer exclusion verified against ESPN's Dec. 25 return report and Dane Brugler's Dec. 26 post. Dec. 25 Woodyard declaration verified against the Columbia Missourian, PFN Declarations Tracker, Missouri athletics bio and Aaron Ladd's Dec. 25 post. Dec. 24 Eagles order story verified against the Eagles recap, ESPN, Bleacher Report, GBN Report and the Dec. 26 Tankathon order in this repo. Dec. 25 Pieper and Lutmer return items verified against ESPN, Sports Illustrated and Eliot Clough's Dec. 25 post. Earlier items were verified live at launch. Every story links its original source. Every story includes a verified player headshot, a real embedded tweet, or both.",
+    "verified_count": 20
   },
   "briefs": [
+    {
+      "id": "2026-12-26-01",
+      "category": "Declaration",
+      "headline": "Washington RT Drew Azzopardi Declares for 2027 Draft",
+      "source": "X (@DrewAzzo)",
+      "url": "https://x.com/DrewAzzo/status/2136921309477322851",
+      "published": "2026-12-26T14:25:16-06:00",
+      "event_date": "2026-12-26",
+      "brief": "Washington right tackle Drew Azzopardi announced Saturday that he is entering the 2027 NFL Draft. The Huskies captain started every game at right tackle in 2026 and blocked two field goals against Indiana. He sits at No. 144 overall and OT18 on the DraftCaster Consensus Big Board, and his simulator draft_status is now updated to Declared (Dec 26, 2026).",
+      "prospects": [
+        "Drew Azzopardi"
+      ],
+      "also_verified": [
+        "https://gohuskies.com/sports/football/roster/drew-azzopardi/17644"
+      ],
+      "byline": "By DraftCaster Staff | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Drew Azzopardi",
+          "consensus_rank": 144,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Drew Azzopardi",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4900754.png",
+            "alt": "Drew Azzopardi Washington headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/DrewAzzo/status/2136921309477322851",
+            "author": "@DrewAzzo",
+            "caption": "Washington right tackle Drew Azzopardi thanking Huskies fans as he declares for the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      },
+      "draft_context": "Azzopardi is No. 144 overall and OT18 on the DraftCaster Consensus Big Board. Washington lists him as a team captain who started every game at right tackle in 2026."
+    },
+    {
+      "id": "2026-12-26-02",
+      "category": "Return",
+      "headline": "Iowa Safety Zach Lutmer Leaves the 2027 Board",
+      "source": "ESPN / The Athletic",
+      "url": "https://www.espn.com/nfl/story/_/id/50879376/iowa-ol-pieper-db-lutmer-announce-returns-2027-season",
+      "published": "2026-12-26T08:56:17-06:00",
+      "event_date": "2026-12-26",
+      "brief": "Iowa safety Zach Lutmer is officially off the 2027 NFL Draft board after announcing his return to the Hawkeyes alongside All-America guard Kade Pieper, ESPN reported. On Saturday, The Athletic's Dane Brugler called Lutmer's return a slight surprise and noted he carried a Day 2 projection. Lutmer finished third on Iowa with 86 tackles, one forced fumble, and one interception for the nation's top scoring defense (12.7 points per game).",
+      "prospects": [
+        "Zach Lutmer",
+        "Kade Pieper"
+      ],
+      "also_verified": [
+        "https://x.com/dpbrugler/status/2136838517409857614"
+      ],
+      "byline": "By DraftCaster Staff | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Zach Lutmer",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Kade Pieper",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Zach Lutmer",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5067875.png",
+            "alt": "Zach Lutmer Iowa headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/dpbrugler/status/2136838517409857614",
+            "author": "@dpbrugler",
+            "caption": "The Athletic's Dane Brugler reacting to Kade Pieper and Zach Lutmer returning to Iowa for 2027."
+          }
+        ],
+        "videos": []
+      },
+      "draft_context": "Lutmer was No. 114 overall and S8 on the DraftCaster board and is now excluded from the 2027 draftable pool, which drops to 294 prospects."
+    },
     {
       "id": "2026-12-25-02",
       "category": "Declaration",
@@ -161,8 +257,8 @@
         },
         {
           "name": "Zach Lutmer",
-          "consensus_rank": 114,
-          "on_board": true
+          "consensus_rank": null,
+          "on_board": false
         },
         {
           "name": "Trevor Lauck",
@@ -180,7 +276,7 @@
         ],
         "videos": []
       },
-      "draft_context": "Pieper was No. 24 overall and IOL2 on the DraftCaster board. He is now excluded from the 2027 draftable pool, which sits at 295 prospects. Greg Johnson remains IOL1 at No. 19, and Anthonie Knapp is now IOL2 at No. 45.",
+      "draft_context": "Pieper was No. 24 overall and IOL2 on the DraftCaster board. He is now excluded from the 2027 draftable pool, which sits at 294 prospects. Greg Johnson remains IOL1 at No. 19, and Anthonie Knapp is now IOL2 at No. 45.",
       "media": {
         "headshots": [
           {
@@ -526,7 +622,7 @@
         },
         {
           "name": "Deshaun Lee",
-          "consensus_rank": 247,
+          "consensus_rank": 240,
           "on_board": true
         },
         {
@@ -649,7 +745,7 @@
         },
         {
           "name": "Deshaun Lee",
-          "consensus_rank": 247,
+          "consensus_rank": 240,
           "on_board": true
         }
       ],
@@ -988,8 +1084,8 @@
         },
         {
           "name": "Zach Lutmer",
-          "consensus_rank": 114,
-          "on_board": true
+          "consensus_rank": null,
+          "on_board": false
         }
       ],
       "embeds": {

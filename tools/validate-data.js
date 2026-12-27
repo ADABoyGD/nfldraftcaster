@@ -24,17 +24,21 @@ const rankErrors = validateRanks(d.prospects);
 if (rankErrors.length) fail(rankErrors.join('; '));
 
 const excluded = sources.draftable_pool.dec25_excluded;
-if (excluded.length !== 13) fail('excluded list must contain 13 players, got ' + excluded.length);
+if (excluded.length !== 14) fail('excluded list must contain 14 players, got ' + excluded.length);
 for (const name of excluded) {
   const p = d.prospects.find(x => x.name === name);
   if (!p) fail('missing excluded prospect ' + name);
   if (!isOutOfDraft(p)) fail(name + ' must stay marked returning or transfer portal');
 }
 const pieper = d.prospects.find(p => p.name === 'Kade Pieper');
+const lutmer = d.prospects.find(p => p.name === 'Zach Lutmer');
 const jefferson = d.prospects.find(p => p.name === 'Jett Jefferson');
 if (!pieper || pieper.draft_status !== 'Returning to school (announced Dec 25, 2026)') fail('Kade Pieper must be marked returning to school');
+if (!lutmer || lutmer.draft_status !== 'Returning to school (announced Dec 25, 2026)') fail('Zach Lutmer must be marked returning to school');
 if (!jefferson || isOutOfDraft(jefferson)) fail('Jett Jefferson must stay draftable');
 if (!jefferson.draft_status || !/Decision pending/.test(jefferson.draft_status)) fail('Jett Jefferson must stay Decision pending');
+const azzopardi = d.prospects.find(p => p.name === 'Drew Azzopardi');
+if (!azzopardi || azzopardi.draft_status !== 'Declared (Dec 26, 2026)') fail('Drew Azzopardi must be marked Declared (Dec 26, 2026)');
 const anthony = d.prospects.find(p => p.name === 'Anthony Smith' && p.school === 'Minnesota' && p.position === 'EDGE');
 if (!anthony) fail('Anthony Smith Minnesota EDGE missing');
 if (isOutOfDraft(anthony)) fail('Anthony Smith Minnesota EDGE must stay draftable');
@@ -43,7 +47,7 @@ const draftable = d.prospects.filter(p => !isOutOfDraft(p));
 if (draftable.length !== d.prospects.length - excluded.length) {
   fail('draftable pool ' + draftable.length + ' != tracked minus excluded ' + (d.prospects.length - excluded.length));
 }
-if (draftable.length !== 295) fail('draftable pool must be 295, got ' + draftable.length);
+if (draftable.length !== 294) fail('draftable pool must be 294, got ' + draftable.length);
 
 const orderSnapPath = sources.sources.find(x => x.id === 'tankathon-order').snapshot;
 if (fs.existsSync(orderSnapPath)) {

@@ -44,7 +44,7 @@ function updateBoardMeta(data, sources, before, draftable) {
   data.board_meta = data.board_meta || {};
   data.board_meta.updated_label = 'Dec 26, 2026 (4-Tier Recalc)';
   data.board_meta.cycle = 'Pre-Combine Twice-Weekly';
-  data.board_meta.headline = 'Dec 26 exclusion: Kade Pieper returning to Iowa leaves the draftable pool. consensus_rank stays the 4-tier talent board and expected_draft_slot stays mock-driven.';
+  data.board_meta.headline = 'Dec 26 exclusion: Zach Lutmer returning to Iowa leaves the draftable pool. consensus_rank stays the 4-tier talent board and expected_draft_slot stays mock-driven.';
   data.board_meta.top_risers = risers;
   data.board_meta.top_fallers = fallers;
   data.board_meta.sources_note = 'consensus_rank is rebuilt by tools/recalculate-rankings.js from data/sources.json. Tier 1 and Tier 2 talent boards set the board. expected_draft_slot is computed separately from the MDDB consensus mock, MDDB consensus board, and latest Tier 1 and Tier 2 analyst mocks. Tankathon is order only. Tier 3 sources are single-job only. Tier 4 sources stay dropped.';
