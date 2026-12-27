@@ -65,9 +65,9 @@ assert.ok(!html.includes('function draftPool(){return (D&&D.prospects||[]).slice
 const draftable = data.prospects.filter(p => !isOutOfDraft(p));
 assert.strictEqual(draftable.length, data.prospects.length - excluded.length);
 assert.deepStrictEqual(validateRanks(data.prospects), []);
-assert.strictEqual(draftable.length, 294);
-assert.ok(draftable.every(p => p.consensus_rank >= 1 && p.consensus_rank <= 294));
-assert.ok(data.prospects.filter(isOutOfDraft).every(p => p.consensus_rank >= 295));
+assert.strictEqual(draftable.length, 308);
+assert.ok(draftable.every(p => p.consensus_rank >= 1 && p.consensus_rank <= 308));
+assert.ok(data.prospects.filter(isOutOfDraft).every(p => p.consensus_rank >= 309));
 assert.ok(draftable.every(p => p.expected_draft_slot != null));
 
 const cheeks = data.prospects.find(p => p.name === 'Sebastian Cheeks');
