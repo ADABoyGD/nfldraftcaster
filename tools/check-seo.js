@@ -134,6 +134,12 @@ for (const file of htmlFiles) {
   if (!twImage) fail(`${rel} missing twitter:image`);
   if (!/<h1[\s>]/i.test(html)) fail(`${rel} missing <h1>`);
   if (canonical && ogUrl && canonical !== ogUrl) fail(`${rel} og:url does not match canonical`);
+  if (!html.includes('window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };')) {
+    fail(`${rel} missing Vercel Web Analytics queue snippet`);
+  }
+  if (!html.includes('src="/_vercel/insights/script.js"')) {
+    fail(`${rel} missing Vercel Web Analytics script /_vercel/insights/script.js`);
+  }
 
   if (title) {
     if (titles.has(title)) fail(`duplicate title "${title}" on ${rel} and ${titles.get(title)}`);
@@ -178,6 +184,16 @@ for (const file of htmlFiles) {
       fail(`${rel} JSON-LD parse failed: ${e.message}`);
     }
   }
+}
+
+const vercelJsonPath = path.join(root, 'vercel.json');
+if (!fs.existsSync(vercelJsonPath)) fail('vercel.json is missing');
+else {
+  const vercelJson = fs.readFileSync(vercelJsonPath, 'utf8');
+  if (/Content-Security-Policy/i.test(vercelJson) && !/\/_vercel\/insights/.test(vercelJson)) {
+    fail('vercel.json sets Content-Security-Policy without allowing /_vercel/insights');
+  }
+  if (/script-src[^"]*'none'/.test(vercelJson)) fail('vercel.json CSP blocks scripts');
 }
 
 if (errors.length) {
