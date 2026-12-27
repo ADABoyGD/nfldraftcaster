@@ -254,7 +254,10 @@ async function main() {
       } else if (lead > o.give) {
         assert((o.get || []).every(n => n > o.give), 'trade-up packages must send later picks for #' + o.give + ': ' + JSON.stringify(o));
         assert((o.get || []).length >= 2 || o.future || (o.futures && o.futures.length), 'a team trading up must send extra picks or futures beyond their lead pick: ' + JSON.stringify(o));
-        assert(o.ratio >= 1 && o.ratio <= 1.32, 'trade-up chart math must stay near fair value: ' + JSON.stringify(o));
+        assert(o.ratio >= 1 && o.ratio <= 1.22, 'trade-up chart math must stay near fair value: ' + JSON.stringify(o));
+        const jump = Math.min.apply(null, o.get || []) - o.give;
+        if (jump <= 3) assert((o.diff || 0) <= 30, 'short trade-up jumps must not carry an egregious overpay: ' + JSON.stringify(o));
+        assert(!/Drew Mestemaker/.test(o.targetName || ''), 'named targets must be realistic for the shopped pick: ' + JSON.stringify(o));
       } else {
         throw new Error('partner lead pick cannot equal the shopped pick: ' + JSON.stringify(o));
       }

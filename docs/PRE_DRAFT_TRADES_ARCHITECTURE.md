@@ -58,6 +58,8 @@ Stored player `value` stays the public chart number on every chip and package to
 
 League Trade Block lists the 22 rumored players from `on_trade_block`, with `rumor_note` on each row.
 
+Incoming pick offers, both pre-draft and on the clock, go through a deterministic vetting layer before they render. Rival packages stay inside realistic Rich Hill bands for the pick value, round, and jump size. Extra picks are trimmed once the chart gap is already covered. A named target is attached only when that prospect is draftable, fits a real team need, and is projected in range of the acquired pick. If no name fits, the card uses team-need phrasing instead. A team does not trade up into a slot sitting just behind a pick it already holds, and it cannot offer a pick it does not own. Move-up and move-down direction copy plus historical comps stay aligned with the higher pick in the deal.
+
 AI incoming player offers can appear during the live draft. They prefer `on_trade_block` players, especially when `interested_teams` includes the user team or the player fits a need. The three untouchable quarterbacks are not offered cheaply.
 
 Reload-only `sessionStorage` persistence stays in place. A reload restores the in-progress session. A fresh visit starts clean. Leaving the draft room and returning starts over at Step 1 Setup.
