@@ -214,13 +214,13 @@ async function main() {
   }
 
   const data = JSON.parse(dataRaw);
-  if (!Array.isArray(data.prospects) || data.prospects.length !== 430) {
-    throw new Error('data.json must list 430 prospects');
+  if (!Array.isArray(data.prospects) || data.prospects.length !== 552) {
+    throw new Error('data.json must list 552 prospects');
   }
   const statuses = new Set(['estimated', 'combine', 'pro_day']);
   for (const p of data.prospects) {
-    if (p.slug === 'jaylen-robinson' && (p.forty_time == null || p.forty_time === '')) {
-      if (p.forty_status != null) throw new Error('Jaylen Robinson forty_status must stay empty when no public forty_time exists');
+    if (p.forty_time == null || p.forty_time === '') {
+      if (p.forty_status != null && p.forty_status !== '') throw new Error((p.name || 'prospect') + ' forty_status must stay empty when no public forty_time exists');
       continue;
     }
     if (typeof p.forty_time !== 'string' || !p.forty_time.trim()) {
@@ -268,7 +268,7 @@ async function main() {
     await waitFor(page, 'typeof D !== "undefined" && D && D.prospects && D.prospects.length && document.getElementById("startSettings") && !document.getElementById("startSettings").disabled');
 
     const loaded = await evaluate(page, 'D.prospects.filter(p => typeof p.forty_time === "string" && p.forty_time && ["estimated","combine","pro_day"].includes(p.forty_status)).length');
-    assert(loaded === 429, 'loaded data.json should include 429 forty times, got ' + loaded);
+    assert(loaded === 498, 'loaded data.json should include 498 forty times, got ' + loaded);
 
     const labels = await evaluate(page, `(() => ({
       estimated: fortyDashLabel({ forty_time: '4.32', forty_status: 'estimated' }),
@@ -287,7 +287,7 @@ async function main() {
 
     page.close();
     browser.close();
-    console.log('ok    forty: 429 estimated times, Jeremiah Smith Est. 40: 4.32s, desktop and mobile fit');
+    console.log('ok    forty: 498 estimated times, Jeremiah Smith Est. 40: 4.32s, desktop and mobile fit');
   } catch (e) {
     errors.push(String(e.stack || e.message || e));
   } finally {

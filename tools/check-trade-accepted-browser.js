@@ -499,7 +499,7 @@ async function main() {
     await evaluate(page, 'proposeTradeRoom()');
     await assertCelebration(page, 'howboutwow desktop');
     const tabs = await evaluate(page, 'document.querySelectorAll(".dc-toptabs button").length');
-    assert(tabs === 4, 'howboutwow desktop should keep 4 tabs, got ' + tabs);
+    assert(tabs === 5, 'howboutwow desktop should keep 5 tabs, got ' + tabs);
     await screenshot(page, 'trade-accepted-hbw-1280.png');
 
     const cons = await evaluate(page, 'window.__consoleErrors || []');
