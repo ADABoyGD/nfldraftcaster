@@ -215,12 +215,12 @@ async function finishFast(page) {
 }
 
 function remainingOrderOk(text) {
-  const i17 = text.indexOf('#17');
-  const i45 = text.indexOf('#45');
-  const i122 = text.indexOf('#122');
-  const i241 = text.indexOf('#241');
+  const i18 = text.indexOf('#18');
+  const i41 = text.indexOf('#41');
+  const i120 = text.indexOf('#120');
+  const i240 = text.indexOf('#240');
   const i2028 = text.indexOf('2028 R1');
-  return i17 >= 0 && i45 > i17 && i122 > i45 && i241 > i122 && i2028 > i241;
+  return i18 >= 0 && i41 > i18 && i120 > i41 && i240 > i120 && i2028 > i240;
 }
 
 async function main() {
@@ -262,7 +262,7 @@ async function main() {
 
     await startDraft(page, 'DAL', 2);
     await pauseIfLive(page);
-    await waitFor(page, 'document.getElementById("remaining") && /#17/.test(document.getElementById("remaining").innerText)');
+    await waitFor(page, 'document.getElementById("remaining") && /#18/.test(document.getElementById("remaining").innerText)');
 
     let state = await debug(page);
     assert(state && state.rounds === 2, '2-round Cowboys mock should stay on 2 rounds: ' + JSON.stringify(state && { rounds: state.rounds, picks: (state.picks || []).length }));
@@ -270,10 +270,10 @@ async function main() {
     assert((state.picks || []).length === 64, '2-round mock should keep 64 live picks: ' + (state.picks || []).length);
 
     const remaining = await evaluate(page, 'document.getElementById("remaining").innerText');
-    assert(/#17 \(via GB\)/.test(remaining), 'remaining picks should show #17 (via GB): ' + remaining);
-    assert(/#45/.test(remaining), 'remaining picks should show #45: ' + remaining);
-    assert(/#122 \(via PIT\)/.test(remaining), 'remaining picks should show #122 (via PIT): ' + remaining);
-    assert(/#241 \(via NE\)/.test(remaining), 'remaining picks should show #241 (via NE): ' + remaining);
+    assert(/#18 \(via GB\)/.test(remaining), 'remaining picks should show #18 (via GB): ' + remaining);
+    assert(/#41/.test(remaining), 'remaining picks should show #41: ' + remaining);
+    assert(/#120 \(via PIT\)/.test(remaining), 'remaining picks should show #120 (via PIT): ' + remaining);
+    assert(/#240 \(via NE\)/.test(remaining), 'remaining picks should show #240 (via NE): ' + remaining);
     assert(remainingOrderOk(remaining), '2027 remaining picks should appear in order ahead of 2028 picks: ' + remaining);
 
     const haulShot = await evaluate(page, `(() => {
@@ -298,13 +298,13 @@ async function main() {
     const tradeUi = await evaluate(page, `(() => {
       if (typeof renderTradeRoom === 'function') renderTradeRoom();
       const give = document.getElementById('tradeRoomGive') && document.getElementById('tradeRoomGive').innerText;
-      const laterChip = document.querySelector('#tradeRoomGive .tradechip[data-kind="pick"][data-id="122"]');
-      const seventh = document.querySelector('#tradeRoomGive .tradechip[data-kind="pick"][data-id="241"]');
+      const laterChip = document.querySelector('#tradeRoomGive .tradechip[data-kind="pick"][data-id="120"]');
+      const seventh = document.querySelector('#tradeRoomGive .tradechip[data-kind="pick"][data-id="240"]');
       const userPicks = remainingUserPicks().map(p => p.o);
       return { give, laterChip: !!laterChip, seventh: !!seventh, userPicks };
     })()`);
     assert(tradeUi.laterChip && tradeUi.seventh, 'Trade Room should list later-round 2027 picks in a 2-round mock: ' + JSON.stringify(tradeUi));
-    assert(tradeUi.userPicks.includes(122) && tradeUi.userPicks.includes(241), 'remaining user capital should include later-round 2027 picks: ' + JSON.stringify(tradeUi.userPicks));
+    assert(tradeUi.userPicks.includes(120) && tradeUi.userPicks.includes(240), 'remaining user capital should include later-round 2027 picks: ' + JSON.stringify(tradeUi.userPicks));
 
     const tradeUpUi = await evaluate(page, `(() => {
       const s = window.__dcGetState && window.__dcGetState();
@@ -315,7 +315,7 @@ async function main() {
       const givePicks = [...document.querySelectorAll('#tradeUpGive input[data-pick]')].map(inp => +inp.dataset.pick);
       return { givePicks, target: nextCpu.o, userPicks: remainingUserPicks().map(p => p.o) };
     })()`);
-    assert(tradeUpUi.givePicks.includes(122) && tradeUpUi.givePicks.includes(241), 'Trade-Up Builder should list later-round 2027 picks: ' + JSON.stringify(tradeUpUi));
+    assert(tradeUpUi.givePicks.includes(120) && tradeUpUi.givePicks.includes(240), 'Trade-Up Builder should list later-round 2027 picks: ' + JSON.stringify(tradeUpUi));
 
     const traded = await evaluate(page, `(() => {
       const s = window.__dcGetState && window.__dcGetState();
@@ -323,7 +323,7 @@ async function main() {
       if (!pitPick) return { ok: false, reason: 'no remaining PIT pick' };
       const ok = executeRoomTrade({
         from: 'PIT',
-        givePicks: [122],
+        givePicks: [120],
         giveFutures: [],
         giveVets: [],
         getPicks: [pitPick.o],
@@ -333,14 +333,14 @@ async function main() {
       return { ok, pitPick: pitPick.o, remaining: document.getElementById('remaining').innerText, offOwner: s.offOwner || {} };
     })()`);
     assert(traded && traded.ok, 'trading away a later-round 2027 pick should succeed: ' + JSON.stringify(traded));
-    assert(!/#122/.test(traded.remaining), 'Remaining Picks should drop a traded later-round 2027 pick: ' + traded.remaining);
-    assert(/#241 \(via NE\)/.test(traded.remaining) && /2028 R1/.test(traded.remaining), 'Remaining Picks should keep unused later-round 2027 picks ahead of 2028: ' + traded.remaining);
-    assert(traded.offOwner && traded.offOwner[122] === 'PIT', 'later-round ownership should move with the trade: ' + JSON.stringify(traded.offOwner));
+    assert(!/#120/.test(traded.remaining), 'Remaining Picks should drop a traded later-round 2027 pick: ' + traded.remaining);
+    assert(/#240 \(via NE\)/.test(traded.remaining) && /2028 R1/.test(traded.remaining), 'Remaining Picks should keep unused later-round 2027 picks ahead of 2028: ' + traded.remaining);
+    assert(traded.offOwner && traded.offOwner[120] === 'PIT', 'later-round ownership should move with the trade: ' + JSON.stringify(traded.offOwner));
 
     const afterTradeUi = await evaluate(page, `(() => {
       if (typeof renderTradeRoom === 'function') renderTradeRoom();
-      const laterChip = document.querySelector('#tradeRoomGive .tradechip[data-kind="pick"][data-id="122"]');
-      const seventh = document.querySelector('#tradeRoomGive .tradechip[data-kind="pick"][data-id="241"]');
+      const laterChip = document.querySelector('#tradeRoomGive .tradechip[data-kind="pick"][data-id="120"]');
+      const seventh = document.querySelector('#tradeRoomGive .tradechip[data-kind="pick"][data-id="240"]');
       return { laterChip: !!laterChip, seventh: !!seventh, remaining: document.getElementById('remaining').innerText };
     })()`);
     assert(!afterTradeUi.laterChip && afterTradeUi.seventh, 'Trade Room should drop the traded later-round pick and keep the unused one: ' + JSON.stringify(afterTradeUi));
@@ -358,8 +358,8 @@ async function main() {
     assert(finished.done && finished.rounds === 2, '2-round mock should still end after Round 2: ' + JSON.stringify({ done: finished.done, rounds: finished.rounds, picks: (finished.picks || []).length }));
     assert((finished.picks || []).length === 64, 'finished 2-round mock should still have 64 live picks');
     const afterDone = await evaluate(page, 'document.getElementById("remaining").innerText');
-    assert(!/#122/.test(afterDone), 'completed short mock should keep the traded later-round pick gone: ' + afterDone);
-    assert(/#241 \(via NE\)/.test(afterDone) && /2028 R/.test(afterDone), 'completed short mock should still list unused later-round 2027 picks ahead of 2028: ' + afterDone);
+    assert(!/#120/.test(afterDone), 'completed short mock should keep the traded later-round pick gone: ' + afterDone);
+    assert(/#240 \(via NE\)/.test(afterDone) && /2028 R/.test(afterDone), 'completed short mock should still list unused later-round 2027 picks ahead of 2028: ' + afterDone);
 
     const cons = await evaluate(page, 'window.__consoleErrors || []');
     const real = (cons || []).filter(x => !/favicon|Download the React DevTools/i.test(x));

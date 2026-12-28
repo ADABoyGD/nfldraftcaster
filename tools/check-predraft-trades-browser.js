@@ -338,16 +338,29 @@ async function main() {
         || document.querySelector('#tradeRoomGet .tradechip[data-kind="vet"]');
       if (!givePick || !getVet) return { ok: false, reason: 'missing chips' };
       givePick.click();
-      getVet.click();
-      const extras = [...document.querySelectorAll('#tradeRoomGive .tradechip[data-kind="pick"], #tradeRoomGive .tradechip[data-kind="future"]')];
-      for (const chip of extras) {
-        const will = roomTradeWillingness(readTradeRoomDeal());
+      const extras = [...document.querySelectorAll('#tradeRoomGive .tradechip[data-kind="future"], #tradeRoomGive .tradechip[data-kind="pick"]')];
+      const vets = [getVet, ...[...document.querySelectorAll('#tradeRoomGet .tradechip[data-kind="vet"]')].filter(ch => ch !== getVet)];
+      let built = null;
+      let will = { band: 'reject', label: 'Unlikely' };
+      let chosen = getVet;
+      for (const vet of vets) {
+        [...document.querySelectorAll('#tradeRoomGive .tradechip[aria-pressed="true"], #tradeRoomGet .tradechip[aria-pressed="true"]')].forEach(ch => ch.click());
+        givePick.click();
+        vet.click();
+        for (const chip of extras) {
+          const before = roomTradeWillingness(readTradeRoomDeal());
+          if (before.band === 'accept') break;
+          if (chip.getAttribute('aria-pressed') === 'true') continue;
+          chip.click();
+          const after = roomTradeWillingness(readTradeRoomDeal());
+          if (after.band !== 'accept' && before.ratio > 1 && after.ratio < 0.92) chip.click();
+        }
+        built = readTradeRoomDeal();
+        will = roomTradeWillingness(built);
+        chosen = vet;
         if (will.band === 'accept') break;
-        if (chip.getAttribute('aria-pressed') !== 'true') chip.click();
       }
-      const built = readTradeRoomDeal();
-      const will = roomTradeWillingness(built);
-      return { ok: will.band === 'accept', will: will.label, deal: built, vet: getVet.dataset.id, partner: built.from };
+      return { ok: will.band === 'accept', will: will.label, deal: built, vet: chosen.dataset.id, partner: built.from };
     })()`);
     assert(deal && deal.ok, 'should build an accepted pre-draft player+pick trade: ' + JSON.stringify(deal));
     await evaluate(page, 'proposeTradeRoom()');
@@ -421,15 +434,23 @@ async function main() {
       if (s && !s.paused) document.getElementById('pause').click();
       const pick = s.picks[s.idx];
       let offer = typeof buildPlayerTradeOffer === 'function' ? buildPlayerTradeOffer(pick, { force: true }) : null;
-      if (!offer || !(offer.getVets || []).length) {
+      if (!offer || !(offer.getVets || []).length || (typeof vetIncomingOffer === 'function' && !vetIncomingOffer(JSON.parse(JSON.stringify(offer))))) {
         const pickVal = typeof chartVal === 'function' ? chartVal(pick.o) : 0;
-        const vet = (s.vetAssets || []).find(v => !v.franchise_overpay && v.owner !== 'DAL' && (v.tier === 'Starter' || v.tier === 'Depth' || v.on_trade_block) && pickVal > 0 && Math.abs((v.value || 0) - pickVal) <= Math.max(12, pickVal * 0.12));
-        if (!vet) throw new Error('no rostered player available at a workable chart value');
-        offer = {
-          from: vet.owner, give: pick.o, givePicks: [pick.o], get: [], getPicks: [], future: 0, futures: [],
-          getVets: [vet.id], giveVets: [], playerOffer: true, rumorNote: vet.rumor_note || 'Trade rumor',
-          ratio: vet.value / pickVal, diff: Math.round(vet.value - pickVal), targetName: vet.name, targetPos: vet.position, need: 70
-        };
+        const cands = (s.vetAssets || []).filter(v => !v.franchise_overpay && v.owner !== 'DAL' && (v.tier === 'Star' || v.tier === 'Starter' || v.tier === 'Depth' || v.on_trade_block) && pickVal > 0)
+          .sort((a, b) => Math.abs((a.value || 0) - pickVal) - Math.abs((b.value || 0) - pickVal));
+        offer = null;
+        for (const vet of cands) {
+          const trial = {
+            from: vet.owner, give: pick.o, givePicks: [pick.o], get: [], getPicks: [], future: 0, futures: [],
+            getVets: [vet.id], giveVets: [], playerOffer: true, rumorNote: vet.rumor_note || 'Trade rumor',
+            ratio: vet.value / pickVal, diff: Math.round(vet.value - pickVal), targetName: vet.name, targetPos: vet.position, need: 70
+          };
+          if (typeof vetIncomingOffer !== 'function' || vetIncomingOffer(JSON.parse(JSON.stringify(trial)))) {
+            offer = trial;
+            break;
+          }
+        }
+        if (!offer) throw new Error('no rostered player available at a workable chart value');
       }
       if (typeof vetIncomingOffer === 'function' && !vetIncomingOffer(JSON.parse(JSON.stringify(offer)))) {
         throw new Error('injected rostered-player offer must pass vetting: ' + JSON.stringify(offer));

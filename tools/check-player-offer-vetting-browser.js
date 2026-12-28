@@ -215,7 +215,7 @@ async function main() {
       const teams = Object.keys(D.teams);
       const report = [];
       const bad = {
-        from: 'ARI', give: 45, givePicks: [45], get: [46], getPicks: [46], future: 0, futures: [],
+        from: 'ARI', give: 41, givePicks: [41], get: [46], getPicks: [46], future: 0, futures: [],
         getVets: ['vet-ari-josh-sweat'], giveVets: [], playerOffer: true, ratio: 191/131, diff: 60,
         targetName: 'Josh Sweat', targetPos: 'EDGE'
       };
@@ -288,7 +288,7 @@ async function main() {
       dalSel.value = 'DAL';
       dalSel.dispatchEvent(new Event('change'));
       if (typeof initPreDraftLedger === 'function') initPreDraftLedger(true);
-      const dalPick = ((window.__preDraftDebug() && window.__preDraftDebug().picks) || []).find(p => p.o === 45);
+      const dalPick = ((window.__preDraftDebug() && window.__preDraftDebug().picks) || []).find(p => p.o === 41);
       const dalForced = dalPick ? buildPlayerTradeOffer(dalPick, { force: true }) : null;
       return {
         report,
@@ -297,9 +297,9 @@ async function main() {
       };
     })()`);
 
-    assert(predraft.badRejected, 'ARI #46 + Josh Sweat for #45 must fail rostered-player vetting');
+    assert(predraft.badRejected, 'ARI #46 + Josh Sweat for #41 must fail rostered-player vetting');
     if (predraft.dalForced) {
-      assert(!(predraft.dalForced.get || []).includes(46) || !(predraft.dalForced.getVets || []).includes('vet-ari-josh-sweat'), 'pre-draft DAL #45 must not receive #46 + Josh Sweat: ' + JSON.stringify(predraft.dalForced));
+      assert(!(predraft.dalForced.get || []).includes(46) || !(predraft.dalForced.getVets || []).includes('vet-ari-josh-sweat'), 'pre-draft DAL #41 must not receive #46 + Josh Sweat: ' + JSON.stringify(predraft.dalForced));
       assert(predraft.dalForced.diff == null || predraft.dalForced.diff < 40, 'pre-draft DAL player offer must not be a +60 giveaway: ' + JSON.stringify(predraft.dalForced));
     }
 
@@ -314,7 +314,7 @@ async function main() {
         const jump = lead == null ? 0 : Math.abs(lead - o.give);
         const verdict = o.check || {};
         verdict.jump = jump;
-        verdict.sweatGiveaway = (o.get || []).includes(46) && (o.getVets || []).includes('vet-ari-josh-sweat') && o.give === 45;
+        verdict.sweatGiveaway = (o.get || []).includes(46) && (o.getVets || []).includes('vet-ari-josh-sweat') && o.give === 41;
         assert(verdict.passes, row.team + ' pre-draft rostered-player offer failed vetting: ' + JSON.stringify(snap));
         assert(verdict.ownedFrom && verdict.ownedUser, row.team + ' pre-draft rostered-player offer used assets the teams do not own: ' + JSON.stringify(snap));
         assert(!verdict.sweatGiveaway, row.team + ' generated the banned #46 + Josh Sweat package: ' + JSON.stringify(snap));
@@ -378,8 +378,8 @@ async function main() {
       throw new Error('could not reach pick #' + pickO + ': ' + JSON.stringify(end));
     }
 
-    await jumpUntil(17);
-    await jumpUntil(45);
+    await jumpUntil(18);
+    await jumpUntil(41);
     await evaluate(page, `(() => {
       const s = window.__dcGetState();
       if (s && !s.paused) document.getElementById('pause').click();
@@ -403,10 +403,10 @@ async function main() {
         desk, sheet, forced
       };
     })()`);
-    assert(dalLive.cur && dalLive.cur.o === 45 && dalLive.cur.team === 'DAL', 'DAL should be on the clock at #45: ' + JSON.stringify(dalLive.cur));
+    assert(dalLive.cur && dalLive.cur.o === 41 && dalLive.cur.team === 'DAL', 'DAL should be on the clock at #41: ' + JSON.stringify(dalLive.cur));
     assert(!/Josh Sweat/.test(dalLive.desk) || !/#46 \+ Josh Sweat/.test(dalLive.desk), 'Trade Desk must not show #46 + Josh Sweat: ' + dalLive.desk);
     assert(!/#46 \+ Josh Sweat/.test(dalLive.desk) && !/#46 \+ Josh Sweat/.test(dalLive.sheet), 'phone sheet and Trade Desk must not show the Sweat giveaway');
-    assert(!/\+60/.test(dalLive.desk) && !/\+60/.test(dalLive.sheet), 'DAL #45 must not show a +60 chart giveaway: ' + dalLive.desk);
+    assert(!/\+60/.test(dalLive.desk) && !/\+60/.test(dalLive.sheet), 'DAL #41 must not show a +60 chart giveaway: ' + dalLive.desk);
     (dalLive.offers || []).forEach(o => {
       assert(o.passes, 'live DAL offer failed vetting: ' + JSON.stringify(o));
       assert(!((o.get || []).includes(46) && (o.getVets || []).includes('vet-ari-josh-sweat')), 'live DAL received #46 + Josh Sweat: ' + JSON.stringify(o));
@@ -417,7 +417,7 @@ async function main() {
       const forcedOk = await evaluate(page, `incomingOfferPassesVetting(${JSON.stringify(dalLive.forced)}) && validPlayerTradeOffer(${JSON.stringify(dalLive.forced)})`);
       assert(forcedOk, 'forced DAL player offer must pass vetting: ' + JSON.stringify(dalLive.forced));
     }
-    await screenshot(page, 'player-offer-vetting-dal-45-1280.png');
+    await screenshot(page, 'player-offer-vetting-dal-41-1280.png');
 
     await setViewport(page, 390, 844, true);
     await sleep(200);
@@ -440,12 +440,12 @@ async function main() {
         restartVisible: !!(r && r.width > 0 && r.height > 0 && r.right <= window.innerWidth + 1)
       };
     })()`);
-    assert(/Trade-down offers|Rostered player offer|They send/.test(mobile.desk + mobile.sheet), 'mobile Trade Desk or phone sheet should show DAL #45 offers: ' + JSON.stringify(mobile));
+    assert(/Trade-down offers|Rostered player offer|They send/.test(mobile.desk + mobile.sheet), 'mobile Trade Desk or phone sheet should show DAL #41 offers: ' + JSON.stringify(mobile));
     assert(!/#46 \+ Josh Sweat/.test(mobile.desk) && !/#46 \+ Josh Sweat/.test(mobile.sheet), 'mobile Trade Desk must not show the Sweat giveaway: ' + JSON.stringify(mobile));
-    assert(!/\+60/.test(mobile.desk) && !/\+60/.test(mobile.sheet), 'mobile DAL #45 must not show +60: ' + JSON.stringify(mobile));
+    assert(!/\+60/.test(mobile.desk) && !/\+60/.test(mobile.sheet), 'mobile DAL #41 must not show +60: ' + JSON.stringify(mobile));
     assert(!mobile.overflowX, 'mobile live draft overflow at 390px');
     assert(mobile.restartVisible, 'Restart should stay visible at 390px');
-    await screenshot(page, 'player-offer-vetting-dal-45-390.png');
+    await screenshot(page, 'player-offer-vetting-dal-41-390.png');
 
     await evaluate(page, 'document.getElementById("restartBtn").click()');
     await waitFor(page, '!document.body.classList.contains("draft-started") && document.getElementById("startSettings")');
@@ -498,7 +498,7 @@ async function main() {
           playerOfferCount++;
           const snap = summarizeOffer(o);
           assert(o.playerOffer, row.team + ' live sample must be a rostered-player offer: ' + JSON.stringify(snap));
-          assert(!((o.get || []).includes(46) && (o.getVets || []).includes('vet-ari-josh-sweat') && o.give === 45), row.team + ' live generated #46 + Josh Sweat for #45: ' + JSON.stringify(snap));
+          assert(!((o.get || []).includes(46) && (o.getVets || []).includes('vet-ari-josh-sweat') && o.give === 41), row.team + ' live generated #46 + Josh Sweat for #41: ' + JSON.stringify(snap));
           const lead = (o.get || []).length ? Math.min.apply(null, o.get) : null;
           const jump = lead == null ? 0 : Math.abs(lead - o.give);
           const playerPts = await evaluate(page, `(${JSON.stringify(o.getVets || [])}).reduce((s,id)=>{const v=(VETS||[]).find(x=>x.id===id);return s+((v&&v.value)||0)},0)`);
@@ -511,7 +511,7 @@ async function main() {
 
     page.close();
     browser.close();
-    console.log('ok    player offer vetting: 32-team pre-draft and live sweep, DAL #45 Trade Desk and phone sheet');
+    console.log('ok    player offer vetting: 32-team pre-draft and live sweep, DAL #41 Trade Desk and phone sheet');
   } catch (e) {
     errors.push(String(e.stack || e.message || e));
   } finally {
