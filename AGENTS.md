@@ -35,3 +35,14 @@ Harvest `sc-domain:nfldraftcaster.com` on the 3rd of each month, around 9 AM PT.
 
 ## Pre-Draft Trades
 Read `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` before editing `veterans.json`, pre-draft trading, the Trade Room, rumor tags, or `assets/war-room-bg.*`. Keep the public 14-key roster schema. Do not publish valuation formulas in this repo.
+
+## Round 1 Draft Order Graphic (for Muse & Social)
+This file is the canonical 1-32 Round 1 graphic, updated after each game window.
+
+- Repo PNG: `assets/2027-nfl-draft-order-round-1.png`
+- Repo source for the UTF-8 asset pipeline: `assets/2027-nfl-draft-order-round-1.png.b64`
+- Live URL: `https://nfldraftcaster.com/assets/2027-nfl-draft-order-round-1.png`
+- Live page: `https://nfldraftcaster.com/draft-order/`
+- Regeneration command: `npm run generate:draft-order-png`
+
+After a Tankathon order refresh, run `npm run generate:draft-order-png` and commit the updated PNG and `.b64`. `npm run refresh-order` already regenerates the graphic after the order sync. The generator renders the same `/draft-order/` canvas used by Download PNG.

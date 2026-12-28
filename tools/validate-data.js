@@ -293,6 +293,21 @@ for (const b of news.briefs) checkNewsStory(b, 'news brief ' + (b && b.id));
 for (const b of news.blogs) checkNewsStory(b, 'news column ' + (b && b.id));
 if (!news.briefs.some(b => b.id === '2026-12-25-02')) fail('Woodyard declaration brief missing');
 if (!news.briefs.some(b => b.id === '2026-12-24-02')) fail('Eagles draft-order brief missing');
+
+const draftOrderPngB64 = 'assets/2027-nfl-draft-order-round-1.png.b64';
+const draftOrderPng = 'assets/2027-nfl-draft-order-round-1.png';
+if (!fs.existsSync(draftOrderPngB64)) fail(draftOrderPngB64 + ' missing; run npm run generate:draft-order-png');
+const draftOrderPngBuf = Buffer.from(fs.readFileSync(draftOrderPngB64, 'utf8').replace(/\s+/g, ''), 'base64');
+if (draftOrderPngBuf.length < 20000 || draftOrderPngBuf[0] !== 0x89 || draftOrderPngBuf.toString('ascii', 1, 4) !== 'PNG') {
+  fail(draftOrderPngB64 + ' does not decode to a valid PNG');
+}
+if (draftOrderPngBuf.readUInt32BE(16) !== 3200 || draftOrderPngBuf.readUInt32BE(20) !== 2240) {
+  fail(draftOrderPngB64 + ' must decode to a 3200x2240 Round 1 graphic');
+}
+if (fs.existsSync(draftOrderPng)) {
+  const committedPng = fs.readFileSync(draftOrderPng);
+  if (!committedPng.equals(draftOrderPngBuf)) fail(draftOrderPng + ' does not match ' + draftOrderPngB64);
+}
 const newsJs = fs.readFileSync('js/news-central.js', 'utf8');
 if (!newsJs.includes('media.headshots') && !newsJs.includes('headshotsHtml')) {
   fail('news-central.js must render story headshots');

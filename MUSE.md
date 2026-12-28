@@ -13,6 +13,7 @@ The main `howboutwow.com` daily job lives in `MUSE.md` in `ADABoyGD/howboutwow-s
 - Trade-value formulas stay private. Never publish valuation formulas, multipliers, weights, age curves, or dead-cap math in this repo. Keep the public 14-key `veterans.json` schema.
 - No em dashes in public copy. No team or NFL logos. Grading label is Our Verdict only.
 - After any status, note, prospect, or order edit, run `npm run recalc-rankings`, `npm run check`, `npm test`, and `npm run build`. Never put returning or transfer-portal players back into `draftPool()`.
+- Canonical Round 1 draft order graphic for Muse and social: repo PNG `assets/2027-nfl-draft-order-round-1.png`, live URL `https://nfldraftcaster.com/assets/2027-nfl-draft-order-round-1.png`. After each game window order sync, run `npm run generate:draft-order-png` and commit the updated PNG and `.b64`. This file is the canonical 1-32 Round 1 graphic.
 
 ### Active bot routines
 
