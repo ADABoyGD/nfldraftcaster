@@ -54,15 +54,15 @@
     {
       "r": 1,
       "o": 8,
-      "team": "NO",
-      "orig": "NO",
+      "team": "NYJ",
+      "orig": "DAL",
       "comp": false
     },
     {
       "r": 1,
       "o": 9,
-      "team": "NYJ",
-      "orig": "DAL",
+      "team": "NO",
+      "orig": "NO",
       "comp": false
     },
     {
@@ -215,15 +215,15 @@
     {
       "r": 1,
       "o": 31,
-      "team": "BUF",
-      "orig": "BUF",
+      "team": "SF",
+      "orig": "SF",
       "comp": false
     },
     {
       "r": 1,
       "o": 32,
-      "team": "SF",
-      "orig": "SF",
+      "team": "BUF",
+      "orig": "BUF",
       "comp": false
     },
     {
@@ -383,15 +383,15 @@
     {
       "r": 2,
       "o": 55,
-      "team": "KC",
-      "orig": "KC",
+      "team": "SEA",
+      "orig": "SEA",
       "comp": false
     },
     {
       "r": 2,
       "o": 56,
-      "team": "SEA",
-      "orig": "SEA",
+      "team": "KC",
+      "orig": "KC",
       "comp": false
     },
     {
@@ -439,15 +439,15 @@
     {
       "r": 2,
       "o": 63,
-      "team": "TEN",
-      "orig": "BUF",
+      "team": "SF",
+      "orig": "SF",
       "comp": false
     },
     {
       "r": 2,
       "o": 64,
-      "team": "SF",
-      "orig": "SF",
+      "team": "TEN",
+      "orig": "BUF",
       "comp": false
     },
     {
@@ -502,15 +502,15 @@
     {
       "r": 3,
       "o": 72,
-      "team": "NO",
-      "orig": "NO",
+      "team": "PIT",
+      "orig": "DAL",
       "comp": false
     },
     {
       "r": 3,
       "o": 73,
-      "team": "PIT",
-      "orig": "DAL",
+      "team": "NO",
+      "orig": "NO",
       "comp": false
     },
     {
@@ -663,15 +663,15 @@
     {
       "r": 3,
       "o": 95,
-      "team": "BUF",
-      "orig": "BUF",
+      "team": "SF",
+      "orig": "SF",
       "comp": false
     },
     {
       "r": 3,
       "o": 96,
-      "team": "SF",
-      "orig": "SF",
+      "team": "BUF",
+      "orig": "BUF",
       "comp": false
     },
     {
@@ -859,15 +859,15 @@
     {
       "r": 4,
       "o": 123,
-      "team": "IND",
-      "orig": "KC",
+      "team": "CLE",
+      "orig": "SEA",
       "comp": false
     },
     {
       "r": 4,
       "o": 124,
-      "team": "CLE",
-      "orig": "SEA",
+      "team": "IND",
+      "orig": "KC",
       "comp": false
     },
     {
@@ -915,15 +915,15 @@
     {
       "r": 4,
       "o": 131,
-      "team": "BUF",
-      "orig": "BUF",
+      "team": "IND",
+      "orig": "SF",
       "comp": false
     },
     {
       "r": 4,
       "o": 132,
-      "team": "IND",
-      "orig": "SF",
+      "team": "BUF",
+      "orig": "BUF",
       "comp": false
     },
     {
@@ -1013,15 +1013,15 @@
     {
       "r": 5,
       "o": 145,
-      "team": "NO",
-      "orig": "NO",
+      "team": "PIT",
+      "orig": "DAL",
       "comp": false
     },
     {
       "r": 5,
       "o": 146,
-      "team": "PIT",
-      "orig": "DAL",
+      "team": "NO",
+      "orig": "NO",
       "comp": false
     },
     {
@@ -1174,15 +1174,15 @@
     {
       "r": 5,
       "o": 168,
-      "team": "BUF",
-      "orig": "BUF",
+      "team": "SF",
+      "orig": "SF",
       "comp": false
     },
     {
       "r": 5,
       "o": 169,
-      "team": "SF",
-      "orig": "SF",
+      "team": "BUF",
+      "orig": "BUF",
       "comp": false
     },
     {
@@ -1419,15 +1419,15 @@
     {
       "r": 6,
       "o": 203,
-      "team": "LV",
-      "orig": "KC",
+      "team": "LAC",
+      "orig": "SEA",
       "comp": false
     },
     {
       "r": 6,
       "o": 204,
-      "team": "LAC",
-      "orig": "SEA",
+      "team": "LV",
+      "orig": "KC",
       "comp": false
     },
     {
@@ -1475,15 +1475,15 @@
     {
       "r": 6,
       "o": 211,
-      "team": "BUF",
-      "orig": "BUF",
+      "team": "KC",
+      "orig": "SF",
       "comp": false
     },
     {
       "r": 6,
       "o": 212,
-      "team": "KC",
-      "orig": "SF",
+      "team": "BUF",
+      "orig": "BUF",
       "comp": false
     },
     {
@@ -1601,15 +1601,15 @@
     {
       "r": 7,
       "o": 229,
-      "team": "DEN",
-      "orig": "NO",
+      "team": "PHI",
+      "orig": "DAL",
       "comp": false
     },
     {
       "r": 7,
       "o": 230,
-      "team": "PHI",
-      "orig": "DAL",
+      "team": "DEN",
+      "orig": "NO",
       "comp": false
     },
     {
@@ -1762,15 +1762,15 @@
     {
       "r": 7,
       "o": 252,
-      "team": "KC",
-      "orig": "BUF",
+      "team": "ARI",
+      "orig": "SF",
       "comp": false
     },
     {
       "r": 7,
       "o": 253,
-      "team": "ARI",
-      "orig": "SF",
+      "team": "KC",
+      "orig": "BUF",
       "comp": false
     },
     {
