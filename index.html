@@ -1298,6 +1298,34 @@ body.predraft-board-open #preDraftTrades{display:none!important}
 }
 </style>
 <style>
+/* Dec 28 2026: keep Speed fully on screen; HBW draft puts DAL and 1-32 on the menu line */
+@media(max-width:768px){
+ body.phone-draft .phonehead{max-width:100%;overflow:hidden;padding-right:6px}
+ body.phone-draft #phoneSpeedBtn{flex:none;min-width:44px}
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) .phonehead .phoneteam,
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) .phonehead a.phoneorder{display:none}
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) .phonehead{height:40px;min-height:40px;max-height:40px;padding:3px 8px;gap:6px;justify-content:flex-start}
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) .phonehead .phonegrow{display:none}
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) .phonehead button{flex:1 1 0;min-width:0;min-height:34px;height:34px;padding:0 8px;font-size:12px}
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) #phoneHeaderRestart{min-height:34px;padding:0 8px;font-size:12px}
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) #phoneSpeedBtn{flex:0 0 48px;min-width:48px}
+ body.phone-draft:not(.hbw-draft-utils) .phonehead a.phoneorder{display:none}
+ body.phone-draft:not(.hbw-draft-utils) .phonehead{height:40px;min-height:40px;max-height:40px;padding:3px 8px;gap:6px}
+ body.phone-draft:not(.hbw-draft-utils) .phonehead .phonegrow{display:none}
+ body.phone-draft:not(.hbw-draft-utils) .phonehead button{flex:1 1 0;min-width:0;min-height:34px;height:34px;padding:0 8px;font-size:12px}
+ body.phone-draft:not(.hbw-draft-utils) #phoneHeaderRestart{min-height:34px;padding:0 8px;font-size:12px}
+ body.phone-draft:not(.hbw-draft-utils) #phoneSpeedBtn{flex:0 0 48px;min-width:48px}
+ body.phone-draft .phonestatus{gap:8px}
+ body.phone-draft .phonestatus-line{flex:1 1 auto;min-width:0}
+ body.phone-draft a.phonestatusorder{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:18px;padding:0 6px;color:#e8c766;font-weight:900;font-size:10px;letter-spacing:.04em;text-decoration:none;border:1px solid #d3b56b;border-radius:6px;line-height:1}
+ body.phone-draft.hbw-draft-utils a.phonestatusorder{display:none}
+}
+@media(max-width:380px){
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) .phonehead button{padding:0 6px;font-size:11px}
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) #phoneHeaderRestart{padding:0 6px;font-size:11px}
+}
+</style>
+<style>
 /* Dec 26 2026: desktop remaining picks run horizontally; haul and trade desk share the rail 50-50 */
 @media(min-width:769px){
  body:not(.phone-draft) .rightrail .haulmeta{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 12px 8px}
@@ -1361,6 +1389,7 @@ body.predraft-board-open #preDraftTrades{display:none!important}
 </div>
 <section class="phonestatus" id="phoneStatus" role="button" tabindex="0" aria-label="Live draft status and recent picks">
 <div class="phonestatus-line" id="phoneStatusLine">Waiting for the draft to start.</div>
+<a class="phonestatusorder" href="/draft-order/" target="_blank" rel="noopener noreferrer" aria-label="Open 1-32 draft order">1-32</a>
 <div class="phoneticker" id="phoneTicker"></div>
 </section>
 <button type="button" class="phoneaction" id="phoneAction"></button>
@@ -6477,6 +6506,35 @@ function paintStatus(){
   line.innerHTML=lastBit+(live?' | <span class="gold">'+live+'</span>':'');
   let recent=state.log.slice(-5).reverse();
   tick.innerHTML=recent.length?recent.map(x=>'<span>#'+x.pick+' '+x.team+' '+x.player.name+' '+x.player.position+'</span>').join(''):'<span>No picks yet</span>';
+  if(typeof syncHbwDraftUtils==='function')syncHbwDraftUtils();
+}
+function hbwDraftLive(){
+  return phoneOn()&&document.body.classList.contains('hbw-nav')&&!document.body.classList.contains('news-open')&&!document.body.classList.contains('board-open');
+}
+function syncHbwDraftUtils(){
+  let live=hbwDraftLive();
+  document.body.classList.toggle('hbw-draft-utils',live);
+  let header=document.getElementById('hbwTop');
+  if(!header)return;
+  let utils=document.getElementById('hbwDraftUtils');
+  if(!utils){
+    utils=document.createElement('div');
+    utils.id='hbwDraftUtils';
+    utils.className='hbw-draftutils';
+    let menu=header.querySelector('.hbw-menu');
+    if(menu)header.insertBefore(utils,menu);
+    else header.appendChild(utils);
+  }
+  if(!utils.querySelector('.hbw-draftorder')){
+    utils.innerHTML='<span class="hbw-draftteam" id="hbwDraftTeam"></span><a class="hbw-draftorder" href="/draft-order/" target="_blank" rel="noopener noreferrer" aria-label="Open 1-32 draft order">1-32</a>';
+  }
+  utils.hidden=!live;
+  utils.setAttribute('aria-hidden',live?'false':'true');
+  if(live){
+    let teamEl=$('phoneTeam');
+    let badge=document.getElementById('hbwDraftTeam');
+    if(badge)badge.textContent=(teamEl&&teamEl.textContent)||'NFL';
+  }
 }
 function paintRecentSheet(){
   let body=$('recentSheetBody');if(!body)return;
@@ -6531,9 +6589,9 @@ function enterOrExit(){
   let want=isPhone()&&!!state;
   document.body.classList.toggle('phone-draft',want);
   document.body.classList.toggle('phone-done',!!(want&&state&&state.done));
-  if(!want){closeSheets();document.body.classList.remove('phone-action','phone-done');delete document.body.dataset.phoneTab;syncPhoneHistory();return}
+  if(!want){closeSheets();document.body.classList.remove('phone-action','phone-done','hbw-draft-utils');delete document.body.dataset.phoneTab;syncHbwDraftUtils();syncPhoneHistory();return}
   if(!document.body.dataset.phoneTab)setPhoneTab(phoneTab||'available');
-  paintStatus();paintAction();syncPause();syncMenuBits();
+  paintStatus();paintAction();syncPause();syncMenuBits();syncHbwDraftUtils();
   if(document.body.classList.contains('phone-offers'))paintOfferSheet();
   if(document.body.classList.contains('phone-recent'))paintRecentSheet();
   restorePhoneHistoryView();
@@ -6564,6 +6622,7 @@ function bind(){
   };
   let back=$('phoneBack');if(back)back.onclick=closeSheets;
   document.querySelectorAll('[data-close-sheet]').forEach(b=>b.onclick=e=>{e.stopPropagation();closeSheets()});
+  let statusOrder=document.querySelector('a.phonestatusorder');if(statusOrder)statusOrder.onclick=e=>e.stopPropagation();
   let status=$('phoneStatus');if(status){status.onclick=()=>openSheet((onClock()||offerCount())?'offers':'recent');status.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet((onClock()||offerCount())?'offers':'recent')}}}
   let action=$('phoneAction');if(action)action.onclick=()=>openSheet('offers');
   let settings=$('phoneSettingsBtn');if(settings)settings.onclick=()=>{closeSheets();document.body.classList.add('phone-settings');let sheet=$('settingsSheet');if(sheet)sheet.classList.remove('roomhidden');let back=$('phoneBack');if(back)back.hidden=false;syncPhoneHistory()};
@@ -6591,10 +6650,11 @@ function bind(){
     if(typeof window.card==='function')window.card(+row.dataset.playerRank);
   });
   addEventListener('resize',()=>enterOrExit());
+  document.addEventListener('hbw-header-mounted',()=>syncHbwDraftUtils());
   addEventListener('popstate',onPhonePopState);
   addEventListener('pageshow',()=>{restorePhoneHistoryView();syncPhoneHistory()});
   if(window.MutationObserver){
-    let watch=new MutationObserver(()=>syncPhoneHistory());
+    let watch=new MutationObserver(()=>{syncPhoneHistory();syncHbwDraftUtils()});
     watch.observe(document.body,{attributes:true,attributeFilter:['class','data-phone-tab']});
     document.querySelectorAll('dialog').forEach(dlg=>watch.observe(dlg,{attributes:true,attributeFilter:['open','class']}));
     let room=$('v2');if(room)watch.observe(room,{attributes:true,attributeFilter:['class']});
