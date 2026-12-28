@@ -221,7 +221,7 @@ for (const [slug, card] of Object.entries(s)) {
   const hasPff = links.some(l => (typeof l === 'string' ? l : l && l.url) === a.source_url);
   if (!hasPff) fail(slug + ' media_links must include the verified PFF Premium URL');
 }
-if (pffCount !== 21) fail('expected 21 scouting cards with pff_analytics, got ' + pffCount);
+if (pffCount !== 27) fail('expected 27 scouting cards with pff_analytics, got ' + pffCount);
 
 for (const p of d.prospects) {
   if (!Object.prototype.hasOwnProperty.call(p, 'headshot')) continue;
