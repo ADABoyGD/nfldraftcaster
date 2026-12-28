@@ -20463,5 +20463,3105 @@
     "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1059904"
    }
   ]
+ },
+ "jabari-johnson": {
+  "player_name": "Jabari Johnson",
+  "slug": "jabari-johnson",
+  "player_id": "jabari-johnson",
+  "broadcast_hook": "Dartmouth EDGE listed on the 2027 Fanspeak or PFN big board.",
+  "production": "ESPN player page matched for Jabari Johnson (Dartmouth DE). The ESPN stats table currently lists 2025: 8 tackles (3 solo), 1 pass defended, 0 sacks. 2026 counting stats are not listed on that page. Measurables come from the Fanspeak or PFN big board listing and ESPN bio.",
+  "strengths": [
+   "Listed at 6'3\" and 255 pounds."
+  ],
+  "weaknesses": [
+   "2026 counting stats are not listed on the matched ESPN player page."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Jabari Johnson",
+    "url": "https://www.espn.com/college-football/player/_/id/5085516"
+   }
+  ]
+ },
+ "chris-bracy": {
+  "player_name": "Chris Bracy",
+  "slug": "chris-bracy",
+  "player_id": "chris-bracy",
+  "broadcast_hook": "Michigan CB with 91 tackles, 4 sacks, 2 interceptions, 3 passes defended in 2026, per ESPN.",
+  "production": "2026 at Michigan: 91 tackles (54 solo), 4 sacks, 2 interceptions, 3 passes defended, 3 forced fumbles. 2025 at Memphis: 81 tackles (48 solo), 1 interception, 9 passes defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 91 tackles in 2026.",
+   "Pass-rush production, with 4 sacks in 2026.",
+   "Ball production, with 2 interceptions in 2026.",
+   "Forced 3 fumbles in 2026."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Chris Bracy",
+    "url": "https://www.espn.com/college-football/player/_/id/5078910"
+   }
+  ]
+ },
+ "quintavius-johnson": {
+  "player_name": "Quintavius Johnson",
+  "slug": "quintavius-johnson",
+  "player_id": "quintavius-johnson",
+  "broadcast_hook": "Georgia LB with 26 tackles, 2 sacks, 1 pass defended in 2026, per ESPN.",
+  "production": "2026 at Georgia: 26 tackles (15 solo), 2 sacks, 1 pass defended, 1 forced fumble. 2025 at Georgia: 34 tackles (21 solo), 2 sacks, 5 passes defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 26 tackles in 2026.",
+   "Added 2 sacks in 2026.",
+   "Listed at 6'4\" and 255 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Quintavius Johnson",
+    "url": "https://www.espn.com/college-football/player/_/id/5146897"
+   }
+  ]
+ },
+ "beau-atkinson": {
+  "player_name": "Beau Atkinson",
+  "slug": "beau-atkinson",
+  "player_id": "beau-atkinson",
+  "broadcast_hook": "Ohio State EDGE with 11 tackles, 0.5 sacks in 2026, per ESPN.",
+  "production": "2026 at Ohio State: 11 tackles (4 solo), 0.5 sacks. 2025 at Ohio State: 11 tackles (4 solo), 1 sack. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Appears on a published 2027 big board from Fanspeak or PFN.",
+   "Listed at 6'6\" and 260 pounds."
+  ],
+  "weaknesses": [
+   "Limited sack production in the 2026 ESPN stat line.",
+   "Modest tackle total in 2026, with 11 tackles on the ESPN stat line."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Beau Atkinson",
+    "url": "https://www.espn.com/college-football/player/_/id/4703062"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Beau Atkinson",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057145"
+   }
+  ]
+ },
+ "andrew-sprague": {
+  "player_name": "Andrew Sprague",
+  "slug": "andrew-sprague",
+  "player_id": "andrew-sprague",
+  "broadcast_hook": "Michigan offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Andrew Sprague. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'7\" and 310 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Offensive tackle for offenses that need a developmental tackle with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Andrew Sprague",
+    "url": "https://www.espn.com/college-football/player/_/id/5079729"
+   }
+  ]
+ },
+ "lj-mccray": {
+  "player_name": "LJ McCray",
+  "slug": "lj-mccray",
+  "player_id": "lj-mccray",
+  "broadcast_hook": "Florida EDGE with 14 tackles, 2.5 sacks, 2 passes defended in 2026, per ESPN.",
+  "production": "2026 at Florida: 14 tackles (11 solo), 2.5 sacks, 2 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Added 2.5 sacks in 2026.",
+   "Listed at 6'6\" and 277 pounds."
+  ],
+  "weaknesses": [
+   "Modest tackle total in 2026, with 14 tackles on the ESPN stat line."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: LJ McCray",
+    "url": "https://www.espn.com/college-football/player/_/id/5079521"
+   }
+  ]
+ },
+ "dantre-robinson": {
+  "player_name": "D'Antre Robinson",
+  "slug": "dantre-robinson",
+  "player_id": "dantre-robinson",
+  "broadcast_hook": "Oregon DT with 18 tackles, 1.5 sacks, 2 passes defended in 2026, per ESPN.",
+  "production": "2026 at Oregon: 18 tackles (6 solo), 1.5 sacks, 2 passes defended. 2025 at North Carolina: 39 tackles (17 solo), 0.5 sacks, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Added 1.5 sacks in 2026.",
+   "Listed at 6'4\" and 307 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Interior defensive lineman for fronts that want a tackle who can hold the point and push the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: D'Antre Robinson",
+    "url": "https://www.espn.com/college-football/player/_/id/5079696"
+   }
+  ]
+ },
+ "eugene-brooks": {
+  "player_name": "Eugene Brooks",
+  "slug": "eugene-brooks",
+  "player_id": "eugene-brooks",
+  "broadcast_hook": "UCLA offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Eugene Brooks. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'3\" and 348 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Eugene Brooks",
+    "url": "https://www.espn.com/college-football/player/_/id/5126563"
+   }
+  ]
+ },
+ "caden-jenkins": {
+  "player_name": "Caden Jenkins",
+  "slug": "caden-jenkins",
+  "player_id": "caden-jenkins",
+  "broadcast_hook": "North Texas CB listed on the 2027 Fanspeak or PFN big board.",
+  "production": "2025 at Baylor: 10 tackles (9 solo), 3 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'1\" and 176 pounds."
+  ],
+  "weaknesses": [
+   "2026 counting stats were not available from a matched ESPN player page."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Caden Jenkins",
+    "url": "https://www.espn.com/college-football/player/_/id/4918418"
+   }
+  ]
+ },
+ "charles-jagusah": {
+  "player_name": "Charles Jagusah",
+  "slug": "charles-jagusah",
+  "player_id": "charles-jagusah",
+  "broadcast_hook": "Notre Dame offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Charles Jagusah. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'5\" and 330 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Charles Jagusah",
+    "url": "https://www.espn.com/college-football/player/_/id/4899359"
+   }
+  ]
+ },
+ "omar-thornton": {
+  "player_name": "Omar Thornton",
+  "slug": "omar-thornton",
+  "player_id": "omar-thornton",
+  "broadcast_hook": "Miami S with 45 tackles, 4 sacks in 2026, per ESPN.",
+  "production": "2026 at Miami: 45 tackles (31 solo), 4 sacks. 2025 at Boston College: 82 tackles (56 solo), 2 sacks, 1 interception, 1 pass defended, 4 forced fumbles. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 45 tackles in 2026.",
+   "Pass-rush production, with 4 sacks in 2026.",
+   "Listed at 5'11\" and 201 pounds."
+  ],
+  "weaknesses": [
+   "Limited ball production in 2026, with no interceptions and few passes defended."
+  ],
+  "scheme_fit": "Safety or nickel for defenses that want a defensive back who can tackle and play in space.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Omar Thornton",
+    "url": "https://www.espn.com/college-football/player/_/id/5196025"
+   }
+  ]
+ },
+ "monroe-mills": {
+  "player_name": "Monroe Mills",
+  "slug": "monroe-mills",
+  "player_id": "monroe-mills",
+  "broadcast_hook": "Virginia offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Monroe Mills. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'7\" and 322 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Offensive tackle for offenses that need a developmental tackle with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Monroe Mills",
+    "url": "https://www.espn.com/college-football/player/_/id/4684933"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Monroe Mills",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1041467"
+   }
+  ]
+ },
+ "braylon-staley": {
+  "player_name": "Braylon Staley",
+  "slug": "braylon-staley",
+  "player_id": "braylon-staley",
+  "broadcast_hook": "Tennessee WR with 60 catches for 513 yards and 4 touchdowns in 2026, per ESPN.",
+  "production": "2026 passing at Tennessee: 1 of 1 (100.0%), 20 yards, 0 touchdowns, 0 interceptions, rating 268.0. 2026 at Tennessee: 60 catches, 513 yards, 8.6 yards per catch, 4 touchdowns, long of 35. 2026 rushing at Tennessee: 3 carries, 9 yards, 3.0 average, 0 touchdowns. 2025 at Tennessee: 68 catches, 837 yards, 12.3 yards per catch, 6 touchdowns, long of 73. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Volume target, with 60 catches in 2026.",
+   "Scored 4 receiving touchdowns in 2026.",
+   "Listed at 6'0\" and 190 pounds."
+  ],
+  "weaknesses": [
+   "Low yards per catch in 2026, at 8.6."
+  ],
+  "scheme_fit": "Receiver for offenses that move wideouts around the formation and want a reliable target.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Braylon Staley",
+    "url": "https://www.espn.com/college-football/player/_/id/5132629"
+   }
+  ]
+ },
+ "jayden-virgin-morgan": {
+  "player_name": "Jayden Virgin-Morgan",
+  "slug": "jayden-virgin-morgan",
+  "player_id": "jayden-virgin-morgan",
+  "broadcast_hook": "Boise State EDGE with 56 tackles, 5 sacks, 1 pass defended in 2026, per ESPN.",
+  "production": "2026 at Boise State: 56 tackles (26 solo), 5 sacks, 1 pass defended. 2025 at Boise State: 56 tackles (27 solo), 6 sacks, 2 forced fumbles. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 56 tackles in 2026.",
+   "Pass-rush production, with 5 sacks in 2026.",
+   "Listed at 6'3\" and 260 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Jayden Virgin-Morgan",
+    "url": "https://www.espn.com/college-football/player/_/id/5091748"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Jayden Virgin-Morgan",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057881"
+   }
+  ]
+ },
+ "taran-tyo": {
+  "player_name": "Taran Tyo",
+  "slug": "taran-tyo",
+  "player_id": "taran-tyo",
+  "broadcast_hook": "Cincinnati offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats. Accepted a 2027 Senior Bowl invite.",
+  "production": "ESPN does not publish individual offensive line statistics for Taran Tyo. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'3\" and 325 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Taran Tyo",
+    "url": "https://www.espn.com/college-football/player/_/id/4869607"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Taran Tyo",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058601"
+   }
+  ]
+ },
+ "rayshawn-pleasant": {
+  "player_name": "Rayshawn Pleasant",
+  "slug": "rayshawn-pleasant",
+  "player_id": "rayshawn-pleasant",
+  "broadcast_hook": "Auburn CB with 36 tackles, 6 passes defended in 2026, per ESPN. Accepted a 2027 Senior Bowl invite.",
+  "production": "2026 at Auburn: 36 tackles (28 solo), 6 passes defended. 2025 at Auburn: 16 tackles (11 solo), 2 interceptions for 66 yards and 1 touchdown, 1 pass defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 36 tackles in 2026.",
+   "Broke up passes, with 6 passes defended in 2026.",
+   "Listed at 5'11\" and 200 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Rayshawn Pleasant",
+    "url": "https://www.espn.com/college-football/player/_/id/4868900"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Rayshawn Pleasant",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058223"
+   }
+  ]
+ },
+ "emmanuel-poku": {
+  "player_name": "Emmanuel Poku",
+  "slug": "emmanuel-poku",
+  "player_id": "emmanuel-poku",
+  "broadcast_hook": "South Carolina offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Emmanuel Poku. ESPN does list a defensive line for the player, which is not used as offensive line production. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'5\" and 320 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Emmanuel Poku",
+    "url": "https://www.espn.com/college-football/player/_/id/5095864"
+   }
+  ]
+ },
+ "keaton-thomas": {
+  "player_name": "Keaton Thomas",
+  "slug": "keaton-thomas",
+  "player_id": "keaton-thomas",
+  "broadcast_hook": "Ole Miss LB with 55 tackles, 0.5 sacks, 2 passes defended in 2026, per ESPN. Accepted a 2027 Senior Bowl invite.",
+  "production": "2026 at Ole Miss: 55 tackles (21 solo), 0.5 sacks, 2 passes defended, 1 forced fumble. 2025 at Baylor: 99 tackles (62 solo), 1 sack, 1 interception for 14 yards, 3 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 55 tackles in 2026.",
+   "Listed at 6'1\" and 240 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Keaton Thomas",
+    "url": "https://www.espn.com/college-football/player/_/id/5102910"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Keaton Thomas",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1103332"
+   }
+  ]
+ },
+ "edwin-spillman": {
+  "player_name": "Edwin Spillman",
+  "slug": "edwin-spillman",
+  "player_id": "edwin-spillman",
+  "broadcast_hook": "Tennessee LB with 47 tackles, 3.5 sacks, 2 passes defended in 2026, per ESPN.",
+  "production": "2026 at Tennessee: 47 tackles (22 solo), 3.5 sacks, 2 passes defended, 2 forced fumbles. 2025 at Tennessee: 81 tackles (33 solo), 2.5 sacks, 1 interception for 15 yards, 2 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 47 tackles in 2026.",
+   "Pass-rush production, with 3.5 sacks in 2026.",
+   "Forced 2 fumbles in 2026.",
+   "Listed at 6'1\" and 225 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Edwin Spillman",
+    "url": "https://www.espn.com/college-football/player/_/id/5079727"
+   }
+  ]
+ },
+ "dylan-raiola": {
+  "player_name": "Dylan Raiola",
+  "slug": "dylan-raiola",
+  "player_id": "dylan-raiola",
+  "broadcast_hook": "Oregon quarterback who completed 64.9% of his passes for 2,143 yards, 17 touchdowns and 2 interceptions in 2026, per ESPN.",
+  "production": "2026 at Oregon: 183 of 282 (64.9%), 2,143 yards, 17 touchdowns, 2 interceptions, rating 147.2. 2026 rushing at Oregon: 21 carries, -53 yards, -2.5 average, 0 touchdowns. 2025 at Nebraska: 181 of 250 (72.4%), 2,000 yards, 18 touchdowns, 6 interceptions, rating 158.6. 2025 rushing at Nebraska: 46 carries, -87 yards, -1.9 average, 0 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Threw 17 touchdown passes in 2026.",
+   "Protected the ball, with 2 interceptions in 2026.",
+   "Listed at 6'3\" and 232 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Pocket passer for offenses that want a timing-based passer who can manage the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Dylan Raiola",
+    "url": "https://www.espn.com/college-football/player/_/id/5079572"
+   }
+  ]
+ },
+ "patrick-kutas": {
+  "player_name": "Patrick Kutas",
+  "slug": "patrick-kutas",
+  "player_id": "patrick-kutas",
+  "broadcast_hook": "Ole Miss offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats. Accepted a 2027 Senior Bowl invite.",
+  "production": "ESPN does not publish individual offensive line statistics for Patrick Kutas. ESPN does list a defensive line for the player, which is not used as offensive line production. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'6\" and 315 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Patrick Kutas",
+    "url": "https://www.espn.com/college-football/player/_/id/4701945"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Patrick Kutas",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057260"
+   }
+  ]
+ },
+ "james-smith": {
+  "player_name": "James Smith",
+  "slug": "james-smith",
+  "player_id": "james-smith",
+  "broadcast_hook": "Ohio State DT with 12 tackles, 1 sack, 1 pass defended in 2026, per ESPN.",
+  "production": "2026 at Ohio State: 12 tackles (4 solo), 1 sack, 1 pass defended, 1 forced fumble. 2025 at Alabama: 26 tackles (16 solo), 2.5 sacks, 1 pass defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Added 1 sack in 2026.",
+   "Listed at 6'3\" and 306 pounds."
+  ],
+  "weaknesses": [
+   "Modest tackle total in 2026, with 12 tackles on the ESPN stat line."
+  ],
+  "scheme_fit": "Interior defensive lineman for fronts that want a tackle who can hold the point and push the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: James Smith",
+    "url": "https://www.espn.com/college-football/player/_/id/4870969"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: James Smith",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1092395"
+   }
+  ]
+ },
+ "issa-ouattara": {
+  "player_name": "Issa Ouattara",
+  "slug": "issa-ouattara",
+  "player_id": "issa-ouattara",
+  "broadcast_hook": "Vanderbilt DT with 23 tackles, 4 sacks, 2 passes defended in 2026, per ESPN. Accepted a 2027 Senior Bowl invite.",
+  "production": "2026 at Vanderbilt: 23 tackles (8 solo), 4 sacks, 2 passes defended. 2025 at Vanderbilt: 2 tackles (1 solo). Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 23 tackles in 2026.",
+   "Pass-rush production, with 4 sacks in 2026.",
+   "Listed at 6'7\" and 315 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Interior defensive lineman for fronts that want a tackle who can hold the point and push the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Issa Ouattara",
+    "url": "https://www.espn.com/college-football/player/_/id/4911912"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Issa Ouattara",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057766"
+   }
+  ]
+ },
+ "griffin-empey": {
+  "player_name": "Griffin Empey",
+  "slug": "griffin-empey",
+  "player_id": "griffin-empey",
+  "broadcast_hook": "North Dakota State offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Griffin Empey. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'3\" and 302 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Griffin Empey",
+    "url": "https://www.espn.com/college-football/player/_/id/5157016"
+   }
+  ]
+ },
+ "jake-guarnera": {
+  "player_name": "Jake Guarnera",
+  "slug": "jake-guarnera",
+  "player_id": "jake-guarnera",
+  "broadcast_hook": "Michigan offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Jake Guarnera. ESPN does list a defensive line for the player, which is not used as offensive line production. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'3\" and 315 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Offensive tackle for offenses that need a developmental tackle with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Jake Guarnera",
+    "url": "https://www.espn.com/college-football/player/_/id/5079452"
+   }
+  ]
+ },
+ "myles-graham": {
+  "player_name": "Myles Graham",
+  "slug": "myles-graham",
+  "player_id": "myles-graham",
+  "broadcast_hook": "Florida LB with 98 tackles, 4.5 sacks in 2026, per ESPN.",
+  "production": "2026 at Florida: 98 tackles (51 solo), 4.5 sacks, 1 forced fumble. 2025 at Florida: 76 tackles (36 solo), 2 sacks, 4 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 98 tackles in 2026.",
+   "Pass-rush production, with 4.5 sacks in 2026.",
+   "Listed at 6'1\" and 228 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Myles Graham",
+    "url": "https://www.espn.com/college-football/player/_/id/5079480"
+   }
+  ]
+ },
+ "alvin-ebosele": {
+  "player_name": "Alvin Ebosele",
+  "slug": "alvin-ebosele",
+  "player_id": "alvin-ebosele",
+  "broadcast_hook": "Houston offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats. Accepted a 2027 Shrine Bowl and Hula Bowl invite.",
+  "production": "ESPN does not publish individual offensive line statistics for Alvin Ebosele. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'6\" and 312 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Offensive tackle for offenses that need a developmental tackle with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Alvin Ebosele",
+    "url": "https://www.espn.com/college-football/player/_/id/4702819"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Alvin Ebosele",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057816"
+   }
+  ]
+ },
+ "julien-laventure": {
+  "player_name": "Julien Laventure",
+  "slug": "julien-laventure",
+  "player_id": "julien-laventure",
+  "broadcast_hook": "Texas Tech DT with 29 tackles, 3.5 sacks in 2026, per ESPN.",
+  "production": "2026 at Texas Tech: 29 tackles (13 solo), 3.5 sacks. 2025 at Akron: 45 tackles (18 solo), 4 sacks, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 29 tackles in 2026.",
+   "Pass-rush production, with 3.5 sacks in 2026.",
+   "Listed at 6'0\" and 290 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Interior defensive lineman for fronts that want a tackle who can hold the point and push the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Julien Laventure",
+    "url": "https://www.espn.com/college-football/player/_/id/5295191"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Julien Laventure",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1109212"
+   }
+  ]
+ },
+ "trey-white": {
+  "player_name": "Trey White",
+  "slug": "trey-white",
+  "player_id": "trey-white",
+  "broadcast_hook": "Texas Tech EDGE with 29 tackles, 7 sacks in 2026, per ESPN.",
+  "production": "2026 at Texas Tech: 29 tackles (17 solo), 7 sacks, 1 forced fumble. 2025 at San Diego State: 47 tackles (30 solo), 7 sacks, 1 pass defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 29 tackles in 2026.",
+   "Pass-rush production, with 7 sacks in 2026.",
+   "Listed at 6'2\" and 250 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Trey White",
+    "url": "https://www.espn.com/college-football/player/_/id/4898201"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Trey White",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058617"
+   }
+  ]
+ },
+ "bryce-young": {
+  "player_name": "Bryce Young",
+  "slug": "bryce-young",
+  "player_id": "bryce-young",
+  "broadcast_hook": "Notre Dame EDGE with 31 tackles, 4 sacks in 2026, per ESPN.",
+  "production": "2026 at Notre Dame: 31 tackles (17 solo), 4 sacks, 1 forced fumble. 2025 at Notre Dame: 20 tackles (10 solo), 2 sacks, 3 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 31 tackles in 2026.",
+   "Pass-rush production, with 4 sacks in 2026.",
+   "Listed at 6'6\" and 260 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Bryce Young",
+    "url": "https://www.espn.com/college-football/player/_/id/5112630"
+   }
+  ]
+ },
+ "ashton-beers": {
+  "player_name": "Ashton Beers",
+  "slug": "ashton-beers",
+  "player_id": "ashton-beers",
+  "broadcast_hook": "Minnesota offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats. Accepted a 2027 Senior Bowl invite.",
+  "production": "ESPN does not publish individual offensive line statistics for Ashton Beers. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'6\" and 320 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Ashton Beers",
+    "url": "https://www.espn.com/college-football/player/_/id/4909948"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Ashton Beers",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057998"
+   }
+  ]
+ },
+ "trace-thaden": {
+  "player_name": "Trace Thaden",
+  "slug": "trace-thaden",
+  "player_id": "trace-thaden",
+  "broadcast_hook": "North Dakota offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "2026 rushing at North Dakota: 1 carry, -1 yards, -1.0 average, 0 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'8\" and 295 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Offensive tackle for offenses that need a developmental tackle with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Trace Thaden",
+    "url": "https://www.espn.com/college-football/player/_/id/5087216"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Trace Thaden",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1114509"
+   }
+  ]
+ },
+ "mark-nabou-jr": {
+  "player_name": "Mark Nabou Jr.",
+  "slug": "mark-nabou-jr",
+  "player_id": "mark-nabou-jr",
+  "broadcast_hook": "Texas A&M offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Mark Nabou Jr.. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'4\" and 307 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Mark Nabou Jr.",
+    "url": "https://www.espn.com/college-football/player/_/id/4832816"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Mark Nabou Jr.",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057395"
+   }
+  ]
+ },
+ "ian-moore": {
+  "player_name": "Ian Moore",
+  "slug": "ian-moore",
+  "player_id": "ian-moore",
+  "broadcast_hook": "Ohio State offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Ian Moore. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'6\" and 315 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Offensive tackle for offenses that need a developmental tackle with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Ian Moore",
+    "url": "https://www.espn.com/college-football/player/_/id/5079606"
+   }
+  ]
+ },
+ "jordan-marshall": {
+  "player_name": "Jordan Marshall",
+  "slug": "jordan-marshall",
+  "player_id": "jordan-marshall",
+  "broadcast_hook": "Michigan running back with 93 carries for 346 yards and 5 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Michigan: 5 catches, 28 yards, 5.6 yards per catch, 0 touchdowns, long of 16. 2026 rushing at Michigan: 93 carries, 346 yards, 3.7 average, 5 touchdowns. 2025 at Michigan: 9 catches, 92 yards, 10.2 yards per catch, 0 touchdowns, long of 25. 2025 rushing at Michigan: 150 carries, 932 yards, 6.2 average, 10 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Carried 93 times for 346 yards in 2026.",
+   "Listed at 5'10\" and 220 pounds."
+  ],
+  "weaknesses": [
+   "Rushing yardage was limited in 2026, at 346 yards."
+  ],
+  "scheme_fit": "Running back for offenses that use a committee and value a back who can contribute on early downs and in the passing game.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Jordan Marshall",
+    "url": "https://www.espn.com/college-football/player/_/id/5079574"
+   }
+  ]
+ },
+ "bruce-mitchell": {
+  "player_name": "Bruce Mitchell",
+  "slug": "bruce-mitchell",
+  "player_id": "bruce-mitchell",
+  "broadcast_hook": "BYU offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Bruce Mitchell. ESPN does list a defensive line for the player, which is not used as offensive line production. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'4\" and 305 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Bruce Mitchell",
+    "url": "https://www.espn.com/college-football/player/_/id/5080702"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Bruce Mitchell",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1059659"
+   }
+  ]
+ },
+ "jahiem-lawson": {
+  "player_name": "Jahiem Lawson",
+  "slug": "jahiem-lawson",
+  "player_id": "jahiem-lawson",
+  "broadcast_hook": "Clemson EDGE with 28 tackles, 3.5 sacks, 4 passes defended in 2026, per ESPN. Accepted a 2027 Shrine Bowl invite.",
+  "production": "2026 at Clemson: 28 tackles (14 solo), 3.5 sacks, 4 passes defended. 2025 at Clemson: 19 tackles (11 solo), 3.5 sacks, 3 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 28 tackles in 2026.",
+   "Pass-rush production, with 3.5 sacks in 2026.",
+   "Broke up passes, with 4 passes defended in 2026.",
+   "Listed at 6'2\" and 250 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Jahiem Lawson",
+    "url": "https://www.espn.com/college-football/player/_/id/4832060"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Jahiem Lawson",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058250"
+   }
+  ]
+ },
+ "randon-fontenette": {
+  "player_name": "Randon Fontenette",
+  "slug": "randon-fontenette",
+  "player_id": "randon-fontenette",
+  "broadcast_hook": "Colorado LB with 106 tackles, 3 sacks, 2 interceptions, 5 passes defended in 2026, per ESPN.",
+  "production": "2026 at Colorado: 106 tackles (61 solo), 3 sacks, 2 interceptions, 5 passes defended, 2 forced fumbles. 2025 at Vanderbilt: 52 tackles (31 solo), 6 passes defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 106 tackles in 2026.",
+   "Pass-rush production, with 3 sacks in 2026.",
+   "Ball production, with 2 interceptions in 2026.",
+   "Broke up passes, with 5 passes defended in 2026."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Randon Fontenette",
+    "url": "https://www.espn.com/college-football/player/_/id/4922985"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Randon Fontenette",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1092640"
+   }
+  ]
+ },
+ "williams-nwaneri": {
+  "player_name": "Williams Nwaneri",
+  "slug": "williams-nwaneri",
+  "player_id": "williams-nwaneri",
+  "broadcast_hook": "Nebraska EDGE with 11 tackles, 3 sacks, 2 passes defended in 2026, per ESPN.",
+  "production": "2026 at Nebraska: 11 tackles (6 solo), 3 sacks, 2 passes defended, 1 forced fumble. 2025 at Nebraska: 27 tackles (10 solo), 2.5 sacks, 1 pass defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Pass-rush production, with 3 sacks in 2026.",
+   "Listed at 6'7\" and 270 pounds."
+  ],
+  "weaknesses": [
+   "Modest tackle total in 2026, with 11 tackles on the ESPN stat line."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Williams Nwaneri",
+    "url": "https://www.espn.com/college-football/player/_/id/5079639"
+   }
+  ]
+ },
+ "vernon-glover-jr": {
+  "player_name": "Vernon Glover Jr.",
+  "slug": "vernon-glover-jr",
+  "player_id": "vernon-glover-jr",
+  "broadcast_hook": "TCU CB with 37 tackles, 1 interception, 3 passes defended in 2026, per ESPN.",
+  "production": "2026 at TCU: 37 tackles (28 solo), 1 interception, 3 passes defended, 1 forced fumble. 2025 at TCU: 41 tackles (30 solo), 1 interception for 22 yards, 6 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 37 tackles in 2026.",
+   "Ball production, with 1 interception in 2026.",
+   "Listed at 6'1\" and 195 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Vernon Glover Jr.",
+    "url": "https://www.espn.com/college-football/player/_/id/4870705"
+   }
+  ]
+ },
+ "drew-evans": {
+  "player_name": "Drew Evans",
+  "slug": "drew-evans",
+  "player_id": "drew-evans",
+  "broadcast_hook": "Indiana offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN player page matched for Drew Evans (Indiana OL). ESPN does not publish individual offensive line statistics, so 2026 counting stats are not listed. Measurables come from the Fanspeak big board listing and ESPN bio.",
+  "strengths": [
+   "Listed at 6'4\" and 310 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Drew Evans",
+    "url": "https://www.espn.com/college-football/player/_/id/5089187"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Drew Evans",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1102959"
+   }
+  ]
+ },
+ "qua-moss": {
+  "player_name": "Qua Moss",
+  "slug": "qua-moss",
+  "player_id": "qua-moss",
+  "broadcast_hook": "Tennessee S with 47 tackles, 2 sacks, 3 passes defended in 2026, per ESPN.",
+  "production": "2026 at Tennessee: 47 tackles (34 solo), 2 sacks, 3 passes defended, 2 forced fumbles. 2025 at Kansas State: 41 tackles (31 solo), 1 sack, 2 interceptions, 1 pass defended, 1 forced fumble. 2025 rushing at Kansas State: 2 carries, 26 yards, 13.0 average, 0 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 47 tackles in 2026.",
+   "Added 2 sacks in 2026.",
+   "Forced 2 fumbles in 2026.",
+   "Listed at 5'10\" and 188 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Safety or nickel for defenses that want a defensive back who can tackle and play in space.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Qua Moss",
+    "url": "https://www.espn.com/college-football/player/_/id/5224708"
+   }
+  ]
+ },
+ "ezra-christensen": {
+  "player_name": "Ezra Christensen",
+  "slug": "ezra-christensen",
+  "player_id": "ezra-christensen",
+  "broadcast_hook": "New Mexico State DT listed on the 2027 Fanspeak or PFN big board.",
+  "production": "ESPN player page matched for Ezra Christensen (New Mexico State DL). The ESPN stats table currently lists 2025 at New Mexico State: 42 tackles (21 solo), 6 sacks, 2 passes defended, 1 forced fumble. Career: 54 tackles, 7.5 sacks. 2026 counting stats are not listed on that page. Measurables come from the Fanspeak or PFN big board listing and ESPN bio.",
+  "strengths": [
+   "Listed at 6'2\" and 260 pounds.",
+   "Pass-rush production, with 6 sacks in 2025 at New Mexico State, per ESPN."
+  ],
+  "weaknesses": [
+   "2026 counting stats are not listed on the matched ESPN player page."
+  ],
+  "scheme_fit": "Interior defensive lineman for fronts that want a tackle who can hold the point and push the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Ezra Christensen",
+    "url": "https://www.espn.com/college-football/player/_/id/5151421"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Ezra Christensen",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1095380"
+   }
+  ]
+ },
+ "sullivan-absher": {
+  "player_name": "Sullivan Absher",
+  "slug": "sullivan-absher",
+  "player_id": "sullivan-absher",
+  "broadcast_hook": "Notre Dame offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Sullivan Absher. ESPN does list a defensive line for the player, which is not used as offensive line production. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'7\" and 320 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Sullivan Absher",
+    "url": "https://www.espn.com/college-football/player/_/id/4917976"
+   }
+  ]
+ },
+ "red-morgan": {
+  "player_name": "Red Morgan",
+  "slug": "red-morgan",
+  "player_id": "red-morgan",
+  "broadcast_hook": "Alabama CB with 45 tackles, 0.5 sacks, 2 interceptions, 4 passes defended in 2026, per ESPN.",
+  "production": "2026 at Alabama: 45 tackles (24 solo), 0.5 sacks, 2 interceptions for 24 yards and 1 touchdown, 4 passes defended. 2025 at Alabama: 25 tackles (16 solo), 1 pass defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 45 tackles in 2026.",
+   "Ball production, with 2 interceptions in 2026.",
+   "Broke up passes, with 4 passes defended in 2026.",
+   "Listed at 6'0\" and 191 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Red Morgan",
+    "url": "https://www.espn.com/college-football/player/_/id/5136836"
+   }
+  ]
+ },
+ "aaron-flowers": {
+  "player_name": "Aaron Flowers",
+  "slug": "aaron-flowers",
+  "player_id": "aaron-flowers",
+  "broadcast_hook": "Oregon S with 17 tackles, 1 pass defended in 2026, per ESPN.",
+  "production": "2026 at Oregon: 17 tackles (8 solo), 1 pass defended. 2025 at Oregon: 69 tackles (37 solo), 1 interception, 3 passes defended, 2 forced fumbles. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Appears on a published 2027 big board from Fanspeak or PFN.",
+   "Listed at 6'0\" and 208 pounds."
+  ],
+  "weaknesses": [
+   "Limited ball production in 2026, with no interceptions and few passes defended."
+  ],
+  "scheme_fit": "Safety or nickel for defenses that want a defensive back who can tackle and play in space.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Aaron Flowers",
+    "url": "https://www.espn.com/college-football/player/_/id/5079428"
+   }
+  ]
+ },
+ "ore-adeyi": {
+  "player_name": "Ore Adeyi",
+  "slug": "ore-adeyi",
+  "player_id": "ore-adeyi",
+  "broadcast_hook": "Northwestern CB with 46 tackles, 1 interception, 11 passes defended in 2026, per ESPN.",
+  "production": "2026 at Northwestern: 46 tackles (31 solo), 1 interception, 11 passes defended. 2025 at Northwestern: 20 tackles (14 solo), 1 interception for 33 yards, 5 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 46 tackles in 2026.",
+   "Ball production, with 1 interception in 2026.",
+   "Broke up passes, with 11 passes defended in 2026.",
+   "Listed at 5'11\" and 200 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Ore Adeyi",
+    "url": "https://www.espn.com/college-football/player/_/id/4699437"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Ore Adeyi",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1054377"
+   }
+  ]
+ },
+ "aidan-banfield": {
+  "player_name": "Aidan Banfield",
+  "slug": "aidan-banfield",
+  "player_id": "aidan-banfield",
+  "broadcast_hook": "North Carolina offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Aidan Banfield. ESPN does list a defensive line for the player, which is not used as offensive line production. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'3\" and 300 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Aidan Banfield",
+    "url": "https://www.espn.com/college-football/player/_/id/5079308"
+   }
+  ]
+ },
+ "joe-brunner": {
+  "player_name": "Joe Brunner",
+  "slug": "joe-brunner",
+  "player_id": "joe-brunner",
+  "broadcast_hook": "Indiana offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Joe Brunner. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'7\" and 320 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Joe Brunner",
+    "url": "https://www.espn.com/college-football/player/_/id/4685276"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Joe Brunner",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1056888"
+   }
+  ]
+ },
+ "braydon-nelson": {
+  "player_name": "Braydon Nelson",
+  "slug": "braydon-nelson",
+  "player_id": "braydon-nelson",
+  "broadcast_hook": "Oklahoma State offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Braydon Nelson. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'4\" and 327 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Braydon Nelson",
+    "url": "https://www.espn.com/college-football/player/_/id/5195740"
+   }
+  ]
+ },
+ "dallas-afalava": {
+  "player_name": "Dallas Afalava",
+  "slug": "dallas-afalava",
+  "player_id": "dallas-afalava",
+  "broadcast_hook": "Wake Forest DT with 21 tackles, 2.5 sacks, 1 interception, 2 passes defended in 2026, per ESPN.",
+  "production": "2026 at Wake Forest: 21 tackles (8 solo), 2.5 sacks, 1 interception for -3 yards, 2 passes defended. 2025 at Wake Forest: 33 tackles (11 solo), 3 sacks, 1 interception for 3 yards, 1 pass defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 21 tackles in 2026.",
+   "Added 2.5 sacks in 2026.",
+   "Ball production, with 1 interception in 2026.",
+   "Listed at 6'2\" and 295 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Interior defensive lineman for fronts that want a tackle who can hold the point and push the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Dallas Afalava",
+    "url": "https://www.espn.com/college-football/player/_/id/5165145"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Dallas Afalava",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1105281"
+   }
+  ]
+ },
+ "addison-nichols": {
+  "player_name": "Addison Nichols",
+  "slug": "addison-nichols",
+  "player_id": "addison-nichols",
+  "broadcast_hook": "SMU offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats. Accepted a 2027 Shrine Bowl invite.",
+  "production": "ESPN does not publish individual offensive line statistics for Addison Nichols. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'5\" and 320 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Addison Nichols",
+    "url": "https://www.espn.com/college-football/player/_/id/4685485"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Addison Nichols",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1056945"
+   }
+  ]
+ },
+ "sonny-makasini": {
+  "player_name": "Sonny Makasini",
+  "slug": "sonny-makasini",
+  "player_id": "sonny-makasini",
+  "broadcast_hook": "BYU offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Sonny Makasini. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'4\" and 315 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Sonny Makasini",
+    "url": "https://www.espn.com/college-football/player/_/id/5080701"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Sonny Makasini",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1095073"
+   }
+  ]
+ },
+ "kyler-kasper": {
+  "player_name": "Kyler Kasper",
+  "slug": "kyler-kasper",
+  "player_id": "kyler-kasper",
+  "broadcast_hook": "BYU WR with 45 catches for 692 yards and 6 touchdowns in 2026, per ESPN.",
+  "production": "2026 at BYU: 1 tackle (1 solo). 2026 passing at BYU: 2 of 2 (100.0%), 34 yards, 1 touchdown, 0 interceptions, rating 407.8. 2026 at BYU: 45 catches, 692 yards, 15.4 yards per catch, 6 touchdowns, long of 46. 2025 at Oregon: 2 catches, 51 yards, 25.5 yards per catch, 0 touchdowns, long of 40. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Volume target, with 45 catches in 2026.",
+   "Scored 6 receiving touchdowns in 2026.",
+   "Listed at 6'6\" and 212 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Receiver for offenses that move wideouts around the formation and want a reliable target.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Kyler Kasper",
+    "url": "https://www.espn.com/college-football/player/_/id/4870876"
+   }
+  ]
+ },
+ "santana-hopper": {
+  "player_name": "Santana Hopper",
+  "slug": "santana-hopper",
+  "player_id": "santana-hopper",
+  "broadcast_hook": "Colorado EDGE with 46 tackles, 2.5 sacks in 2026, per ESPN. Accepted a 2027 Shrine Bowl invite.",
+  "production": "2026 at Colorado: 46 tackles (22 solo), 2.5 sacks. 2025 at Tulane: 29 tackles (17 solo), 4.5 sacks. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 46 tackles in 2026.",
+   "Added 2.5 sacks in 2026.",
+   "Listed at 6'2\" and 265 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Santana Hopper",
+    "url": "https://www.espn.com/college-football/player/_/id/4698710"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Santana Hopper",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057418"
+   }
+  ]
+ },
+ "terrance-green": {
+  "player_name": "Terrance Green",
+  "slug": "terrance-green",
+  "player_id": "terrance-green",
+  "broadcast_hook": "Alabama DT with 23 tackles, 3.5 sacks in 2026, per ESPN.",
+  "production": "2026 at Alabama: 23 tackles (9 solo), 3.5 sacks. 2025 at Oregon: 15 tackles (8 solo). Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 23 tackles in 2026.",
+   "Pass-rush production, with 3.5 sacks in 2026.",
+   "Listed at 6'5\" and 313 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Interior defensive lineman for fronts that want a tackle who can hold the point and push the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Terrance Green",
+    "url": "https://www.espn.com/college-football/player/_/id/5158471"
+   }
+  ]
+ },
+ "laterrance-welch": {
+  "player_name": "Laterrance Welch",
+  "slug": "laterrance-welch",
+  "player_id": "laterrance-welch",
+  "broadcast_hook": "UNLV CB listed on the 2027 Fanspeak or PFN big board.",
+  "production": "ESPN player page matched for Laterrance Welch (UNLV DB). The ESPN stats table currently lists 2025 at UNLV: 24 tackles (16 solo), 5 interceptions, 2 passes defended. Career: 57 tackles, 7 interceptions, 1 interception return touchdown. 2026 counting stats are not listed on that page. Measurables come from the Fanspeak or PFN big board listing and ESPN bio.",
+  "strengths": [
+   "Listed at 6'1\" and 190 pounds.",
+   "Ball production, with 5 interceptions in 2025 at UNLV, per ESPN."
+  ],
+  "weaknesses": [
+   "2026 counting stats are not listed on the matched ESPN player page."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Laterrance Welch",
+    "url": "https://www.espn.com/college-football/player/_/id/4685608"
+   }
+  ]
+ },
+ "cole-sullivan": {
+  "player_name": "Cole Sullivan",
+  "slug": "cole-sullivan",
+  "player_id": "cole-sullivan",
+  "broadcast_hook": "Oklahoma LB with 15 tackles, 3 passes defended in 2026, per ESPN.",
+  "production": "2026 at Oklahoma: 15 tackles (7 solo), 3 passes defended. 2025 at Michigan: 44 tackles (28 solo), 2 sacks, 3 interceptions for 8 yards, 1 pass defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Appears on a published 2027 big board from Fanspeak or PFN.",
+   "Listed at 6'4\" and 230 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Cole Sullivan",
+    "url": "https://www.espn.com/college-football/player/_/id/5144965"
+   }
+  ]
+ },
+ "leon-bell": {
+  "player_name": "Leon Bell",
+  "slug": "leon-bell",
+  "player_id": "leon-bell",
+  "broadcast_hook": "Colorado offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Leon Bell. ESPN does list a defensive line for the player, which is not used as offensive line production. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'8\" and 330 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Offensive tackle for offenses that need a developmental tackle with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Leon Bell",
+    "url": "https://www.espn.com/college-football/player/_/id/5152213"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Leon Bell",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1096062"
+   }
+  ]
+ },
+ "davaughn-patterson": {
+  "player_name": "Davaughn Patterson",
+  "slug": "davaughn-patterson",
+  "player_id": "davaughn-patterson",
+  "broadcast_hook": "Wake Forest S with 74 tackles, 4 passes defended in 2026, per ESPN.",
+  "production": "2026 at Wake Forest: 74 tackles (35 solo), 4 passes defended. 2025 at Wake Forest: 80 tackles (35 solo), 9 passes defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 74 tackles in 2026.",
+   "Broke up passes, with 4 passes defended in 2026.",
+   "Listed at 6'1\" and 215 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Safety or nickel for defenses that want a defensive back who can tackle and play in space.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Davaughn Patterson",
+    "url": "https://www.espn.com/college-football/player/_/id/5054378"
+   }
+  ]
+ },
+ "trey-pierce": {
+  "player_name": "Trey Pierce",
+  "slug": "trey-pierce",
+  "player_id": "trey-pierce",
+  "broadcast_hook": "Michigan DT with 30 tackles, 0.5 sacks in 2026, per ESPN.",
+  "production": "2026 at Michigan: 30 tackles (18 solo), 0.5 sacks. 2025 at Michigan: 30 tackles (18 solo). Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 30 tackles in 2026.",
+   "Listed at 6'2\" and 310 pounds."
+  ],
+  "weaknesses": [
+   "Limited sack production in the 2026 ESPN stat line."
+  ],
+  "scheme_fit": "Interior defensive lineman for fronts that want a tackle who can hold the point and push the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Trey Pierce",
+    "url": "https://www.espn.com/college-football/player/_/id/5156353"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Trey Pierce",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1092968"
+   }
+  ]
+ },
+ "malcolm-alcorn-crowder": {
+  "player_name": "Malcolm Alcorn-Crowder",
+  "slug": "malcolm-alcorn-crowder",
+  "player_id": "malcolm-alcorn-crowder",
+  "broadcast_hook": "SMU DT with 27 tackles, 2.5 sacks, 1 pass defended in 2026, per ESPN. Accepted a 2027 Shrine Bowl and Hula Bowl invite.",
+  "production": "2026 at SMU: 27 tackles (15 solo), 2.5 sacks, 1 pass defended. 2025 at Kansas State: 17 tackles (14 solo), 1.5 sacks, 1 pass defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 27 tackles in 2026.",
+   "Added 2.5 sacks in 2026.",
+   "Listed at 6'6\" and 300 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Interior defensive lineman for fronts that want a tackle who can hold the point and push the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Malcolm Alcorn-Crowder",
+    "url": "https://www.espn.com/college-football/player/_/id/5219393"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Malcolm Alcorn-Crowder",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1103223"
+   }
+  ]
+ },
+ "ikenna-ezeogu": {
+  "player_name": "Ikenna Ezeogu",
+  "slug": "ikenna-ezeogu",
+  "player_id": "ikenna-ezeogu",
+  "broadcast_hook": "Penn State EDGE with 24 tackles, 2 sacks, 1 pass defended in 2026, per ESPN.",
+  "production": "2026 at Penn State: 24 tackles (9 solo), 2 sacks, 1 pass defended. 2025 at Iowa State: 25 tackles (8 solo), 1 sack, 1 pass defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 24 tackles in 2026.",
+   "Added 2 sacks in 2026.",
+   "Listed at 6'5\" and 273 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Ikenna Ezeogu",
+    "url": "https://www.espn.com/college-football/player/_/id/4826502"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Ikenna Ezeogu",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057658"
+   }
+  ]
+ },
+ "judge-collier": {
+  "player_name": "Judge Collier",
+  "slug": "judge-collier",
+  "player_id": "judge-collier",
+  "broadcast_hook": "South Carolina CB with 30 tackles, 6 passes defended in 2026, per ESPN.",
+  "production": "2026 at South Carolina: 30 tackles (21 solo), 6 passes defended. 2025 at South Carolina: 28 tackles (25 solo), 1 pass defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 30 tackles in 2026.",
+   "Broke up passes, with 6 passes defended in 2026.",
+   "Listed at 6'2\" and 206 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Judge Collier",
+    "url": "https://www.espn.com/college-football/player/_/id/5077110"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Judge Collier",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1093516"
+   }
+  ]
+ },
+ "cj-campbell-jr": {
+  "player_name": "CJ Campbell Jr.",
+  "slug": "cj-campbell-jr",
+  "player_id": "cj-campbell-jr",
+  "broadcast_hook": "Duke running back with 65 carries for 290 yards and 0 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Duke: 7 catches, 43 yards, 6.1 yards per catch, 0 touchdowns, long of 12. 2026 rushing at Duke: 65 carries, 290 yards, 4.5 average, 0 touchdowns. 2025 rushing at Rutgers: 22 carries, 119 yards, 5.4 average, 0 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Carried 65 times for 290 yards in 2026.",
+   "Listed at 5'10\" and 200 pounds."
+  ],
+  "weaknesses": [
+   "Rushing yardage was limited in 2026, at 290 yards."
+  ],
+  "scheme_fit": "Running back for offenses that use a committee and value a back who can contribute on early downs and in the passing game.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: CJ Campbell Jr.",
+    "url": "https://www.espn.com/college-football/player/_/id/4873588"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: CJ Campbell Jr.",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1095761"
+   }
+  ]
+ },
+ "devin-mccuin": {
+  "player_name": "Devin McCuin",
+  "slug": "devin-mccuin",
+  "player_id": "devin-mccuin",
+  "broadcast_hook": "Ohio State WR with 35 catches for 433 yards and 3 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Ohio State: 1 tackle (1 solo). 2026 at Ohio State: 35 catches, 433 yards, 12.4 yards per catch, 3 touchdowns, long of 41. 2026 rushing at Ohio State: 1 carry, 1 yards, 1.0 average, 0 touchdowns. 2025 at UTSA: 65 catches, 726 yards, 11.2 yards per catch, 8 touchdowns, long of 52. 2025 rushing at UTSA: 2 carries, 11 yards, 5.5 average, 0 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Caught 35 passes for 433 yards in 2026.",
+   "Listed at 6'0\" and 195 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Receiver for offenses that move wideouts around the formation and want a reliable target.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Devin McCuin",
+    "url": "https://www.espn.com/college-football/player/_/id/5076952"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Devin McCuin",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1093346"
+   }
+  ]
+ },
+ "nick-rinaldi": {
+  "player_name": "Nick Rinaldi",
+  "slug": "nick-rinaldi",
+  "player_id": "nick-rinaldi",
+  "broadcast_hook": "Vanderbilt LB with 83 tackles, 4.5 sacks, 5 passes defended in 2026, per ESPN.",
+  "production": "2026 at Vanderbilt: 83 tackles (41 solo), 4.5 sacks, 5 passes defended. 2025 at Vanderbilt: 47 tackles (20 solo), 3.5 sacks, 1 pass defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 83 tackles in 2026.",
+   "Pass-rush production, with 4.5 sacks in 2026.",
+   "Broke up passes, with 5 passes defended in 2026.",
+   "Listed at 6'3\" and 240 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Nick Rinaldi",
+    "url": "https://www.espn.com/college-football/player/_/id/5089173"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Nick Rinaldi",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1095637"
+   }
+  ]
+ },
+ "miles-capers": {
+  "player_name": "Miles Capers",
+  "slug": "miles-capers",
+  "player_id": "miles-capers",
+  "broadcast_hook": "Vanderbilt EDGE with 29 tackles, 3.5 sacks, 1 interception, 1 pass defended in 2026, per ESPN.",
+  "production": "2026 at Vanderbilt: 29 tackles (12 solo), 3.5 sacks, 1 interception for 1 yards, 1 pass defended, 2 forced fumbles. 2025 at Vanderbilt: 37 tackles (17 solo), 4.5 sacks, 1 pass defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 29 tackles in 2026.",
+   "Pass-rush production, with 3.5 sacks in 2026.",
+   "Ball production, with 1 interception in 2026.",
+   "Forced 2 fumbles in 2026."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Miles Capers",
+    "url": "https://www.espn.com/college-football/player/_/id/4594336"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Miles Capers",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1054525"
+   }
+  ]
+ },
+ "hunter-zambrano": {
+  "player_name": "Hunter Zambrano",
+  "slug": "hunter-zambrano",
+  "player_id": "hunter-zambrano",
+  "broadcast_hook": "Texas Tech offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Hunter Zambrano. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'5\" and 300 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Hunter Zambrano",
+    "url": "https://www.espn.com/college-football/player/_/id/4433957"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Hunter Zambrano",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1045962"
+   }
+  ]
+ },
+ "kam-franklin": {
+  "player_name": "Kam Franklin",
+  "slug": "kam-franklin",
+  "player_id": "kam-franklin",
+  "broadcast_hook": "Ole Miss EDGE with 34 tackles, 3 sacks, 1 pass defended in 2026, per ESPN.",
+  "production": "2026 at Ole Miss: 34 tackles (21 solo), 3 sacks, 1 pass defended. 2025 at Ole Miss: 69 tackles (33 solo), 5 sacks, 3 passes defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 34 tackles in 2026.",
+   "Pass-rush production, with 3 sacks in 2026.",
+   "Listed at 6'5\" and 295 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Kam Franklin",
+    "url": "https://www.espn.com/college-football/player/_/id/5079400"
+   }
+  ]
+ },
+ "kam-shanks": {
+  "player_name": "Kam Shanks",
+  "slug": "kam-shanks",
+  "player_id": "kam-shanks",
+  "broadcast_hook": "Wake Forest WR with 25 catches for 382 yards and 2 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Wake Forest: 1 tackle (1 solo). 2026 at Wake Forest: 25 catches, 382 yards, 15.3 yards per catch, 2 touchdowns, long of 40. 2025 at Arkansas: 1 tackle (1 solo). 2025 at Arkansas: 9 catches, 101 yards, 11.2 yards per catch, 1 touchdown, long of 25. 2025 rushing at Arkansas: 1 carry, 4 yards, 4.0 average, 0 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Caught 25 passes for 382 yards in 2026.",
+   "Listed at 5'8\" and 170 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Receiver for offenses that move wideouts around the formation and want a reliable target.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Kam Shanks",
+    "url": "https://www.espn.com/college-football/player/_/id/5121666"
+   }
+  ]
+ },
+ "quaysheed-scott": {
+  "player_name": "Quay'sheed Scott",
+  "slug": "quaysheed-scott",
+  "player_id": "quaysheed-scott",
+  "broadcast_hook": "South Carolina S with 19 tackles, 5 passes defended in 2026, per ESPN.",
+  "production": "2026 at South Carolina: 19 tackles (15 solo), 5 passes defended. 2025 at Kentucky: 39 tackles (26 solo), 1 interception for 55 yards, 2 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Broke up passes, with 5 passes defended in 2026.",
+   "Listed at 5'11\" and 208 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Safety or nickel for defenses that want a defensive back who can tackle and play in space.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Quay'sheed Scott",
+    "url": "https://www.espn.com/college-football/player/_/id/5149824"
+   }
+  ]
+ },
+ "elija-lofton": {
+  "player_name": "Elija Lofton",
+  "slug": "elija-lofton",
+  "player_id": "elija-lofton",
+  "broadcast_hook": "Miami TE with 38 catches for 430 yards and 4 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Miami: 1 tackle (1 solo). 2026 at Miami: 38 catches, 430 yards, 11.3 yards per catch, 4 touchdowns, long of 41. 2025 at Miami: 23 catches, 218 yards, 9.5 yards per catch, 3 touchdowns, long of 29. 2025 rushing at Miami: 3 carries, 11 yards, 3.7 average, 0 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Caught 38 passes for 430 yards in 2026.",
+   "Scored 4 receiving touchdowns in 2026.",
+   "Listed at 6'3\" and 242 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Tight end for offenses that use multiple tight end sets and want a receiver who can also line up attached.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Elija Lofton",
+    "url": "https://www.espn.com/college-football/player/_/id/5079503"
+   }
+  ]
+ },
+ "makhi-hughes": {
+  "player_name": "Makhi Hughes",
+  "slug": "makhi-hughes",
+  "player_id": "makhi-hughes",
+  "broadcast_hook": "Houston running back with 187 carries for 963 yards and 9 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Houston: 14 catches, 124 yards, 8.9 yards per catch, 0 touchdowns, long of 21. 2026 rushing at Houston: 187 carries, 963 yards, 5.1 average, 9 touchdowns. 2025 at Oregon: 2 catches, 24 yards, 12.0 yards per catch, 0 touchdowns, long of 20. 2025 rushing at Oregon: 17 carries, 70 yards, 4.1 average, 0 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Rushing production, with 963 yards in 2026.",
+   "Listed at 6'0\" and 210 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Running back for offenses that use a committee and value a back who can contribute on early downs and in the passing game.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Makhi Hughes",
+    "url": "https://www.espn.com/college-football/player/_/id/4816098"
+   }
+  ]
+ },
+ "cj-baxter": {
+  "player_name": "C.J. Baxter",
+  "slug": "cj-baxter",
+  "player_id": "cj-baxter",
+  "broadcast_hook": "Kentucky running back with 113 carries for 610 yards and 8 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Kentucky: 13 catches, 91 yards, 7.0 yards per catch, 1 touchdown, long of 28. 2026 rushing at Kentucky: 113 carries, 610 yards, 5.4 average, 8 touchdowns. 2025 at Texas: 12 catches, 41 yards, 3.4 yards per catch, 1 touchdown, long of 6. 2025 rushing at Texas: 54 carries, 196 yards, 3.6 average, 0 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Rushing production, with 610 yards in 2026.",
+   "Listed at 6'1\" and 230 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Running back for offenses that use a committee and value a back who can contribute on early downs and in the passing game.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: C.J. Baxter",
+    "url": "https://www.espn.com/college-football/player/_/id/4870609"
+   }
+  ]
+ },
+ "john-curry": {
+  "player_name": "John Curry",
+  "slug": "john-curry",
+  "player_id": "john-curry",
+  "broadcast_hook": "Texas Tech LB with 70 tackles, 3 sacks, 5 interceptions, 3 passes defended in 2026, per ESPN.",
+  "production": "2026 at Texas Tech: 70 tackles (40 solo), 3 sacks, 5 interceptions for 71 yards and 2 touchdowns, 3 passes defended, 1 forced fumble. 2025 at Texas Tech: 72 tackles (36 solo), 0.5 sacks, 4 passes defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 70 tackles in 2026.",
+   "Pass-rush production, with 3 sacks in 2026.",
+   "Ball production, with 5 interceptions in 2026.",
+   "Listed at 6'2\" and 235 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: John Curry",
+    "url": "https://www.espn.com/college-football/player/_/id/4908551"
+   }
+  ]
+ },
+ "kanye-udoh": {
+  "player_name": "Kanye Udoh",
+  "slug": "kanye-udoh",
+  "player_id": "kanye-udoh",
+  "broadcast_hook": "Liberty running back with 19 carries for 121 yards and 1 touchdown in 2026, per ESPN.",
+  "production": "2026 rushing at Liberty: 19 carries, 121 yards, 6.4 average, 1 touchdown. 2025 at Arizona State: 1 catch, 6 yards, 6.0 yards per catch, 0 touchdowns, long of 6. 2025 rushing at Arizona State: 56 carries, 240 yards, 4.3 average, 2 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Carried 19 times for 121 yards in 2026.",
+   "Listed at 6'1\" and 220 pounds."
+  ],
+  "weaknesses": [
+   "Rushing yardage was limited in 2026, at 121 yards."
+  ],
+  "scheme_fit": "Running back for offenses that use a committee and value a back who can contribute on early downs and in the passing game.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Kanye Udoh",
+    "url": "https://www.espn.com/college-football/player/_/id/5150313"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Kanye Udoh",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058632"
+   }
+  ]
+ },
+ "byrum-brown": {
+  "player_name": "Byrum Brown",
+  "slug": "byrum-brown",
+  "player_id": "byrum-brown",
+  "broadcast_hook": "Auburn quarterback who completed 65.8% of his passes for 2,169 yards, 16 touchdowns and 9 interceptions in 2026, per ESPN.",
+  "production": "2026 at Auburn: 210 of 319 (65.8%), 2,169 yards, 16 touchdowns, 9 interceptions, rating 133.9. 2026 at Auburn: 1 catch, 5 yards, 5.0 yards per catch, 1 touchdown, long of 5. 2026 rushing at Auburn: 204 carries, 771 yards, 3.8 average, 11 touchdowns. 2025 at South Florida: 2 tackles (2 solo). 2025 at South Florida: 226 of 341 (66.3%), 3,158 yards, 28 touchdowns, 7 interceptions, rating 167.1. 2025 rushing at South Florida: 175 carries, 1,008 yards, 5.8 average, 14 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Threw 16 touchdown passes in 2026.",
+   "Completed 65.8% of his passes in 2026.",
+   "Listed at 6'3\" and 235 pounds."
+  ],
+  "weaknesses": [
+   "Threw 9 interceptions in 2026."
+  ],
+  "scheme_fit": "Pocket passer for offenses that want a timing-based passer who can manage the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Byrum Brown",
+    "url": "https://www.espn.com/college-football/player/_/id/4880272"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Byrum Brown",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058038"
+   }
+  ]
+ },
+ "payton-pierce": {
+  "player_name": "Payton Pierce",
+  "slug": "payton-pierce",
+  "player_id": "payton-pierce",
+  "broadcast_hook": "Ohio State LB with 56 tackles, 0.5 sacks, 3 passes defended in 2026, per ESPN.",
+  "production": "2026 at Ohio State: 56 tackles (23 solo), 0.5 sacks, 3 passes defended, 1 forced fumble. 2025 at Ohio State: 44 tackles (24 solo), 1 interception for 15 yards, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 56 tackles in 2026.",
+   "Listed at 6'1\" and 232 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Payton Pierce",
+    "url": "https://www.espn.com/college-football/player/_/id/5079667"
+   }
+  ]
+ },
+ "roderick-kearney": {
+  "player_name": "Roderick Kearney",
+  "slug": "roderick-kearney",
+  "player_id": "roderick-kearney",
+  "broadcast_hook": "Florida offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Roderick Kearney. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'4\" and 303 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Roderick Kearney",
+    "url": "https://www.espn.com/college-football/player/_/id/4870834"
+   }
+  ]
+ },
+ "elhadj-fall": {
+  "player_name": "Elhadj Fall",
+  "slug": "elhadj-fall",
+  "player_id": "elhadj-fall",
+  "broadcast_hook": "Virginia Tech DT with 26 tackles, 3 passes defended in 2026, per ESPN. Accepted a 2027 Shrine Bowl invite.",
+  "production": "2026 at Virginia Tech: 26 tackles (8 solo), 3 passes defended. 2025 at Virginia Tech: 25 tackles (10 solo), 2.5 sacks, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 26 tackles in 2026.",
+   "Listed at 6'3\" and 308 pounds."
+  ],
+  "weaknesses": [
+   "Limited sack production in the 2026 ESPN stat line."
+  ],
+  "scheme_fit": "Interior defensive lineman for fronts that want a tackle who can hold the point and push the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Elhadj Fall",
+    "url": "https://www.espn.com/college-football/player/_/id/4917323"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Elhadj Fall",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1095190"
+   }
+  ]
+ },
+ "trent-fraley": {
+  "player_name": "Trent Fraley",
+  "slug": "trent-fraley",
+  "player_id": "trent-fraley",
+  "broadcast_hook": "Michigan State offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats. Accepted a 2027 Hula Bowl invite.",
+  "production": "ESPN does not publish individual offensive line statistics for Trent Fraley. ESPN does list a defensive line for the player, which is not used as offensive line production. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'1\" and 306 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Trent Fraley",
+    "url": "https://www.espn.com/college-football/player/_/id/4880352"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Trent Fraley",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058830"
+   }
+  ]
+ },
+ "jk-johnson": {
+  "player_name": "JK Johnson",
+  "slug": "jk-johnson",
+  "player_id": "jk-johnson",
+  "broadcast_hook": "Florida Atlantic CB with 29 tackles, 1 interception, 6 passes defended in 2026, per ESPN.",
+  "production": "2026 at Florida Atlantic: 29 tackles (14 solo), 1 interception for 34 yards, 6 passes defended. 2025 at Oklahoma State: 16 tackles (11 solo), 2 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 29 tackles in 2026.",
+   "Ball production, with 1 interception in 2026.",
+   "Broke up passes, with 6 passes defended in 2026.",
+   "Listed at 6'0\" and 185 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: JK Johnson",
+    "url": "https://www.espn.com/college-football/player/_/id/5081803"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: JK Johnson",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1052988"
+   }
+  ]
+ },
+ "keahnist-thompson": {
+  "player_name": "Keahnist Thompson",
+  "slug": "keahnist-thompson",
+  "player_id": "keahnist-thompson",
+  "broadcast_hook": "Michigan State EDGE with 21 tackles, 1.5 sacks in 2026, per ESPN.",
+  "production": "2026 at Michigan State: 21 tackles (4 solo), 1.5 sacks. 2025 at Weber State: 25 tackles (13 solo), 3.5 sacks. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 21 tackles in 2026.",
+   "Added 1.5 sacks in 2026.",
+   "Listed at 6'3\" and 266 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Keahnist Thompson",
+    "url": "https://www.espn.com/college-football/player/_/id/4686331"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Keahnist Thompson",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057354"
+   }
+  ]
+ },
+ "zechariah-poyser": {
+  "player_name": "Zechariah Poyser",
+  "slug": "zechariah-poyser",
+  "player_id": "zechariah-poyser",
+  "broadcast_hook": "Miami CB with 37 tackles, 2 passes defended in 2026, per ESPN.",
+  "production": "2026 at Miami: 37 tackles (27 solo), 2 passes defended. 2025 at Miami: 68 tackles (42 solo), 1 sack, 5 passes defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 37 tackles in 2026.",
+   "Listed at 6'2\" and 200 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Zechariah Poyser",
+    "url": "https://www.espn.com/college-football/player/_/id/5150903"
+   }
+  ]
+ },
+ "tyree-adams": {
+  "player_name": "Tyree Adams",
+  "slug": "tyree-adams",
+  "player_id": "tyree-adams",
+  "broadcast_hook": "Texas A&M offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Tyree Adams. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'7\" and 305 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Offensive tackle for offenses that need a developmental tackle with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Tyree Adams",
+    "url": "https://www.espn.com/college-football/player/_/id/4870586"
+   }
+  ]
+ },
+ "justin-flowe": {
+  "player_name": "Justin Flowe",
+  "slug": "justin-flowe",
+  "player_id": "justin-flowe",
+  "broadcast_hook": "UNLV LB with 25 tackles, 1 pass defended in 2026, per ESPN.",
+  "production": "2026 at UNLV: 25 tackles (13 solo), 1 pass defended. 2025 at UNLV: 13 tackles (9 solo), 1 pass defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 25 tackles in 2026.",
+   "Listed at 6'2\" and 230 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Justin Flowe",
+    "url": "https://www.espn.com/college-football/player/_/id/4428986"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Justin Flowe",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1040166"
+   }
+  ]
+ },
+ "deandre-moore-jr": {
+  "player_name": "DeAndre Moore Jr.",
+  "slug": "deandre-moore-jr",
+  "player_id": "deandre-moore-jr",
+  "broadcast_hook": "Colorado WR with 52 catches for 728 yards and 4 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Colorado: 1 tackle (0 solo). 2026 at Colorado: 52 catches, 728 yards, 14.0 yards per catch, 4 touchdowns, long of 66. 2025 at Texas: 2 tackles (2 solo). 2025 at Texas: 38 catches, 532 yards, 14.0 yards per catch, 4 touchdowns, long of 46. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Volume target, with 52 catches in 2026.",
+   "Scored 4 receiving touchdowns in 2026.",
+   "Listed at 6'0\" and 190 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Receiver for offenses that move wideouts around the formation and want a reliable target.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: DeAndre Moore Jr.",
+    "url": "https://www.espn.com/college-football/player/_/id/4870860"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: DeAndre Moore Jr.",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1092484"
+   }
+  ]
+ },
+ "sam-huard": {
+  "player_name": "Sam Huard",
+  "slug": "sam-huard",
+  "player_id": "sam-huard",
+  "broadcast_hook": "USC quarterback who completed 0.0% of his passes for 0 yards, 0 touchdowns and 0 interceptions in 2026, per ESPN.",
+  "production": "2026 at USC: 0 of 0 (0.0%), 0 yards, 0 touchdowns, 0 interceptions, rating 0.0. 2026 rushing at USC: 1 carry, 6 yards, 6.0 average, 0 touchdowns. 2025 at USC: 1 of 1 (100.0%), 10 yards, 0 touchdowns, 0 interceptions, rating 184.0. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Protected the ball, with 0 interceptions in 2026.",
+   "Listed at 6'1\" and 205 pounds."
+  ],
+  "weaknesses": [
+   "Completion rate of 0.0% in 2026."
+  ],
+  "scheme_fit": "Pocket passer for offenses that want a timing-based passer who can manage the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Sam Huard",
+    "url": "https://www.espn.com/college-football/player/_/id/4567748"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Sam Huard",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1052949"
+   }
+  ]
+ },
+ "landon-woodard": {
+  "player_name": "Landon Woodard",
+  "slug": "landon-woodard",
+  "player_id": "landon-woodard",
+  "broadcast_hook": "Illinois State offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Landon Woodard. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'5\" and 335 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Offensive tackle for offenses that need a developmental tackle with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Landon Woodard",
+    "url": "https://www.espn.com/college-football/player/_/id/5087239"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Landon Woodard",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1109354"
+   }
+  ]
+ },
+ "sekou-kromah": {
+  "player_name": "Sekou Kromah",
+  "slug": "sekou-kromah",
+  "player_id": "sekou-kromah",
+  "broadcast_hook": "Rutgers EDGE with 36 tackles, 4.5 sacks in 2026, per ESPN. Accepted a 2027 Hula Bowl invite.",
+  "production": "2026 at Rutgers: 36 tackles (13 solo), 4.5 sacks, 1 forced fumble. 2025 at Temple: 14 tackles (10 solo), 3 sacks, 1 pass defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 36 tackles in 2026.",
+   "Pass-rush production, with 4.5 sacks in 2026.",
+   "Listed at 6'3\" and 275 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Sekou Kromah",
+    "url": "https://www.espn.com/college-football/player/_/id/5219872"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Sekou Kromah",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1103826"
+   }
+  ]
+ },
+ "jacobie-henderson": {
+  "player_name": "Jacobie Henderson",
+  "slug": "jacobie-henderson",
+  "player_id": "jacobie-henderson",
+  "broadcast_hook": "Virginia CB with 51 tackles, 6 passes defended in 2026, per ESPN. Accepted a 2027 Hula Bowl invite.",
+  "production": "2026 at Virginia: 51 tackles (26 solo), 6 passes defended, 1 forced fumble. 2025 at Rutgers: 39 tackles (29 solo), 3 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 51 tackles in 2026.",
+   "Broke up passes, with 6 passes defended in 2026.",
+   "Listed at 5'11\" and 198 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Jacobie Henderson",
+    "url": "https://www.espn.com/college-football/player/_/id/4869804"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Jacobie Henderson",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058083"
+   }
+  ]
+ },
+ "gideon-lampron": {
+  "player_name": "Gideon Lampron",
+  "slug": "gideon-lampron",
+  "player_id": "gideon-lampron",
+  "broadcast_hook": "Colorado LB with 134 tackles, 5.5 sacks, 4 passes defended in 2026, per ESPN.",
+  "production": "2026 at Colorado: 134 tackles (69 solo), 5.5 sacks, 4 passes defended. 2025 at Bowling Green: 119 tackles (65 solo), 2.5 sacks, 1 pass defended, 2 forced fumbles. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 134 tackles in 2026.",
+   "Pass-rush production, with 5.5 sacks in 2026.",
+   "Broke up passes, with 4 passes defended in 2026.",
+   "Listed at 6'0\" and 220 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Gideon Lampron",
+    "url": "https://www.espn.com/college-football/player/_/id/5086986"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Gideon Lampron",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1103668"
+   }
+  ]
+ },
+ "malachi-preciado": {
+  "player_name": "Malachi Preciado",
+  "slug": "malachi-preciado",
+  "player_id": "malachi-preciado",
+  "broadcast_hook": "Tulsa offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats. Accepted a 2027 Hula Bowl invite.",
+  "production": "ESPN does not publish individual offensive line statistics for Malachi Preciado. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'2\" and 305 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Malachi Preciado",
+    "url": "https://www.espn.com/college-football/player/_/id/4869966"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Malachi Preciado",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057629"
+   }
+  ]
+ },
+ "aj-green": {
+  "player_name": "AJ Green",
+  "slug": "aj-green",
+  "player_id": "aj-green",
+  "broadcast_hook": "Louisville EDGE with 17 tackles, 2 sacks, 2 passes defended in 2026, per ESPN.",
+  "production": "2026 at Louisville: 17 tackles (6 solo), 2 sacks, 2 passes defended. 2025 at Louisville: 31 tackles (11 solo), 4 sacks, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Added 2 sacks in 2026.",
+   "Listed at 6'6\" and 250 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: AJ Green",
+    "url": "https://www.espn.com/college-football/player/_/id/4899477"
+   }
+  ]
+ },
+ "asani-redwood": {
+  "player_name": "Asani Redwood",
+  "slug": "asani-redwood",
+  "player_id": "asani-redwood",
+  "broadcast_hook": "South Florida DT with 24 tackles, 3.5 sacks in 2026, per ESPN. Accepted a 2027 Hula Bowl invite.",
+  "production": "2026 at South Florida: 24 tackles (9 solo), 3.5 sacks. 2025 at West Virginia: 23 tackles (11 solo), 2 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 24 tackles in 2026.",
+   "Pass-rush production, with 3.5 sacks in 2026.",
+   "Listed at 6'3\" and 300 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Interior defensive lineman for fronts that want a tackle who can hold the point and push the pocket.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Asani Redwood",
+    "url": "https://www.espn.com/college-football/player/_/id/4911975"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Asani Redwood",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058064"
+   }
+  ]
+ },
+ "tj-metcalf": {
+  "player_name": "TJ Metcalf",
+  "slug": "tj-metcalf",
+  "player_id": "tj-metcalf",
+  "broadcast_hook": "Tennessee S with 80 tackles, 0.5 sacks, 2 interceptions, 1 pass defended in 2026, per ESPN.",
+  "production": "2026 at Tennessee: 80 tackles (37 solo), 0.5 sacks, 2 interceptions for 38 yards, 1 pass defended. 2025 at Michigan: 58 tackles (37 solo), 1 interception, 4 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 80 tackles in 2026.",
+   "Ball production, with 2 interceptions in 2026.",
+   "Listed at 6'1\" and 205 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Safety or nickel for defenses that want a defensive back who can tackle and play in space.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: TJ Metcalf",
+    "url": "https://www.espn.com/college-football/player/_/id/4870846"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: TJ Metcalf",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1092942"
+   }
+  ]
+ },
+ "jahlil-florence": {
+  "player_name": "Jahlil Florence",
+  "slug": "jahlil-florence",
+  "player_id": "jahlil-florence",
+  "broadcast_hook": "Missouri CB with 17 tackles, 1 interception, 7 passes defended in 2026, per ESPN.",
+  "production": "2026 at Missouri: 17 tackles (11 solo), 1 interception, 7 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Ball production, with 1 interception in 2026.",
+   "Broke up passes, with 7 passes defended in 2026.",
+   "Listed at 6'1\" and 192 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Jahlil Florence",
+    "url": "https://www.espn.com/college-football/player/_/id/4880351"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Jahlil Florence",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1056959"
+   }
+  ]
+ },
+ "zach-cochnauer": {
+  "player_name": "Zach Cochnauer",
+  "slug": "zach-cochnauer",
+  "player_id": "zach-cochnauer",
+  "broadcast_hook": "Nevada offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Zach Cochnauer. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'5\" and 306 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Zach Cochnauer",
+    "url": "https://www.espn.com/college-football/player/_/id/5085378"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Zach Cochnauer",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1109486"
+   }
+  ]
+ },
+ "gabe-vansickle": {
+  "player_name": "Gabe VanSickle",
+  "slug": "gabe-vansickle",
+  "player_id": "gabe-vansickle",
+  "broadcast_hook": "Ohio State offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Gabe VanSickle. ESPN does list a defensive line for the player, which is not used as offensive line production. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'5\" and 320 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Gabe VanSickle",
+    "url": "https://www.espn.com/college-football/player/_/id/5145224"
+   }
+  ]
+ },
+ "decker-degraaf": {
+  "player_name": "Decker DeGraaf",
+  "slug": "decker-degraaf",
+  "player_id": "decker-degraaf",
+  "broadcast_hook": "Washington TE with 31 catches for 366 yards and 5 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Washington: 1 tackle (1 solo). 2026 at Washington: 31 catches, 366 yards, 11.8 yards per catch, 5 touchdowns, long of 42. 2025 at Washington: 2 tackles (2 solo). 2025 at Washington: 32 catches, 360 yards, 11.3 yards per catch, 2 touchdowns, long of 30. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Caught 31 passes for 366 yards in 2026.",
+   "Scored 5 receiving touchdowns in 2026.",
+   "Listed at 6'4\" and 250 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Tight end for offenses that use multiple tight end sets and want a receiver who can also line up attached.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Decker DeGraaf",
+    "url": "https://www.espn.com/college-football/player/_/id/5079373"
+   }
+  ]
+ },
+ "danny-scudero": {
+  "player_name": "Danny Scudero",
+  "slug": "danny-scudero",
+  "player_id": "danny-scudero",
+  "broadcast_hook": "Colorado WR with 5 catches for 24 yards and 0 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Colorado: 5 catches, 24 yards, 4.8 yards per catch, 0 touchdowns, long of 8. 2026 rushing at Colorado: 2 carries, 14 yards, 7.0 average, 0 touchdowns. 2025 at San Jose State: 1 tackle (1 solo). 2025 at San Jose State: 88 catches, 1,297 yards, 14.7 yards per catch, 10 touchdowns, long of 72. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Appears on a published 2027 big board from Fanspeak or PFN.",
+   "Listed at 5'9\" and 175 pounds."
+  ],
+  "weaknesses": [
+   "Limited receiving volume in 2026, with 5 catches.",
+   "Receiving yardage was modest in 2026, at 24 yards."
+  ],
+  "scheme_fit": "Receiver for offenses that move wideouts around the formation and want a reliable target.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Danny Scudero",
+    "url": "https://www.espn.com/college-football/player/_/id/5152815"
+   }
+  ]
+ },
+ "aycen-stevens": {
+  "player_name": "Aycen Stevens",
+  "slug": "aycen-stevens",
+  "player_id": "aycen-stevens",
+  "broadcast_hook": "Virginia Tech EDGE with 27 tackles, 8.5 sacks, 1 pass defended in 2026, per ESPN.",
+  "production": "2026 at Virginia Tech: 27 tackles (18 solo), 8.5 sacks, 1 pass defended, 3 forced fumbles. 2025 at Virginia Tech: 14 tackles (3 solo). Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 27 tackles in 2026.",
+   "Pass-rush production, with 8.5 sacks in 2026.",
+   "Forced 3 fumbles in 2026.",
+   "Listed at 6'5\" and 264 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Edge defender for fronts that ask the edge to rush the passer and set the edge against the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Aycen Stevens",
+    "url": "https://www.espn.com/college-football/player/_/id/4920136"
+   }
+  ]
+ },
+ "teague-andersen": {
+  "player_name": "Teague Andersen",
+  "slug": "teague-andersen",
+  "player_id": "teague-andersen",
+  "broadcast_hook": "NC State offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Teague Andersen. ESPN does list a defensive line for the player, which is not used as offensive line production. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'5\" and 322 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Teague Andersen",
+    "url": "https://www.espn.com/college-football/player/_/id/5082623"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Teague Andersen",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058641"
+   }
+  ]
+ },
+ "malachi-breland": {
+  "player_name": "Malachi Breland",
+  "slug": "malachi-breland",
+  "player_id": "malachi-breland",
+  "broadcast_hook": "Arkansas offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Malachi Breland. ESPN does list a defensive line for the player, which is not used as offensive line production. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'5\" and 334 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Malachi Breland",
+    "url": "https://www.espn.com/college-football/player/_/id/5081795"
+   }
+  ]
+ },
+ "simeon-harris": {
+  "player_name": "Simeon Harris",
+  "slug": "simeon-harris",
+  "player_id": "simeon-harris",
+  "broadcast_hook": "Fresno State CB with 56 tackles, 4 interceptions, 2 passes defended in 2026, per ESPN.",
+  "production": "2026 at Fresno State: 56 tackles (29 solo), 4 interceptions for 45 yards and 1 touchdown, 2 passes defended, 1 forced fumble. 2025 at Fresno State: 54 tackles (36 solo), 1 sack, 5 interceptions for 24 yards, 6 passes defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 56 tackles in 2026.",
+   "Ball production, with 4 interceptions in 2026.",
+   "Listed at 6'0\" and 190 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Simeon Harris",
+    "url": "https://www.espn.com/college-football/player/_/id/4715346"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Simeon Harris",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058003"
+   }
+  ]
+ },
+ "jaden-greathouse": {
+  "player_name": "Jaden Greathouse",
+  "slug": "jaden-greathouse",
+  "player_id": "jaden-greathouse",
+  "broadcast_hook": "Notre Dame WR with 26 catches for 416 yards and 2 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Notre Dame: 1 tackle (1 solo). 2026 at Notre Dame: 26 catches, 416 yards, 16.0 yards per catch, 2 touchdowns, long of 62. 2025 at Notre Dame: 4 catches, 73 yards, 18.3 yards per catch, 0 touchdowns, long of 34. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Caught 26 passes for 416 yards in 2026.",
+   "Listed at 6'1\" and 212 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Receiver for offenses that move wideouts around the formation and want a reliable target.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Jaden Greathouse",
+    "url": "https://www.espn.com/college-football/player/_/id/4870768"
+   }
+  ]
+ },
+ "jeremiah-cooper": {
+  "player_name": "Jeremiah Cooper",
+  "slug": "jeremiah-cooper",
+  "player_id": "jeremiah-cooper",
+  "broadcast_hook": "Penn State CB with 29 tackles, 1 interception, 3 passes defended in 2026, per ESPN.",
+  "production": "2026 at Penn State: 29 tackles (18 solo), 1 interception, 3 passes defended. 2025 at Iowa State: 9 tackles (6 solo), 1 interception for 24 yards, 3 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 29 tackles in 2026.",
+   "Ball production, with 1 interception in 2026.",
+   "Listed at 6'0\" and 188 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Jeremiah Cooper",
+    "url": "https://www.espn.com/college-football/player/_/id/4833357"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Jeremiah Cooper",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057741"
+   }
+  ]
+ },
+ "kamari-moulton": {
+  "player_name": "Kamari Moulton",
+  "slug": "kamari-moulton",
+  "player_id": "kamari-moulton",
+  "broadcast_hook": "Iowa running back with 86 carries for 541 yards and 4 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Iowa: 9 catches, 31 yards, 3.4 yards per catch, 0 touchdowns, long of 9. 2026 rushing at Iowa: 86 carries, 541 yards, 6.3 average, 4 touchdowns. 2025 at Iowa: 16 catches, 97 yards, 6.1 yards per catch, 0 touchdowns, long of 16. 2025 rushing at Iowa: 170 carries, 878 yards, 5.2 average, 5 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Carried 86 times for 541 yards in 2026.",
+   "Listed at 5'9\" and 211 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Running back for offenses that use a committee and value a back who can contribute on early downs and in the passing game.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Kamari Moulton",
+    "url": "https://www.espn.com/college-football/player/_/id/5093886"
+   }
+  ]
+ },
+ "johntay-cook-ii": {
+  "player_name": "Johntay Cook II",
+  "slug": "johntay-cook-ii",
+  "player_id": "johntay-cook-ii",
+  "broadcast_hook": "Ole Miss WR with 9 catches for 82 yards and 1 touchdown in 2026, per ESPN.",
+  "production": "2026 at Ole Miss: 9 catches, 82 yards, 9.1 yards per catch, 1 touchdown, long of 17. 2026 rushing at Ole Miss: 1 carry, -3 yards, -3.0 average, 0 touchdowns. 2025 at Syracuse: 1 tackle (0 solo). 2025 at Syracuse: 45 catches, 549 yards, 12.2 yards per catch, 2 touchdowns, long of 59. 2025 rushing at Syracuse: 1 carry, 18 yards, 18.0 average, 0 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Appears on a published 2027 big board from Fanspeak or PFN.",
+   "Listed at 5'11\" and 190 pounds."
+  ],
+  "weaknesses": [
+   "Limited receiving volume in 2026, with 9 catches.",
+   "Receiving yardage was modest in 2026, at 82 yards."
+  ],
+  "scheme_fit": "Receiver for offenses that move wideouts around the formation and want a reliable target.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Johntay Cook II",
+    "url": "https://www.espn.com/college-football/player/_/id/4870656"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Johntay Cook II",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1092399"
+   }
+  ]
+ },
+ "dave-iuli": {
+  "player_name": "Dave Iuli",
+  "slug": "dave-iuli",
+  "player_id": "dave-iuli",
+  "broadcast_hook": "Oregon offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Dave Iuli. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'3\" and 335 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Dave Iuli",
+    "url": "https://www.espn.com/college-football/player/_/id/4685392"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Dave Iuli",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057071"
+   }
+  ]
+ },
+ "nyziah-hunter": {
+  "player_name": "Nyziah Hunter",
+  "slug": "nyziah-hunter",
+  "player_id": "nyziah-hunter",
+  "broadcast_hook": "Nebraska WR with 31 catches for 209 yards and 0 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Nebraska: 1 tackle (1 solo). 2026 at Nebraska: 31 catches, 209 yards, 6.7 yards per catch, 0 touchdowns, long of 24. 2026 rushing at Nebraska: 6 carries, 22 yards, 3.7 average, 1 touchdown. 2025 at Nebraska: 1 tackle (1 solo). 2025 at Nebraska: 43 catches, 617 yards, 14.3 yards per catch, 5 touchdowns, long of 64. 2025 rushing at Nebraska: 1 carry, -3 yards, -3.0 average, 0 touchdowns. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Caught 31 passes for 209 yards in 2026.",
+   "Listed at 6'1\" and 210 pounds."
+  ],
+  "weaknesses": [
+   "Low yards per catch in 2026, at 6.7.",
+   "Receiving yardage was modest in 2026, at 209 yards."
+  ],
+  "scheme_fit": "Receiver for offenses that move wideouts around the formation and want a reliable target.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Nyziah Hunter",
+    "url": "https://www.espn.com/college-football/player/_/id/5078312"
+   }
+  ]
+ },
+ "jaquez-white": {
+  "player_name": "Jaquez White",
+  "slug": "jaquez-white",
+  "player_id": "jaquez-white",
+  "broadcast_hook": "Virginia Tech CB with 45 tackles, 1 sack, 4 passes defended in 2026, per ESPN.",
+  "production": "2026 at Virginia Tech: 45 tackles (31 solo), 1 sack, 4 passes defended. 2025 at Troy: 67 tackles (53 solo), 1 sack, 3 interceptions for 51 yards and 1 touchdown, 11 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Tackle production, with 45 tackles in 2026.",
+   "Added 1 sack in 2026.",
+   "Broke up passes, with 4 passes defended in 2026.",
+   "Listed at 5'11\" and 192 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Jaquez White",
+    "url": "https://www.espn.com/college-football/player/_/id/5295858"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Jaquez White",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1109278"
+   }
+  ]
+ },
+ "raion-strader": {
+  "player_name": "Raion Strader",
+  "slug": "raion-strader",
+  "player_id": "raion-strader",
+  "broadcast_hook": "Pittsburgh CB with 38 tackles, 2 sacks, 3 interceptions, 10 passes defended in 2026, per ESPN.",
+  "production": "2026 at Pittsburgh: 38 tackles (26 solo), 2 sacks, 3 interceptions for 16 yards, 10 passes defended. 2025 at Auburn: 9 tackles (8 solo), 2 passes defended. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 38 tackles in 2026.",
+   "Added 2 sacks in 2026.",
+   "Ball production, with 3 interceptions in 2026.",
+   "Broke up passes, with 10 passes defended in 2026."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Raion Strader",
+    "url": "https://www.espn.com/college-football/player/_/id/5075797"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Raion Strader",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1094621"
+   }
+  ]
+ },
+ "bray-lynch": {
+  "player_name": "Bray Lynch",
+  "slug": "bray-lynch",
+  "player_id": "bray-lynch",
+  "broadcast_hook": "Indiana offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Bray Lynch. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'5\" and 307 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Bray Lynch",
+    "url": "https://www.espn.com/college-football/player/_/id/4833364"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Bray Lynch",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057887"
+   }
+  ]
+ },
+ "brady-small": {
+  "player_name": "Brady Small",
+  "slug": "brady-small",
+  "player_id": "brady-small",
+  "broadcast_hook": "Army offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Brady Small. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'0\" and 318 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Brady Small",
+    "url": "https://www.espn.com/college-football/player/_/id/5150344"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Brady Small",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1097804"
+   }
+  ]
+ },
+ "caleb-bacon": {
+  "player_name": "Caleb Bacon",
+  "slug": "caleb-bacon",
+  "player_id": "caleb-bacon",
+  "broadcast_hook": "Penn State LB with 21 tackles, 1 sack, 1 pass defended in 2026, per ESPN. Accepted a 2027 Shrine Bowl invite.",
+  "production": "2026 at Penn State: 21 tackles (15 solo), 1 sack, 1 pass defended, 1 forced fumble. 2025 at Iowa State: 68 tackles (32 solo), 3 sacks, 3 passes defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 21 tackles in 2026.",
+   "Added 1 sack in 2026.",
+   "Listed at 6'4\" and 242 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Off-ball linebacker for defenses that want a second-level defender who can tackle in space and fit the run.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Caleb Bacon",
+    "url": "https://www.espn.com/college-football/player/_/id/5081877"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Caleb Bacon",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1097409"
+   }
+  ]
+ },
+ "marcellous-hawkins-jr": {
+  "player_name": "Marcellous Hawkins Jr.",
+  "slug": "marcellous-hawkins-jr",
+  "player_id": "marcellous-hawkins-jr",
+  "broadcast_hook": "Virginia Tech running back with 88 carries for 349 yards and 5 touchdowns in 2026, per ESPN.",
+  "production": "2026 at Virginia Tech: 1 tackle (1 solo). 2026 at Virginia Tech: 11 catches, 74 yards, 6.7 yards per catch, 0 touchdowns, long of 23. 2026 rushing at Virginia Tech: 88 carries, 349 yards, 4.0 average, 5 touchdowns. 2025 at Virginia Tech: 12 catches, 74 yards, 6.2 yards per catch, 1 touchdown, long of 19. 2025 rushing at Virginia Tech: 118 carries, 749 yards, 6.3 average, 1 touchdown. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Carried 88 times for 349 yards in 2026.",
+   "Listed at 5'10\" and 221 pounds."
+  ],
+  "weaknesses": [
+   "Rushing yardage was limited in 2026, at 349 yards."
+  ],
+  "scheme_fit": "Running back for offenses that use a committee and value a back who can contribute on early downs and in the passing game.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Marcellous Hawkins Jr.",
+    "url": "https://www.espn.com/college-football/player/_/id/5260847"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Marcellous Hawkins Jr.",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1105280"
+   }
+  ]
+ },
+ "ellis-ellis-jr": {
+  "player_name": "Ellis Ellis Jr.",
+  "slug": "ellis-ellis-jr",
+  "player_id": "ellis-ellis-jr",
+  "broadcast_hook": "Memphis CB with 38 tackles, 0.5 sacks, 2 interceptions, 4 passes defended in 2026, per ESPN.",
+  "production": "2026 at Memphis: 38 tackles (32 solo), 0.5 sacks, 2 interceptions for 7 yards, 4 passes defended. 2025 at Austin Peay: 48 tackles (33 solo), 8 passes defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 38 tackles in 2026.",
+   "Ball production, with 2 interceptions in 2026.",
+   "Broke up passes, with 4 passes defended in 2026.",
+   "Listed at 6'0\" and 187 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Cornerback for defenses that want a cover man who can play outside or in the slot.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Ellis Ellis Jr.",
+    "url": "https://www.espn.com/college-football/player/_/id/5083052"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Ellis Ellis Jr.",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1114780"
+   }
+  ]
+ },
+ "tellek-lockette": {
+  "player_name": "Tellek Lockette",
+  "slug": "tellek-lockette",
+  "player_id": "tellek-lockette",
+  "broadcast_hook": "Maryland offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats.",
+  "production": "ESPN does not publish individual offensive line statistics for Tellek Lockette. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'3\" and 316 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Interior offensive lineman for offenses that want a guard or center with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Tellek Lockette",
+    "url": "https://www.espn.com/college-football/player/_/id/4812378"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Tellek Lockette",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1058545"
+   }
+  ]
+ },
+ "tristan-bounds": {
+  "player_name": "Tristan Bounds",
+  "slug": "tristan-bounds",
+  "player_id": "tristan-bounds",
+  "broadcast_hook": "Arizona offensive lineman listed on a 2027 big board. ESPN does not publish individual line stats. Accepted a 2027 Hula Bowl invite.",
+  "production": "ESPN does not publish individual offensive line statistics for Tristan Bounds. Source: ESPN player bio, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Listed at 6'8\" and 320 pounds.",
+   "Starting experience is the evaluation point, since individual line stats are not published by ESPN."
+  ],
+  "weaknesses": [
+   "No individual offensive line counting stats are available from ESPN to confirm 2026 performance."
+  ],
+  "scheme_fit": "Offensive tackle for offenses that need a developmental tackle with starting experience.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Tristan Bounds",
+    "url": "https://www.espn.com/college-football/player/_/id/4599197"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Tristan Bounds",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1053360"
+   }
+  ]
+ },
+ "zion-tracy": {
+  "player_name": "Zion Tracy",
+  "slug": "zion-tracy",
+  "player_id": "zion-tracy",
+  "broadcast_hook": "Penn State S with 26 tackles, 1 interception, 4 passes defended in 2026, per ESPN.",
+  "production": "2026 at Penn State: 26 tackles (18 solo), 1 interception for -2 yards, 4 passes defended. 2025 at Penn State: 32 tackles (26 solo), 1 sack, 2 passes defended, 1 forced fumble. Source: ESPN player stats, pulled Dec. 27, 2026.",
+  "strengths": [
+   "Recorded 26 tackles in 2026.",
+   "Ball production, with 1 interception in 2026.",
+   "Broke up passes, with 4 passes defended in 2026.",
+   "Listed at 5'11\" and 184 pounds."
+  ],
+  "weaknesses": [
+   "Public counting stats do not settle the evaluation, and testing numbers are still estimates or unavailable."
+  ],
+  "scheme_fit": "Safety or nickel for defenses that want a defensive back who can tackle and play in space.",
+  "media_links": [
+   {
+    "type": "stats",
+    "label": "ESPN player page: Zion Tracy",
+    "url": "https://www.espn.com/college-football/player/_/id/5100946"
+   },
+   {
+    "type": "scouting",
+    "label": "DraftScout player data: Zion Tracy",
+    "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1092839"
+   }
+  ]
  }
 }
