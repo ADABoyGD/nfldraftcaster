@@ -1577,8 +1577,8 @@ function recapFocusTeam(){
  return (state&&state.userTeams&&state.userTeams[0])||(state&&state.team)||($('team')&&$('team').value);
 }
 Promise.all([
- fetch('data.json?v=20261226b',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}),
- fetch('veterans.json?v=20261226e',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
+ fetch('data.json?v=20261228a',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}),
+ fetch('veterans.json?v=20261228a',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
 ]).then(([d,v])=>{D=d;VETS=Array.isArray(v)?v:[];init()}).catch(e=>{console.error(e);let msg='DraftCaster data failed to load. Hard refresh the page and try again.';let s=$('status');if(s)s.textContent=msg;let b=$('start');if(b)b.textContent='Data failed to load';let ss=$('startSettings');if(ss){ss.disabled=true;ss.textContent='Data failed to load'}let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}});
 function init(){
  let _q=new URLSearchParams(location.search).get('team'),_saved=lsGet('nfldraftcasterTeam'),_ref=/howboutwow\.com/.test(document.referrer||'')?'DAL':null,curTeam=[_q,_saved,_ref,'MIA'].find(x=>x&&D.teams[x])||'MIA';$('team').innerHTML=Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
@@ -5384,7 +5384,7 @@ function scoutingCardFor(p,s){
  if((card.player_name&&!namesMatch(card.player_name,p.name))||(card.slug&&card.slug!==slug)||(card.player_id&&card.player_id!==slug))return {mismatch:true};
  return card;
 }
-let __scoutP=null;function loadScouting(){return __scoutP||(__scoutP=fetch('scouting.json?v=20261225watch',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
+let __scoutP=null;function loadScouting(){return __scoutP||(__scoutP=fetch('scouting.json?v=20261228a',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
 function pffAnalyticsHtml(sr){
  let a=sr&&sr.pff_analytics;if(!a||typeof a!=='object')return '';
  let label=a.overall_label==='DEF'?'DEF':'OFF';
@@ -6824,7 +6824,7 @@ window.addEventListener('hashchange',()=>{if(legacyTradeRequest())openLegacyTrad
  function sep(){return '<span class="dcticker-sep">&#9670;</span>'}
  Promise.all([
   fetch('/news/news_hub_feed.json?v=2026-12-26b',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null}),
-  fetch('/data.json?v=20261226b',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null})
+  fetch('/data.json?v=20261228a',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null})
  ]).then(function(res){
   var feed=res[0],data=res[1],html='<span class="dcticker-seg">TOP NFL DRAFT HEADLINES</span>';
   var briefs=(feed&&feed.briefs)||[];

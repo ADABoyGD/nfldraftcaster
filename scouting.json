@@ -9646,6 +9646,29 @@
    "Limited hand counter moves and raw due to time lost to injury."
   ],
   "scheme_fit": "Ideal for odd front defenses seeking a massive two-gap nose tackle to anchor early-down run defense.",
+  "pff_analytics": {
+   "season": "2026 (Reg + Post)",
+   "overall_label": "DEF",
+   "overall_grade": 66.8,
+   "grades": [
+    {
+     "label": "Pass Rush",
+     "value": 63.2
+    },
+    {
+     "label": "Run Def",
+     "value": 68
+    }
+   ],
+   "key_metrics": [
+    "Pressures: 18 (3 sacks)",
+    "Hurries: 15",
+    "Stops: 23",
+    "Missed Tackle: 13.9%"
+   ],
+   "takeaway": "Lockett finished with a 66.8 defensive grade, 18 pressures, and 3 sacks, with 23 stops and a 13.9 percent missed-tackle rate.",
+   "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/horace-lockett/156304/defense"
+  },
   "media_links": [
    {
     "type": "stats",
@@ -9676,6 +9699,11 @@
     "type": "scouting",
     "label": "PFF: 2027 NFL Draft Top 150 Big Board",
     "url": "https://www.pff.com/news/draft-big-board-2027"
+   },
+   {
+    "type": "stats",
+    "label": "PFF Premium 2026 Grades",
+    "url": "https://premium.pff.com/ncaa/players/2026/REGPO/horace-lockett/156304/defense"
    }
   ]
  },
@@ -11495,6 +11523,29 @@
    "Unproven versatility, having only played left tackle at the collegiate level."
   ],
   "scheme_fit": "Projects as a run-first offensive lineman who may transition effectively inside to guard at the next level.",
+  "pff_analytics": {
+   "season": "2026 (Reg + Post)",
+   "overall_label": "OFF",
+   "overall_grade": 84.7,
+   "grades": [
+    {
+     "label": "Pass Block",
+     "value": 84.2
+    },
+    {
+     "label": "Run Block",
+     "value": 79.9
+    }
+   ],
+   "key_metrics": [
+    "Sacks Allowed: 2 (98.6 PBE)",
+    "Pressures Allowed: 9",
+    "Pass Block Snaps: 415",
+    "Penalties: 1"
+   ],
+   "takeaway": "Boley closed 2026 with an 84.7 offensive grade, allowing 9 pressures and 2 sacks on 415 pass-block snaps at 98.6 pass-blocking efficiency.",
+   "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/mc-kale-boley/156387/offense"
+  },
   "media_links": [
    {
     "type": "highlights",
@@ -11520,6 +11571,11 @@
     "type": "scouting",
     "label": "Scouting Grade scouting report: McKale Boley",
     "url": "https://scoutinggrade.com/2027/players/mckale-boley"
+   },
+   {
+    "type": "stats",
+    "label": "PFF Premium 2026 Grades",
+    "url": "https://premium.pff.com/ncaa/players/2026/REGPO/mc-kale-boley/156387/offense"
    }
   ]
  },
@@ -13800,6 +13856,29 @@
    "Hips open late on sharp in-breaking routes, and lacks the technique to reroute receivers effectively at the line."
   ],
   "scheme_fit": "Fits press-man coverage schemes that value long, fluid corners who can mirror receiver releases tightly.",
+  "pff_analytics": {
+   "season": "2026 (Reg + Post)",
+   "overall_label": "DEF",
+   "overall_grade": 71.5,
+   "grades": [
+    {
+     "label": "Coverage",
+     "value": 67.1
+    },
+    {
+     "label": "Run Def",
+     "value": 82.5
+    }
+   ],
+   "key_metrics": [
+    "Catch Allowed: 37.8% (2 PBUs)",
+    "INT: 2",
+    "Passer Rating Allowed: 34.3",
+    "TD Allowed: 0"
+   ],
+   "takeaway": "Bellamy allowed a 37.8 percent catch rate and a 34.3 passer rating, with 2 interceptions and no touchdowns on 37 targets.",
+   "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/jayden-bellamy/156984/defense"
+  },
   "media_links": [
    {
     "type": "stats",
@@ -13825,6 +13904,11 @@
     "type": "film",
     "label": "YouTube: Jayden Bellamy #29 CB UCF - 2026 Watchlist (Run The Film by Solo )",
     "url": "https://www.youtube.com/watch?v=DbZAmya8pJA"
+   },
+   {
+    "type": "stats",
+    "label": "PFF Premium 2026 Grades",
+    "url": "https://premium.pff.com/ncaa/players/2026/REGPO/jayden-bellamy/156984/defense"
    }
   ]
  },
@@ -16731,6 +16815,29 @@
    "Only 2 rushing touchdowns in 2026."
   ],
   "scheme_fit": "Fits offenses that use quarterback runs, read options and movement throws, and could be evaluated as an athlete.",
+  "pff_analytics": {
+   "season": "2026 (Reg + Post)",
+   "overall_label": "OFF",
+   "overall_grade": 73.8,
+   "grades": [
+    {
+     "label": "Passing",
+     "value": 73.4
+    },
+    {
+     "label": "Rushing",
+     "value": 62.9
+    }
+   ],
+   "key_metrics": [
+    "BTT: 4.2% / TWP: 2.3%",
+    "Adj Comp: 74.9%",
+    "ADOT: 8.5",
+    "Comp/Att: 205/318"
+   ],
+   "takeaway": "Pribula posted a 73.8 offensive grade with a 4.2 percent big-time throw rate and a 2.3 percent turnover-worthy play rate on 318 attempts.",
+   "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/beau-pribula/164182/passing"
+  },
   "media_links": [
    {
     "type": "highlights",
@@ -16756,6 +16863,11 @@
     "type": "scouting",
     "label": "DraftScout player data: Beau Pribula",
     "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1057359"
+   },
+   {
+    "type": "stats",
+    "label": "PFF Premium 2026 Grades",
+    "url": "https://premium.pff.com/ncaa/players/2026/REGPO/beau-pribula/164182/passing"
    }
   ]
  },
@@ -17348,6 +17460,25 @@
    "Average timed speed projection, with a DraftScout estimate in the 4.5 range."
   ],
   "scheme_fit": "Z or slot receiver for West Coast and timing offenses that value dependable hands and yards after contact.",
+  "pff_analytics": {
+   "season": "2026 (Reg + Post)",
+   "overall_label": "OFF",
+   "overall_grade": 70.6,
+   "grades": [
+    {
+     "label": "Receiving",
+     "value": 73
+    }
+   ],
+   "key_metrics": [
+    "YPRR: 1.76",
+    "ADOT: 5.3",
+    "Contested: 7/17 (41.2%)",
+    "Drops: 4 (5.9%)"
+   ],
+   "takeaway": "Tracy finished with a 73 receiving grade and 1.76 yards per route run, with 7 contested catches on 17 targets and a 5.9 percent drop rate.",
+   "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/javon-tracy/158028/receiving"
+  },
   "media_links": [
    {
     "type": "stats",
@@ -17363,6 +17494,11 @@
     "type": "scouting",
     "label": "PFN draft profile: Javon Tracy",
     "url": "https://www.profootballnetwork.com/players/javon-tracy/draft"
+   },
+   {
+    "type": "stats",
+    "label": "PFF Premium 2026 Grades",
+    "url": "https://premium.pff.com/ncaa/players/2026/REGPO/javon-tracy/158028/receiving"
    }
   ]
  },
@@ -19301,6 +19437,33 @@
    "Medical history will be reviewed by teams."
   ],
   "scheme_fit": "Inside or outside linebacker for defenses that want playmaking and blitz ability.",
+  "pff_analytics": {
+   "season": "2026 (Reg + Post)",
+   "overall_label": "DEF",
+   "overall_grade": 70.7,
+   "grades": [
+    {
+     "label": "Run Def",
+     "value": 69.5
+    },
+    {
+     "label": "Coverage",
+     "value": 67.4
+    },
+    {
+     "label": "Pass Rush",
+     "value": 77.4
+    }
+   ],
+   "key_metrics": [
+    "INT: 4",
+    "Pressures: 22 (4 sacks)",
+    "Stops: 22",
+    "Missed Tackle: 16.7%"
+   ],
+   "takeaway": "Robinson posted a 70.7 defensive grade with 4 interceptions, 22 pressures, and 4 sacks, while recording 22 stops.",
+   "source_url": "https://premium.pff.com/ncaa/players/2026/REGPO/kam-robinson/175441/defense"
+  },
   "media_links": [
    {
     "type": "stats",
@@ -19311,6 +19474,11 @@
     "type": "scouting",
     "label": "DraftScout player data: Kam Robinson",
     "url": "https://draftscout.com/dsprofile.php?DraftYear=2027&PlayerId=1092864"
+   },
+   {
+    "type": "stats",
+    "label": "PFF Premium 2026 Grades",
+    "url": "https://premium.pff.com/ncaa/players/2026/REGPO/kam-robinson/175441/defense"
    }
   ]
  },
