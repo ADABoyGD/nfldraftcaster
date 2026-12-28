@@ -285,6 +285,13 @@ async function main() {
       assert(fromSnap.menuControls === 'hbw-nav', `${viewport.name} Menu aria-controls mismatch`);
 
       if (viewport.mobile) {
+        const setupUtils = await evaluate(fromHbw.page, `(() => {
+          const utils = document.getElementById('hbwDraftUtils');
+          if (!utils) return { present: false, visible: false };
+          const r = utils.getBoundingClientRect();
+          return { present: true, visible: !utils.hidden && r.width > 0 && r.height > 0 };
+        })()`);
+        assert(!setupUtils.visible, 'setup screen showed Draft Room utilities on the How Bout Wow menu line');
         assert(fromSnap.menuVisible, 'mobile Menu button is not visible');
         assert(fromSnap.menuExpanded === 'false', 'mobile Menu should start collapsed');
         await evaluate(fromHbw.page, 'document.querySelector("header.hbw-top .hbw-menu").click()');
@@ -307,6 +314,47 @@ async function main() {
         assert(draftSnap.restartExists, 'mobile draft is missing Restart');
         if (await evaluate(fromHbw.page, 'document.body.classList.contains("phone-draft")')) {
           assert(draftSnap.restartVisible, 'mobile Restart is not visible with the How Bout Wow header');
+          const draftUtils = await evaluate(fromHbw.page, `(() => {
+            const utils = document.getElementById('hbwDraftUtils');
+            const team = document.getElementById('hbwDraftTeam');
+            const order = utils && utils.querySelector('.hbw-draftorder');
+            const logo = document.querySelector('header.hbw-top .hbw-brand');
+            const menu = document.querySelector('header.hbw-top .hbw-menu');
+            const speed = document.getElementById('phoneSpeedBtn');
+            const pause = document.getElementById('phonePause');
+            const undo = document.getElementById('phoneHeaderUndo');
+            const restart = document.getElementById('phoneHeaderRestart');
+            const box = el => {
+              if (!el) return null;
+              const r = el.getBoundingClientRect();
+              return { left: r.left, right: r.right, width: r.width, height: r.height, top: r.top, bottom: r.bottom };
+            };
+            const overlap = (a, b) => a && b && a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
+            const controls = [pause, undo, restart, speed].map(box);
+            return {
+              utilsVisible: !!(utils && !utils.hidden && utils.getBoundingClientRect().width > 0),
+              team: team ? team.textContent : '',
+              orderHref: order ? order.getAttribute('href') : '',
+              orderTarget: order ? order.getAttribute('target') : '',
+              logo: box(logo),
+              menu: box(menu),
+              teamBox: box(team),
+              orderBox: box(order),
+              speed: box(speed),
+              controls,
+              overlapLogo: overlap(box(logo), box(team)) || overlap(box(logo), box(order)),
+              overlapMenu: overlap(box(menu), box(team)) || overlap(box(menu), box(order)),
+              clipped: [team, order, pause, undo, restart, speed].some(el => {
+                if (!el) return true;
+                const r = el.getBoundingClientRect();
+                return r.width <= 0 || r.height <= 0 || r.right > window.innerWidth + 0.5 || r.left < -0.5;
+              }),
+            };
+          })()`);
+          assert(draftUtils.utilsVisible, 'mobile draft did not place DAL and 1-32 on the How Bout Wow menu line');
+          assert(draftUtils.orderHref === '/draft-order/' && draftUtils.orderTarget === '_blank', 'mobile draft 1-32 menu-line link is missing');
+          assert(!draftUtils.overlapLogo && !draftUtils.overlapMenu, 'mobile draft menu-line utilities overlap the logo or Menu');
+          assert(!draftUtils.clipped, 'mobile draft controls or menu-line utilities are clipped: ' + JSON.stringify(draftUtils));
         }
         assert(!draftSnap.overflowX, `mobile draft overflow: ${draftSnap.scrollWidth} > ${draftSnap.innerWidth}`);
       } else {

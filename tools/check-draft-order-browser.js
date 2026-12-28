@@ -283,20 +283,29 @@ async function main() {
         })()`);
         assert(boardLink && boardLink.href === '/draft-order/' && boardLink.target === '_blank', 'mobile: draft board 1-32 Order link missing');
         const headerLink = await evaluate(home, `(() => {
-          const link = document.querySelector('.phonehead a.phoneorder');
+          const links = [...document.querySelectorAll('.phonehead a.phoneorder, a.phonestatusorder, a.hbw-draftorder')];
+          const link = links.find(el => {
+            const r = el.getBoundingClientRect();
+            const st = getComputedStyle(el);
+            return r.width > 0 && r.height > 0 && st.display !== 'none' && st.visibility !== 'hidden';
+          });
           const restart = document.getElementById('phoneHeaderRestart');
+          const speed = document.getElementById('phoneSpeedBtn');
           const lr = link && link.getBoundingClientRect();
           const rr = restart && restart.getBoundingClientRect();
+          const sr = speed && speed.getBoundingClientRect();
           return link && {
             href: link.getAttribute('href'),
             target: link.getAttribute('target'),
             rel: link.getAttribute('rel'),
             visible: lr && lr.width > 0 && lr.height > 0 && lr.right <= window.innerWidth + 1,
             restartVisible: rr && rr.width > 0 && rr.right <= window.innerWidth + 1,
+            speedVisible: sr && sr.width > 0 && sr.right <= window.innerWidth + 1,
           };
         })()`);
         assert(headerLink && headerLink.href === '/draft-order/' && headerLink.target === '_blank' && /noopener/.test(headerLink.rel) && headerLink.visible, 'mobile: header 1-32 Order link missing or clipped');
         assert(headerLink.restartVisible, 'mobile: Restart must stay visible with the 1-32 Order link');
+        assert(headerLink.speedVisible, 'mobile: Speed must stay visible with the 1-32 Order link');
       } else {
         const room = await evaluate(home, `(() => {
           const link = document.getElementById('orderRoomBtn');

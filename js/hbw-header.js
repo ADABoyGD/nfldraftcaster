@@ -92,6 +92,7 @@
       '<a class="hbw-brand" href="https://howboutwow.com/" aria-label="How Bout Wow home">' +
         '<img src="https://static.wixstatic.com/media/f2d2ef_68b9a599691a4191bbdc55ab238ed505~mv2.png" alt="How Bout Wow" width="92" height="92">' +
       '</a>' +
+      '<div class="hbw-draftutils" id="hbwDraftUtils" hidden aria-hidden="true"></div>' +
       '<button class="hbw-menu" type="button" aria-expanded="false" aria-controls="' + NAV_ID + '">Menu</button>' +
       '<nav id="' + NAV_ID + '" aria-label="How Bout Wow">' +
         '<a href="https://howboutwow.com/watch/">Watch</a>' +
@@ -162,6 +163,7 @@
     }
     bindMenu(header);
     syncHeaderHeight();
+    try { document.dispatchEvent(new Event('hbw-header-mounted')); } catch (e) {}
     if (window.ResizeObserver) {
       var ro = new ResizeObserver(syncHeaderHeight);
       ro.observe(header);

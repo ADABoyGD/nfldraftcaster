@@ -59,6 +59,10 @@ header.hbw-top .hbw-brand img {
   background: #050c18;
 }
 
+header.hbw-top .hbw-draftutils {
+  display: none;
+}
+
 header.hbw-top .hbw-menu {
   display: none;
   margin-left: auto;
@@ -224,5 +228,55 @@ body.phone-draft.hbw-nav .phonehead {
     min-height: 24px;
     padding: 2px 8px;
     font-size: 11px;
+  }
+
+  body.phone-draft.hbw-nav.hbw-draft-utils:not(.news-open):not(.board-open) header.hbw-top {
+    height: 36px;
+    min-height: 36px;
+    padding: 3px 8px;
+    gap: 8px;
+  }
+
+  body.phone-draft.hbw-nav.hbw-draft-utils:not(.news-open):not(.board-open) header.hbw-top .hbw-draftutils {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  body.phone-draft.hbw-nav.hbw-draft-utils:not(.news-open):not(.board-open) header.hbw-top .hbw-draftteam {
+    flex: none;
+    color: #e8c766;
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  body.phone-draft.hbw-nav.hbw-draft-utils:not(.news-open):not(.board-open) header.hbw-top .hbw-draftorder {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 0 8px;
+    color: #e8c766;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: 1px solid #d3b56b;
+    border-radius: 7px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  body.phone-draft.hbw-nav.hbw-draft-utils:not(.news-open):not(.board-open) header.hbw-top .hbw-menu {
+    min-height: 28px;
+    padding: 3px 10px;
+    font-size: 12px;
   }
 }
