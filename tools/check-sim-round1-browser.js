@@ -192,6 +192,7 @@ async function main() {
   if (html.includes('\u2014')) throw new Error('em dash found in index.html');
   if (!html.includes('No Team (Sim All)')) throw new Error('Sim All setup option missing');
   if (!html.includes('Download Round 1 (PNG)')) throw new Error('Round 1 PNG download missing');
+  if (html.includes('id="round1ExportBar"') || html.includes('id="liveRound1PngBtn"')) throw new Error('Live Round 1 export bar should stay off the active draft room');
   if (!html.includes('id="simRoundBtn"')) throw new Error('Sim Round control missing');
 
   const port = await listen();
@@ -309,6 +310,71 @@ async function main() {
     })()`);
     assert(teamSnap.done || (teamSnap.cur && teamSnap.userTeams.includes(teamSnap.cur.team)), 'Team-mode Sim Round should stop on the user clock or finish the round: ' + JSON.stringify(teamSnap));
     await closePage(launched.debugPort, teamMode.page, teamMode.target);
+
+    const mid = await openPage(launched.debugPort, origin + '/?from=howboutwow');
+    await setViewport(mid.page, 390, 844, true);
+    await waitForSetup(mid.page);
+    await evaluate(mid.page, `(() => {
+      const team = document.getElementById('team');
+      team.value = 'DAL';
+      team.dispatchEvent(new Event('change'));
+      document.getElementById('rounds').value = '7';
+      document.getElementById('speed').value = '0';
+      if (typeof window.setDraftSpeed === 'function') window.setDraftSpeed('0');
+      document.getElementById('startSettings').click();
+      return true;
+    })()`);
+    await waitFor(mid.page, 'document.body.classList.contains("phone-draft")');
+    await evaluate(mid.page, `new Promise((resolve, reject) => {
+      const start = Date.now();
+      const tick = () => {
+        const dbg = window.__draftDebug && window.__draftDebug();
+        if (dbg && (dbg.log || []).length >= 40) {
+          if (!dbg.paused && typeof togglePause === 'function') togglePause();
+          resolve(true);
+          return;
+        }
+        if (dbg && dbg.done) {
+          reject(new Error('draft finished before pick 40'));
+          return;
+        }
+        if (dbg && dbg.cur && (dbg.userTeams || []).includes(dbg.cur.team) && dbg.cur.o < 40) {
+          const btn = [...document.querySelectorAll('button')].find(b => (b.textContent || '').trim() === 'Draft' && b.getBoundingClientRect().width > 0);
+          if (btn) btn.click();
+        }
+        if (Date.now() - start > 30000) reject(new Error('timed out waiting for pick 40'));
+        else setTimeout(tick, 20);
+      };
+      tick();
+    })`);
+    const midSnap = await evaluate(mid.page, `(() => {
+      const dbg = window.__draftDebug();
+      const liveBar = document.getElementById('round1ExportBar');
+      const livePng = document.getElementById('liveRound1PngBtn');
+      const giant = [...document.querySelectorAll('button')].filter(btn => {
+        const text = (btn.textContent || '').trim();
+        if (text !== 'Download Round 1 (PNG)' && text !== 'Copy Round 1 Text') return false;
+        const r = btn.getBoundingClientRect();
+        const st = getComputedStyle(btn);
+        return r.width > 0 && r.height > 0 && st.display !== 'none' && st.visibility !== 'hidden' && !btn.closest('#phoneMenu') && !btn.closest('#draftComplete') && !btn.closest('#recapModal');
+      }).map(btn => btn.id || btn.textContent);
+      const pause = document.getElementById('phonePause');
+      const restart = document.getElementById('phoneHeaderRestart');
+      return {
+        log: (dbg.log || []).length,
+        done: !!dbg.done,
+        liveBar: !!liveBar,
+        livePng: !!livePng,
+        giant,
+        pauseTop: pause ? pause.getBoundingClientRect().top : null,
+        restartVisible: !!(restart && restart.getBoundingClientRect().width > 0),
+      };
+    })()`);
+    assert(!midSnap.done && midSnap.log >= 40, 'Mid-draft check should still be live around pick 40: ' + JSON.stringify(midSnap));
+    assert(!midSnap.liveBar && !midSnap.livePng, 'Live Round 1 export bar should be gone from the draft room');
+    assert(midSnap.giant.length === 0, 'Giant Round 1 export buttons should not sit on the active draft room: ' + midSnap.giant.join(','));
+    assert(midSnap.restartVisible, 'Restart must stay visible mid-draft');
+    await closePage(launched.debugPort, mid.page, mid.target);
 
     console.log('check-sim-round1-browser: ok');
   } finally {
