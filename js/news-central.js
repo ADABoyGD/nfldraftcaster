@@ -256,6 +256,7 @@
       if (b.dataset.dcTab === 'news') openNews();
       else if (b.dataset.dcTab === 'board') openBoard();
       else if (b.dataset.dcTab === 'feedback') location.href = '/feedback/';
+      else if (b.dataset.dcTab === 'order') location.href = '/draft-order/';
       else openSim();
     });
     $('newsCentral')?.addEventListener('click', e => {

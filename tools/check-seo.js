@@ -38,7 +38,7 @@ if (sitemap && (!/<lastmod>/.test(sitemap) || !/<changefreq>/.test(sitemap) || !
   fail('sitemap.xml missing lastmod, changefreq, or priority');
 }
 
-const required = ['/', '/about/', '/privacy/', '/terms/', '/contact/', '/feedback/'];
+const required = ['/', '/draft-order/', '/about/', '/privacy/', '/terms/', '/contact/', '/feedback/'];
 for (const p of required) {
   if (!locs.includes(ORIGIN + p)) fail(`sitemap missing ${p}`);
 }
