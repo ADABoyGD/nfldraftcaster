@@ -424,15 +424,23 @@ async function main() {
       const pick = s.picks[s.idx];
       if (!pick || pick.team !== 'DAL') throw new Error('DAL should be on the clock before the live incoming offer');
       let offer = typeof buildPlayerTradeOffer === 'function' ? buildPlayerTradeOffer(pick, { force: true }) : null;
-      if (!offer || !(offer.getVets || []).length) {
+      if (!offer || !(offer.getVets || []).length || (typeof vetIncomingOffer === 'function' && !vetIncomingOffer(JSON.parse(JSON.stringify(offer))))) {
         const pickVal = typeof chartVal === 'function' ? chartVal(pick.o) : 0;
-        const vet = (s.vetAssets || []).find(v => !v.franchise_overpay && v.owner !== 'DAL' && (v.tier === 'Starter' || v.tier === 'Depth' || v.on_trade_block) && pickVal > 0 && Math.abs((v.value || 0) - pickVal) <= Math.max(12, pickVal * 0.12));
-        if (!vet) throw new Error('no rostered player available at a workable chart value');
-        offer = {
-          from: vet.owner, give: pick.o, givePicks: [pick.o], get: [], getPicks: [], future: 0, futures: [],
-          getVets: [vet.id], giveVets: [], playerOffer: true, rumorNote: vet.rumor_note || 'Trade rumor',
-          ratio: vet.value / pickVal, diff: Math.round(vet.value - pickVal), targetName: vet.name, targetPos: vet.position, need: 70
-        };
+        const cands = (s.vetAssets || []).filter(v => !v.franchise_overpay && v.owner !== 'DAL' && (v.tier === 'Star' || v.tier === 'Starter' || v.tier === 'Depth' || v.on_trade_block) && pickVal > 0)
+          .sort((a, b) => Math.abs((a.value || 0) - pickVal) - Math.abs((b.value || 0) - pickVal));
+        offer = null;
+        for (const vet of cands) {
+          const trial = {
+            from: vet.owner, give: pick.o, givePicks: [pick.o], get: [], getPicks: [], future: 0, futures: [],
+            getVets: [vet.id], giveVets: [], playerOffer: true, rumorNote: vet.rumor_note || 'Trade rumor',
+            ratio: vet.value / pickVal, diff: Math.round(vet.value - pickVal), targetName: vet.name, targetPos: vet.position, need: 70
+          };
+          if (typeof vetIncomingOffer !== 'function' || vetIncomingOffer(JSON.parse(JSON.stringify(trial)))) {
+            offer = trial;
+            break;
+          }
+        }
+        if (!offer) throw new Error('no rostered player available at a workable chart value');
       }
       if (typeof vetIncomingOffer === 'function' && !vetIncomingOffer(JSON.parse(JSON.stringify(offer)))) {
         throw new Error('injected rostered-player offer must pass vetting: ' + JSON.stringify(offer));
