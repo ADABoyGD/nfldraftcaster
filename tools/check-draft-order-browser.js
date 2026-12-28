@@ -182,15 +182,18 @@ async function main() {
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
 
   const viewports = [
-    { name: 'desktop', width: 1280, height: 800, mobile: false },
-    { name: 'mobile', width: 390, height: 844, mobile: true },
+    { name: 'desktop', width: 1280, height: 800, mobile: false, path: '/draft-order/' },
+    { name: 'mobile', width: 390, height: 844, mobile: true, path: '/draft-order/' },
+    { name: 'mobile-360', width: 360, height: 800, mobile: true, path: '/draft-order/' },
+    { name: 'hbw-mobile', width: 390, height: 844, mobile: true, path: '/draft-order/?from=howboutwow' },
+    { name: 'hbw-360', width: 360, height: 800, mobile: true, path: '/draft-order/?from=howboutwow' },
   ];
 
   try {
     const version = await waitForCdp(debugPort);
     const browser = { debugPort };
     for (const viewport of viewports) {
-      const page = await openPage(browser, origin, '/draft-order/');
+      const page = await openPage(browser, origin, viewport.path);
       const errors = [];
       page.on(msg => {
         if (msg.method === 'Runtime.consoleAPICalled' && msg.params && msg.params.type === 'error') {
@@ -202,13 +205,34 @@ async function main() {
       });
       await setViewport(page, viewport.width, viewport.height, viewport.mobile);
       await waitFor(page, 'document.querySelectorAll(".order-row").length === 32');
+      if (viewport.path.includes('howboutwow')) {
+        await waitFor(page, 'document.body.classList.contains("hbw-nav")');
+      }
       const snap = await evaluate(page, `(() => {
-        const rows = [...document.querySelectorAll('.order-row')].map(row => ({
-          pick: Number(row.dataset.pick),
-          team: (row.querySelector('.order-pill') || {}).textContent || '',
-          name: (row.querySelector('.order-team strong') || {}).textContent || '',
-          via: (row.querySelector('.order-via') || {}).textContent || '',
-        }));
+        function rect(el) {
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { l: r.left, t: r.top, r: r.right, b: r.bottom };
+        }
+        function hits(a, b) {
+          if (!a || !b) return false;
+          return Math.min(a.r, b.r) - Math.max(a.l, b.l) > 0.5 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 0.5;
+        }
+        const rows = [...document.querySelectorAll('.order-row')].map(row => {
+          const num = rect(row.querySelector('.num'));
+          const pill = rect(row.querySelector('.order-pill'));
+          const name = rect(row.querySelector('.order-team strong'));
+          const needs = rect(row.querySelector('.order-team small'));
+          const viaEl = row.querySelector('.order-via');
+          const via = viaEl ? rect(viaEl) : null;
+          return {
+            pick: Number(row.dataset.pick),
+            team: (row.querySelector('.order-pill') || {}).textContent || '',
+            name: (row.querySelector('.order-team strong') || {}).textContent || '',
+            via: (viaEl || {}).textContent || '',
+            overlap: hits(pill, name) || hits(pill, needs) || hits(num, pill) || hits(via, name) || hits(via, pill) || hits(via, needs),
+          };
+        });
         const nav = [...document.querySelectorAll('.dc-toptabs a')].map(a => a.getAttribute('href'));
         const overflow = document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
         return {
@@ -229,6 +253,7 @@ async function main() {
         assert(row.name === data.teams[live.team].name, viewport.name + ': team name mismatch at pick ' + live.o);
         const via = live.orig !== live.team ? 'via ' + live.orig : '';
         assert(row.via === via, viewport.name + ': via tag mismatch at pick ' + live.o + ' got ' + row.via);
+        assert(!row.overlap, viewport.name + ': draft order row overlap at pick ' + live.o);
       }
       assert(snap.nav.includes('/draft-order/'), viewport.name + ': Draft Order nav missing');
       assert(!snap.overflow, viewport.name + ': horizontal overflow on draft order page');

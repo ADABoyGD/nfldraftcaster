@@ -1367,11 +1367,9 @@ body.predraft-board-open #preDraftTrades{display:none!important}
  body.phone-draft #phoneHeaderRestart{font-size:10.5px;padding:0 2px}
  body.phone-draft .phonehead button{font-size:11px}
 }
-.round1export{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.round1export{display:none!important}
 .round1export[hidden]{display:none!important}
-.round1export button{flex:1 1 180px;min-height:44px}
-body.phone-draft .round1export{margin:8px;flex:none}
-body.phone-draft.phone-done .round1export{display:none!important}
+body.phone-draft .round1export,body.draft-live .round1export{display:none!important}
 #round1Canvas{position:absolute;left:-9999px;top:0;width:1px;height:1px}
 .setupsimall{margin:0 0 8px;color:#dbe7f5;font-size:12px;line-height:1.35}
 body.sim-all #proposeBtn,body.sim-all #offersBtn,body.sim-all #tradeRoomBtn,body.sim-all #phoneProposeBtn,body.sim-all #phoneTradeRoomBtn{opacity:.45;pointer-events:none}
@@ -1587,7 +1585,6 @@ body.sim-all #proposeBtn,body.sim-all #offersBtn,body.sim-all #tradeRoomBtn,body
 <section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite" tabindex="0" aria-label="Trade desk offers, scrollable"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
 <p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: DraftCaster consensus board, team needs, GM tendencies and trade pricing. Built by 32Nation.</p>
 </div>
-<div class="round1export" id="round1ExportBar" hidden><button type="button" id="liveRound1PngBtn">Download Round 1 (PNG)</button><button type="button" id="liveRound1TextBtn">Copy Round 1 Text</button></div>
 <canvas id="round1Canvas" width="1600" height="2240" hidden aria-hidden="true"></canvas>
 <dialog id="card"></dialog>
 <dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><canvas id="recapCanvas" width="1200" height="675"></canvas><div id="recapTeamPick" hidden><label>Needs team <select id="recapTeamSelect" aria-label="Team for needs filled"></select></label></div><div class="needsfilled" id="needsFilled"></div><div class="recapinsights" id="draftInsights"></div><div class="dchaul" id="recapHaul" hidden></div><div id="recapPickGrades"></div><div id="recapFutureCapital"></div><p class="inlinestatus" id="adpRecapStatus" aria-live="polite"></p><div class="addrounds" id="recapAddRounds" hidden><button type="button" id="recapAddOneRound">Add 1 Round</button><button type="button" id="recapAddToRound7">Continue through Round 7</button></div><div class="recapbtns"><button type="button" id="downloadRound1ModalBtn">Download Round 1 (PNG)</button><button type="button" id="copyRound1ModalBtn">Copy Round 1 Text</button><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" id="shareRecapModalBtn">Share Recap</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div><p class="inlinestatus" id="recapShareStatus" aria-live="polite"></p></dialog>
@@ -4749,9 +4746,9 @@ function pickTradeNote(rec){
 }
 function syncRound1ExportUi(){
  let ready=round1Complete();
- let live=!!(state&&!state.done&&ready);
- ['downloadRound1Btn','copyRound1Btn','downloadRound1ModalBtn','copyRound1ModalBtn','phoneRound1PngBtn','phoneRound1TextBtn'].forEach(id=>{let el=$(id);if(!el)return;el.hidden=!ready;el.disabled=!ready});
- let bar=$('round1ExportBar');if(bar)bar.hidden=!live;
+ let recapReady=!!(state&&state.done&&ready);
+ ['downloadRound1Btn','copyRound1Btn','downloadRound1ModalBtn','copyRound1ModalBtn'].forEach(id=>{let el=$(id);if(!el)return;el.hidden=!recapReady;el.disabled=!recapReady});
+ ['phoneRound1PngBtn','phoneRound1TextBtn'].forEach(id=>{let el=$(id);if(!el)return;el.hidden=!ready;el.disabled=!ready});
 }
 function haulCountLabel(st){
  st=st||state;if(!st)return '';
@@ -5361,8 +5358,8 @@ function bindRecapUi(){
  let copy=$('copyRecapBtn');if(copy)copy.onclick=()=>copyTextRecap(copy);
  let dl=$('downloadRecapPng');if(dl)dl.onclick=async()=>{let canvas=$('recapCanvas');await drawCard(1200,675,null,canvas);let a=document.createElement('a');a.download=recapFileName();a.href=canvas.toDataURL('image/png');a.click()};
  let close=$('closeRecapModal');if(close)close.onclick=()=>$('recapModal').close();
- ['downloadRound1Btn','downloadRound1ModalBtn','liveRound1PngBtn','phoneRound1PngBtn'].forEach(id=>{let el=$(id);if(el)el.onclick=()=>downloadRound1Png()});
- ['copyRound1Btn','copyRound1ModalBtn','liveRound1TextBtn','phoneRound1TextBtn'].forEach(id=>{let el=$(id);if(el)el.onclick=()=>copyRound1Text(el)});
+ ['downloadRound1Btn','downloadRound1ModalBtn','phoneRound1PngBtn'].forEach(id=>{let el=$(id);if(el)el.onclick=()=>downloadRound1Png()});
+ ['copyRound1Btn','copyRound1ModalBtn','phoneRound1TextBtn'].forEach(id=>{let el=$(id);if(el)el.onclick=()=>copyRound1Text(el)});
 }
 
 function syncRoundTabs(){document.querySelectorAll('[data-round]').forEach(b=>b.classList.toggle('sel',String(boardRound)==b.dataset.round))}

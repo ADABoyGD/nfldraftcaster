@@ -1,5 +1,6 @@
 /* DraftCaster 2027 Round 1 draft order page */
 html,body{max-width:100%;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
 body.order-page{margin:0;font-family:Inter,system-ui,sans-serif;background:#061527;color:#eef4ff}
 .order-mast{background:#071324;border-bottom:3px solid #d3b56b;padding:8px 16px 10px;text-align:center}
 .order-mast a{display:inline-block;line-height:0}
@@ -25,13 +26,13 @@ main.order-main{max-width:1180px;margin:0 auto;padding:18px 14px 40px}
 .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .order-col{background:#0b213d;border:1px solid #23456e;border-radius:12px;overflow:hidden}
 .order-col h2{margin:0;padding:10px 12px;background:#071c31;color:#e8c766;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-.order-row{display:grid;grid-template-columns:42px 52px 1fr auto;gap:8px;align-items:center;padding:9px 10px;border-top:1px solid #1d3d63}
+.order-row{display:grid;grid-template-columns:42px 62px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 10px;border-top:1px solid #1d3d63}
 .order-row .num{font-weight:900;color:#e8c766;font-variant-numeric:tabular-nums;font-size:18px}
-.order-pill{display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:4px 7px;border-radius:999px;font-weight:900;font-size:12px;letter-spacing:.04em;border:1px solid #ffffff33}
+.order-pill{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-width:0;padding:4px 6px;border-radius:999px;font-weight:900;font-size:12px;letter-spacing:.04em;border:1px solid #ffffff33;line-height:1.2}
 .order-team{min-width:0}
 .order-team strong{display:block;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
 .order-team small{display:block;color:#9fb6cf;font-size:11px;margin-top:2px}
-.order-via{background:#7a1f1f;color:#fff;font-weight:800;padding:3px 7px;border-radius:99px;font-size:11px;white-space:nowrap}
+.order-via{background:#7a1f1f;color:#fff;font-weight:800;padding:3px 7px;border-radius:99px;font-size:11px;white-space:nowrap;justify-self:end}
 .order-later{margin-top:16px;background:#0b213d;border:1px solid #23456e;border-radius:12px;padding:12px}
 .order-later summary{cursor:pointer;font-weight:900;color:#e8c766}
 .order-later-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
@@ -48,10 +49,15 @@ main.order-main{max-width:1180px;margin:0 auto;padding:18px 14px 40px}
  .dc-toptabs .tabshort{display:inline}
  .order-grid{grid-template-columns:1fr}
  .order-mast img{max-height:72px}
+ .order-row{grid-template-columns:28px 56px minmax(0,1fr);grid-template-areas:"num pill team" "num pill via";column-gap:8px;row-gap:4px;padding:8px 10px}
+ .order-row .num{grid-area:num;font-size:16px;align-self:center}
+ .order-pill{grid-area:pill;align-self:center}
+ .order-team{grid-area:team}
+ .order-via{grid-area:via;justify-self:start}
+ .order-row > span:empty{display:none}
 }
 @media(max-width:390px){
  .dc-toptabs{gap:4px;padding:6px}
  .dc-toptabs a{padding:7px 2px;font-size:11px}
- .order-row{grid-template-columns:34px 46px 1fr auto;gap:6px;padding:8px}
- .order-row .num{font-size:16px}
+ .order-row{grid-template-columns:26px 54px minmax(0,1fr);column-gap:6px;padding:8px}
 }
