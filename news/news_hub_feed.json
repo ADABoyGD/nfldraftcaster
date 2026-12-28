@@ -4,7 +4,7 @@
   "byline_format": "By DraftCaster Staff | NFL Draft News",
   "edition": "Dec. 28 Edition",
   "edition_date": "2026-12-28",
-  "generated_at": "2026-12-28T06:55:00-06:00",
+  "generated_at": "2026-12-28T12:05:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -20,9 +20,162 @@
   ],
   "verification": {
     "method": "Dec. 26 Azzopardi declaration verified against his X post and attached graphic, plus the Washington athletics bio. Dec. 26 Lutmer exclusion verified against ESPN's Dec. 25 return report and Dane Brugler's Dec. 26 post. Dec. 25 Woodyard declaration verified against the Columbia Missourian, PFN Declarations Tracker, Missouri athletics bio and Aaron Ladd's Dec. 25 post. Dec. 24 Eagles order story verified against the Eagles recap, ESPN, Bleacher Report, GBN Report and the Dec. 26 Tankathon order in this repo. Dec. 25 Pieper and Lutmer return items verified against ESPN, Sports Illustrated and Eliot Clough's Dec. 25 post. Earlier items were verified live at launch. Every story links its original source. Every story includes a verified player headshot, a real embedded tweet, or both.",
-    "verified_count": 20
+    "verified_count": 24
   },
   "briefs": [
+    {
+      "id": "2026-12-28-04",
+      "category": "Declaration Watch",
+      "headline": "Mark Ingram Reports Ohio State Readying $20M NIL Push to Keep No. 1 Prospect Jeremiah Smith",
+      "source": "FOX NFL Sunday / Yahoo Sports / Buckeyes Wire",
+      "url": "https://sports.yahoo.com/college-football/articles/jeremiah-smith-ohio-state-20-172641370.html",
+      "published": "2026-12-28T12:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Ohio State is reportedly putting together a massive NIL retention push for DraftCaster's No. 1 overall prospect, wide receiver Jeremiah Smith. Speaking on FOX NFL Sunday, former Heisman Trophy winner Mark Ingram said he hears Ohio State is assembling a $20 million package to give Smith something to think about before deciding on the 2027 NFL Draft. Smith has not announced his decision yet, and any surprise return to Columbus would reshape the very top of the 2027 board.",
+      "prospects": [
+        "Jeremiah Smith"
+      ],
+      "also_verified": [
+        "https://x.com/fballforeverhq/status/2137588622002192735",
+        "https://sports.yahoo.com/college-football/articles/jeremiah-smith-ohio-state-20-172641370.html"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Jeremiah Smith",
+          "consensus_rank": 1,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/fballforeverhq/status/2137588622002192735",
+            "author": "@fballforeverhq",
+            "caption": "Mark Ingram's FOX NFL Sunday report that Ohio State is putting together a $20 million NIL package to try to keep Jeremiah Smith for 2027."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-05",
+      "category": "Injury",
+      "headline": "Houston QB Conner Weigman Ruled Out of Alamo Bowl With Shoulder Injury, Targets Senior Bowl",
+      "source": "Houston Chronicle / Sports Illustrated / Yahoo Sports",
+      "url": "https://www.si.com/college/houston/football/keisean-henderson-will-get-the-starting-qb-call-in-alamo-bowl-vs-no-17-oregon",
+      "published": "2026-12-28T12:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Houston redshirt senior quarterback Conner Weigman has been ruled out of Tuesday's Alamo Bowl against No. 17 Oregon due to the shoulder injury that sidelined him for the final two games of the regular season, with freshman Keisean Henderson taking the start. At Monday's final pre-game press conference, Cougars head coach Willie Fritz called Weigman a draft pick and said the program expects him to be ready for the Senior Bowl on Jan. 30, noting the next two months will be critical for his NFL evaluation. Weigman currently ranks No. 110 overall on the DraftCaster Consensus Big Board.",
+      "prospects": [
+        "Conner Weigman"
+      ],
+      "also_verified": [
+        "https://x.com/ChrisYBaldwin/status/2137599781895598250",
+        "https://sports.yahoo.com/college-football/articles/weigman-henderson-starts-houston-alamo-170150651.html"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Conner Weigman",
+          "consensus_rank": 110,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/ChrisYBaldwin/status/2137599781895598250",
+            "author": "@ChrisYBaldwin",
+            "caption": "Houston coach Willie Fritz says Conner Weigman is a draft pick and expects him to be ready for the Jan. 30 Senior Bowl."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-06",
+      "category": "Draft Order",
+      "headline": "Dolphins Weighing Shutting Down QB Malik Willis Ahead of Core Muscle Surgery With No. 1 Pick in Sight",
+      "source": "NFL.com / ESPN",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28",
+      "published": "2026-12-28T12:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Miami head coach Jeff Hafley said Monday that quarterback Malik Willis is dealing with soreness after Sunday's loss to the Chargers and will ultimately require surgery on his groin/core muscle injury whether he plays the final two games or not. The 1-14 Dolphins, who sit in pole position for the No. 1 overall pick in the 2027 NFL Draft with 97% to 98% odds, are weighing shutting Willis down for the remainder of the regular season. Quarterback remains Miami's top need on DraftCaster heading into the final two weeks.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137602357055951265",
+        "https://x.com/marcel_lj/status/2137599579763970336"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137602357055951265",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter notes Dolphins QB Malik Willis could be done for the season."
+          },
+          {
+            "url": "https://x.com/marcel_lj/status/2137599579763970336",
+            "author": "@marcel_lj",
+            "caption": "Dolphins coach Jeff Hafley confirms Malik Willis will need groin/core surgery and Miami is weighing shutting him down."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-07",
+      "category": "Injury",
+      "headline": "Eagles Starting LB Jeremiah Trotter Jr. Tears ACL, Putting Front-Seven Depth on Philly's 2027 Radar",
+      "source": "NFL Network",
+      "url": "https://x.com/MikeGarafolo/status/2137583356921446626",
+      "published": "2026-12-28T12:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Philadelphia Eagles linebacker Jeremiah Trotter Jr. suffered a torn ACL in Thursday's loss to Houston, NFL Network's Mike Garafolo reported Monday. Trotter seized a starting job in a breakout season with 97 tackles and 1.5 sacks across 14 games and eight starts, and NFL Network's Ian Rapoport noted the late-December tear could roll into next season as well. The 4-11 Eagles currently hold two first-round selections in the 2027 NFL Draft at No. 5 overall and No. 27 overall via Jacksonville.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/MikeGarafolo/status/2137583356921446626",
+        "https://x.com/RapSheet/status/2137583491596664864"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/MikeGarafolo/status/2137583356921446626",
+            "author": "@MikeGarafolo",
+            "caption": "NFL Network's Mike Garafolo reports Eagles LB Jeremiah Trotter Jr. suffered a torn ACL against Houston."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137583491596664864",
+            "author": "@RapSheet",
+            "caption": "Ian Rapoport notes Trotter's late-season ACL tear could carry over into the 2027 season."
+          }
+        ],
+        "videos": []
+      }
+    },
     {
       "id": "2026-12-28-03",
       "category": "Draft Order",
