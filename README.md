@@ -18,6 +18,8 @@ DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of t
 - Add Rounds / Continue Draft: finish a short mock, then add one round or continue through Round 7.
 - 2027 and 2028 pick inventory: current-year picks and future picks can both move in trades.
 - Recap Draft Insights and Share: class grade, Our Verdict, needs filled, PNG recap card, copy, and share.
+- Full Round 1 download: after pick 32, Download Round 1 (PNG) and Copy Round 1 Text export the complete 32-pick board for social posts. The older team recap card stays available.
+- Sim All and Sim Round: Setup can start with No Team (Sim All) so CPU clubs make every pick. Sim Round finishes the current round, and Sim Draft or Jump advances CPU picks. In team mode, Sim Round stops if you are on the clock so you can still make that selection.
 - Multi-Team / All-32 mode: control more than one team, or every team, in a single draft.
 - Auto-Show Trade Offers toggle: keep on-the-clock offers automatic, or review them only when you ask.
 - Ranking Updates modal: dated board notes, risers, fallers, and source freshness.
@@ -32,7 +34,7 @@ DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of t
 
 ## Mobile UX notes
 
-- Phone draft view keeps Pause, Undo, Restart, and speed fully visible, with no horizontal clipping. On narrow 360px and 390px headers the team badge, Pause or Resume, Undo, full Restart label, and compact speed control all stay inside the viewport. The Available list is sized so several prospect rows stay on screen during an active draft.
+- Phone draft view keeps Pause, Undo, Restart, and speed fully visible, with no horizontal clipping. On narrow 360px and 390px headers the team badge, Pause or Resume, Undo, full Restart label, and compact speed control all stay inside the viewport, with Restart text centered. The Available list is sized so several prospect rows stay on screen during an active draft.
 - My Picks uses touch scrolling with drafted players on top and Remaining Picks at the bottom. The Last pick status strip stays visible on Available, Board, and Trades, and hides on My Picks to give YOUR HAUL more vertical room.
 - Multiplayer lobby controls, Copy Invite Link, Start Multiplayer Draft, Leave Lobby, and Restart stay usable at 390x720 and 360x720.
 - Inside the phone draft room, the browser Back button returns Board, My Picks, Trades, and open draft overlays to Available. Back from Available leaves the page normally.
@@ -46,7 +48,7 @@ npm run build
 npm run harvest-gsc
 ```
 
-`npm test` runs data validation, ranking tests, SEO checks, and the headless Chrome suites, including `tools/check-wave3-browser.js` for Live User ADP, private lobbies, inline board-row Undo, and mobile Restart fit, plus `tools/check-phone-back-browser.js` for mobile draft-room Back behavior, `tools/check-trade-accepted-browser.js` for the short TRADE ACCEPTED banner, and `tools/check-recap-mobile-browser.js` for readable post-draft pick grades on phone and desktop.
+`npm test` runs data validation, ranking tests, SEO checks, and the headless Chrome suites, including `tools/check-wave3-browser.js` for Live User ADP, private lobbies, inline board-row Undo, and mobile Restart fit, plus `tools/check-phone-back-browser.js` for mobile draft-room Back behavior, `tools/check-trade-accepted-browser.js` for the short TRADE ACCEPTED banner, `tools/check-recap-mobile-browser.js` for readable post-draft pick grades on phone and desktop, and `tools/check-sim-round1-browser.js` for Sim All, Sim Round, and the full Round 1 PNG export.
 
 ## Standing repo rules
 

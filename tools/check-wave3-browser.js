@@ -352,6 +352,15 @@ async function main() {
           clientWidth: document.documentElement.clientWidth,
           restartRight: rr ? rr.right : null,
           restartText: restart ? restart.textContent : '',
+          restartTextFits: (() => {
+            if (!restart) return false;
+            const range = document.createRange();
+            range.selectNodeContents(restart);
+            const tr = range.getBoundingClientRect();
+            const br = restart.getBoundingClientRect();
+            const st = getComputedStyle(restart);
+            return tr.width > 0 && tr.left >= br.left - 1 && tr.right <= br.right + 1 && st.textAlign === 'center' && /Restart/.test(restart.textContent);
+          })(),
           innerWidth: window.innerWidth,
           undoCount: undos.length,
           doneRows: rows.length,
@@ -361,6 +370,7 @@ async function main() {
       assert(mobile.scrollWidth <= mobile.clientWidth + 1, `horizontal overflow at ${vp[0]}x${vp[1]}: ${mobile.scrollWidth} > ${mobile.clientWidth}`);
       assert(mobile.restartRight != null && mobile.restartRight <= mobile.innerWidth, `Restart clipped at ${vp[0]}x${vp[1]}: right ${mobile.restartRight} > ${mobile.innerWidth}`);
       assert(/Restart/.test(mobile.restartText), 'Restart label should stay complete');
+      assert(mobile.restartTextFits, `Restart text should stay centered and unclipped at ${vp[0]}x${vp[1]}: ` + JSON.stringify(mobile));
       assert(mobile.undoCount >= 1 && mobile.fits, `inline Undo should fit inside board rows at ${vp[0]}x${vp[1]}: ` + JSON.stringify(mobile));
 
       async function lastStrip(tab) {
