@@ -2,9 +2,9 @@
   "hub": "NFL Draft News",
   "reporter": "DraftCaster Staff",
   "byline_format": "By DraftCaster Staff | NFL Draft News",
-  "edition": "Dec. 27 Edition",
-  "edition_date": "2026-12-27",
-  "generated_at": "2026-12-27T18:00:00-06:00",
+  "edition": "Dec. 28 Edition",
+  "edition_date": "2026-12-28",
+  "generated_at": "2026-12-28T06:55:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -23,6 +23,137 @@
     "verified_count": 20
   },
   "briefs": [
+    {
+      "id": "2026-12-28-03",
+      "category": "Draft Order",
+      "headline": "Jets Climb to No. 8 via Cowboys' SNF Loss as Jerry Jones Signals 2027 Changes",
+      "source": "NFL.com / ESPN / NFL Network / Tankathon",
+      "url": "https://www.nfl.com/news/jerry-jones-admits-changes-are-coming-for-cowboys-but-stops-short-of-naming-potential-candidates",
+      "published": "2026-12-28T06:55:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Jacksonville's 30-24 win over Dallas on Sunday Night Football dropped the Cowboys to 5-10 and pushed the New York Jets' 2027 first-round pick via Dallas up to No. 8 overall, ahead of New Orleans at No. 9. Elsewhere in Round 1, San Francisco moved to No. 31 and Buffalo slipped to No. 32, with corresponding tiebreaker swaps across Rounds 2 through 7. After the loss, Cowboys owner Jerry Jones said changes are coming in 2027 and responded to fans pushing for a big-time head coach by saying they might have a great idea, while Dallas also lost cornerback Shavon Revel Jr. for the season to a dislocated ankle. DraftCaster's full 7-round, 257-pick order and Round 1 PNG are synced to the post-SNF Tankathon standings, preserving Dallas's Round 7 pick via New England/Houston at No. 240.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137524307865854404",
+        "https://x.com/RapSheet/status/2137508012604682615",
+        "https://x.com/RapSheet/status/2137510278359372124"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137524307865854404",
+            "author": "@AdamSchefter",
+            "caption": "ESPN report noting Jerry Jones said changes are coming for Dallas in 2027 following Sunday night's loss to Jacksonville."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137508012604682615",
+            "author": "@RapSheet",
+            "caption": "Jerry Jones responds to fans urging the Cowboys to pursue a big-time head coach this offseason."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137510278359372124",
+            "author": "@RapSheet",
+            "caption": "NFL Network update confirming Cowboys CB Shavon Revel Jr. suffered a season-ending dislocated ankle against Jacksonville."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-02",
+      "category": "Return",
+      "headline": "Tennessee WR Mike Matthews Expected to Return to College for 2027",
+      "source": "CBS Sports",
+      "url": "https://x.com/mzenitz/status/2137366496057671912",
+      "published": "2026-12-28T06:50:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Tennessee junior wide receiver Mike Matthews is currently believed to be returning to college rather than entering the 2027 NFL Draft, according to CBS Sports insider Matt Zenitz. Matthews recorded 39 catches for 608 yards and four touchdowns in 10 games in 2026 before a season-ending injury, following a 53-catch, 813-yard, four-touchdown sophomore campaign in 2025. He sits at No. 137 overall and WR19 on the DraftCaster Consensus Big Board, where his draft_status is now flagged as Expected to return to school pending an official announcement.",
+      "prospects": [
+        "Mike Matthews"
+      ],
+      "also_verified": [
+        "https://x.com/mzenitz/status/2137366496057671912",
+        "https://www.saturdaydownsouth.com/news/college-football/future-plans-revealed-for-tennessee-stars-arion-carter-and-mike-matthews-per-reports/"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Mike Matthews",
+          "consensus_rank": 137,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Mike Matthews",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079580.png",
+            "alt": "Mike Matthews Tennessee headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2137366496057671912",
+            "author": "@mzenitz",
+            "caption": "CBS Sports report indicating Tennessee wide receiver Mike Matthews is expected to return to college for 2027."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-01",
+      "category": "Declaration",
+      "headline": "Tennessee LB Arion Carter Expected to Enter 2027 NFL Draft",
+      "source": "CBS Sports",
+      "url": "https://x.com/mzenitz/status/2137354959729418240",
+      "published": "2026-12-28T06:45:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Tennessee first-team All-SEC linebacker Arion Carter is expected to enter the 2027 NFL Draft instead of returning for a fifth college season, according to CBS Sports insider Matt Zenitz. Viewed by NFL scouts as a top-100 prospect, Carter finished the 2026 season with 85 tackles, 11.5 tackles for loss, and five sacks. He currently ranks No. 145 overall and LB11 on the DraftCaster Consensus Big Board, where his simulator draft_status is now updated to Expected to declare.",
+      "prospects": [
+        "Arion Carter"
+      ],
+      "also_verified": [
+        "https://x.com/mzenitz/status/2137354959729418240",
+        "https://www.saturdaydownsouth.com/news/college-football/future-plans-revealed-for-tennessee-stars-arion-carter-and-mike-matthews-per-reports/"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Arion Carter",
+          "consensus_rank": 145,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Arion Carter",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5081886.png",
+            "alt": "Arion Carter Tennessee headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2137354959729418240",
+            "author": "@mzenitz",
+            "caption": "CBS Sports report that Tennessee first-team All-SEC linebacker Arion Carter is expected to enter the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      }
+    },
     {
       "id": "2026-12-27-08",
       "category": "Draft Order",

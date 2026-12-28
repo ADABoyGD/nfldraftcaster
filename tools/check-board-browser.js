@@ -184,8 +184,11 @@ async function main() {
         tracked: D.prospects.length,
         first: pool.slice().sort((a,b)=>a.consensus_rank-b.consensus_rank)[0].name,
         pick4: D.picks.find(p => p.o === 4),
+        pick8: D.picks.find(p => p.o === 8),
         pick9: D.picks.find(p => p.o === 9),
         pick10: D.picks.find(p => p.o === 10),
+        pick31: D.picks.find(p => p.o === 31),
+        pick32: D.picks.find(p => p.o === 32),
         pick16: D.picks.find(p => p.o === 16),
         pick17: D.picks.find(p => p.o === 17),
         pick18: D.picks.find(p => p.o === 18),
@@ -211,8 +214,11 @@ async function main() {
     assert(top.first === 'Jeremiah Smith', 'top of board is ' + top.first);
     assert(/Jeremiah Smith/.test(top.rows[0] || ''), 'Best Available first row is not Jeremiah Smith: ' + top.rows[0]);
     assert(top.pick4.team === 'NYJ' && top.pick4.orig === 'IND', 'pick 4 should be NYJ via IND, got ' + JSON.stringify(top.pick4));
-    assert(top.pick9.team === 'NYJ' && top.pick9.orig === 'DAL', 'pick 9 should be NYJ via DAL');
+    assert(top.pick8.team === 'NYJ' && top.pick8.orig === 'DAL', 'pick 8 should be NYJ via DAL');
+    assert(top.pick9.team === 'NO' && top.pick9.orig === 'NO', 'pick 9 should be NO');
     assert(top.pick10.team === 'BAL' && top.pick10.orig === 'BAL', 'pick 10 should be BAL');
+    assert(top.pick31.team === 'SF' && top.pick31.orig === 'SF', 'pick 31 should be SF');
+    assert(top.pick32.team === 'BUF' && top.pick32.orig === 'BUF', 'pick 32 should be BUF');
     assert(top.pick16.team === 'CLE' && top.pick16.orig === 'CLE', 'pick 16 should be CLE');
     assert(top.pick17.team === 'CLE' && top.pick17.orig === 'LAR', 'pick 17 should be CLE via LAR');
     assert(top.pick18.team === 'DAL' && top.pick18.orig === 'GB', 'pick 18 should be DAL via GB');
