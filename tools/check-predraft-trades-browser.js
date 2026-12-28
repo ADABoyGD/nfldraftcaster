@@ -189,7 +189,7 @@ async function main() {
     await evaluate(page, 'window.__consoleErrors=[]; window.addEventListener("error", e => window.__consoleErrors.push(String(e.message||e.error||e)));');
 
     const desktopTabs = await tabFit(page);
-    assert(desktopTabs.tabs.length === 4, 'desktop should show 4 top-nav tabs: ' + JSON.stringify(desktopTabs.tabs));
+    assert(desktopTabs.tabs.length === 5, 'desktop should show 5 top-nav tabs: ' + JSON.stringify(desktopTabs.tabs));
     assert(!desktopTabs.tabs.some(t => /Pre-Draft Trades/.test(t.label + t.text)), 'Pre-Draft Trades tab should be gone');
     assert(desktopTabs.tabs.every(t => t.right <= desktopTabs.width + 1 && t.left >= -1 && t.top >= -1 && t.height > 20), 'desktop tabs should not clip: ' + JSON.stringify(desktopTabs.tabs));
 
@@ -198,7 +198,7 @@ async function main() {
       await sleep(200);
       const fit = await tabFit(page);
       assert(!fit.overflowX, `horizontal overflow at ${vp[0]}px`);
-      assert(fit.tabs.length === 4, `4 tabs should remain at ${vp[0]}px`);
+      assert(fit.tabs.length === 5, `5 tabs should remain at ${vp[0]}px`);
       assert(fit.tabs.every(t => t.right <= fit.width + 1 && t.left >= -1 && t.width > 20 && t.top >= -1), `tabs clipped at ${vp[0]}px: ` + JSON.stringify(fit.tabs));
       assert(fit.logoCentered, `mobile logo should stay centered at ${vp[0]}px`);
       await screenshot(page, `predraft-tabs-${vp[0]}.png`);
@@ -214,7 +214,7 @@ async function main() {
       room: document.getElementById('v2') && document.getElementById('v2').dataset.room,
       hash: location.hash
     })`);
-    assert(legacy.tabs === 4 && legacy.room === 'trade', 'old #trades links should open the unified Trade Room: ' + JSON.stringify(legacy));
+    assert(legacy.tabs === 5 && legacy.room === 'trade', 'old #trades links should open the unified Trade Room: ' + JSON.stringify(legacy));
     await evaluate(page, 'window.__consoleErrors=[]; window.addEventListener("error", e => window.__consoleErrors.push(String(e.message||e.error||e))); if (typeof closeRoom === "function") closeRoom();');
 
     await evaluate(page, `(() => {
@@ -482,13 +482,13 @@ async function main() {
     await setViewport(page, 1280, 800, false);
     await sleep(250);
     const hbwDesktop = await tabFit(page);
-    assert(hbwDesktop.tabs.length === 4, 'howboutwow desktop should show 4 tabs: ' + JSON.stringify(hbwDesktop.tabs));
+    assert(hbwDesktop.tabs.length === 5, 'howboutwow desktop should show 5 tabs: ' + JSON.stringify(hbwDesktop.tabs));
     assert(hbwDesktop.tabs.every(t => t.right <= hbwDesktop.width + 1 && t.left >= -1 && t.top >= -1 && t.height > 20), 'howboutwow desktop tabs should not clip: ' + JSON.stringify(hbwDesktop.tabs));
     await screenshot(page, 'predraft-hbw-1280.png');
     await setViewport(page, 390, 844, true);
     await sleep(250);
     const hbwMobile = await tabFit(page);
-    assert(hbwMobile.tabs.length === 4, 'howboutwow mobile should show 4 tabs: ' + JSON.stringify(hbwMobile.tabs));
+    assert(hbwMobile.tabs.length === 5, 'howboutwow mobile should show 5 tabs: ' + JSON.stringify(hbwMobile.tabs));
     assert(!hbwMobile.overflowX, 'howboutwow mobile overflow');
     assert(hbwMobile.tabs.every(t => t.right <= hbwMobile.width + 1 && t.left >= -1 && t.top >= -1 && t.width > 20), 'howboutwow mobile tabs should not clip: ' + JSON.stringify(hbwMobile.tabs));
     await screenshot(page, 'predraft-hbw-390.png');
@@ -498,7 +498,7 @@ async function main() {
 
     page.close();
     browser.close();
-    console.log('ok    predraft trades browser: 4 tabs, unified Propose Trade, 1613 roster, league block, carry into draft, player offers, undo');
+    console.log('ok    predraft trades browser: 5 tabs, unified Propose Trade, 1613 roster, league block, carry into draft, player offers, undo');
   } catch (e) {
     errors.push(String(e.stack || e.message || e));
   } finally {

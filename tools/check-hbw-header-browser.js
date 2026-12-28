@@ -236,6 +236,7 @@ async function main() {
     'privacy/index.html',
     'terms/index.html',
     'feedback/index.html',
+    'draft-order/index.html',
   ];
   for (const rel of files) {
     const text = readFileSync(join(root, rel), 'utf8');

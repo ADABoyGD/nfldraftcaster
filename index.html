@@ -97,6 +97,10 @@ body{background:#e7ebeb;color:#10283e;font-family:Inter,system-ui,sans-serif}
 .toolbar button{background:#fffefa;color:#10283e;border:1px solid #dbe1e3;border-radius:8px;padding:8px 12px;font-weight:700}
 .toolbar button:hover,.toolbar button:focus-visible{outline:2px solid #d3b56b;outline-offset:1px}
 .toolbar button.primary{background:#d3b56b;color:#10283e}
+.toolbar a.orderlink{display:inline-flex;align-items:center;justify-content:center;background:#fffefa;color:#10283e;border:1px solid #dbe1e3;border-radius:8px;padding:8px 12px;font-weight:700;text-decoration:none;min-height:36px}
+.toolbar a.orderlink:hover,.toolbar a.orderlink:focus-visible{outline:2px solid #d3b56b;outline-offset:1px}
+.draftboard h2 .orderjump{float:right;font-size:12px;font-weight:800;color:#e8c766;text-decoration:none;letter-spacing:.04em}
+.draftboard h2 .orderjump:hover,.draftboard h2 .orderjump:focus-visible{text-decoration:underline}
 .toolbar .seg{display:flex;border:1px solid #dbe1e3;border-radius:8px;overflow:hidden}
 .toolbar .seg button{border:0;border-radius:0}.toolbar .seg button.sel{background:#102b46;color:#fff}
 .settingsheet{background:#fffefa;border:1px solid #dbe1e3;border-radius:10px;padding:10px;margin-top:8px}
@@ -697,6 +701,7 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft .phonehead{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:8px;flex:none;height:40px;padding:0 8px 0 10px;background:#071324;border-bottom:2px solid #d3b56b;color:#fff;overflow:hidden}
  body.phone-draft .phonehead img{height:26px;width:auto;max-width:96px;object-fit:contain;object-position:left center;background:#071324}
  body.phone-draft .phonehead .phoneteam{font-weight:900;font-size:13px;letter-spacing:.04em;color:#e8c766}
+ body.phone-draft .phonehead a.phoneorder{flex:none;color:#e8c766;font-weight:900;font-size:11px;letter-spacing:.04em;text-decoration:none;border:1px solid #d3b56b;border-radius:7px;padding:4px 6px;line-height:1}
  body.phone-draft .phonehead .phonegrow{flex:1}
  body.phone-draft .phonehead button{min-height:30px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:900}
  body.phone-draft #phonePause{background:#b91c1c;color:#fff;border:1px solid #ffd766}
@@ -781,6 +786,7 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft .phonemenu{display:none;position:fixed;bottom:56px;right:8px;z-index:70;width:min(280px,calc(100vw - 16px));max-height:calc(100dvh - 130px);overflow:auto;background:#fffefa;color:#10283e;border:1px solid #ccd5d9;border-radius:12px;padding:8px;box-shadow:0 12px 32px #0006}
  body.phone-draft.phone-menu .phonemenu{display:block}
  body.phone-draft .phonemenu button{display:block;width:100%;text-align:left;background:#f7f5ef;color:#10283e;border:1px solid #dbe1e3;margin:0 0 6px;min-height:40px}
+ body.phone-draft .phonemenu a{display:block;width:100%;text-align:left;background:#f7f5ef;color:#10283e;border:1px solid #dbe1e3;margin:0 0 6px;min-height:40px;padding:8px 12px;border-radius:8px;font-weight:800;text-decoration:none;box-sizing:border-box}
  body.phone-draft .phonemenu .seg{display:flex;margin:0 0 6px;border:1px solid #dbe1e3;border-radius:8px;overflow:hidden}
  body.phone-draft .phonemenu .seg button{margin:0;border:0;border-radius:0;text-align:center;background:#fff}
  body.phone-draft .phonemenu .seg button.sel{background:#102b46;color:#fff}
@@ -844,7 +850,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .dc-toptabs button.sel{background:#d3b56b;color:#071c31;border-color:#d3b56b}
 .dc-toptabs button:focus-visible{outline:2px solid #e8c766;outline-offset:1px}
 .dc-toptabs .tabshort{display:none}
-@media(max-width:430px){
+@media(max-width:768px){
  .dc-toptabs .tabfull{display:none}
  .dc-toptabs .tabshort{display:inline}
 }
@@ -1325,6 +1331,7 @@ body.predraft-board-open #preDraftTrades{display:none!important}
 <header class="phonehead" id="phoneHead" aria-label="DraftCaster phone header">
 <img src="/assets/draftcaster-logo.jpg" alt="DraftCaster" width="1408" height="394">
 <span class="phoneteam" id="phoneTeam">NFL</span>
+<a class="phoneorder" href="/draft-order/" target="_blank" rel="noopener noreferrer" aria-label="Open 1-32 draft order">1-32</a>
 <span class="phonegrow"></span>
 <button type="button" id="phonePause" aria-label="Pause draft">Pause</button>
 <button type="button" id="phoneHeaderUndo" aria-label="Undo pick" disabled>Undo</button>
@@ -1338,6 +1345,7 @@ body.predraft-board-open #preDraftTrades{display:none!important}
 </div>
 <div class="phonemenu" id="phoneMenu" role="menu" aria-label="Draft controls">
 <button type="button" id="phoneBigBoardBtn">Big Board</button>
+<a href="/draft-order/" target="_blank" rel="noopener noreferrer" id="phoneOrderBtn">1-32 Order</a>
 <button type="button" id="phoneNewsBtn">NFL Draft News</button>
 <button type="button" id="phoneSettingsBtn">Draft settings</button>
 <div class="seg" id="phoneSpeedSeg"><button type="button" data-speed="3100">Slow</button><button type="button" data-speed="1650" class="sel">Medium</button><button type="button" data-speed="0">Fast</button></div>
@@ -1374,10 +1382,11 @@ body.predraft-board-open #preDraftTrades{display:none!important}
 </section>
 <div class="masthead"><a class="dc-logo" href="/" aria-label="DraftCaster home"><img src="/assets/draftcaster-logo.jpg" width="1408" height="394" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></a><div class="dcticker" aria-label="Live ticker: top NFL draft headlines, then the first round draft order"><span class="dcticker-label">LIVE</span><div class="dcticker-viewport"><div class="dcticker-track" id="dcTickerTrack"><span class="dcticker-seq"><span class="dcticker-seg">TOP NFL DRAFT HEADLINES</span><a class="dcticker-item" href="/news/">Loading the latest draft headlines</a><span class="dcticker-sep">&#9670;</span></span></div></div></div></div>
 <nav class="dc-toptabs" aria-label="DraftCaster sections">
-<button type="button" data-dc-tab="sim" class="sel">Simulator</button>
-<button type="button" data-dc-tab="board">Big Board</button>
-<button type="button" data-dc-tab="news"><span class="tabfull">NFL Draft News</span><span class="tabshort">Draft News</span></button>
-<button type="button" data-dc-tab="feedback">Feedback</button>
+<button type="button" data-dc-tab="sim" class="sel"><span class="tabfull">Simulator</span><span class="tabshort">Sim</span></button>
+<button type="button" data-dc-tab="board"><span class="tabfull">Big Board</span><span class="tabshort">Board</span></button>
+<button type="button" data-dc-tab="order"><span class="tabfull">Draft Order</span><span class="tabshort">Order</span></button>
+<button type="button" data-dc-tab="news"><span class="tabfull">NFL Draft News</span><span class="tabshort">News</span></button>
+<button type="button" data-dc-tab="feedback"><span class="tabfull">Feedback</span><span class="tabshort">Feedback</span></button>
 </nav>
 <div class="wrap">
 <section id="newsCentral" aria-label="NFL Draft News"></section>
@@ -1475,13 +1484,14 @@ body.predraft-board-open #preDraftTrades{display:none!important}
 <button type="button" id="rankBtn">Ranking Updates</button>
 <button type="button" id="addRoundsBtn" hidden>Add Rounds / Continue Draft</button>
 <button type="button" id="tradeRoomBtn">Trade Room</button>
+<a href="/draft-order/" target="_blank" rel="noopener noreferrer" id="orderRoomBtn" class="orderlink">1-32 Order</a>
 <button type="button" id="soundBtn">Sound: On</button>
 </section>
 <section class="lobbylive" id="lobbyLiveBar" hidden aria-live="polite"><div id="lobbyLiveText">Multiplayer lobby</div><button type="button" id="leaveLobbyBtn">Leave Lobby</button></section>
 <section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick any of the 32 teams. The war room is yours.</div><div id="intel" class="small"></div><button type="button" id="pause" hidden disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" hidden aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" hidden style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
 <section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="verdictbox" id="verdictBox"><div class="lbl">OUR VERDICT</div><p id="verdictText">Our verdict lands as soon as the last pick is in.</p></div><div class="dchaul" id="dcHaul" hidden></div><div class="dcrecapgrid"><div class="dcpickgrades" id="dcPickGrades"></div><div class="dcfuturecapital" id="dcFutureCapital"></div></div><div class="dcactions"><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" id="shareRecapBtn">Share Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div><div class="addrounds" id="dcAddRounds" hidden><button type="button" id="dcAddOneRound">Add 1 Round</button><button type="button" id="dcAddToRound7">Continue through Round 7</button></div><p class="inlinestatus" id="shareStatus" aria-live="polite"></p><p class="inlinestatus" id="adpCompleteStatus" aria-live="polite"></p></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
-<div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll" tabindex="0" aria-label="Live draft board picks, scrollable"></div></aside><section class="panel bestpanel" id="bestPanel"><div class="besthead"><h2>BEST AVAILABLE</h2>
+<div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD <a class="orderjump" href="/draft-order/" target="_blank" rel="noopener noreferrer">1-32 Order</a></h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll" tabindex="0" aria-label="Live draft board picks, scrollable"></div></aside><section class="panel bestpanel" id="bestPanel"><div class="besthead"><h2>BEST AVAILABLE</h2>
 <div class="weeklypulse" id="weeklyPulse">Updated</div>
 <label class="bestsearch"><span class="sr-only">Search</span><input id="q" type="search" placeholder="Search prospects" autocomplete="off"></label></div>
 <input type="hidden" id="pos" value="">
@@ -6806,7 +6816,7 @@ window.addEventListener('hashchange',()=>{if(legacyTradeRequest())openLegacyTrad
 </script>
 <script src="/js/embeds.js" defer></script>
 <script src="/js/news-central.js" defer></script>
-<footer class="sitefoot"><nav><a href="/">Simulator</a> · <a href="/#news">Draft News</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/feedback/">Feedback</a></nav><div>DraftCaster is an independent fan simulator, not affiliated with the NFL or any team. Built by 32Nation.</div></footer><script src="/js/hbw-header.js" defer></script><script src="/js/analytics.js" defer></script><script>
+<footer class="sitefoot"><nav><a href="/">Simulator</a> · <a href="/draft-order/">Draft Order</a> · <a href="/#news">Draft News</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/feedback/">Feedback</a></nav><div>DraftCaster is an independent fan simulator, not affiliated with the NFL or any team. Built by 32Nation.</div></footer><script src="/js/hbw-header.js" defer></script><script src="/js/analytics.js" defer></script><script>
 /* Live ticker: top headlines from the news feed, then first round order from data.json, looping. */
 (function(){
  var track=document.getElementById('dcTickerTrack'); if(!track)return;
