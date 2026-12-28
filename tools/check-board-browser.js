@@ -184,11 +184,13 @@ async function main() {
         tracked: D.prospects.length,
         first: pool.slice().sort((a,b)=>a.consensus_rank-b.consensus_rank)[0].name,
         pick4: D.picks.find(p => p.o === 4),
+        pick9: D.picks.find(p => p.o === 9),
         pick10: D.picks.find(p => p.o === 10),
         pick16: D.picks.find(p => p.o === 16),
         pick17: D.picks.find(p => p.o === 17),
         pick18: D.picks.find(p => p.o === 18),
         dalPicks: D.picks.filter(p => p.team === 'DAL').map(p => p.o).sort((a, b) => a - b),
+        pick240: D.picks.find(p => p.o === 240),
         pick241: D.picks.find(p => p.o === 241),
         quincyInPool: names.includes('Quincy Rhodes Jr.'),
         craverInPool: names.includes('Mario Craver'),
@@ -209,12 +211,14 @@ async function main() {
     assert(top.first === 'Jeremiah Smith', 'top of board is ' + top.first);
     assert(/Jeremiah Smith/.test(top.rows[0] || ''), 'Best Available first row is not Jeremiah Smith: ' + top.rows[0]);
     assert(top.pick4.team === 'NYJ' && top.pick4.orig === 'IND', 'pick 4 should be NYJ via IND, got ' + JSON.stringify(top.pick4));
-    assert(top.pick10.team === 'NYJ' && top.pick10.orig === 'DAL', 'pick 10 should be NYJ via DAL');
-    assert(top.pick16.team === 'CLE' && top.pick16.orig === 'LAR', 'pick 16 should be CLE via LAR');
-    assert(top.pick17.team === 'DAL' && top.pick17.orig === 'GB', 'pick 17 should be DAL via GB');
-    assert(top.pick18.team === 'CLE' && top.pick18.orig === 'CLE', 'pick 18 should be CLE');
-    assert(JSON.stringify(top.dalPicks) === JSON.stringify([17, 45, 122, 241]), 'Dallas should hold picks 17, 45, 122, and 241, got ' + JSON.stringify(top.dalPicks));
-    assert(top.pick241.team === 'DAL' && top.pick241.orig === 'NE', 'pick 241 should be DAL via NE');
+    assert(top.pick9.team === 'NYJ' && top.pick9.orig === 'DAL', 'pick 9 should be NYJ via DAL');
+    assert(top.pick10.team === 'BAL' && top.pick10.orig === 'BAL', 'pick 10 should be BAL');
+    assert(top.pick16.team === 'CLE' && top.pick16.orig === 'CLE', 'pick 16 should be CLE');
+    assert(top.pick17.team === 'CLE' && top.pick17.orig === 'LAR', 'pick 17 should be CLE via LAR');
+    assert(top.pick18.team === 'DAL' && top.pick18.orig === 'GB', 'pick 18 should be DAL via GB');
+    assert(JSON.stringify(top.dalPicks) === JSON.stringify([18, 41, 120, 240]), 'Dallas should hold picks 18, 41, 120, and 240, got ' + JSON.stringify(top.dalPicks));
+    assert(top.pick240.team === 'DAL' && top.pick240.orig === 'NE', 'pick 240 should be DAL via NE');
+    assert(top.pick241.team === 'PIT' && top.pick241.orig === 'PIT', 'pick 241 should be PIT');
     assert(!top.quincyInPool && !top.craverInPool && !top.pieperInPool && !top.lutmerInPool && !top.perryInPool && !top.williamsInPool && !top.thompsonInPool && !top.leavittInPool, 'returning/portal players leaked into draftPool');
     assert(top.jeffersonInPool, 'Jett Jefferson missing from draftPool');
     assert(top.anthonyInPool, 'Anthony Smith Minnesota EDGE missing from draftPool');
@@ -283,7 +287,7 @@ async function main() {
 
     page.close();
     browser.close();
-    console.log('ok    board browser: Jeremiah Smith top, Tankathon pick 4 NYJ via IND, DAL picks 17/45/122/241, returning players excluded, Anthony Smith kept');
+    console.log('ok    board browser: Jeremiah Smith top, Tankathon pick 4 NYJ via IND, DAL picks 18/41/120/240, returning players excluded, Anthony Smith kept');
   } catch (e) {
     errors.push(String(e.message || e));
   } finally {

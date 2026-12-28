@@ -332,11 +332,11 @@ async function main() {
     let snap = await recapSnapshot(desktop);
     assert(snap.tableVisible && !snap.cardsVisible, 'desktop recap should keep the pick grade table: ' + JSON.stringify(snap));
     assert(snap.remainHead, 'desktop recap should label remaining 2027 picks: ' + snap.text);
-    assert(snap.upcoming.some(p => p.o === 122 && p.r === 4 && p.orig === 'PIT'), 'remaining calc should keep DAL R4 #122 via PIT: ' + JSON.stringify(snap.upcoming));
-    assert(snap.upcoming.some(p => p.o === 241 && p.r === 7 && p.orig === 'NE'), 'remaining calc should keep DAL R7 #241 via NE: ' + JSON.stringify(snap.upcoming));
-    assert(!snap.upcoming.some(p => p.o === 17 || p.o === 45), 'already drafted 2027 picks should not stay in remaining: ' + JSON.stringify(snap.upcoming));
-    assert(snap.upcomingRows.some(t => /R4 #122/.test(t) && /via PIT/.test(t) && /not yet drafted/i.test(t) && /continue to rd 4/i.test(t)), 'desktop remaining R4 row missing: ' + JSON.stringify(snap.upcomingRows));
-    assert(snap.upcomingRows.some(t => /R7 #241/.test(t) && /via NE/.test(t) && /not yet drafted/i.test(t) && /continue to rd 7/i.test(t)), 'desktop remaining R7 row missing: ' + JSON.stringify(snap.upcomingRows));
+    assert(snap.upcoming.some(p => p.o === 120 && p.r === 4 && p.orig === 'PIT'), 'remaining calc should keep DAL R4 #120 via PIT: ' + JSON.stringify(snap.upcoming));
+    assert(snap.upcoming.some(p => p.o === 240 && p.r === 7 && p.orig === 'NE'), 'remaining calc should keep DAL R7 #240 via NE: ' + JSON.stringify(snap.upcoming));
+    assert(!snap.upcoming.some(p => p.o === 18 || p.o === 41), 'already drafted 2027 picks should not stay in remaining: ' + JSON.stringify(snap.upcoming));
+    assert(snap.upcomingRows.some(t => /R4 #120/.test(t) && /via PIT/.test(t) && /not yet drafted/i.test(t) && /continue to rd 4/i.test(t)), 'desktop remaining R4 row missing: ' + JSON.stringify(snap.upcomingRows));
+    assert(snap.upcomingRows.some(t => /R7 #240/.test(t) && /via NE/.test(t) && /not yet drafted/i.test(t) && /continue to rd 7/i.test(t)), 'desktop remaining R7 row missing: ' + JSON.stringify(snap.upcomingRows));
     assert(snap.continueBtns.some(b => /continue to rd 4/i.test(b.text)) && snap.continueBtns.some(b => /continue to rd 7/i.test(b.text)), 'desktop remaining rows need continue actions: ' + JSON.stringify(snap.continueBtns));
     assert(!/Upcoming[\\s\\S]*\\bA\\b/.test(snap.upcomingRows.join(' ')), 'upcoming rows must not invent a letter grade: ' + JSON.stringify(snap.upcomingRows));
     await screenshot(desktop, 'recap-remaining-picks-1280.png');
@@ -354,7 +354,7 @@ async function main() {
       return !!(s.cur && (s.userTeams || [s.team]).includes(s.cur.team));
     })()`, 25000);
     state = await debug(desktop);
-    assert(state.cur && state.cur.r === 4 && state.cur.o === 122, 'Cowboys should resume on the Round 4 pick: ' + JSON.stringify(state.cur));
+    assert(state.cur && state.cur.r === 4 && state.cur.o === 120, 'Cowboys should resume on the Round 4 pick: ' + JSON.stringify(state.cur));
 
     await evaluate(desktop, 'window.__beforeReload = 1');
     await desktop.send('Page.reload');
@@ -365,7 +365,7 @@ async function main() {
     await waitFor(desktop, 'document.getElementById("draftComplete") && !document.getElementById("draftComplete").classList.contains("roomhidden")');
     snap = await recapSnapshot(desktop);
     assert((await debug(desktop)).rounds === 4, 'continued draft should finish Round 4');
-    assert(snap.upcoming.some(p => p.o === 241) && !snap.upcoming.some(p => p.o === 122), 'Round 4 recap should keep later remaining picks only: ' + JSON.stringify(snap.upcoming));
+    assert(snap.upcoming.some(p => p.o === 240) && !snap.upcoming.some(p => p.o === 120), 'Round 4 recap should keep later remaining picks only: ' + JSON.stringify(snap.upcoming));
     assert(/continue to rd 7/i.test(snap.text) && !/continue to rd 4/i.test(snap.text), 'Round 4 recap should offer continue to Round 7: ' + snap.text);
 
     await evaluate(desktop, 'document.getElementById("restartDraftBtn").click()');
@@ -382,7 +382,7 @@ async function main() {
       if (!pitPick) return { ok: false, reason: 'no remaining PIT pick' };
       const ok = executeRoomTrade({
         from: 'PIT',
-        givePicks: [122],
+        givePicks: [120],
         giveFutures: [],
         giveVets: [],
         getPicks: [pitPick.o],
@@ -391,7 +391,7 @@ async function main() {
       });
       return { ok, pitPick: pitPick.o, offOwner: s && s.offOwner };
     })()`);
-    assert(tradedOut && tradedOut.ok, 'trading away later-round 2027 pick 122 should succeed: ' + JSON.stringify(tradedOut));
+    assert(tradedOut && tradedOut.ok, 'trading away later-round 2027 pick 120 should succeed: ' + JSON.stringify(tradedOut));
     await evaluate(desktop, `(() => {
       const s = window.__dcGetState && window.__dcGetState();
       if (s) { s.paused = false; if (typeof syncPauseBtn === 'function') syncPauseBtn(); }
@@ -400,8 +400,8 @@ async function main() {
     })()`);
     await finishFast(desktop);
     snap = await recapSnapshot(desktop);
-    assert(!snap.upcoming.some(p => p.o === 122) && !/#122/.test(snap.text), 'traded-away remaining pick should leave the recap: ' + JSON.stringify(snap));
-    assert(snap.upcoming.some(p => p.o === 241) && /R7 #241/.test(snap.text), 'unused remaining pick should stay after a later-round trade: ' + snap.text);
+    assert(!snap.upcoming.some(p => p.o === 120) && !/#120/.test(snap.text), 'traded-away remaining pick should leave the recap: ' + JSON.stringify(snap));
+    assert(snap.upcoming.some(p => p.o === 240) && /R7 #240/.test(snap.text), 'unused remaining pick should stay after a later-round trade: ' + snap.text);
 
     await evaluate(desktop, 'document.getElementById("restartDraftBtn").click()');
     await waitFor(desktop, '!window.__draftDebug()');
@@ -416,7 +416,7 @@ async function main() {
       if (!later) return { ok: false, reason: 'no PIT Round 3 pick' };
       const ok = executeRoomTrade({
         from: 'PIT',
-        givePicks: [241],
+        givePicks: [240],
         giveFutures: [],
         giveVets: [],
         getPicks: [later.o],
@@ -435,7 +435,7 @@ async function main() {
     await finishFast(desktop);
     snap = await recapSnapshot(desktop);
     assert(snap.upcoming.some(p => p.o === tradedIn.got.o && p.r === 3), 'acquired later-round pick should appear in remaining recap rows: ' + JSON.stringify(snap.upcoming));
-    assert(!snap.upcoming.some(p => p.o === 241), 'traded-away R7 pick should not remain after the acquisition: ' + JSON.stringify(snap.upcoming));
+    assert(!snap.upcoming.some(p => p.o === 240), 'traded-away R7 pick should not remain after the acquisition: ' + JSON.stringify(snap.upcoming));
     assert(new RegExp('R3 #' + tradedIn.got.o).test(snap.text) && /continue to rd 3/i.test(snap.text), 'acquired remaining pick should offer Continue to Rd 3: ' + snap.text);
 
     await evaluate(desktop, 'document.getElementById("restartDraftBtn").click()');
@@ -478,8 +478,8 @@ async function main() {
     await sleep(120);
     snap = await recapSnapshot(mobile);
     assert(snap.cardsVisible && !snap.tableVisible, 'mobile recap should use stacked remaining cards: ' + JSON.stringify(snap));
-    assert(snap.upcomingCards.some(t => /R4 #122/.test(t) && /via PIT/.test(t) && /upcoming/i.test(t) && /continue to rd 4/i.test(t)), 'mobile remaining R4 card missing: ' + JSON.stringify(snap.upcomingCards));
-    assert(snap.upcomingCards.some(t => /R7 #241/.test(t) && /via NE/.test(t) && /continue to rd 7/i.test(t)), 'mobile remaining R7 card missing: ' + JSON.stringify(snap.upcomingCards));
+    assert(snap.upcomingCards.some(t => /R4 #120/.test(t) && /via PIT/.test(t) && /upcoming/i.test(t) && /continue to rd 4/i.test(t)), 'mobile remaining R4 card missing: ' + JSON.stringify(snap.upcomingCards));
+    assert(snap.upcomingCards.some(t => /R7 #240/.test(t) && /via NE/.test(t) && /continue to rd 7/i.test(t)), 'mobile remaining R7 card missing: ' + JSON.stringify(snap.upcomingCards));
     snap.continueBtns.forEach(btn => {
       assert(btn.h >= 40 && btn.w >= 200, 'mobile continue buttons should stay tappable: ' + JSON.stringify(btn));
     });

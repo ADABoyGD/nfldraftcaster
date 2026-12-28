@@ -294,22 +294,22 @@ async function main() {
         comp: (el.querySelector('.offercomp') || {}).textContent || ''
       }));
       const bad = {
-        from: 'CLE', give: 17, givePicks: [17], get: [18, 82, 124], future: 0, futures: [],
+        from: 'CLE', give: 18, givePicks: [18], get: [17, 81, 124], future: 0, futures: [],
         targetName: 'Drew Mestemaker', targetPos: 'QB', need: 100, ratio: 365/296, diff: 69
       };
       return {
         offers,
         cards,
         badRejected: !vetIncomingOffer(JSON.parse(JSON.stringify(bad))),
-        mestemakerFits17: prospectFitsOfferWindow(D.prospects.find(p => p.name === 'Drew Mestemaker'), 17),
-        cleHolds16: buyerHoldsNearbyEarlierPick('CLE', 17)
+        mestemakerFits18: prospectFitsOfferWindow(D.prospects.find(p => p.name === 'Drew Mestemaker'), 18),
+        cleHolds17: buyerHoldsNearbyEarlierPick('CLE', 18)
       };
     })()`);
-    assert(dal.badRejected, 'the old CLE #18 + #82 + #124 package for #17 must be rejected');
-    assert(!dal.mestemakerFits17, 'Drew Mestemaker must not fit the No. 17 window');
-    assert(dal.cleHolds16, 'CLE holding #16 must block a nearby trade-up into #17');
-    assert(!(dal.offers || []).some(o => o.from === 'CLE' && (o.get || []).includes(18) && o.give === 17), 'DAL must not receive CLE moving #18 up to #17: ' + JSON.stringify(dal.offers));
-    assert(!(dal.cards || []).some(c => /Mestemaker/.test(c.why) || /#18 \+ #82 \+ #124/.test(c.pkg) || /net \+69/.test(c.chart)), 'DAL cards must not show the old unrealistic CLE offer: ' + JSON.stringify(dal.cards));
+    assert(dal.badRejected, 'the old CLE #17 + #81 + #124 package for #18 must be rejected');
+    assert(!dal.mestemakerFits18, 'Drew Mestemaker must not fit the No. 18 window');
+    assert(dal.cleHolds17, 'CLE holding #17 must block a nearby trade-up into #18');
+    assert(!(dal.offers || []).some(o => o.from === 'CLE' && (o.get || []).includes(17) && o.give === 18), 'DAL must not receive CLE moving #17 up to #18: ' + JSON.stringify(dal.offers));
+    assert(!(dal.cards || []).some(c => /Mestemaker/.test(c.why) || /#17 \+ #81 \+ #124/.test(c.pkg) || /net \+69/.test(c.chart)), 'DAL cards must not show the old unrealistic CLE offer: ' + JSON.stringify(dal.cards));
     (dal.cards || []).forEach(card => {
       if (/They send #/.test(card.pkg)) {
         const [left, right] = card.pkg.split(' for ');
@@ -346,7 +346,7 @@ async function main() {
       };
     })()`);
     assert(mobile.open && mobile.left >= -1 && mobile.right <= mobile.width + 1, 'DAL offers modal should not clip at 390px: ' + JSON.stringify(mobile));
-    assert(!/Mestemaker/.test(mobile.body) && !/#18 \+ #82 \+ #124/.test(mobile.body), 'mobile DAL offers must not show the old CLE package: ' + mobile.body);
+    assert(!/Mestemaker/.test(mobile.body) && !/#17 \+ #81 \+ #124/.test(mobile.body), 'mobile DAL offers must not show the old CLE package: ' + mobile.body);
     await screenshot(page, 'predraft-offer-vetting-dal-390.png');
 
     page.close();

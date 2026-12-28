@@ -366,7 +366,7 @@ async function main() {
     await openBuilder(page);
     let mid = await builderSnapshot(page);
     assert(mid.optionCount > 0 && !mid.disabled, 'mid-draft Target pick should list earlier CPU picks: ' + JSON.stringify(mid.options));
-    assert(mid.options.every(o => +o.value < 17), 'DAL mid-draft targets should be ahead of pick 17: ' + JSON.stringify(mid.options.map(o => o.value)));
+    assert(mid.options.every(o => +o.value < 18), 'DAL mid-draft targets should be ahead of pick 18: ' + JSON.stringify(mid.options.map(o => o.value)));
     assert(mid.recvPicks.length > 0 && mid.givePicks.length > 0, 'mid-draft You Receive and You Give should populate');
     assert(/You receive/.test(mid.chart), 'mid-draft trade chart should update: ' + mid.chart);
     await screenshot(page, 'trade-up-builder-middraft.png');

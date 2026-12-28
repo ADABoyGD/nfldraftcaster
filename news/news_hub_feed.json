@@ -4,7 +4,7 @@
   "byline_format": "By DraftCaster Staff | NFL Draft News",
   "edition": "Dec. 27 Edition",
   "edition_date": "2026-12-27",
-  "generated_at": "2026-12-27T12:00:00-06:00",
+  "generated_at": "2026-12-27T18:00:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -23,6 +23,129 @@
     "verified_count": 20
   },
   "briefs": [
+    {
+      "id": "2026-12-27-08",
+      "category": "Draft Order",
+      "headline": "Dolphins Fall to 1-14, Reach 98% Odds for No. 1 Pick as Week 16 Shakes Up 2027 Draft Order",
+      "source": "ESPN / NFL Network / Tankathon",
+      "url": "https://www.espn.com/nfl/story/_/id/50895354/dolphins-cusp-securing-no-1-pick-preach-urgency-win",
+      "published": "2026-12-27T18:00:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Miami dropped to 1-14 after a 22-20 loss to the Los Angeles Chargers on Sunday, pushing the Dolphins to a 98% chance of clinching the No. 1 overall pick in the 2027 NFL Draft for the first time since 2008. Across the rest of the top 18, Tennessee (3-12) jumped the Chargers (3-12) to No. 2 on strength of schedule, New Orleans (5-10) won and slid from No. 6 to No. 8, Baltimore (5-9-1) snapped a nine-game skid to drop to No. 10, and Dallas's pick via Green Bay shifted from No. 17 to No. 18. DraftCaster's full 7-round, 257-pick simulator order is synced to the post-Week 16 Sunday afternoon Tankathon standings, with Dallas's Round 7 pick via New England/Houston tracking NE's original slot to No. 240.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137294571969409034",
+        "https://x.com/RapSheet/status/2137295197981851969",
+        "https://x.com/dpbrugler/status/2137294391895089330",
+        "https://x.com/Jordan_Reid/status/2137296783373939005"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137294571969409034",
+            "author": "@AdamSchefter",
+            "caption": "ESPN report noting Miami now holds a 98 percent chance of clinching the No. 1 overall pick after Sunday's 22-20 loss to the Chargers."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137295197981851969",
+            "author": "@RapSheet",
+            "caption": "NFL Network confirmation of Miami's 98% odds for the 2027 No. 1 overall selection."
+          },
+          {
+            "url": "https://x.com/dpbrugler/status/2137294391895089330",
+            "author": "@dpbrugler",
+            "caption": "Reaction to Miami's late missed field goal sealing the Dolphins' grip on the No. 1 overall pick."
+          },
+          {
+            "url": "https://x.com/Jordan_Reid/status/2137296783373939005",
+            "author": "@Jordan_Reid",
+            "caption": "ESPN draft analyst Jordan Reid breaks down the major decision facing Miami at No. 1 overall."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-27-09",
+      "category": "Draft Order",
+      "headline": "Jets Lose Geno Smith to Suspected MCL Sprain While Holding Three Top-14 Picks",
+      "source": "ESPN / NFL Network",
+      "url": "https://x.com/AdamSchefter/status/2137299044607352999",
+      "published": "2026-12-27T18:00:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "New York Jets head coach Aaron Glenn told reporters Sunday that quarterback Geno Smith is believed to have suffered an MCL sprain, likely turning the offense over to Cade Klubnik for the final two games if tests confirm the injury. The evaluation window carries heavy 2027 NFL Draft implications: following Sunday's games, the Jets hold three first-round selections at No. 4 (via Indianapolis), No. 9 (via Dallas), and No. 14 (own), giving New York premier ammunition either to target a franchise quarterback or fortify the roster around Klubnik.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137299044607352999",
+        "https://x.com/RapSheet/status/2137302189379112997"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137299044607352999",
+            "author": "@AdamSchefter",
+            "caption": "Report relaying Jets HC Aaron Glenn's postgame update that QB Geno Smith is believed to have suffered an MCL injury."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137302189379112997",
+            "author": "@RapSheet",
+            "caption": "NFL Network update noting Cade Klubnik is likely in line to start the Jets' final two games if tests confirm Smith's MCL sprain."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-27-10",
+      "category": "Stock Watch",
+      "headline": "Steelers Turn to Rookie Drew Allar as Fourth Starting QB in Seven Games",
+      "source": "NFL Network / ESPN / CBS Sports",
+      "url": "https://www.cbssports.com/nfl/news/mike-mccarthy-names-drew-allar-starting-qb-after-disaster-vs-panthers/",
+      "published": "2026-12-27T18:00:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Pittsburgh head coach Mike McCarthy announced Sunday that rookie quarterback Drew Allar will start Week 17 at Tennessee, making him the Steelers' fourth different starting quarterback in their past seven games. Allar relieved Will Howard after Howard threw four interceptions in his first NFL start against Carolina, while postgame frustration boiled over from T.J. Watt and DK Metcalf. Sitting at No. 20 in the updated 2027 draft order, Pittsburgh's final two games will double as a live audition for whether the Steelers still need a long-term quarterback answer in April.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/TomPelissero/status/2137309117941452997",
+        "https://x.com/AdamSchefter/status/2137307571841122391",
+        "https://x.com/Schultz_Report/status/2137306846235173363"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/TomPelissero/status/2137309117941452997",
+            "author": "@TomPelissero",
+            "caption": "Report confirming Mike McCarthy's announcement that rookie QB Drew Allar will start Week 17 at Tennessee."
+          },
+          {
+            "url": "https://x.com/AdamSchefter/status/2137307571841122391",
+            "author": "@AdamSchefter",
+            "caption": "Note highlighting that Drew Allar will become Pittsburgh's fourth different starting quarterback in its past seven games."
+          },
+          {
+            "url": "https://x.com/Schultz_Report/status/2137306846235173363",
+            "author": "@Schultz_Report",
+            "caption": "Postgame reaction from Steelers edge rusher T.J. Watt following Sunday's loss to Carolina."
+          }
+        ],
+        "videos": []
+      }
+    },
     {
       "id": "2026-12-27-07",
       "category": "Declaration",

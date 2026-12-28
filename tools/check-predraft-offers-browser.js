@@ -248,7 +248,7 @@ async function main() {
         assert(typeof validPlayerTradeOffer === 'function' ? validPlayerTradeOffer(o) : true, 'CLE rostered-player offer must pass vetting: ' + JSON.stringify(o));
         return;
       }
-      assert(o.give === 16 || o.give === 18, 'CLE offers should shop CLE Round 1 picks: ' + JSON.stringify(o));
+      assert(o.give === 16 || o.give === 17, 'CLE offers should shop CLE Round 1 picks: ' + JSON.stringify(o));
       const lead = Math.min.apply(null, o.get || []);
       const givePicks = (o.givePicks && o.givePicks.length) ? o.givePicks : [o.give];
       const extraGive = givePicks.filter(n => n !== o.give);

@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { isOutOfDraft, validateRanks } = require('./rankings-lib');
-const { expectedOwner, ORDER_OVERRIDES } = require('./order-overrides');
+const { expectedOwner, ORDER_OVERRIDES, findOverridePick } = require('./order-overrides');
 
 const d = JSON.parse(fs.readFileSync('data.json', 'utf8'));
 const s = JSON.parse(fs.readFileSync('scouting.json', 'utf8'));
@@ -73,32 +73,40 @@ if (fs.existsSync(orderSnapPath)) {
   }
   if (diffs) fail('draft order differs from Tankathon snapshot on ' + diffs + ' picks');
   for (const ov of ORDER_OVERRIDES) {
-    const live = snap.picks.find(p => p.o === ov.o);
-    const pick = d.picks.find(p => p.o === ov.o);
-    if (!live || live.orig !== ov.orig) fail('Tankathon snapshot missing override orig for pick ' + ov.o);
+    let live;
+    let pick;
+    try {
+      live = findOverridePick(snap.picks, ov);
+      pick = findOverridePick(d.picks, ov);
+    } catch (e) {
+      fail(e.message);
+    }
+    if (!live || live.orig !== ov.orig) fail('Tankathon snapshot missing override orig for Round ' + ov.r + ' ' + ov.orig);
     if (ov.tankathon_team && live.team !== ov.tankathon_team) {
-      fail('Tankathon snapshot pick ' + ov.o + ' owner changed from ' + ov.tankathon_team + ' to ' + live.team + '; revisit the override');
+      fail('Tankathon snapshot Round ' + ov.r + ' orig ' + ov.orig + ' owner changed from ' + ov.tankathon_team + ' to ' + live.team + '; revisit the override');
     }
     if (!pick || pick.team !== ov.team || pick.orig !== ov.orig) {
-      fail('pick ' + ov.o + ' must stay ' + ov.team + ' via ' + ov.orig + ' after the documented trade override');
+      fail('Round ' + ov.r + ' orig ' + ov.orig + ' must stay ' + ov.team + ' via ' + ov.orig + ' after the documented trade override');
     }
   }
 }
 
 const dalPicks = d.picks.filter(p => p.team === 'DAL').map(p => p.o).sort((a, b) => a - b);
-if (dalPicks.join(',') !== '17,45,122,241') fail('Dallas must hold 2027 picks 17, 45, 122, and 241, got ' + dalPicks.join(','));
+if (dalPicks.join(',') !== '18,41,120,240') fail('Dallas must hold 2027 picks 18, 41, 120, and 240, got ' + dalPicks.join(','));
 const p16 = d.picks.find(p => p.o === 16);
 const p17 = d.picks.find(p => p.o === 17);
 const p18 = d.picks.find(p => p.o === 18);
-const p45 = d.picks.find(p => p.o === 45);
-const p122 = d.picks.find(p => p.o === 122);
+const p41 = d.picks.find(p => p.o === 41);
+const p120 = d.picks.find(p => p.o === 120);
+const p240 = d.picks.find(p => p.o === 240);
 const p241 = d.picks.find(p => p.o === 241);
-if (!p16 || p16.team !== 'CLE' || p16.orig !== 'LAR') fail('pick 16 must be CLE via LAR');
-if (!p17 || p17.team !== 'DAL' || p17.orig !== 'GB') fail('pick 17 must be DAL via GB');
-if (!p18 || p18.team !== 'CLE' || p18.orig !== 'CLE') fail('pick 18 must be CLE');
-if (!p45 || p45.team !== 'DAL' || p45.orig !== 'DAL') fail('pick 45 must be DAL');
-if (!p122 || p122.team !== 'DAL' || p122.orig !== 'PIT') fail('pick 122 must be DAL via PIT');
-if (!p241 || p241.team !== 'DAL' || p241.orig !== 'NE') fail('pick 241 must be DAL via NE');
+if (!p16 || p16.team !== 'CLE' || p16.orig !== 'CLE') fail('pick 16 must be CLE');
+if (!p17 || p17.team !== 'CLE' || p17.orig !== 'LAR') fail('pick 17 must be CLE via LAR');
+if (!p18 || p18.team !== 'DAL' || p18.orig !== 'GB') fail('pick 18 must be DAL via GB');
+if (!p41 || p41.team !== 'DAL' || p41.orig !== 'DAL') fail('pick 41 must be DAL');
+if (!p120 || p120.team !== 'DAL' || p120.orig !== 'PIT') fail('pick 120 must be DAL via PIT');
+if (!p240 || p240.team !== 'DAL' || p240.orig !== 'NE') fail('pick 240 must be DAL via NE');
+if (!p241 || p241.team !== 'PIT' || p241.orig !== 'PIT') fail('pick 241 must be PIT');
 
 if (!d.board_meta || !d.board_meta.updated_label || !d.board_meta.methodology_note) fail('board_meta missing recalc fields');
 if (!sources.ranking_formula || !sources.sources.length) fail('sources.json incomplete');

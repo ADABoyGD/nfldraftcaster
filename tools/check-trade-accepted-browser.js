@@ -193,16 +193,26 @@ async function buildAcceptedPreDraftTrade(page) {
     const getVet = [...document.querySelectorAll('#tradeRoomGet .tradechip[data-kind="vet"]')].find(ch => ch.dataset.block === '1')
       || document.querySelector('#tradeRoomGet .tradechip[data-kind="vet"]');
     if (!givePick || !getVet) return { ok: false, reason: 'missing chips' };
-    givePick.click();
-    getVet.click();
-    const extras = [...document.querySelectorAll('#tradeRoomGive .tradechip[data-kind="pick"], #tradeRoomGive .tradechip[data-kind="future"]')];
-    for (const chip of extras) {
-      const will = roomTradeWillingness(readTradeRoomDeal());
+    const extras = [...document.querySelectorAll('#tradeRoomGive .tradechip[data-kind="future"], #tradeRoomGive .tradechip[data-kind="pick"]')];
+    const vets = [getVet, ...[...document.querySelectorAll('#tradeRoomGet .tradechip[data-kind="vet"]')].filter(ch => ch !== getVet)];
+    let built = null;
+    let will = { band: 'reject', label: 'Unlikely' };
+    for (const vet of vets) {
+      [...document.querySelectorAll('#tradeRoomGive .tradechip[aria-pressed="true"], #tradeRoomGet .tradechip[aria-pressed="true"]')].forEach(ch => ch.click());
+      givePick.click();
+      vet.click();
+      for (const chip of extras) {
+        const before = roomTradeWillingness(readTradeRoomDeal());
+        if (before.band === 'accept') break;
+        if (chip.getAttribute('aria-pressed') === 'true') continue;
+        chip.click();
+        const after = roomTradeWillingness(readTradeRoomDeal());
+        if (after.band !== 'accept' && before.ratio > 1 && after.ratio < 0.92) chip.click();
+      }
+      built = readTradeRoomDeal();
+      will = roomTradeWillingness(built);
       if (will.band === 'accept') break;
-      if (chip.getAttribute('aria-pressed') !== 'true') chip.click();
     }
-    const built = readTradeRoomDeal();
-    const will = roomTradeWillingness(built);
     return { ok: will.band === 'accept', will: will.label, deal: built, partner: built.from };
   })()`);
 }

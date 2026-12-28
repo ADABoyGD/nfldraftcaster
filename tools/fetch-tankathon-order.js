@@ -4,7 +4,7 @@
 // Fetch the live Tankathon full 7-round order and write the dated snapshot.
 // Snapshot stays Tankathon raw. data.json then gets Tankathon ownership plus
 // tools/order-overrides.js, including the Aug. 30, 2026 Nathan Thomas trade
-// that moves NE original Round 7 pick 241 from HOU to DAL.
+// that moves NE original Round 7 pick from HOU to DAL.
 const fs = require('fs');
 const path = require('path');
 const { applyOrderOverrides, ORDER_OVERRIDES } = require('./order-overrides');
@@ -56,7 +56,7 @@ async function main() {
     picks,
     url: URL,
     role: 'draft_order_only',
-    note: 'Full 7-round order fetched live from Tankathon. Order and pick ownership only. Tankathon big board is not used for consensus ranks. data.json applies tools/order-overrides.js after this snapshot, including the Aug. 30, 2026 Nathan Thomas trade that moves NE original Round 7 pick 241 from HOU to DAL.'
+    note: 'Full 7-round order fetched live from Tankathon. Order and pick ownership only. Tankathon big board is not used for consensus ranks. data.json applies tools/order-overrides.js after this snapshot, including the Aug. 30, 2026 Nathan Thomas trade that moves NE original Round 7 pick from HOU to DAL.'
   };
   const out = path.join(ROOT, 'data/snapshots', `tankathon-order-${today}.json`);
   fs.writeFileSync(out, JSON.stringify(snapshot, null, 2) + '\n');
@@ -88,7 +88,7 @@ async function main() {
 
   console.log('Wrote', path.relative(ROOT, out), 'picks', picks.length);
   for (const ov of ORDER_OVERRIDES) {
-    console.log('Applied override pick', ov.o, ov.team, 'via', ov.orig + ':', ov.note);
+    console.log('Applied override Round', ov.r, ov.team, 'via', ov.orig + ':', ov.note);
   }
 }
 
