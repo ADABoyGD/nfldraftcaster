@@ -205,6 +205,7 @@ npm run recalc-rankings
 # Optional live order refresh when Tankathon is reachable
 node tools/fetch-tankathon-order.js
 node tools/recalculate-rankings.js --refresh-order
+npm run generate:draft-order-png
 
 npm run check
 npm test
@@ -214,6 +215,18 @@ npm run check:board
 ```
 
 `npm run recalc-rankings -- --check` validates ranks, slot fields, and the draftable-pool filter without writing files.
+
+## Round 1 Draft Order Graphic (for Muse & Social)
+
+This file is the canonical 1-32 Round 1 graphic, updated after each game window.
+
+- Repo PNG: `assets/2027-nfl-draft-order-round-1.png`
+- Repo source for the UTF-8 asset pipeline: `assets/2027-nfl-draft-order-round-1.png.b64`
+- Live URL: [https://nfldraftcaster.com/assets/2027-nfl-draft-order-round-1.png](https://nfldraftcaster.com/assets/2027-nfl-draft-order-round-1.png)
+- Live page: [https://nfldraftcaster.com/draft-order/](https://nfldraftcaster.com/draft-order/)
+- Regeneration command: `npm run generate:draft-order-png`
+
+The generator opens `/draft-order/`, renders the same canvas used by Download PNG, and writes both the committed PNG and the matching `.b64` file. After a Tankathon order refresh, run that command and commit the updated files. `npm run refresh-order` already regenerates the graphic after the order sync. `npm run build` still decodes `.b64` assets, including this graphic, for deploy.
 
 MDDB and some ESPN pages often block plain curl. If a live fetch fails, keep the dated snapshot, record what could not be fetched, and do not invent ranks. Brugler's Athletic page is paywalled; use the public MDDB mirror and say so.
 
@@ -283,9 +296,10 @@ That covers `index.html`, `news/index.html`, and the About, Privacy, Terms, Cont
 Read `docs/SEARCH_CONSOLE_HARVEST.md` before a monthly search harvest. Property: `sc-domain:nfldraftcaster.com`. Grok Bot harvests Search Console and Vercel Web Analytics on the 3rd of each month, around 9 AM PT. Save a dated snapshot under `data/search-console/`, copy it to `latest.json`, and run `npm run harvest-gsc`. Do not invent clicks, impressions, queries, or index status. If a live pull fails, keep the previous dated snapshot. The GitHub workflow `.github/workflows/monthly-search-console.yml` fails when the latest harvest is older than 40 days. Muse handoff notes for this repo live in `MUSE.md`.
 
 ## Assets
-JPG and WebP assets are stored as `assets/*.jpg.b64` and `assets/*.webp.b64` text and decoded to real image files
+JPG, PNG, and WebP assets are stored as `assets/*.jpg.b64`, `assets/*.png.b64`, and `assets/*.webp.b64` text and decoded to real image files
 during the Vercel build by `tools/decode-assets.js` (buildCommand in
 vercel.json). Decoded files are byte-identical to the originals.
+The Round 1 draft order graphic is also committed as `assets/2027-nfl-draft-order-round-1.png` so Muse and social workflows can find it without running the build.
 
 ## Gavin clutter rule, read before every build
 
