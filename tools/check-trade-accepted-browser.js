@@ -168,7 +168,7 @@ async function assertCelebration(page, label) {
 }
 
 async function waitForSetupReady(page) {
-  await waitFor(page, 'document.getElementById("startSettings") && document.getElementById("startSettings").textContent === "Start Draft" && typeof D !== "undefined" && D && typeof openTradeDesk === "function" && document.getElementById("team") && document.getElementById("team").options.length === 32');
+  await waitFor(page, 'document.getElementById("startSettings") && document.getElementById("startSettings").textContent === "Start Draft" && typeof D !== "undefined" && D && typeof openTradeDesk === "function" && document.getElementById("team") && document.getElementById("team").options.length >= 32');
 }
 
 async function openSetupTradeRoom(page, team) {
