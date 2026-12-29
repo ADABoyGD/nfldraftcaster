@@ -387,6 +387,11 @@ html,body{overflow-x:hidden;max-width:100%}
 .mtgrid input{width:auto}
 .autoshow{display:flex;align-items:center;gap:8px;margin-top:8px;color:#eef4ff;font-size:12px;font-weight:700;text-transform:none;letter-spacing:0}
 .autoshow input{width:auto}
+.cputrades{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;color:#eef4ff;font-size:12px;font-weight:700;text-transform:none;letter-spacing:0}
+.cputrades .cputradeslbl{min-width:0}
+.cputrades .seg{display:flex;flex:none;border:1px solid #335b87;border-radius:8px;overflow:hidden}
+.cputrades .seg button{margin:0;border:0;border-radius:0;background:#0e2540;color:#dbe7f5;min-height:32px;padding:6px 12px;font-size:12px}
+.cputrades .seg button.sel{background:#d3b56b;color:#071c31}
 .addrounds{display:flex;gap:8px;flex-wrap:wrap;width:100%}
 .addrounds[hidden]{display:none!important}
 .addrounds button{min-height:40px}
@@ -1372,6 +1377,7 @@ body.predraft-board-open #preDraftTrades{display:none!important}
 body.phone-draft .round1export,body.draft-live .round1export{display:none!important}
 #round1Canvas{position:absolute;left:-9999px;top:0;width:1px;height:1px}
 body.sim-all #proposeBtn,body.sim-all #offersBtn,body.sim-all #tradeRoomBtn,body.sim-all #phoneProposeBtn,body.sim-all #phoneTradeRoomBtn{opacity:.45;pointer-events:none}
+body.sim-all .gradecard,body.sim-all .draftcomplete .dcgrade{display:none!important}
 </style>
 <style>
 /* Dec 26 2026: desktop remaining picks run horizontally; haul and trade desk share the rail 50-50 */
@@ -1426,6 +1432,7 @@ body.sim-all #proposeBtn,body.sim-all #offersBtn,body.sim-all #tradeRoomBtn,body
 <button type="button" id="phoneSettingsBtn">Draft settings</button>
 <div class="seg" id="phoneSpeedSeg"><button type="button" data-speed="3100">Slow</button><button type="button" data-speed="1650" class="sel">Medium</button><button type="button" data-speed="0">Fast</button></div>
 <button type="button" id="phoneSoundBtn">Sound: On</button>
+<button type="button" id="phoneCpuTradesBtn">CPU Trades: On</button>
 <button type="button" id="phoneJumpBtn">Jump to my pick</button>
 <button type="button" id="phoneSimRoundBtn">Sim Round</button>
 <button type="button" id="phoneSimDraftBtn">Sim Draft</button>
@@ -1486,6 +1493,7 @@ body.sim-all #proposeBtn,body.sim-all #offersBtn,body.sim-all #tradeRoomBtn,body
 </div>
 <details class="multiteam" id="multiTeamBox"><summary>Control more teams</summary><div class="mtacts"><button type="button" id="all32Btn">All 32</button><button type="button" id="clearTeamsBtn">Clear / Single</button></div><div class="mtgrid" id="multiTeamGrid"></div></details>
 <label class="autoshow"><input type="checkbox" id="autoShowOffers" checked> Show trade offers automatically</label>
+<div class="cputrades" id="cpuTradesRow"><span class="cputradeslbl">CPU Trades</span><div class="seg" id="cpuTradesSeg" role="group" aria-label="CPU Trades"><button type="button" data-cpu-trades="on">On</button><button type="button" data-cpu-trades="off">Off</button></div></div>
 <div class="lobbybox" id="lobbyBox">
 <span class="setuplbl">Multiplayer Lobby</span>
 <div class="lobbyacts">
@@ -1583,7 +1591,7 @@ body.sim-all #proposeBtn,body.sim-all #offersBtn,body.sim-all #tradeRoomBtn,body
 <section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite" tabindex="0" aria-label="Trade desk offers, scrollable"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
 <p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: DraftCaster consensus board, team needs, GM tendencies and trade pricing. Built by 32Nation.</p>
 </div>
-<canvas id="round1Canvas" width="1600" height="2240" hidden aria-hidden="true"></canvas>
+<canvas id="round1Canvas" width="3200" height="4480" hidden aria-hidden="true"></canvas>
 <dialog id="card"></dialog>
 <dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><canvas id="recapCanvas" width="1200" height="675"></canvas><div id="recapTeamPick" hidden><label>Needs team <select id="recapTeamSelect" aria-label="Team for needs filled"></select></label></div><div class="needsfilled" id="needsFilled"></div><div class="recapinsights" id="draftInsights"></div><div class="dchaul" id="recapHaul" hidden></div><div id="recapPickGrades"></div><div id="recapFutureCapital"></div><p class="inlinestatus" id="adpRecapStatus" aria-live="polite"></p><div class="addrounds" id="recapAddRounds" hidden><button type="button" id="recapAddOneRound">Add 1 Round</button><button type="button" id="recapAddToRound7">Continue through Round 7</button></div><div class="recapbtns"><button type="button" id="downloadRound1ModalBtn">Download Round 1 (PNG)</button><button type="button" id="copyRound1ModalBtn">Copy Round 1 Text</button><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" id="shareRecapModalBtn">Share Recap</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div><p class="inlinestatus" id="recapShareStatus" aria-live="polite"></p></dialog>
 <dialog id="rankModal" aria-label="Ranking Updates"><div class="rankhead"><h2>Ranking Updates</h2><button type="button" class="rankx" id="rankCloseX" aria-label="Close Ranking Updates">×</button></div><div id="rankBody"></div><button type="button" class="rankclose" id="rankCloseBtn">Close</button></dialog>
@@ -1650,6 +1658,23 @@ function actingTeam(){
 }
 function syncActingTeam(){if(!state)return;let pick=cur();if(pick&&isUserTeam(pick.team))state.team=pick.team}
 function autoShowOffersOn(){let el=$('autoShowOffers');if(el)return !!el.checked;return lsGet('nfldraftcasterAutoShowOffers')!=='off'}
+function defaultCpuTradesOn(){return !(setupSimAll()||(state&&state.simAll))}
+function cpuTradesOn(){
+ let saved=lsGet('nfldraftcasterCpuTrades');
+ if(saved==='on')return true;
+ if(saved==='off')return false;
+ return defaultCpuTradesOn();
+}
+function setCpuTradesOn(on,persist){
+ if(persist!==false)lsSet('nfldraftcasterCpuTrades',on?'on':'off');
+ syncCpuTradesUi();
+ if(state)saveDraftState();
+}
+function syncCpuTradesUi(){
+ let on=cpuTradesOn();
+ document.querySelectorAll('#cpuTradesSeg button').forEach(b=>b.classList.toggle('sel',(b.dataset.cpuTrades==='on')===on));
+ let phone=$('phoneCpuTradesBtn');if(phone)phone.textContent='CPU Trades: '+(on?'On':'Off');
+}
 function currentRoundCount(){if(state&&state.picks&&state.picks.length)return state.picks.reduce((m,p)=>Math.max(m,p.r||0),0);return +($('rounds')&&$('rounds').value)||7}
 function myNeedPositions(team){
  if(!D||!D.teams[team])return new Set();
@@ -1677,8 +1702,24 @@ Promise.all([
  fetch('data.json?v=20261228a',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}),
  fetch('veterans.json?v=20261228a',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
 ]).then(([d,v])=>{D=d;VETS=Array.isArray(v)?v:[];init()}).catch(e=>{console.error(e);let msg='DraftCaster data failed to load. Hard refresh the page and try again.';let s=$('status');if(s)s.textContent=msg;let b=$('start');if(b)b.textContent='Data failed to load';let ss=$('startSettings');if(ss){ss.disabled=true;ss.textContent='Data failed to load'}let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}});
+function fromHowBoutWowPortal(){
+ let q=new URLSearchParams(location.search);
+ let from=String(q.get('from')||'').toLowerCase();
+ let hbw=String(q.get('hbw')||'').toLowerCase();
+ if(from==='direct'||hbw==='0'){try{sessionStorage.removeItem('nfldraftcasterHbwPortal')}catch(e){}return false}
+ let hit=from==='howboutwow';
+ if(!hit){
+  try{
+   let host=new URL(document.referrer).hostname.toLowerCase();
+   hit=host==='howboutwow.com'||host.endsWith('.howboutwow.com');
+  }catch(e){}
+ }
+ if(!hit){try{hit=sessionStorage.getItem('nfldraftcasterHbwPortal')==='1'}catch(e){}}
+ if(hit){try{sessionStorage.setItem('nfldraftcasterHbwPortal','1')}catch(e){}}
+ return hit;
+}
 function init(){
- let _q=new URLSearchParams(location.search).get('team'),_saved=lsGet('nfldraftcasterTeam'),curTeam=(_q==='SIM'||_saved==='SIM')?'SIM':([_q,_saved,'MIA'].find(x=>x&&D.teams[x])||'MIA');$('team').innerHTML=`<option value="SIM"${curTeam==='SIM'?' selected':''}>No Team (Sim All)</option>`+Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
+ let _q=new URLSearchParams(location.search).get('team'),_saved=lsGet('nfldraftcasterTeam'),_fallback=fromHowBoutWowPortal()?'DAL':'SIM',curTeam=(_q==='SIM'||(!_q&&_saved==='SIM'))?'SIM':([_q,_saved,_fallback].find(x=>x==='SIM'||(x&&D.teams[x]))||_fallback);$('team').innerHTML=`<option value="SIM"${curTeam==='SIM'?' selected':''}>No Team (Sim All)</option>`+Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
  if($('q'))$('q').oninput=renderBoard;
  $('needW').oninput=e=>{$('needVal').textContent=e.target.value;if(state)saveDraftState()};$('chaos').oninput=e=>{$('chaosVal').textContent=e.target.value;if(state)saveDraftState()};
  let sb=$('start');sb.disabled=false;sb.textContent='Start Draft';sb.onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);if($('simRoundBtn'))$('simRoundBtn').onclick=()=>simRound();if($('simDraftBtn'))$('simDraftBtn').onclick=()=>simDraft();$('proposeBtn').onclick=()=>{if(typeof openTradeDesk==='function')openTradeDesk();else proposeTradeUp()};$('share').onclick=share;
@@ -1695,7 +1736,7 @@ function dataFingerprint(){
  return [D.picks.length,D.prospects.length,p11.team||'',p11.orig||'',p18.team||'',p18.orig||'',(D.board_meta&&D.board_meta.updated_label)||''].join('|');
 }
 function slimPickLog(list){
- return (list||[]).map(x=>({pick:x.pick,round:x.round,team:x.team,grade:x.grade,value:x.value,need:x.need,score:x.score,trade:x.trade||'',playerRank:x.player&&x.player.consensus_rank}));
+ return (list||[]).map(x=>({pick:x.pick,round:x.round,team:x.team,grade:x.grade,value:x.value,need:x.need,needTier:x.needTier||'',bpa:x.bpa||0,score:x.score,trade:x.trade||'',playerRank:x.player&&x.player.consensus_rank}));
 }
 function restorePickLog(list){
  if(!Array.isArray(list)||!D)return null;
@@ -1704,7 +1745,7 @@ function restorePickLog(list){
   let rank=x&&(x.playerRank??(x.player&&x.player.consensus_rank));
   let player=D.prospects.find(p=>p.consensus_rank==rank);
   if(!player||x.pick==null||!x.team)return null;
-  out.push({pick:x.pick,round:x.round,team:x.team,player,grade:x.grade,value:x.value,need:x.need,score:x.score,trade:x.trade||undefined});
+  out.push({pick:x.pick,round:x.round,team:x.team,player,grade:x.grade,value:x.value,need:x.need,needTier:x.needTier||'',bpa:x.bpa||0,score:x.score,trade:x.trade||undefined});
  }
  return out;
 }
@@ -1714,7 +1755,7 @@ function saveDraftState(){
   let rounds=state.picks&&state.picks.length?state.picks.reduce((m,p)=>Math.max(m,p.r||0),0):(+$('rounds').value||7);
   ensureFutureAssets(state);
   ensureVetAssets(state);
-  let blob={v:DRAFT_SAVE_VER,fp:dataFingerprint(),team:state.team,userTeams:userTeamsList(),simAll:!!state.simAll,rounds,speed:$('speed')?$('speed').value:'1650',needW:+$('needW').value,chaos:+$('chaos').value,picks:state.picks,idx:state.idx,taken:[...(state.taken||[])],log:slimPickLog(state.log),haul:slimPickLog(state.haul),paused:!!state.paused,done:!!state.done,grades:Array.isArray(state.grades)?state.grades:[],seed:state.seed>>>0,cpuTrades:state.cpuTrades||[],userTrades:state.userTrades||[],offOwner:state.offOwner||{},cpuFutureSent:state.cpuFutureSent||[],userFutureSent:state.userFutureSent||[],futurePicks:state.futurePicks||[],futureAssets:state.futureAssets||[],vetOwners:packVetOwners(state.vetAssets),offers:Array.isArray(state.offers)?state.offers:null,autoShowOffers:autoShowOffersOn()};
+  let blob={v:DRAFT_SAVE_VER,fp:dataFingerprint(),team:state.team,userTeams:userTeamsList(),simAll:!!state.simAll,rounds,speed:$('speed')?$('speed').value:'1650',needW:+$('needW').value,chaos:+$('chaos').value,picks:state.picks,idx:state.idx,taken:[...(state.taken||[])],log:slimPickLog(state.log),haul:slimPickLog(state.haul),paused:!!state.paused,done:!!state.done,grades:Array.isArray(state.grades)?state.grades:[],seed:state.seed>>>0,cpuTrades:state.cpuTrades||[],userTrades:state.userTrades||[],offOwner:state.offOwner||{},cpuFutureSent:state.cpuFutureSent||[],userFutureSent:state.userFutureSent||[],futurePicks:state.futurePicks||[],futureAssets:state.futureAssets||[],vetOwners:packVetOwners(state.vetAssets),offers:Array.isArray(state.offers)?state.offers:null,autoShowOffers:autoShowOffersOn(),cpuTradesOn:cpuTradesOn()};
   ssSet(DRAFT_SAVE_KEY,JSON.stringify(blob));
  }catch(e){}
 }
@@ -1754,7 +1795,7 @@ function initPreDraftLedger(force){
  return preDraft;
 }
 function applyPreDraftToLiveState(){
- if(!preDraft||!state)return;
+ if(!preDraft||!state||state.simAll||preDraft.simAll)return;
  let byO=new Map((preDraft.picks||[]).map(p=>[p.o,p.team]));
  state.picks.forEach(p=>{if(byO.has(p.o))p.team=byO.get(p.o)});
  if(Array.isArray(preDraft.futureAssets)&&preDraft.futureAssets.length)state.futureAssets=JSON.parse(JSON.stringify(preDraft.futureAssets));
@@ -1945,6 +1986,7 @@ function restoreDraftSession(){
   state={team:s.simAll?'SIM':s.team,userTeams:s.simAll?[]:(Array.isArray(s.userTeams)&&s.userTeams.length?s.userTeams.slice():[s.team]),simAll:!!s.simAll,picks:s.picks.map(p=>({...p})),idx:s.idx,taken:s.taken,log:s.log,haul:s.haul,paused:!!s.paused,done:!!s.done,grades:Array.isArray(s.grades)?s.grades.slice():s.haul.map(x=>x.score),seed:(s.seed>>>0),cpuTrades:Array.isArray(s.cpuTrades)?s.cpuTrades:[],userTrades:Array.isArray(s.userTrades)?s.userTrades:[],offOwner:s.offOwner&&typeof s.offOwner=='object'?s.offOwner:{},cpuFutureSent:Array.isArray(s.cpuFutureSent)?s.cpuFutureSent:[],userFutureSent:Array.isArray(s.userFutureSent)?s.userFutureSent:[],futurePicks:Array.isArray(s.futurePicks)?s.futurePicks:[],futureAssets:Array.isArray(s.futureAssets)?s.futureAssets:[],vetAssets:applyVetOwners(s.vetOwners,s.vetAssets),offers:Array.isArray(s.offers)?s.offers:[],counter:null};
   applyUserTeamsUi(state.userTeams);
   if(s.autoShowOffers===false){let t=$('autoShowOffers');if(t)t.checked=false;lsSet('nfldraftcasterAutoShowOffers','off')}
+  if(s.cpuTradesOn===true||s.cpuTradesOn===false)setCpuTradesOn(!!s.cpuTradesOn);
   ensureFutureAssets(state);
   ensureVetAssets(state);
   invalidateVetNeedCache();
@@ -2035,15 +2077,16 @@ function syncSimAllUi(){
  let on=setupSimAll()||isSimAll();
  document.body.classList.toggle('sim-all',on);
  let box=$('multiTeamBox');if(box&&setupSimAll())box.open=false;
+ if(typeof syncCpuTradesUi==='function')syncCpuTradesUi();
 }
 function renderTeamSnapshot(){let el=$('teamSnapshot');if(!el||!D)return;if(setupSimAll()||isSimAll()){el.innerHTML='<div class="teamsnap-head"><span>Sim All</span><strong>No team selected</strong></div><div class="teamsnap-stats"><div><small>Mode</small><b>CPU</b><span>Every club drafts on autopilot</span></div><div><small>Your picks</small><b>0</b><span>Watch the board, then download Round 1</span></div><div><small>Export</small><b>1-32</b><span>Full Round 1 PNG after pick 32</span></div></div>';syncSimAllUi();return}let code=$('team').value,t=D.teams[code];if(!t)return;let src=(preDraft&&preDraft.picks&&preDraft.picks.length)?preDraft.picks:D.picks;let picks=src.filter(x=>x.team==code).slice().sort((a,b)=>a.o-b.o);let first=picks[0];let needs=(t.needs||[]).slice().map(n=>({pos:n.pos,weight:typeof liveNeed==='function'?liveNeed(code,n.pos):(n.weight??n.w??0)})).sort((a,b)=>(b.weight||0)-(a.weight||0)).slice(0,4);el.innerHTML=`<div class="teamsnap-head"><span>Team snapshot</span><strong>${t.name}</strong></div><div class="teamsnap-stats"><div><small>First pick</small><b>${first?'#'+first.o:'None'}</b><span>${first?'Round '+first.r+(first.orig&&first.orig!=code?' via '+first.orig:''):'No picks owned'}</span></div><div><small>Picks owned</small><b>${picks.length}</b><span>${picks.filter(x=>x.r==1).length} in Round 1</span></div><div><small>Top need</small><b>${needs[0]?needs[0].pos:'-'}</b><span>${needs[0]?'Need '+needs[0].weight:''}</span></div></div><div class="teamsnap-row"><span class="teamsnap-lbl">Picks</span><div class="teamsnap-picks">${picks.map(x=>`<span title="Round ${x.r}${x.orig&&x.orig!=code?' via '+x.orig:''}">#${x.o}${x.orig&&x.orig!=code?' via '+x.orig:''}</span>`).join('')||'<span>None</span>'}</div></div><div class="teamsnap-row"><span class="teamsnap-lbl">Top needs</span><div class="teamsnap-needs">${needs.map(n=>{let w=n.weight??0;return `<div class="teamsnap-need"><span>${n.pos}</span><i><em style="width:${Math.min(100,w)}%"></em></i><b>${w}</b></div>`}).join('')}</div></div>`}
 function intel(){if(isSimAll()||setupSimAll()){if($('intel'))$('intel').innerHTML='<span class="needslabel">Sim All:</span> CPU clubs make every pick. Use Sim Round or Sim Draft to finish faster.';syncSimAllUi();return}let code=actingTeam()||$('team').value;let t=D.teams[code];if(!t)return;$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>{let w=typeof liveNeed==='function'?liveNeed(code,n.pos):(n.weight??n.w);return `<span class="badge ${w>75?'crit':''}">${n.pos} ${w}</span>`}).join(' ')}`}
-$('team').onchange=()=>{lsSet('nfldraftcasterTeam',$('team').value);if(!D)return;syncSimAllUi();let box=$('multiTeamBox');if(setupSimAll()){applyUserTeamsUi([])}else if(!box||!box.open)applyUserTeamsUi([$('team').value]);else{let grid=$('multiTeamGrid');if(grid){let inp=grid.querySelector(`input[value="${$('team').value}"]`);if(inp)inp.checked=true}}if(preDraft&&!state){let nextTeams=setupUserTeams(),next=setupSimAll()?'SIM':(nextTeams[0]||$('team').value);if(preDraft.team!==next||!!preDraft.simAll!==setupSimAll())initPreDraftLedger(true);else{preDraft.team=next;preDraft.userTeams=setupSimAll()?[]:(nextTeams.length?nextTeams:[next]);preDraft.simAll=setupSimAll()}}intel();renderTeamSnapshot();renderBoard();renderDraftBoard();if(typeof renderRemaining==='function')renderRemaining();if(!state&&document.body.classList.contains('room-open')&&typeof renderTradeRoom==='function')renderTradeRoom();if(!state&&typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen()};
+$('team').onchange=()=>{lsSet('nfldraftcasterTeam',$('team').value);if(!D)return;setCpuTradesOn(!setupSimAll());syncSimAllUi();let box=$('multiTeamBox');if(setupSimAll()){applyUserTeamsUi([])}else if(!box||!box.open)applyUserTeamsUi([$('team').value]);else{let grid=$('multiTeamGrid');if(grid){let inp=grid.querySelector(`input[value="${$('team').value}"]`);if(inp)inp.checked=true}}if(preDraft&&!state){let nextTeams=setupUserTeams(),next=setupSimAll()?'SIM':(nextTeams[0]||$('team').value);if(preDraft.team!==next||!!preDraft.simAll!==setupSimAll())initPreDraftLedger(true);else{preDraft.team=next;preDraft.userTeams=setupSimAll()?[]:(nextTeams.length?nextTeams:[next]);preDraft.simAll=setupSimAll()}}intel();renderTeamSnapshot();renderBoard();renderDraftBoard();if(typeof renderRemaining==='function')renderRemaining();if(!state&&document.body.classList.contains('room-open')&&typeof renderTradeRoom==='function')renderTradeRoom();if(!state&&typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen()};
 if($('rounds'))$('rounds').onchange=()=>{if(!state&&typeof initPreDraftLedger==='function'){initPreDraftLedger(true);renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining();if(typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen()}};
 function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=boardScroller();if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
 function resumeBoardFollow(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs()}
 let startLock=false;
-function start(){if(startLock)return;if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}startLock=true;try{if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.closePreDraftTrades==='function')window.closePreDraftTrades();if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();if(typeof window.leaveLobbySession==='function'&&!window.__lobbyLive)window.leaveLobbySession(true);let carry=preDraft&&Array.isArray(preDraft.userTrades)&&preDraft.userTrades.length?JSON.parse(JSON.stringify(preDraft)):null;clearDraftState();let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
+function start(){if(startLock)return;if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}startLock=true;try{if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.closePreDraftTrades==='function')window.closePreDraftTrades();if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();if(typeof window.leaveLobbySession==='function'&&!window.__lobbyLive)window.leaveLobbySession(true);let simAllStart=setupSimAll()||!setupUserTeams().length;let carry=!simAllStart&&preDraft&&Array.isArray(preDraft.userTrades)&&preDraft.userTrades.length?JSON.parse(JSON.stringify(preDraft)):null;clearDraftState();let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
  let teams=setupUserTeams();
  let simAll=setupSimAll()||!teams.length;
@@ -2091,11 +2134,40 @@ function posValue(pos){return ({QB:1.18,OT:1.12,EDGE:1.12,CB:1.08,WR:1.05,DT:1.0
 function roundWeight(r){return [0,3.2,2.4,1.8,1.2,.8,.55,.4][r]||.4}
 function letterGrade(score){return score>=88?'A':score>=75?'B':score>=62?'C':score>=48?'D':'F'}
 function pickLetterGrade(score){if(score>=94)return 'A+';if(score>=88)return 'A';if(score>=82)return 'A-';if(score>=76)return 'B+';if(score>=70)return 'B';if(score>=64)return 'B-';if(score>=58)return 'C+';if(score>=52)return 'C';if(score>=46)return 'C-';if(score>=40)return 'D+';if(score>=32)return 'D';return 'F'}
-function pickScore(pickNo,player,need){
- let exp=expectedSlot(player), surplus=pickNo-exp;
- let score=80+surplus*1.05+Math.min(10,(need||0)*.07)+(posValue(player.position)-1)*8;
- if((player.position=='K'||player.position=='P')&&pickNo<140)score-=16;
+function needGradeBonus(need,tier){
+ let t=String(tier||'');
+ if(t==='Critical')return 6;
+ if(t==='High')return 4;
+ if(t==='Moderate')return 2;
+ if(t)return 0;
+ let w=+need||0;
+ if(w>=85)return 6;
+ if(w>=65)return 4;
+ if(w>=45)return 2;
+ return 0;
+}
+function needTierOf(team,pos){
+ let t=D&&D.teams[team];if(!t)return '';
+ let n=(t.needs||[]).find(x=>x.pos===pos);
+ return n&&n.tier?String(n.tier):'';
+}
+function pickScore(pickNo,player,need,extra){
+ extra=extra||{};
+ let exp=Math.max(1,expectedSlot(player)),pick=Math.max(1,+pickNo||1);
+ let r=Math.log(pick/exp),rel;
+ if(r>=0)rel=Math.min(12,20*r);
+ else{let x=-r;rel=Math.max(-55,-(10*x+22*x*x))}
+ let bpa=+extra.bpa||0;
+ let bpaBonus=bpa===1?4:(bpa>=2&&bpa<=3?2:0);
+ let tier=extra.needTier||(extra.team?needTierOf(extra.team,player.position):'');
+ let score=82+rel+bpaBonus+needGradeBonus(need,tier)+(posValue(player.position)-1)*8;
+ if((player.position=='K'||player.position=='P')&&pick<140)score-=16;
  return Math.max(20,Math.min(99,score));
+}
+function haulPickScore(x){
+ if(!x)return 0;
+ if(x.score!=null&&!Number.isNaN(+x.score))return +x.score;
+ return pickScore(x.pick,x.player,x.need,{bpa:x.bpa,needTier:x.needTier,team:x.team});
 }
 const NEED_MAP=new WeakMap();function needWeight(team,pos){let t=D&&D.teams[team];if(!t)return 0;let m=NEED_MAP.get(t);if(!m){m={};for(const x of t.needs)if(!(x.pos in m))m[x.pos]=x.weight??x.w??0;NEED_MAP.set(t,m)}return m[pos]??0}
 // Anti-repetition engine v2 (Dec 20 2026). Per-draft team war rooms, soft selection, QB sanity, blue-chip floor, organic trades.
@@ -2280,12 +2352,21 @@ function tickerLine(rec,pick){
   if(rec.trade)tpl=copySeedPick(pools.traded,key);else if(runN>=3)tpl=copySeedPick(pools.run,key);else if(rec.pick-eds>=6)tpl=copySeedPick(pools.steal,key);else if(eds-rec.pick>=8)tpl=copySeedPick(pools.reach,key);else if(rec.need>=70)tpl=copySeedPick(pools.need,key);else tpl=copySeedPick(pools.plain,key);
   return fillCopy(tpl,{T,P,pos,d,n:runN});
 }
+function boardPlaceAtPick(player){
+ if(!player||!D)return 0;
+ let taken=ensureTakenSet();
+ let remaining=draftPool().filter(p=>p.consensus_rank===player.consensus_rank||!taken.has(p.consensus_rank));
+ remaining.sort((a,b)=>(blendRank(a)-blendRank(b))||(a.consensus_rank-b.consensus_rank));
+ let idx=remaining.findIndex(p=>p.consensus_rank===player.consensus_rank);
+ return idx>=0?idx+1:0;
+}
 function makePick(player,pick,byUser=false,quiet=false){
  pushUndoSnapshot({persist:!quiet});
+ let bpa=0;try{bpa=boardPlaceAtPick(player)}catch(e){bpa=0}
  ensureTakenSet().add(player.consensus_rank);
- let value=Math.round(pick.o-expectedSlot(player)), need=needWeight(pick.team,player.position);
- let score=pickScore(pick.o,player,need); let grade=letterGrade(score);
- let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need,score};if(pick.tradeNote)rec.trade=pick.tradeNote;
+ let value=Math.round(pick.o-expectedSlot(player)), need=needWeight(pick.team,player.position), needTier=needTierOf(pick.team,player.position);
+ let score=pickScore(pick.o,player,need,{bpa,needTier,team:pick.team}); let grade=letterGrade(score);
+ let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need,needTier,bpa,score};if(pick.tradeNote)rec.trade=pick.tradeNote;
  state.log.push(rec); if(isUserTeam(pick.team)){state.haul.push(rec);state.grades.push(score)}
  state.idx++; lastLitPick=pick.o; window.__lastPickAt=Date.now();
  if(!quiet)saveDraftState();
@@ -3239,6 +3320,7 @@ function scheduleTradeOffers(pickO){
  tradeOfferTimer=setTimeout(()=>{
   tradeOfferTimer=null;
   if(!state||state.done||state.paused)return;
+  if(typeof isSimAll==='function'&&isSimAll())return;
   let pick=cur();
   if(!pick||pick.o!=pickO||!isUserTeam(pick.team))return;
   tradeOffers();
@@ -4248,6 +4330,7 @@ function offerIncomingLine(o){
 function generatePreDraftOffers(force){
  let ctx=ensurePreDraftBoard();
  if(!ctx)return [];
+ if(ctx.simAll||(typeof setupSimAll==='function'&&setupSimAll())||(typeof isSimAll==='function'&&isSimAll())){ctx.offers=[];ctx.offersReady=true;return []}
  if(!force&&Array.isArray(ctx.offers)&&ctx.offersReady)return ctx.offers.filter(preDraftOfferStillValid);
  let shop=preDraftShopPicks(),offers=[],seen=new Set();
  shop.forEach(pick=>{
@@ -4694,7 +4777,7 @@ window.__draftDebug=()=>{
 };
 function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(typeof window.syncBestFilterChips==='function')window.syncBestFilterChips();if(typeof closeRoom==='function')closeRoom();else{let room=$('v2');if(room){room.classList.add('roomhidden');room.dataset.room=''}$('tradeRoomBtn')?.classList.remove('roomactive')}paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}syncDraftControls();renderAll();saveDraftState();if(window.syncPhoneDraft)syncPhoneDraft();if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available');if(typeof window.submitLiveAdp==='function')window.submitLiveAdp()}
 function restartDraft(){if(typeof hideTradeAcceptedPop==='function')hideTradeAcceptedPop();if(typeof hideTradeResponsePop==='function')hideTradeResponsePop();if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.closePreDraftTrades==='function')window.closePreDraftTrades();if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();if(typeof window.leaveLobbySession==='function')window.leaveLobbySession(true);clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;clearDraftState();clearPreDraftState();if(typeof closeRoom==='function')closeRoom();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();closeTradeUpModal(false);let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings';$('status').textContent='Pick any of the 32 teams. The war room is yours.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}tradeRoomPartner=null;resetTradeRoomSel();tradeRoomMsg='';let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. Veterans can be packaged at full Rich Hill chart value. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;syncDraftControls();if(window.__resetFuturePicks)window.__resetFuturePicks();if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st){st.hidden=false;st.disabled=false;st.focus({preventScroll:true})}if(window.syncPhoneDraft)syncPhoneDraft()}
-function classScore(){if(state?.simAll){let rows=state.log||[];if(!rows.length)return 0;let w=0,s=0;for(const x of rows){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=(x.score??pickScore(x.pick,x.player,x.need))*wt}return w?s/w:0}if(!state?.haul?.length)return 0;let w=0,s=0;for(const x of state.haul){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=(x.score??pickScore(x.pick,x.player,x.need))*wt}return w?s/w:0}
+function classScore(){if(state?.simAll){let rows=state.log||[];if(!rows.length)return 0;let w=0,s=0;for(const x of rows){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=haulPickScore(x)*wt}return w?s/w:0}if(!state?.haul?.length)return 0;let w=0,s=0;for(const x of state.haul){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=haulPickScore(x)*wt}return w?s/w:0}
 function classGrade(){if(state?.simAll){if(!state.log?.length)return'';let a=classScore();return a>=88?'A':a>=75?'B':a>=62?'C':a>=48?'D':'F'}if(!state?.haul?.length)return'';let a=classScore();return a>=88?'A':a>=75?'B':a>=62?'C':a>=48?'D':'F'}
 function futureCapitalMoves(st){
  st=st||state;if(!st)return {acquired:[],sent:[],vetsIn:[],vetsOut:[]};
@@ -4832,12 +4915,12 @@ function pickGradeRowsHtml(){
   return `<div class="pickgradecards">${remain.cards}</div>${remain.table}`;
  }
  let cards=state.haul.map(x=>{
-  let score=x.score??pickScore(x.pick,x.player,x.need),grade=pickLetterGrade(score),spots=x.pick-x.player.consensus_rank;
+  let score=haulPickScore(x),grade=pickLetterGrade(score),spots=x.pick-x.player.consensus_rank;
   let value=`Consensus #${x.player.consensus_rank} vs #${x.pick} (${spots>=0?'+':''}${spots})`;
   return `<article class="pickgradecard"><div class="pickgradecard-top"><span class="pickgradebadge">R${x.round} #${x.pick}</span><span class="pickgradeletter">${escHtml(grade)}</span></div><div class="pickgradecard-mid"><b class="pickgradename">${escHtml(x.player.name)}</b><span class="pickgrademeta">${escHtml(x.player.position)} · ${escHtml(x.player.school)}</span></div><div class="pickgradecard-bot">${escHtml(value)}</div></article>`;
  }).join('');
  let rows=state.haul.map(x=>{
-  let score=x.score??pickScore(x.pick,x.player,x.need),grade=pickLetterGrade(score),spots=x.pick-x.player.consensus_rank;
+  let score=haulPickScore(x),grade=pickLetterGrade(score),spots=x.pick-x.player.consensus_rank;
   return `<tr><td class="pg-pick">R${x.round} #${x.pick}</td><td class="pg-player">${escHtml(x.player.name)}</td><td class="pg-pos">${escHtml(x.player.position)}</td><td class="pg-school">${escHtml(x.player.school)}</td><td class="pg-value">Consensus #${x.player.consensus_rank} vs #${x.pick} (${spots>=0?'+':''}${spots})</td><td class="pg-grade"><b>${grade}</b></td></tr>`;
  }).join('');
  return `<div class="pickgradecards">${cards}${remain.cards}</div><table class="pickgradetable"><thead><tr><th class="pg-pick">Pick</th><th class="pg-player">Player</th><th class="pg-pos">Pos</th><th class="pg-school">School</th><th class="pg-value">Value</th><th class="pg-grade">Grade</th></tr></thead><tbody>${rows}</tbody></table>${remain.table||''}`;
@@ -4868,9 +4951,10 @@ function bindContinueRoundClicks(el){
 function paintGradeRecap(){
  let picks=pickGradeRowsHtml(),cap=futureCapitalHtml();
  paintHaulRecap();
+ let heading=state&&state.simAll?'':'<h3>Pick-by-Pick Grades</h3>';
  ['dcPickGrades','recapPickGrades'].forEach(id=>{
   let el=$(id);if(!el)return;
-  el.innerHTML='<h3>Pick-by-Pick Grades</h3>'+picks;
+  el.innerHTML=heading+picks;
   bindContinueRoundClicks(el);
  });
  ['dcFutureCapital','recapFutureCapital'].forEach(id=>{let el=$(id);if(el)el.innerHTML=cap});
@@ -4930,7 +5014,7 @@ function round1Text(){
 function recapText(){
  if(!haulHasContent(state))return '';
  if(state.simAll){
-  let lines=['DraftCaster 2027 Sim All Recap',`Class Grade: ${classGrade()} (${Math.round(classScore())})`,`Our Verdict: ${ourVerdict(state)}`,''];
+  let lines=['DraftCaster 2027 Sim All Recap',`Our Verdict: ${ourVerdict(state)}`,''];
   let r1=round1Text();
   if(r1)lines.push(r1,'');
   lines.push('Full draft');
@@ -4942,7 +5026,7 @@ function recapText(){
  let count=haulCountLabel(state);
  if(count)lines.push('Draft haul: '+count,'');
  lines.push('Pick-by-pick grades');
- state.haul.forEach(x=>{let g=pickLetterGrade(x.score??pickScore(x.pick,x.player,x.need));lines.push(`R${x.round} #${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) consensus #${x.player.consensus_rank} ${g}`)});
+ state.haul.forEach(x=>{let g=pickLetterGrade(haulPickScore(x));lines.push(`R${x.round} #${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) consensus #${x.player.consensus_rank} ${g}`)});
  let cap=futureCapitalSummary(state);
  if(cap.moves.vetsIn.length){
   lines.push('','Veteran acquisitions');
@@ -4966,12 +5050,18 @@ function recapFileName(){return `draftcaster-${(state?.simAll?'sim-all':(state?.
 function round1FileName(){return 'draftcaster-2027-round-1-mock.png'}
 function paintDraftComplete(){
  if(!state)return;
- let g=$('dcGrade');if(g)g.textContent=classGrade()||'-';
+ let hideGrades=!!state.simAll;
+ let dcg=document.querySelector('#draftComplete .dcgrade');if(dcg)dcg.hidden=hideGrades;
+ let g=$('dcGrade');if(g)g.textContent=hideGrades?'':(classGrade()||'-');
  let teams=userTeamsList();
  let label=state.simAll?'Sim All':(teams.length>1?(teams.length===32?'All 32 teams':teams.length+' teams'):(D.teams[state.team]&&D.teams[state.team].name)||'Draft');
  let score=Math.round(classScore()),cap=futureCapitalSummary(state);
  let count=haulCountLabel(state);
- let s=$('dcSummary');if(s)s.textContent=`${label} class is in. Grade ${classGrade()||'-'} (${score}). ${count?'Haul: '+count+'. ':''}${cap.acquired.length?'2028 picks picked up: '+cap.acquired.join(', ')+'.':'No 2028 picks acquired.'}`;
+ let s=$('dcSummary');
+ if(s){
+  if(hideGrades)s.textContent=`${label} class is in. Download the full Round 1 board to share this mock.`;
+  else s.textContent=`${label} class is in. Grade ${classGrade()||'-'} (${score}). ${count?'Haul: '+count+'. ':''}${cap.acquired.length?'2028 picks picked up: '+cap.acquired.join(', ')+'.':'No 2028 picks acquired.'}`;
+ }
  let v=$('verdictText');if(v)v.textContent=ourVerdict(state);
  paintGradeRecap();
  syncAddRoundsUi();
@@ -5005,7 +5095,8 @@ async function drawCard(w,h,name,targetCanvas){
  x.fillStyle=grd;x.fillRect(0,0,w,h);
  x.strokeStyle='#d3b56b';x.lineWidth=Math.max(6,w*.008);x.strokeRect(x.lineWidth/2,x.lineWidth/2,w-x.lineWidth,h-x.lineWidth);
  let team=state&&state.simAll?'Sim All Mock Draft':(state&&D.teams[state.team]?D.teams[state.team].name:(D.teams[document.getElementById('team').value]||{}).name||'DraftCaster');
- let grade=classGrade()||'-';
+ let hideGrades=!!(state&&state.simAll);
+ let grade=hideGrades?'':(classGrade()||'-');
  let pad=w*.04,contentW=w-pad*2;
  let headerH;
  if(portrait){
@@ -5014,9 +5105,11 @@ async function drawCard(w,h,name,targetCanvas){
   else{x.fillStyle='#fff';x.font=`900 ${Math.round(w*.07)}px Arial`;x.fillText('DraftCaster',pad,pad+logoH*.65)}
   headerH=pad*.55+logoH+h*.018;
   x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.032)}px Arial`;x.fillText('2027 NFL DRAFT RECAP',pad,headerH+h*.026);
-  let badgeW=w*.16,badgeH=h*.055,bx=w-pad-badgeW,by=headerH-h*.004;
-  x.fillStyle=gradeColor(grade);x.fillRect(bx,by,badgeW,badgeH);
-  x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.055)}px Arial`;x.textAlign='center';x.fillText(grade,bx+badgeW/2,by+badgeH*.72);x.textAlign='left';
+  if(!hideGrades){
+   let badgeW=w*.16,badgeH=h*.055,bx=w-pad-badgeW,by=headerH-h*.004;
+   x.fillStyle=gradeColor(grade);x.fillRect(bx,by,badgeW,badgeH);
+   x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.055)}px Arial`;x.textAlign='center';x.fillText(grade,bx+badgeW/2,by+badgeH*.72);x.textAlign='left';
+  }
   headerH+=h*.052;
  }else{
   let logoW=w*.60,logoH=logoW*394/1408;
@@ -5025,10 +5118,12 @@ async function drawCard(w,h,name,targetCanvas){
   let rx=pad+logoW+w*.035;
   x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.021)}px Arial`;
   wrapCanvasText(x,'2027 NFL DRAFT RECAP',rx,h*.075,w-rx-pad,h*.045,2);
-  let badgeW=w*.085,badgeH=h*.105,bx=w-pad-badgeW,by=h*.145;
-  x.fillStyle=gradeColor(grade);x.fillRect(bx,by,badgeW,badgeH);
-  x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.042)}px Arial`;x.textAlign='center';x.fillText(grade,bx+badgeW/2,by+badgeH*.72);x.textAlign='left';
-  x.fillStyle='#bcd0ea';x.font=`800 ${Math.round(w*.014)}px Arial`;x.textAlign='center';x.fillText('CLASS GRADE',bx+badgeW/2,by+badgeH+h*.032);x.textAlign='left';
+  if(!hideGrades){
+   let badgeW=w*.085,badgeH=h*.105,bx=w-pad-badgeW,by=h*.145;
+   x.fillStyle=gradeColor(grade);x.fillRect(bx,by,badgeW,badgeH);
+   x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.042)}px Arial`;x.textAlign='center';x.fillText(grade,bx+badgeW/2,by+badgeH*.72);x.textAlign='left';
+   x.fillStyle='#bcd0ea';x.font=`800 ${Math.round(w*.014)}px Arial`;x.textAlign='center';x.fillText('CLASS GRADE',bx+badgeW/2,by+badgeH+h*.032);x.textAlign='left';
+  }
   headerH=Math.max(h*.012+logoH,h*.30);
  }
  let teamY=headerH+h*.045;
@@ -5038,7 +5133,7 @@ async function drawCard(w,h,name,targetCanvas){
  x.strokeStyle='#d3b56b';x.lineWidth=2;x.strokeRect(pad,verdictY,contentW,verdictH);
  x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.015)}px Arial`;x.fillText('OUR VERDICT',pad+w*.015,verdictY+h*.034);
  x.fillStyle='#fff';x.font=`600 ${Math.round(w*(portrait?.024:.0155))}px Arial`;
- wrapCanvasText(x,state&&state.haul.length?ourVerdict(state):'Start a draft, make picks, then download your recap.',pad+w*.015,verdictY+h*.066,contentW-w*.03,h*.034,portrait?4:3);
+ wrapCanvasText(x,state&&((state.haul&&state.haul.length)||(state.simAll&&state.log&&state.log.length))?ourVerdict(state):'Start a draft, make picks, then download your recap.',pad+w*.015,verdictY+h*.066,contentW-w*.03,h*.034,portrait?4:3);
  let haul=state?.simAll?(state.log||[]).filter(x=>x.round===1).slice(0,10):state?.haul||[],vets=state?.simAll?[]:acquiredVeterans(state),vetShow=vets.slice(0,portrait?3:2);
  let rookieSlots=Math.max(0,(portrait?10:10)-vetShow.length);
  let show=haul.slice(0,rookieSlots),extra=Math.max(0,haul.length-show.length);
@@ -5070,9 +5165,11 @@ async function drawCard(w,h,name,targetCanvas){
   if(x.measureText(label).width>maxLabel){while(label.length&&x.measureText(label+'...').width>maxLabel)label=label.slice(0,-1);label+='...'}
   x.fillText(label,px+w*.048,py+rowH*.44);
   x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*(portrait?.021:.0125))}px Arial`;x.fillText(`${p.player.position} · ${p.player.school}`,px+w*.048,py+rowH*.74);
-  let pg=pickLetterGrade(p.score??pickScore(p.pick,p.player,p.need));
-  x.fillStyle=gradeColor(pg);x.fillRect(px+colW-42,py+8,34,24);
-  x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.013)}px Arial`;x.textAlign='center';x.fillText(pg,px+colW-25,py+25);x.textAlign='left';
+  if(!hideGrades){
+   let pg=pickLetterGrade(haulPickScore(p));
+   x.fillStyle=gradeColor(pg);x.fillRect(px+colW-42,py+8,34,24);
+   x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.013)}px Arial`;x.textAlign='center';x.fillText(pg,px+colW-25,py+25);x.textAlign='left';
+  }
  });
  if(!cards.length){x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*.018)}px Arial`;x.fillText('No picks yet.',pad,top+h*.05)}
  let footY=h-h*.038;
@@ -5097,48 +5194,94 @@ function fitCanvasText(ctx,text,maxW){
  while(label.length&&ctx.measureText(label+'...').width>maxW)label=label.slice(0,-1);
  return label+'...';
 }
+function drawRoundRect(ctx,x,y,w,h,r){
+ let radius=Math.min(r,w/2,h/2);
+ ctx.beginPath();
+ ctx.moveTo(x+radius,y);
+ ctx.arcTo(x+w,y,x+w,y+h,radius);
+ ctx.arcTo(x+w,y+h,x,y+h,radius);
+ ctx.arcTo(x,y+h,x,y,radius);
+ ctx.arcTo(x,y,x+w,y,radius);
+ ctx.closePath();
+}
+function round1DateLabel(){
+ let d=new Date();
+ let months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ return months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
+}
 async function drawRound1Card(targetCanvas){
  let rows=round1Results();
  let brand=await dcBrandImage();
  let c=targetCanvas||$('round1Canvas')||document.createElement('canvas');
- let W=1600,H=2240;c.width=W;c.height=H;
+ let W=1600,H=2240,scale=2;
+ c.width=W*scale;c.height=H*scale;
  let x=c.getContext('2d');
- let grd=x.createLinearGradient(0,0,W,H);grd.addColorStop(0,'#04101f');grd.addColorStop(.55,'#0a2344');grd.addColorStop(1,'#061527');
- x.fillStyle=grd;x.fillRect(0,0,W,H);
- x.strokeStyle='#d3b56b';x.lineWidth=10;x.strokeRect(8,8,W-16,H-16);
- if(brand)x.drawImage(brand,48,36,520,146);
- else{x.fillStyle='#fff';x.font='900 54px Arial';x.fillText('DraftCaster',48,120)}
- x.fillStyle='#e8c766';x.font='900 42px Arial';x.textAlign='right';x.fillText('2027 MOCK DRAFT',W-48,92);
- x.fillStyle='#fff';x.font='900 56px Arial';x.fillText('ROUND 1 RESULTS',W-48,154);x.textAlign='left';
- x.fillStyle='#bcd0ea';x.font='700 24px Arial';x.fillText('Picks 1-32  ·  nfldraftcaster.com',48,214);
- let colW=730,leftX=48,rightX=822,top=246,rowH=112;
+ x.setTransform(scale,0,0,scale,0,0);
+ x.fillStyle='#061527';x.fillRect(0,0,W,H);
+ x.fillStyle='#d3b56b';x.fillRect(0,0,W,10);x.fillRect(0,H-10,W,10);
+ if(brand&&brand.width){
+  x.save();x.globalAlpha=.07;
+  let wmH=420,wmW=Math.min(980,wmH*(brand.width/brand.height));
+  x.drawImage(brand,(W-wmW)/2,(H-wmH)/2+36,wmW,wmH);
+  x.restore();
+ }
+ if(brand&&brand.width){
+  let logoH=92,logoW=Math.min(500,logoH*(brand.width/brand.height));
+  x.drawImage(brand,(W-logoW)/2,18,logoW,logoH);
+ }else{
+  x.fillStyle='#ffffff';x.font='900 54px Oswald, Impact, sans-serif';x.textAlign='center';x.fillText('DRAFTCASTER',W/2,78);
+ }
+ x.textAlign='center';
+ x.fillStyle='#e8c766';x.font='900 20px Inter, system-ui, sans-serif';x.fillText('DRAFTCASTER',W/2,132);
+ x.fillStyle='#ffffff';x.font='900 42px Oswald, Impact, sans-serif';x.fillText('2027 NFL MOCK DRAFT',W/2,172);
+ x.fillStyle='#d5e3f4';x.font='800 20px Inter, system-ui, sans-serif';x.fillText('ROUND 1 RESULTS',W/2,200);
+ x.fillStyle='#e8c766';x.font='800 18px Inter, system-ui, sans-serif';x.fillText(round1DateLabel(),W/2,226);
+ x.fillStyle='#ffffff';x.font='900 26px Inter, system-ui, sans-serif';x.fillText('nfldraftcaster.com',W/2-168,260);
+ x.fillStyle='#e8c766';x.fillText('@nfldraftcaster',W/2+176,260);
+ let colW=740,leftX=40,rightX=820,topY=284,footerTop=H-92,rowH=Math.floor((footerTop-topY)/16);
  function drawCol(list,px){
-  x.fillStyle='#d3b56b';x.font='900 26px Arial';
-  x.fillText(list[0]&&list[0].pick<=16?'PICKS 1-16':'PICKS 17-32',px,top);
   list.forEach((rec,i)=>{
-   let y=top+28+i*rowH;
-   x.fillStyle=i%2?'#0d273f':'#102b46';x.fillRect(px,y,colW,rowH-8);
-   x.fillStyle='#e8c766';x.font='900 32px Arial';x.fillText(String(rec.pick),px+16,y+48);
+   let y=topY+i*rowH;
+   x.fillStyle=i%2===0?'#0b213d':'#0a1c34';
+   drawRoundRect(x,px,y,colW,rowH-8,10);x.fill();
+   x.textAlign='left';
+   x.fillStyle='#e8c766';x.font='900 28px Inter, system-ui, sans-serif';
+   x.fillText(String(rec.pick),px+16,y+Math.round(rowH*.42));
    let color=ROUND1_TEAM_COLORS[rec.team]||'#17365c';
-   x.fillStyle=color;x.fillRect(px+70,y+18,78,36);
-   x.fillStyle=round1PillText(color);x.font='900 22px Arial';x.textAlign='center';x.fillText(rec.team,px+109,y+44);x.textAlign='left';
-   x.fillStyle='#fff';x.font='800 28px Arial';x.fillText(fitCanvasText(x,rec.player.name,colW-180),px+162,y+44);
-   x.fillStyle='#bcd0ea';x.font='700 22px Arial';
-   let meta=`${rec.player.position}  ·  ${rec.player.school}`;
+   drawRoundRect(x,px+68,y+16,70,28,14);
+   x.fillStyle=color;x.fill();
+   x.strokeStyle='#ffffff55';x.lineWidth=1;x.stroke();
+   x.fillStyle=round1PillText(color);x.font='900 16px Inter, system-ui, sans-serif';x.textAlign='center';
+   x.fillText(rec.team,px+103,y+36);
+   x.textAlign='left';
    let via=pickTradeNote(rec);
-   x.fillText(fitCanvasText(x,meta,via?colW-250:colW-180),px+162,y+80);
+   let nameMax=via?colW-290:colW-176;
+   x.fillStyle='#ffffff';x.font='800 24px Inter, system-ui, sans-serif';
+   x.fillText(fitCanvasText(x,rec.player.name,nameMax),px+152,y+Math.round(rowH*.40));
+   x.fillStyle='#bcd0ea';x.font='700 18px Inter, system-ui, sans-serif';
+   x.fillText(fitCanvasText(x,rec.player.position+'  ·  '+rec.player.school,nameMax),px+152,y+Math.round(rowH*.70));
    if(via){
-    x.fillStyle='#e8c766';x.font='800 18px Arial';x.textAlign='right';x.fillText(fitCanvasText(x,via,150),px+colW-16,y+80);x.textAlign='left';
+    x.font='800 14px Inter, system-ui, sans-serif';
+    let tw=Math.min(156,Math.max(72,x.measureText(via).width+18));
+    let tx=px+colW-tw-14;
+    drawRoundRect(x,tx,y+22,tw,26,13);
+    x.fillStyle='#7a1f1f';x.fill();
+    x.fillStyle='#ffffff';x.textAlign='center';
+    x.fillText(fitCanvasText(x,via,tw-10),tx+tw/2,y+40);
+    x.textAlign='left';
    }
   });
  }
  drawCol(rows.filter(r=>r.pick<=16),leftX);
  drawCol(rows.filter(r=>r.pick>=17),rightX);
- x.fillStyle='#071324';x.fillRect(0,H-78,W,78);
- x.fillStyle='#d3b56b';x.fillRect(0,H-78,W,4);
- x.fillStyle='#fff';x.font='900 28px Arial';x.textAlign='center';x.fillText('DRAFTCASTER',W/2,H-42);
- x.fillStyle='#e8c766';x.font='800 22px Arial';x.fillText('nfldraftcaster.com',W/2,H-16);x.textAlign='left';
- window.__round1Png={width:W,height:H,picks:rows.length};
+ x.fillStyle='#071324';x.fillRect(0,H-92,W,82);
+ x.fillStyle='#d3b56b';x.fillRect(0,H-92,W,4);
+ x.textAlign='center';
+ x.fillStyle='#ffffff';x.font='900 30px Oswald, Impact, sans-serif';x.fillText('DRAFTCASTER',W/2,H-54);
+ x.fillStyle='#e8c766';x.font='900 24px Inter, system-ui, sans-serif';
+ x.fillText('nfldraftcaster.com     @nfldraftcaster',W/2,H-24);
+ x.setTransform(1,0,0,1,0,0);
+ window.__round1Png={width:c.width,height:c.height,picks:rows.length,scale:2};
  return c;
 }
 function canvasPngBlob(canvas){
@@ -5313,6 +5456,9 @@ function bindTier1Ui(){
  let savedAuto=lsGet('nfldraftcasterAutoShowOffers');
  let tog=$('autoShowOffers');
  if(tog){tog.checked=savedAuto!=='off';tog.onchange=()=>{lsSet('nfldraftcasterAutoShowOffers',tog.checked?'on':'off');if(state)saveDraftState()}}
+ if(!lsGet('nfldraftcasterCpuTrades'))lsSet('nfldraftcasterCpuTrades',defaultCpuTradesOn()?'on':'off');
+ syncCpuTradesUi();
+ document.querySelectorAll('#cpuTradesSeg button').forEach(b=>b.onclick=()=>setCpuTradesOn(b.dataset.cpuTrades==='on'));
  let all=$('all32Btn');if(all)all.onclick=()=>{applyUserTeamsUi(Object.keys(D.teams));let box=$('multiTeamBox');if(box)box.open=true;if(!state&&typeof resetPreDraftBoard==='function'){resetPreDraftBoard();renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining();if(typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen()}};
  let clr=$('clearTeamsBtn');if(clr)clr.onclick=()=>{applyUserTeamsUi([$('team').value]);if(!state&&typeof resetPreDraftBoard==='function'){resetPreDraftBoard();renderTeamSnapshot();if(typeof renderRemaining==='function')renderRemaining();if(typeof refreshPreDraftOffersIfOpen==='function')refreshPreDraftOffersIfOpen()}};
  let grid=$('multiTeamGrid');if(grid)grid.onchange=()=>{
@@ -5425,7 +5571,8 @@ function paintBoardRow(row,p,rec,curPick,team){
   if(!rec)grade.innerHTML='';
   else{
    let undoBtn=(!window.__lobbyLive&&state&&!state.done)?`<button type="button" class="rowundo" data-pick="${p.o}" aria-label="Undo pick ${p.o}">Undo</button>`:'';
-   grade.innerHTML=`<span class="badge">${rec.grade}</span>${undoBtn}`;
+   let hideGrade=typeof isSimAll==='function'&&isSimAll();
+   grade.innerHTML=`${hideGrade?'':`<span class="badge">${rec.grade}</span>`}${undoBtn}`;
   }
  }
 }
@@ -5751,7 +5898,7 @@ function renderHaul(){
  let vets=state?acquiredVeterans(state):[];
  let title=$('haulTitle');
  if(title)title.textContent='YOUR HAUL';
- if(state&&state.simAll){if(title)title.textContent='SIM ALL BOARD';$('grade').textContent=state.log.length?('Board grade '+classGrade()):'';$('haul').innerHTML=state.log.length?state.log.slice().reverse().slice(0,12).map(x=>`<div class="pick"><b>R${x.round} #${x.pick} ${escHtml(x.team)}</b> ${escHtml(x.player.name)} (${escHtml(x.player.position)})</div>`).join(''):'Sim All is running. CPU clubs make every pick.';return}
+ if(state&&state.simAll){if(title)title.textContent='SIM ALL BOARD';$('grade').textContent='';let gb=$('gradeBig');if(gb)gb.textContent='';$('haul').innerHTML=state.log.length?state.log.slice().reverse().slice(0,12).map(x=>`<div class="pick"><b>R${x.round} #${x.pick} ${escHtml(x.team)}</b> ${escHtml(x.player.name)} (${escHtml(x.player.position)})</div>`).join(''):'Sim All is running. CPU clubs make every pick.';return}
  if(!state||(!state.haul.length&&!vets.length)){$('haul').textContent='No picks yet.';$('grade').textContent='';return}
  $('grade').textContent=state.haul.length?('Class grade '+classGrade()):'';
  let count=vets.length?`<div class="small haulcount">${escHtml(haulCountLabel(state))}</div>`:'';
@@ -6434,6 +6581,7 @@ function cpuTradePackage(target,buyerPick){
 window.maybeCpuTrade=maybeCpuTrade;
 function maybeCpuTrade(pick){
   if(!state||pick._cpuTradeChecked)return;pick._cpuTradeChecked=true;
+  if(typeof cpuTradesOn==='function'&&!cpuTradesOn())return;
   if(isUserTeam(pick.team)||pick.r>2)return;
   let c=chaosVal(),idx=state.idx,done=state.cpuTrades.filter(x=>x.round==pick.r).length;
   let seller=pick.team,sp=D.teams[seller].params;
@@ -6552,7 +6700,7 @@ let chipTimer=setInterval(()=>{
  syncBestFilterChips();
  setInterval(()=>{
    let oc=document.getElementById('offerCount');let n=state?.offers?.length||((typeof preDraft!=='undefined'&&preDraft&&preDraft.offers&&preDraft.offers.length)||0);oc.textContent=n?'('+n+')':'';
-   let gb=document.getElementById('gradeBig');if(gb)gb.textContent=(typeof classGrade=='function'&&classGrade())||'-';
+   let gb=document.getElementById('gradeBig');if(gb)gb.textContent=(typeof isSimAll==='function'&&isSimAll())?'':((typeof classGrade=='function'&&classGrade())||'-');
    let rem=document.getElementById('remaining');
    if(typeof renderRemaining==='function')renderRemaining();
    if(window.__tab!='order'&&state&&isUserTeam(cur()?.team)&&window.__tab=='queue')renderTab();
@@ -6842,6 +6990,7 @@ function syncPause(){
 }
 function syncMenuBits(){
   let sound=$('phoneSoundBtn');if(sound)sound.textContent='Sound: '+(typeof soundOn!=='undefined'&&soundOn?'On':'Off');
+  if(typeof syncCpuTradesUi==='function')syncCpuTradesUi();
   let share=$('phoneShareBtn');if(share)share.disabled=!(state&&state.done);
   let addR=$('phoneAddRoundsBtn');if(addR)addR.hidden=!(state&&state.done&&typeof currentRoundCount==='function'&&currentRoundCount()<7);
   let jump=$('phoneJumpBtn');if(jump)jump.disabled=!(state&&!state.done);
@@ -6898,6 +7047,7 @@ function bind(){
   let newsBtn=$('phoneNewsBtn');if(newsBtn)newsBtn.onclick=()=>{closeSheets();document.querySelector('.dc-toptabs button[data-dc-tab="news"]')?.click()};
   document.querySelectorAll('#phoneSpeedSeg button').forEach(b=>b.onclick=()=>{if(typeof setDraftSpeed==='function')setDraftSpeed(b.dataset.speed);syncMenuBits()});
   let sound=$('phoneSoundBtn');if(sound)sound.onclick=()=>{if(typeof toggleSound==='function')toggleSound();syncMenuBits()};
+  let cpuTradesBtn=$('phoneCpuTradesBtn');if(cpuTradesBtn)cpuTradesBtn.onclick=()=>{if(typeof setCpuTradesOn==='function')setCpuTradesOn(!cpuTradesOn());syncMenuBits()};
   let jump=$('phoneJumpBtn');if(jump)jump.onclick=()=>{closeSheets();if(typeof isSimAll==='function'&&isSimAll()&&typeof simDraft==='function')simDraft();else if(typeof run==='function')run(true)};
   let simRoundBtn=$('phoneSimRoundBtn');if(simRoundBtn)simRoundBtn.onclick=()=>{closeSheets();if(typeof simRound==='function')simRound()};
   let simDraftBtn=$('phoneSimDraftBtn');if(simDraftBtn)simDraftBtn.onclick=()=>{closeSheets();if(typeof simDraft==='function')simDraft()};
@@ -7131,7 +7281,7 @@ function openLegacyTradeLink(){
   let timer=setInterval(()=>{
     tries++;
     let ready=document.getElementById('startSettings')&&!document.getElementById('startSettings').disabled&&typeof openTradeDesk==='function';
-    if(!ready&&tries<80)return;
+    if(!ready&&tries<160)return;
     clearInterval(timer);
     if(!ready)return;
     document.querySelector('.dc-toptabs button[data-dc-tab="sim"]')?.click();
@@ -7139,6 +7289,7 @@ function openLegacyTradeLink(){
     clearLegacyTradeLink();
   },150);
 }
+window.openLegacyTradeLink=openLegacyTradeLink;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openLegacyTradeLink);
 else openLegacyTradeLink();
 window.addEventListener('hashchange',()=>{if(legacyTradeRequest())openLegacyTradeLink()});

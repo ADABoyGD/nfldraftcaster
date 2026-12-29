@@ -206,7 +206,8 @@ async function main() {
       await setViewport(page, viewport.width, viewport.height, viewport.mobile);
       await waitFor(page, 'document.querySelectorAll(".order-row").length === 32');
       if (viewport.path.includes('howboutwow')) {
-        await waitFor(page, 'document.body.classList.contains("hbw-nav")');
+        const neutral = await evaluate(page, '!document.documentElement.classList.contains("hbw-nav") && !document.body.classList.contains("hbw-nav") && !document.querySelector("header.hbw-top")');
+        if (!neutral) throw new Error(viewport.name + ' should stay neutral with no How Bout Wow header');
       }
       const snap = await evaluate(page, `(() => {
         function rect(el) {

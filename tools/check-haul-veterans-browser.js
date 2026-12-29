@@ -302,7 +302,7 @@ async function main() {
     await page.send('Page.enable');
     await setViewport(page, 1280, 800, false);
     await page.send('Page.navigate', { url: origin + '/?from=howboutwow' });
-    await waitFor(page, 'document.getElementById("startSettings") && document.getElementById("startSettings").textContent === "Start Draft" && typeof openTradeDesk === "function"');
+    await waitFor(page, 'document.getElementById("startSettings") && !document.getElementById("startSettings").disabled && document.getElementById("startSettings").textContent === "Start Draft" && typeof openTradeDesk === "function" && document.getElementById("team") && document.getElementById("team").options.length >= 33');
     await evaluate(page, 'window.__consoleErrors=[]; window.addEventListener("error", e => window.__consoleErrors.push(String(e.message||e.error||e))); const _ce=console.error; console.error=function(){window.__consoleErrors.push([].map.call(arguments,String).join(" ")); return _ce.apply(console, arguments)}');
 
     await evaluate(page, `(() => {
@@ -315,9 +315,9 @@ async function main() {
       document.getElementById('speed').value = '0';
       if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
       document.getElementById('proposeBtn').click();
-      return true;
+      return document.getElementById('team').value;
     })()`);
-    await waitFor(page, 'document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && document.querySelectorAll("#tradeRoom .tradechip[data-kind=vet]").length >= 20');
+    await waitFor(page, 'document.getElementById("team") && document.getElementById("team").value === "DAL" && document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && document.querySelectorAll("#tradeRoom .tradechip[data-kind=vet]").length >= 20', 30000);
 
     const acquired = await acquireVeteran(page);
     assert(acquired && acquired.vet && acquired.deal, 'should acquire a rostered veteran before the draft: ' + JSON.stringify(acquired));
@@ -477,7 +477,7 @@ async function main() {
         scrollWidth: document.documentElement.scrollWidth
       };
     })()`);
-    assert(hbw.header, 'from=howboutwow should keep the How Bout Wow header');
+    assert(!hbw.header, 'from=howboutwow should stay neutral with no How Bout Wow header');
     assert(hbw.text && hbw.text.includes(acquired.vet.name) && /VETERAN ACQUISITION/.test(hbw.text), 'howboutwow recap should still show the acquired veteran: ' + hbw.text);
     assert(hbw.scrollWidth <= hbw.width + 1, 'howboutwow recap overflow: ' + JSON.stringify(hbw));
     await screenshot(page, 'haul-veteran-recap-hbw-1280.png');

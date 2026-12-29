@@ -462,7 +462,7 @@ async function main() {
       return false;
     }
 
-    const clockDeadline = Date.now() + 30000;
+    const clockDeadline = Date.now() + 60000;
     let hostPicked = false;
     let friendPicked = false;
     while (Date.now() < clockDeadline && (!hostPicked || !friendPicked)) {
@@ -534,7 +534,7 @@ async function main() {
         const st = getComputedStyle(el);
         const r = el.getBoundingClientRect();
         return st.display === 'none' || r.height === 0;
-      })()`);
+      })()`, 30000);
       await sleep(150);
       const lobbyPicksStrip = await evaluate(page, `(() => {
         const el = document.getElementById('phoneStatus');

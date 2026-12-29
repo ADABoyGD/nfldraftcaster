@@ -10,7 +10,7 @@
 - Buffer routing, separate accounts, never mix: @howboutwow X via its own Buffer account; @gbagnation X via its own Buffer account; @nfldraftcaster X via its own Buffer account; How Bout Wow YouTube/TikTok via the How Bout Wow Buffer account. Do as much Twitter posting via Buffer as possible (stories, promos, standalone insights, raw shorts if upload works). Replies to other accounts stay direct X only and are 403-blocked unless @howboutwow is mentioned or is the author. @gavindawson has no Buffer channel: retweets, quotes, and his DraftCaster promo stay direct.
 - @gavindawson retweets Cowboys News Feed story mains max one per CT day: the strongest story, evening pick. Shorts and promo retweets are unchanged and do not count. No @gavindawson retweet of @howboutwow account-commenting replies or standalone insights.
 - Draft news byline: no byline on any draft news unless written by actual Newbear Lesniewski. Newbair/NewbAIr is repurposed and is never an author; DraftCaster Staff is not a byline either. HBW Staff and Howard Boutwow, Site Host And News Reporter, remain the How Bout Wow Cowboys news bylines.
-- Standalone nfldraftcaster.com is neutral all-32, credit Built by 32Nation, no How Bout Wow branding, header, nav, Howard, or Dallas default, including via ?from=howboutwow, referrer, or session. Our Verdict only.
+- Standalone nfldraftcaster.com stays neutral in branding, credit Built by 32Nation, with no How Bout Wow branding, header, nav, or Howard. How Bout Wow portal clicks default to the Dallas Cowboys team while direct visitors default to No Team (Sim All) (Gavin, Dec 28, 2026). Our Verdict only.
 - Draft order and pick numbers come from Tankathon only, rechecked every run. Never carry a stale pick number; if Tankathon and the site disagree, use a non-pick angle and report the mismatch.
 - No em dashes or emojis in How Bout Wow copy. Verify live/posted/sent state before reporting it.
 
@@ -33,8 +33,9 @@ DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of t
 - Add Rounds / Continue Draft: finish a short mock, then add one round or continue through Round 7.
 - 2027 and 2028 pick inventory: current-year picks and future picks can both move in trades.
 - Recap Draft Insights and Share: class grade, Our Verdict, needs filled, PNG recap card, copy, and share.
-- Full Round 1 download: after the draft finishes, Download Round 1 (PNG) and Copy Round 1 Text export the complete 32-pick board for social posts. Mid-draft, those same actions stay in the phone Menu after pick 32. The older team recap card stays available.
-- Sim All and Sim Round: Setup can start with No Team (Sim All) so CPU clubs make every pick. Sim Round finishes the current round, and Sim Draft or Jump advances CPU picks. In team mode, Sim Round stops if you are on the clock so you can still make that selection.
+- Full Round 1 download: after the draft finishes, Download Round 1 (PNG) and Copy Round 1 Text export the complete 32-pick board for social posts. The PNG uses the DraftCaster branded Round 1 graphic look with logo, site, and handle callouts. Mid-draft, those same actions stay in the phone Menu after pick 32. The older team recap card stays available.
+- Setup default team: a direct nfldraftcaster.com visit starts on No Team (Sim All). A How Bout Wow portal visit, via from=howboutwow, a How Bout Wow referrer, or the portal session flag, starts on Dallas Cowboys with CPU Trades On and single-team grades. Users can still pick any team.
+- Sim All and Sim Round: Setup can start with No Team (Sim All) so CPU clubs make every pick. Sim All runs hide pick grades and class grades. Setup and the phone Menu include a CPU Trades On/Off toggle. Off keeps picks on the synced draft order, including the real via tags. Sim All defaults CPU Trades Off, and single-team drafts default On. Sim Round finishes the current round, and Sim Draft or Jump advances CPU picks. In team mode, Sim Round stops if you are on the clock so you can still make that selection.
 - Multi-Team / All-32 mode: control more than one team, or every team, in a single draft.
 - Auto-Show Trade Offers toggle: keep on-the-clock offers automatic, or review them only when you ask.
 - Ranking Updates modal: dated board notes, risers, fallers, and source freshness.
@@ -303,7 +304,7 @@ These rules apply to Profiler/Draftcaster, Lil Webby, Muse, and every other bot 
 - Role details stay in the UI. Never restore mock/thin/count labels. Grading label is Our Verdict.
 - Share links are origin-based `/#r=...`.
 - News story share links are origin-based `/news/<story-id>/`. Do not share `/#news/<story-id>` on social or in texts.
-- Neutral all-32 default: query team, saved team, otherwise No. 1 pick team. No Dallas default from How Bout Wow referrer or ?from=howboutwow.
+- Setup default: query team, then saved team, then Dallas Cowboys for a How Bout Wow portal visit, otherwise No Team (Sim All). Branding stays neutral.
 - No em dashes in public copy. No team or NFL logos.
 - Read `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` before editing `veterans.json`, pre-draft trading, Trade Room rumor tags, or War Room artwork. Keep the public 14-key roster schema.
 

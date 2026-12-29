@@ -206,9 +206,18 @@ async function main() {
     await setViewport(page, 1280, 800, false);
     await sleep(150);
 
-    await page.send('Page.navigate', { url: origin + '/#trades' });
+    await page.send('Page.navigate', { url: origin + '/' });
     await waitFor(page, 'document.getElementById("startSettings") && typeof openTradeDesk === "function"');
-    await waitFor(page, 'document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && !document.getElementById("v2").classList.contains("roomhidden")');
+    await evaluate(page, `(() => {
+      const team = document.getElementById('team');
+      team.value = 'DAL';
+      team.dispatchEvent(new Event('change'));
+      return true;
+    })()`);
+    await page.send('Page.navigate', { url: origin + '/#trades' });
+    await waitFor(page, 'document.getElementById("startSettings") && !document.getElementById("startSettings").disabled && typeof openTradeDesk === "function" && document.getElementById("team") && document.getElementById("team").value === "DAL"');
+    await evaluate(page, 'if (typeof window.openLegacyTradeLink === "function") window.openLegacyTradeLink(); true');
+    await waitFor(page, 'document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && !document.getElementById("v2").classList.contains("roomhidden")', 30000);
     const legacy = await evaluate(page, `({
       tabs: document.querySelectorAll('.dc-toptabs button').length,
       room: document.getElementById('v2') && document.getElementById('v2').dataset.room,
