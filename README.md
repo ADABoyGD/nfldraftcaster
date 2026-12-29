@@ -1,5 +1,20 @@
 # NFL DraftCaster
 
+## Gavin standing rules (Dec 27-28, 2026, supersede older instructions)
+
+- Canonical repos only: How Bout Wow is `ADABoyGD/howboutwow-site` main; standalone DraftCaster is `ADABoyGD/nfldraftcaster` main. `ozone503-maker/howboutwow-site` and `ADABoyGD/howboutwow-sim-machine` are dormant: never write, commit, or sync from them. If a canonical write fails, report the blocker; no fallback repo.
+- Clutter rule: optimize every build for removing clutter. No footer, nav, disclaimer, duplicate label, or explanatory paragraph above or inside a working tool, game, or draft view. Controls and the actual task first, fully visible on phone and desktop; scrollable panels need mouse-wheel scroll with visible scrollbars. Verify the started/active state, not just the landing page. When in doubt, cut it.
+- Approval gates: nothing public, posted, sent, paid, or irreversible without Gavin approval for that exact batch/copy, except clear breaking Cowboys News Feed items and pre-approved scheduled series under their stated rules. Shorts and long-form episode blogs need Gavin batch approval before upload/publish. Tier B news asks Gavin first.
+- Cowboys News Feed: no daily story limit, no padding, dedupe. No live game-flow stories: no score, drive, halftime, momentum, or stat-line stories while a game is in progress, not even as Tier B asks. During games only breaking injury, roster, or concrete breaking news; postgame consequences after the final.
+- Two-post story format on all channels: main post is the hottest quote or angle as a cliffhanger tease, not a headline label, no link in main, no byline or Howard name, ends "Link in replies." Reply carries the link. Independent @nfldraftcaster live draft-order event tweets are the single-post exception (graphic plus link).
+- Buffer routing, separate accounts, never mix: @howboutwow X via its own Buffer account; @gbagnation X via its own Buffer account; @nfldraftcaster X via its own Buffer account; How Bout Wow YouTube/TikTok via the How Bout Wow Buffer account. Do as much Twitter posting via Buffer as possible (stories, promos, standalone insights, raw shorts if upload works). Replies to other accounts stay direct X only and are 403-blocked unless @howboutwow is mentioned or is the author. @gavindawson has no Buffer channel: retweets, quotes, and his DraftCaster promo stay direct.
+- @gavindawson retweets Cowboys News Feed story mains max one per CT day: the strongest story, evening pick. Shorts and promo retweets are unchanged and do not count. No @gavindawson retweet of @howboutwow account-commenting replies or standalone insights.
+- Draft news byline: no byline on any draft news unless written by actual Newbear Lesniewski. Newbair/NewbAIr is repurposed and is never an author; DraftCaster Staff is not a byline either. HBW Staff and Howard Boutwow, Site Host And News Reporter, remain the How Bout Wow Cowboys news bylines.
+- Standalone nfldraftcaster.com is neutral all-32, credit Built by 32Nation, no How Bout Wow branding, header, nav, Howard, or Dallas default, including via ?from=howboutwow, referrer, or session. Our Verdict only.
+- Draft order and pick numbers come from Tankathon only, rechecked every run. Never carry a stale pick number; if Tankathon and the site disagree, use a non-pick angle and report the mismatch.
+- No em dashes or emojis in How Bout Wow copy. Verify live/posted/sent state before reporting it.
+
+
 Standalone DraftCaster site for nfldraftcaster.com: The Ultimate NFL Draft Simulator.
 
 Live URL: [https://nfldraftcaster.com](https://nfldraftcaster.com)
@@ -19,7 +34,7 @@ DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of t
 - 2027 and 2028 pick inventory: current-year picks and future picks can both move in trades.
 - Recap Draft Insights and Share: class grade, Our Verdict, needs filled, PNG recap card, copy, and share.
 - Full Round 1 download: after the draft finishes, Download Round 1 (PNG) and Copy Round 1 Text export the complete 32-pick board for social posts. The PNG uses the DraftCaster branded Round 1 graphic look with logo, site, and handle callouts. Mid-draft, those same actions stay in the phone Menu after pick 32. The older team recap card stays available.
-- Setup default team: a direct nfldraftcaster.com visit starts on No Team (Sim All). A How Bout Wow portal visit, using the same from=howboutwow, referrer, and session detection as the HBW header, still starts on Dallas Cowboys. Users can still pick any team.
+- Setup default team: a fresh nfldraftcaster.com visit starts on No Team (Sim All), including visits that arrive with from=howboutwow. Standalone DraftCaster stays neutral and does not default to Dallas. Users can still pick any team.
 - Sim All and Sim Round: Setup can start with No Team (Sim All) so CPU clubs make every pick. Sim All runs hide pick grades and class grades. Setup and the phone Menu include a CPU Trades On/Off toggle. Off keeps picks on the synced draft order, including the real via tags. Sim All defaults CPU Trades Off, and single-team drafts default On. Sim Round finishes the current round, and Sim Draft or Jump advances CPU picks. In team mode, Sim Round stops if you are on the clock so you can still make that selection.
 - Multi-Team / All-32 mode: control more than one team, or every team, in a single draft.
 - Auto-Show Trade Offers toggle: keep on-the-clock offers automatic, or review them only when you ask.
@@ -61,7 +76,7 @@ npm run harvest-gsc
 
 ## DraftCaster News production rule
 
-Every DraftCaster news story must include at least one verified player headshot or a real embedded tweet for production value. That rule covers news cards and briefs plus full DraftCaster Staff columns in `news/news_hub_feed.json`.
+Every DraftCaster news story must include at least one verified player headshot or a real embedded tweet for production value. That rule covers news cards and briefs plus full columns in `news/news_hub_feed.json`.
 
 ### Headshot schema
 
@@ -100,11 +115,22 @@ Use a real public `https://x.com/{user}/status/{id}` or `https://twitter.com/{us
 ### Writing and SEO rules
 
 - Sharp click-worthy titles under about 60 characters.
+- Headlines must be click-baity and create a curiosity gap. Tease the key name, move, or number instead of giving away the whole story in the headline. Example: "One Cowboys Need Just Jumped to the Top of Our Board" rather than "Cowboys Now Projected to Take LB X at Pick 20". Headlines must still be accurate, with no false or misleading claims. The story body and `og:description` deliver the payoff. Do not rewrite existing published headlines unless the change is trivial. Share cards may use the clickbait headline.
 - Meta descriptions 120-155 characters.
 - No em dashes in headlines, descriptions, or story copy.
 - Verified facts only. Do not invent quotes, stats, tweet URLs, ranks, or image URLs.
 - If a player is not in the top-300 tracked file, say so plainly.
 - `npm run check` fails when a brief or column is missing both a verified headshot and a real tweet.
+
+### News share URLs
+
+Crawlers never see hash routes such as `/#news/2026-12-28-08`. Share a story with:
+
+`https://nfldraftcaster.com/news/<story-id>/`
+
+Example: [https://nfldraftcaster.com/news/2026-12-28-08/](https://nfldraftcaster.com/news/2026-12-28-08/)
+
+That URL serves HTML without JavaScript, including story-specific `og:title`, `og:description`, `og:image`, `og:url`, `twitter:card=summary_large_image`, and matching Twitter title, description, and image tags. The 1200x630 share card is `/news/<story-id>/og.png` and uses the story headshot when one exists, otherwise a branded headline card. Humans who open the share URL land on the existing news reader. `#news/<story-id>` and `/news/#story-<story-id>` keep working. In-site Share and Copy link buttons use the `/news/<story-id>/` URL.
 
 ## Rankings, Data Refresh & Bot Operating Rules
 
@@ -277,7 +303,8 @@ These rules apply to Profiler/Draftcaster, Lil Webby, Muse, and every other bot 
 - Keep 32 teams, 257 picks, and 552 tracked prospects unless a documented board rebuild changes those counts.
 - Role details stay in the UI. Never restore mock/thin/count labels. Grading label is Our Verdict.
 - Share links are origin-based `/#r=...`.
-- Neutral all-32 default: query team, saved team, How Bout Wow referrer Dallas, otherwise No. 1 pick team.
+- News story share links are origin-based `/news/<story-id>/`. Do not share `/#news/<story-id>` on social or in texts.
+- Neutral all-32 default: query team, saved team, otherwise No. 1 pick team. No Dallas default from How Bout Wow referrer or ?from=howboutwow.
 - No em dashes in public copy. No team or NFL logos.
 - Read `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` before editing `veterans.json`, pre-draft trading, Trade Room rumor tags, or War Room artwork. Keep the public 14-key roster schema.
 
@@ -320,3 +347,7 @@ Gavin supplied new DraftCaster art Dec 24, 2026. Canonical variants:
 header/recap logo, `assets/draftcaster-og.jpg` social card,
 `assets/draftcaster-icon.jpg` favicon. Recap/share cards must carry the
 logo prominently plus NFLDRAFTCASTER.COM and the war room tagline.
+
+## Draft news byline rule (Gavin, Dec 28, 2026)
+
+No byline on any draft news unless it was written by actual Newbear Lesniewski. Do not use Newbair, NewbAIr, or DraftCaster Staff as a byline or author. The Newbair name is being repurposed and must not be used as an author. HBW Staff and Howard Boutwow bylines on How Bout Wow Cowboys news are unchanged.

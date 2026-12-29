@@ -477,7 +477,7 @@ async function main() {
         scrollWidth: document.documentElement.scrollWidth
       };
     })()`);
-    assert(hbw.header, 'from=howboutwow should keep the How Bout Wow header');
+    assert(!hbw.header, 'from=howboutwow should stay neutral with no How Bout Wow header');
     assert(hbw.text && hbw.text.includes(acquired.vet.name) && /VETERAN ACQUISITION/.test(hbw.text), 'howboutwow recap should still show the acquired veteran: ' + hbw.text);
     assert(hbw.scrollWidth <= hbw.width + 1, 'howboutwow recap overflow: ' + JSON.stringify(hbw));
     await screenshot(page, 'haul-veteran-recap-hbw-1280.png');

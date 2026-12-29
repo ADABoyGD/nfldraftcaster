@@ -191,6 +191,9 @@ async function main() {
   const html = require('fs').readFileSync(join(root, 'index.html'), 'utf8');
   if (html.includes('\u2014')) throw new Error('em dash found in index.html');
   if (!html.includes('No Team (Sim All)')) throw new Error('Sim All setup option missing');
+  if (html.includes('id="simAllHint"') || html.includes('No team selected. CPU clubs make every pick')) {
+    throw new Error('Sim All setup should not show the No team selected helper paragraph');
+  }
   if (!html.includes('Download Round 1 (PNG)')) throw new Error('Round 1 PNG download missing');
   if (html.includes('id="round1ExportBar"') || html.includes('id="liveRound1PngBtn"')) throw new Error('Live Round 1 export bar should stay off the active draft room');
   if (!html.includes('id="simRoundBtn"')) throw new Error('Sim Round control missing');
@@ -240,9 +243,9 @@ async function main() {
     const hbwDefault = await evaluate(hbwSetup.page, `({
       team: document.getElementById('team').value,
       hbw: document.documentElement.classList.contains('hbw-nav'),
-      cpuOn: !!(document.querySelector('#cpuTradesSeg button[data-cpu-trades="on"]') || {}).classList.contains('sel')
+      cpuOff: !!(document.querySelector('#cpuTradesSeg button[data-cpu-trades="off"]') || {}).classList.contains('sel')
     })`);
-    assert(hbwDefault.team === 'DAL' && hbwDefault.hbw && hbwDefault.cpuOn, 'How Bout Wow Setup should default to Dallas with CPU Trades On: ' + JSON.stringify(hbwDefault));
+    assert(hbwDefault.team === 'SIM' && !hbwDefault.hbw && hbwDefault.cpuOff, 'How Bout Wow Setup should stay neutral and default to No Team (Sim All): ' + JSON.stringify(hbwDefault));
     await closePage(launched.debugPort, hbwSetup.page, hbwSetup.target);
 
     const setup360 = await openPage(launched.debugPort, origin + '/');

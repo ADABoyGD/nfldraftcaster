@@ -163,7 +163,7 @@
       id: b.id,
       headline: b.title,
       category: (b.tags && b.tags[0]) || 'Column',
-      source: 'DraftCaster Staff',
+      source: '',
       published: b.published,
       byline: b.byline || '',
       dek: firstDek(b.body_markdown),
@@ -191,8 +191,25 @@
     return normalizeStories().find(s => s.id === id) || null;
   }
 
+  function storySharePath(id){
+    return '/news/' + encodeURIComponent(id) + '/';
+  }
+
+  function storyShareUrl(id){
+    return location.origin + storySharePath(id);
+  }
+
+  function storyIdFromPath(){
+    const m = String(location.pathname || '').match(/^\/news\/([^/]+)\/?$/);
+    if (!m) return '';
+    const id = decodeURIComponent(m[1]);
+    if (!id || id === 'index.html' || id === 'news_hub_feed.json') return '';
+    return id;
+  }
+
   function storyHref(id){
-    return document.body.classList.contains('news-page') ? '#story-' + encodeURIComponent(id) : '#news/' + encodeURIComponent(id);
+    if (document.body.classList.contains('news-page')) return storySharePath(id);
+    return '#news/' + encodeURIComponent(id);
   }
 
   function metaLine(item, withTime){
@@ -221,7 +238,7 @@
         <span class="nc-kicker"><span>${esc(item.category)}</span><span>${esc(relTime(item.published))}</span></span>
         <strong class="nc-hero-title">${esc(item.headline)}</strong>
         <span class="nc-dek">${esc(item.dek)}</span>
-        <span class="nc-hero-meta">${esc(item.source || 'DraftCaster Staff')}</span>
+        <span class="nc-hero-meta">${esc(item.source || '')}</span>
       </span>
     </a>`;
   }
@@ -268,7 +285,7 @@
 
   function readerHtml(story){
     if (!story) return '';
-    const byline = story.byline ? `<p class="nc-reader-byline">${esc(story.byline)}</p>` : '';
+    const byline = (story.byline && /Newbear Lesniewski/.test(story.byline)) ? `<p class="nc-reader-byline">${esc(story.byline)}</p>` : '';
     const body = story.kind === 'blog' ? md(story.body) : `<p>${esc(story.body)}</p>`;
     const context = story.context ? `<aside class="nc-context"><b>DraftCaster Context</b>${esc(story.context)}</aside>` : '';
     const sources = (story.sources || []).filter(Boolean);
@@ -280,11 +297,16 @@
       <article class="nc-reader open" id="blog-reader" role="dialog" aria-modal="true" aria-labelledby="ncReaderTitle">
         <div class="nc-reader-bar">
           <button type="button" class="nc-back" data-close-story>Back to Headlines</button>
+          <div class="nc-share">
+            <button type="button" data-share-story>Share</button>
+            <button type="button" class="ghost" data-copy-story>Copy link</button>
+          </div>
+          <span class="nc-share-status" data-share-status aria-live="polite"></span>
         </div>
         <p class="nc-kicker"><span>${esc(story.category)}</span><span>${esc(fmtCT(story.published))}</span></p>
         <h2 id="ncReaderTitle">${esc(story.headline)}</h2>
         ${byline}
-        <p class="nc-reader-source">${esc(story.source || 'DraftCaster Staff')}</p>
+        <p class="nc-reader-source">${esc(story.source || '')}</p>
         ${headshotsHtml(story.media)}
         <div class="nc-body">${body}</div>
         ${context}
@@ -354,6 +376,60 @@
     return '';
   }
 
+  function bootStoryId(){
+    return window.DC_NEWS_STORY_ID || storyIdFromPath() || storyIdFromHash(currentHash());
+  }
+
+  function setStoryUrl(id, mode){
+    const newsPage = document.body.classList.contains('news-page');
+    if (newsPage) {
+      const next = id ? storySharePath(id) : '/news/';
+      const url = next + location.search;
+      if (location.pathname + location.search !== url) {
+        if (mode === 'push') history.pushState({ ncNews: true, story: id || null }, '', url);
+        else history.replaceState({ ncNews: true, story: id || null }, '', url);
+      }
+      return;
+    }
+    if (id) setHash('news/' + id, mode || 'replace');
+    else setHash('news', mode || 'replace');
+  }
+
+  async function shareStory(id){
+    const story = findStory(id);
+    const url = storyShareUrl(id);
+    const title = story ? story.headline : 'DraftCaster news';
+    const statuses = document.querySelectorAll('[data-share-status]');
+    const setStatus = text => statuses.forEach(el => { el.textContent = text; });
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, text: title, url });
+        setStatus('Share sheet opened.');
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus('Share link copied.');
+    } catch (_) {
+      setStatus(url);
+    }
+  }
+
+  async function copyStoryLink(id){
+    const url = storyShareUrl(id);
+    const statuses = document.querySelectorAll('[data-share-status]');
+    const setStatus = text => statuses.forEach(el => { el.textContent = text; });
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus('Share link copied.');
+    } catch (_) {
+      setStatus(url);
+    }
+  }
+
   function setTab(name){
     document.querySelectorAll('.dc-toptabs button').forEach(b => b.classList.toggle('sel', b.dataset.dcTab === name));
     document.body.classList.toggle('news-open', name === 'news');
@@ -363,7 +439,7 @@
     if (typeof window.closePreDraftTrades === 'function') window.closePreDraftTrades();
     if (name === 'news') {
       loadNews().then(() => {
-        const id = storyIdFromHash(currentHash());
+        const id = bootStoryId();
         openStoryId = id && findStory(id) ? id : null;
         render();
       }).catch(() => {});
@@ -378,9 +454,11 @@
     const newsPage = document.body.classList.contains('news-page');
     if (id) {
       openStoryId = id;
-      setHash(newsPage ? 'story-' + id : 'news/' + id, mode || 'replace');
+      setStoryUrl(id, mode || 'replace');
+    } else if (newsPage) {
+      setStoryUrl('', mode || 'replace');
     } else {
-      setHash(newsPage ? '' : 'news', mode || 'replace');
+      setHash('news', mode || 'replace');
     }
     setTab('news');
     window.scrollTo(0, 0);
@@ -457,6 +535,8 @@
       if (chip) { filter = chip.dataset.filter; visibleCount = PAGE_SIZE; openStoryId = null; openNews(); return; }
       if (e.target.closest('[data-more-headlines]')) { visibleCount += PAGE_SIZE; render(); return; }
       if (e.target.closest('[data-close-story]')) { closeStory(); return; }
+      if (e.target.closest('[data-share-story]')) { shareStory(openStoryId); return; }
+      if (e.target.closest('[data-copy-story]')) { copyStoryLink(openStoryId); return; }
       const storyLink = e.target.closest('[data-story]');
       if (storyLink) { e.preventDefault(); openStory(storyLink.dataset.story); return; }
       const pr = e.target.closest('[data-rank]');
@@ -471,10 +551,16 @@
 
   function bootFromHash(){
     const h = currentHash();
+    const pathId = storyIdFromPath();
+    if (pathId) {
+      openNews(pathId);
+      return;
+    }
     if (h === 'news' || h.startsWith('news/') || h.startsWith('story-')) {
       const id = storyIdFromHash(h);
       openNews(id);
     } else if (h === 'trades' || h === 'pre-draft-trades' || h === 'predraft-trades' || h === 'predraft') openTrades();
+    else if (document.body.classList.contains('news-page') && !h) openNews();
     else if (openStoryId && document.body.classList.contains('news-open')) openNews();
   }
 
@@ -507,14 +593,14 @@
     const rail=$('draftNewsRail'); if(!rail) return;
     loadNews().then(()=>{
       const items=normalizeStories().slice(0,4);
-      rail.innerHTML='<div class="nc-rail-head"><h2>Latest NFL Draft News</h2><a href="/news/">All draft news</a></div><div class="nc-rail-grid">'+items.map(b=>`<article class="nc-rail-card"><span class="nc-cat">${esc(b.category)}</span><h3><a href="/news/#story-${esc(b.id)}">${esc(b.headline)}</a></h3><p class="nc-meta">${b.byline ? esc(b.byline) + ' · ' : ''}${esc(b.source)} · ${esc(fmtCT(b.published))}</p><p>${esc(b.dek)}</p></article>`).join('')+'</div>';
+      rail.innerHTML='<div class="nc-rail-head"><h2>Latest NFL Draft News</h2><a href="/news/">All draft news</a></div><div class="nc-rail-grid">'+items.map(b=>`<article class="nc-rail-card"><span class="nc-cat">${esc(b.category)}</span><h3><a href="${esc(storySharePath(b.id))}">${esc(b.headline)}</a></h3><p class="nc-meta">${(b.byline && /Newbear Lesniewski/.test(b.byline)) ? esc(b.byline) + ' · ' : ''}${esc(b.source)} · ${esc(fmtCT(b.published))}</p><p>${esc(b.dek)}</p></article>`).join('')+'</div>';
     }).catch(()=>{});
   }
   function renderHero(){
     const list=$('draftNewsHeroList'); if(!list) return;
     loadNews().then(()=>{
       const items=normalizeStories().slice(0,7);
-      list.innerHTML=items.map(b=>`<li><a href="/news/#story-${esc(b.id)}"><span>${esc(b.category)}</span><strong>${esc(b.headline)}</strong><small>${esc(b.source)} · ${esc(fmtCT(b.published))}</small></a></li>`).join('');
+      list.innerHTML=items.map(b=>`<li><a href="${esc(storySharePath(b.id))}"><span>${esc(b.category)}</span><strong>${esc(b.headline)}</strong><small>${esc(b.source)} · ${esc(fmtCT(b.published))}</small></a></li>`).join('');
     }).catch(()=>{});
   }
   function init(){
@@ -524,8 +610,9 @@
     if(document.body.classList.contains('news-page')){
       document.body.classList.add('news-open');
       loadNews().then(()=>{
-        const id = storyIdFromHash(currentHash());
+        const id = bootStoryId();
         openStoryId = id && findStory(id) ? id : null;
+        if (openStoryId) setStoryUrl(openStoryId, 'replace');
         render();
       }).catch(()=>{});
     }

@@ -1,12 +1,10 @@
 {
   "hub": "NFL Draft News",
-  "reporter": "DraftCaster Staff",
-  "byline_format": "By DraftCaster Staff | NFL Draft News",
   "edition": "Dec. 28 Edition",
   "edition_date": "2026-12-28",
-  "generated_at": "2026-12-28T12:05:00-06:00",
+  "generated_at": "2026-12-28T18:05:00-06:00",
   "timezone": "America/Chicago",
-  "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
+  "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
     "CFP",
     "Declaration",
@@ -24,6 +22,181 @@
   },
   "briefs": [
     {
+      "id": "2026-12-28-08",
+      "category": "Declaration",
+      "headline": "LSU EDGE Princewill Umanmielen Officially Declares for 2027 NFL Draft",
+      "source": "ESPN / Saturday Down South / NOLA.com",
+      "url": "https://www.saturdaydownsouth.com/news/college-football/lsu-star-princewill-umanmielen-officially-declares-for-2027-nfl-draft/",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "LSU defensive end Princewill Umanmielen announced Monday that he is officially declaring for the 2027 NFL Draft. Umanmielen led the Tigers with 9.5 sacks and 14 tackles for loss in his lone season in Baton Rouge after following Lane Kiffin from Ole Miss, having previously started his college career at Nebraska. Ranked No. 53 overall and EDGE8 on the DraftCaster Consensus Big Board, his declaration locks in another proven SEC edge rusher for the Day 2 mix.",
+      "prospects": [
+        "Princewill Umanmielen"
+      ],
+      "also_verified": [
+        "https://x.com/Jordan_Reid/status/2137661377812832304",
+        "https://www.saturdaydownsouth.com/news/college-football/lsu-star-princewill-umanmielen-officially-declares-for-2027-nfl-draft/"
+      ],
+      "prospect_links": [
+        {
+          "name": "Princewill Umanmielen",
+          "consensus_rank": 53,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Princewill Umanmielen",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4917971.png",
+            "alt": "Princewill Umanmielen LSU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Jordan_Reid/status/2137661377812832304",
+            "author": "@Jordan_Reid",
+            "caption": "ESPN's Jordan Reid reports LSU EDGE Princewill Umanmielen is declaring for the 2027 NFL Draft after leading the Tigers with 9.5 sacks."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-09",
+      "category": "Draft Order",
+      "headline": "Ravens Shut Down QB Lamar Jackson for Final Two Games, Putting Baltimore's Top-10 Pick in Play",
+      "source": "ESPN / NFL.com",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Baltimore head coach Jesse Minter confirmed Monday that quarterback Lamar Jackson will not return for the Ravens' final two regular-season games, ending his 2026 campaign. Jackson has not played since suffering a thumb injury in Week 8. At 5-9-1, Baltimore currently sits at No. 10 overall in the 2027 NFL Draft order, just half a game behind 5-10 New Orleans (No. 9) and 5-10 Dallas (No. 8, owned by the Jets), putting the Ravens in position to climb even higher into the top 10 over Weeks 17 and 18.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137696122626044196",
+        "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137696122626044196",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports Ravens head coach Jesse Minter confirmed Lamar Jackson will sit out Baltimore's final two games."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-10",
+      "category": "Stock Watch",
+      "headline": "PFF's Dec. 28 Mock Draft Sends Drew Mestemaker No. 1 to Miami, Six QBs in Round 1",
+      "source": "PFF",
+      "url": "https://www.pff.com/news/2027-nfl-mock-draft-drew-mestemaker-jeremiah-smith-december",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "PFF's Dalton Wasserman released a fresh 2027 first-round mock draft Monday that leans heavily into quarterback demand, projecting six passers in Round 1. Miami selects Oklahoma State QB Drew Mestemaker at No. 1 overall ahead of Ohio State WR Jeremiah Smith (No. 2 to Tennessee), while the Jets use their three first-rounders on Missouri QB Austin Simmons at No. 4, Notre Dame CB Leonard Moore, and Tennessee DL Xavier Gilliam. The projection also slots Arch Manning at No. 20 to Pittsburgh and Ole Miss QB Trinidad Chambliss at No. 26 to Minnesota.",
+      "prospects": [
+        "Drew Mestemaker",
+        "Jeremiah Smith",
+        "Austin Simmons",
+        "Leonard Moore",
+        "Arch Manning",
+        "Trinidad Chambliss"
+      ],
+      "also_verified": [
+        "https://x.com/PFF_College/status/2137617824365641891",
+        "https://www.pff.com/news/2027-nfl-mock-draft-drew-mestemaker-jeremiah-smith-december"
+      ],
+      "prospect_links": [
+        {
+          "name": "Drew Mestemaker",
+          "consensus_rank": 4,
+          "on_board": true
+        },
+        {
+          "name": "Jeremiah Smith",
+          "consensus_rank": 1,
+          "on_board": true
+        },
+        {
+          "name": "Austin Simmons",
+          "consensus_rank": 11,
+          "on_board": true
+        },
+        {
+          "name": "Leonard Moore",
+          "consensus_rank": 3,
+          "on_board": true
+        },
+        {
+          "name": "Arch Manning",
+          "consensus_rank": 31,
+          "on_board": true
+        },
+        {
+          "name": "Trinidad Chambliss",
+          "consensus_rank": 32,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PFF_College/status/2137617824365641891",
+            "author": "@PFF_College",
+            "caption": "PFF College unveils its Dec. 28 2027 NFL Mock Draft featuring Drew Mestemaker at No. 1 to Miami and Austin Simmons at No. 4 to the Jets."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-11",
+      "category": "Injury",
+      "headline": "Monday NFL Injury Fallout: Raiders Lose C Tyler Linderbaum, Browns DT Maliek Collins Tears Achilles, Jets Get Good News on Geno Smith",
+      "source": "NFL.com / ESPN / NFL Network",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "A busy Monday injury slate reshaped late-season depth charts for several teams jockeying for 2027 draft position. Las Vegas (6-9, No. 13) is placing center Tyler Linderbaum on injured reserve for season-ending bicep surgery, while Cleveland (8-7, Nos. 16 and 17) lost starting defensive tackle Maliek Collins to a torn Achilles. In New York, the 6-9 Jets got encouraging news as tests showed quarterback Geno Smith suffered a low-grade MCL sprain and has not been ruled out for Week 17, with Aaron Glenn confirming Smith remains the starter if healthy. Dallas (5-10, pick No. 8 owned by NYJ) also lost CB Shavon Revel Jr. to a fractured ankle and TE Luke Schoonmaker to a season-ending high-ankle sprain.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/RapSheet/status/2137697811517055295",
+        "https://x.com/RapSheet/status/2137674044518563857",
+        "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/RapSheet/status/2137697811517055295",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport reports Jets QB Geno Smith suffered a low-grade MCL sprain and is not ruled out for Week 17."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137674044518563857",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport reports Cowboys TE Luke Schoonmaker suffered a high-ankle sprain and will miss the final two games."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
       "id": "2026-12-28-04",
       "category": "Declaration Watch",
       "headline": "Mark Ingram Reports Ohio State Readying $20M NIL Push to Keep No. 1 Prospect Jeremiah Smith",
@@ -39,7 +212,6 @@
         "https://x.com/fballforeverhq/status/2137588622002192735",
         "https://sports.yahoo.com/college-football/articles/jeremiah-smith-ohio-state-20-172641370.html"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
@@ -84,7 +256,6 @@
         "https://x.com/ChrisYBaldwin/status/2137599781895598250",
         "https://sports.yahoo.com/college-football/articles/weigman-henderson-starts-houston-alamo-170150651.html"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Conner Weigman",
@@ -109,18 +280,18 @@
     {
       "id": "2026-12-28-06",
       "category": "Draft Order",
-      "headline": "Dolphins Weighing Shutting Down QB Malik Willis Ahead of Core Muscle Surgery With No. 1 Pick in Sight",
+      "headline": "Dolphins Officially Shut Down QB Malik Willis for Core Muscle Surgery With No. 1 Pick in Sight",
       "source": "NFL.com / ESPN",
       "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28",
-      "published": "2026-12-28T12:05:00-06:00",
+      "published": "2026-12-28T18:05:00-06:00",
       "event_date": "2026-12-28",
-      "brief": "Miami head coach Jeff Hafley said Monday that quarterback Malik Willis is dealing with soreness after Sunday's loss to the Chargers and will ultimately require surgery on his groin/core muscle injury whether he plays the final two games or not. The 1-14 Dolphins, who sit in pole position for the No. 1 overall pick in the 2027 NFL Draft with 97% to 98% odds, are weighing shutting Willis down for the remainder of the regular season. Quarterback remains Miami's top need on DraftCaster heading into the final two weeks.",
+      "brief": "It is now official: Miami quarterback Malik Willis will undergo core muscle surgery and miss the final two games of the regular season, NFL Network's Ian Rapoport reported Monday afternoon. Kyle McCord, who started five games while Willis was previously on injured reserve with the groin injury, is next up under center for the 1-14 Dolphins as they sit on the doorstep of clinching the No. 1 overall pick in the 2027 NFL Draft. Quarterback remains Miami's top need on DraftCaster heading into the offseason.",
       "prospects": [],
       "also_verified": [
-        "https://x.com/AdamSchefter/status/2137602357055951265",
-        "https://x.com/marcel_lj/status/2137599579763970336"
+        "https://x.com/RapSheet/status/2137668833385295944",
+        "https://x.com/AdamSchefter/status/2137668918328385564",
+        "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -128,14 +299,14 @@
       "embeds": {
         "tweets": [
           {
-            "url": "https://x.com/AdamSchefter/status/2137602357055951265",
-            "author": "@AdamSchefter",
-            "caption": "ESPN's Adam Schefter notes Dolphins QB Malik Willis could be done for the season."
+            "url": "https://x.com/RapSheet/status/2137668833385295944",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport confirms Dolphins QB Malik Willis will have core muscle surgery and miss the rest of the season."
           },
           {
-            "url": "https://x.com/marcel_lj/status/2137599579763970336",
-            "author": "@marcel_lj",
-            "caption": "Dolphins coach Jeff Hafley confirms Malik Willis will need groin/core surgery and Miami is weighing shutting him down."
+            "url": "https://x.com/AdamSchefter/status/2137668918328385564",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter confirms Malik Willis is officially done for the 2026 season."
           }
         ],
         "videos": []
@@ -155,7 +326,6 @@
         "https://x.com/MikeGarafolo/status/2137583356921446626",
         "https://x.com/RapSheet/status/2137583491596664864"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -191,7 +361,6 @@
         "https://x.com/RapSheet/status/2137508012604682615",
         "https://x.com/RapSheet/status/2137510278359372124"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -233,7 +402,6 @@
         "https://x.com/mzenitz/status/2137366496057671912",
         "https://www.saturdaydownsouth.com/news/college-football/future-plans-revealed-for-tennessee-stars-arion-carter-and-mike-matthews-per-reports/"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Mike Matthews",
@@ -278,7 +446,6 @@
         "https://x.com/mzenitz/status/2137354959729418240",
         "https://www.saturdaydownsouth.com/news/college-football/future-plans-revealed-for-tennessee-stars-arion-carter-and-mike-matthews-per-reports/"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Arion Carter",
@@ -323,7 +490,6 @@
         "https://x.com/dpbrugler/status/2137294391895089330",
         "https://x.com/Jordan_Reid/status/2137296783373939005"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -368,7 +534,6 @@
         "https://x.com/AdamSchefter/status/2137299044607352999",
         "https://x.com/RapSheet/status/2137302189379112997"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -404,7 +569,6 @@
         "https://x.com/AdamSchefter/status/2137307571841122391",
         "https://x.com/Schultz_Report/status/2137306846235173363"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -446,7 +610,6 @@
         "https://x.com/BrettGreenberg_/status/2137244648158495024",
         "https://x.com/RollTideMedia/status/2137245248044568799"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Bray Hubbard",
@@ -497,7 +660,6 @@
         "https://x.com/PeteNakos/status/2137239594747703800",
         "https://x.com/mzenitz/status/2137240372505956398"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Brice Pollock",
@@ -547,7 +709,6 @@
         "https://x.com/AdamSchefter/status/2137211294843322463",
         "https://sports.yahoo.com/college-football/articles/report-miami-expected-offer-enough-150212947.html"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Darian Mensah",
@@ -596,7 +757,6 @@
         "https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/schefter-herbert-trade-has-never-come-up-in-la",
         "https://www.espn.com/nfl/story/_/id/50885832/nfl-braces-historically-busy-offseason-qbs"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -630,7 +790,6 @@
         "https://x.com/PeteThamel/status/2136985869441753410",
         "https://x.com/dpbrugler/status/2136988722956833062"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Nick Marsh",
@@ -685,7 +844,6 @@
         "https://x.com/AdamSchefter/status/2137164639897342312",
         "https://x.com/AdamSchefter/status/2137156773295403173"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -725,7 +883,6 @@
         "https://x.com/AdamSchefter/status/2137169603881206023",
         "https://x.com/AdamSchefter/status/2137168629879722324"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Drew Mestemaker",
@@ -778,7 +935,6 @@
       "also_verified": [
         "https://gohuskies.com/sports/football/roster/drew-azzopardi/17644"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Drew Azzopardi",
@@ -824,7 +980,6 @@
       "also_verified": [
         "https://x.com/dpbrugler/status/2136838517409857614"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Zach Lutmer",
@@ -875,7 +1030,6 @@
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://mutigers.com/sports/football/roster/player/robert-woodyard-jr"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Robert Woodyard Jr.",
@@ -924,7 +1078,6 @@
         "https://www.espn.com/nfl/story/_/id/50874851/2026-nfl-philadelphia-eagles-houston-texans-christmas-eve",
         "https://gbnreport.com/"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jordan Seaton",
@@ -988,7 +1141,6 @@
         "https://www.si.com/college/iowa/football/iowa-football-nfl-draft-kade-pieper-zach-lutmer-returning",
         "https://www.espn.com/college-football/story/_/id/50864366/iowa-returning-te-vonnahme-others-2027-seasons"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Kade Pieper",
@@ -1047,7 +1199,6 @@
         "Jeremiah Smith",
         "Drew Mestemaker"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
@@ -1092,7 +1243,6 @@
       "event_date": "2026-12-23",
       "brief": "Chargers coach Jim Harbaugh said his team wants to win like every game when asked about Sunday at Miami. The result carries real draft weight: Miami would pick first today, Los Angeles second, and a Dolphins win would flip the lead in the race for No. 1.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
@@ -1126,7 +1276,6 @@
       "event_date": "2026-12-22",
       "brief": "After Week 15, Miami leads the No. 1 race at 1-13, the Chargers are second at 2-12 and Tennessee is third at 3-11. The Jets hold No. 4 via Indianapolis, No. 11 via Dallas and their own No. 14, while Dallas keeps No. 18 via Green Bay.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
@@ -1162,7 +1311,6 @@
       "prospects": [
         "Ty Benefield"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ty Benefield",
@@ -1208,7 +1356,6 @@
       "also_verified": [
         "https://www.nfl.com/news/oklahoma-state-qb-drew-mestemaker-announces-intention-to-enter-2027-nfl-draft"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Drew Mestemaker",
@@ -1267,7 +1414,6 @@
       "prospects": [
         "Lee Beebe Jr."
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Lee Beebe Jr.",
@@ -1307,7 +1453,6 @@
       "event_date": "2026-12-18",
       "brief": "BYU beat Indiana 31-21 on Friday and earned an A in CBS Sports' first-round grades. Bear Bachmeier completed 15 of 20 passes for 169 yards and three touchdowns and added 73 rushing yards on 21 carries. Indiana QB Josh Hoover threw a 100-yard pick-six on the opening drive.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [
@@ -1353,7 +1498,6 @@
         "Cam Buffington",
         "Dejuan Lane"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ryan Wingo",
@@ -1423,7 +1567,6 @@
         "Luke Montgomery",
         "Austin Siereveld"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
@@ -1471,7 +1614,6 @@
         "Kade Pieper",
         "Deshaun Lee"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Trevor Lauck",
@@ -1542,7 +1684,6 @@
         "Ahmad Moten Sr.",
         "Marquise Lightfoot"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Darian Mensah",
@@ -1611,7 +1752,6 @@
       "also_verified": [
         "https://www.cbssports.com/college-football/news/college-football-playoff-grades-first-round-2026-each-team/"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ryan Wingo",
@@ -1678,7 +1818,6 @@
       "event_date": "2026-12-19",
       "brief": "Florida receiver Vernell Brown III announced he is returning to the Gators next season. He had surgery Dec 2 to repair the PCL in his right knee, with a six- to nine-month recovery. Brown finished 2026 with 17 catches for 271 yards and two scores.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
@@ -1708,7 +1847,6 @@
       "prospects": [
         "Arch Manning"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Arch Manning",
@@ -1747,7 +1885,6 @@
       "also_verified": [
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Kelley Jones",
@@ -1782,7 +1919,6 @@
     {
       "id": "blog-2026-12-26-pieper-iol",
       "title": "Pieper Returns, and the 2027 Interior Line Board Shifts",
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "published": "2026-12-26T16:20:00-06:00",
       "word_count": 362,
       "tags": [
@@ -1864,7 +2000,6 @@
     {
       "id": "blog-2026-12-20-trenches",
       "title": "The CFP Opening Weekend Was Won in the Trenches",
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 279,
       "tags": [
@@ -1951,7 +2086,6 @@
     {
       "id": "blog-2026-12-20-qb-purgatory",
       "title": "Quarterback Purgatory Starts Now: Mestemaker, Manning and the No. 1 Question",
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 332,
       "tags": [
