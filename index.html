@@ -1378,6 +1378,66 @@ body.predraft-board-open #preDraftTrades{display:none!important}
  body.phone-draft #phoneHeaderRestart{font-size:10.5px;padding:0 2px}
  body.phone-draft .phonehead button{font-size:11px}
 }
+/* Dec 29 2026: keep the mobile Restart label centered above older header overrides */
+@media(max-width:768px){
+ body.phone-draft .phonehead#phoneHead,
+ body.phone-draft:not(.hbw-draft-utils) .phonehead#phoneHead,
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) .phonehead#phoneHead{
+  display:grid;
+  align-items:center;
+  justify-items:stretch;
+ }
+ body.phone-draft .phonehead#phoneHead button,
+ body.phone-draft:not(.hbw-draft-utils) .phonehead#phoneHead button,
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) .phonehead#phoneHead button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1;
+  letter-spacing:0;
+  padding-left:4px;
+  padding-right:4px;
+  -webkit-appearance:none;
+  appearance:none;
+ }
+ body.phone-draft .phonehead#phoneHead #phoneHeaderRestart,
+ body.phone-draft:not(.hbw-draft-utils) .phonehead#phoneHead #phoneHeaderRestart,
+ body.phone-draft.hbw-draft-utils:not(.news-open):not(.board-open) .phonehead#phoneHead #phoneHeaderRestart{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  min-width:0;
+  padding:0 4px;
+  font-size:12px;
+  font-weight:900;
+  line-height:1;
+  letter-spacing:0;
+  text-align:center;
+ }
+ body.phone-draft .phonehead#phoneHead #phoneHeaderRestart .phonerestarticon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  width:1em;
+  line-height:1;
+ }
+ body.phone-draft .phonehead#phoneHead #phoneSpeedBtn{
+  padding-left:2px;
+  padding-right:2px;
+ }
+}
+@media(max-width:360px){
+ body.phone-draft .phonehead#phoneHead #phoneHeaderRestart,
+ body.phone-draft:not(.hbw-draft-utils) .phonehead#phoneHead #phoneHeaderRestart{
+  font-size:11px;
+  padding:0 2px;
+  gap:2px;
+ }
+}
 .round1export{display:none!important}
 .round1export[hidden]{display:none!important}
 body.phone-draft .round1export,body.draft-live .round1export{display:none!important}
@@ -1423,7 +1483,7 @@ body.sim-all .gradecard,body.sim-all .draftcomplete .dcgrade{display:none!import
 <span class="phonegrow"></span>
 <button type="button" id="phonePause" aria-label="Pause draft">Pause</button>
 <button type="button" id="phoneHeaderUndo" aria-label="Undo pick" disabled>Undo</button>
-<button type="button" id="phoneHeaderRestart" aria-label="Restart draft">&#8635; Restart</button>
+<button type="button" id="phoneHeaderRestart" aria-label="Restart draft"><span class="phonerestarticon" aria-hidden="true">&#8635;</span><span class="phonerestartlabel">Restart</span></button>
 <button type="button" id="phoneSpeedBtn" aria-haspopup="true" aria-expanded="false" aria-controls="phoneDraftSpeed" aria-label="Draft speed">Med</button>
 </header>
 <div class="phonespeed" id="phoneDraftSpeed" role="group" aria-label="Draft speed">
