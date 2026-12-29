@@ -24,7 +24,7 @@ const rankErrors = validateRanks(d.prospects);
 if (rankErrors.length) fail(rankErrors.join('; '));
 
 const excluded = sources.draftable_pool.dec25_excluded;
-if (excluded.length !== 18) fail('excluded list must contain 18 players, got ' + excluded.length);
+if (excluded.length !== 20) fail('excluded list must contain 20 players, got ' + excluded.length);
 for (const name of excluded) {
   const p = d.prospects.find(x => x.name === name);
   if (!p) fail('missing excluded prospect ' + name);
@@ -43,6 +43,10 @@ if (!perry || perry.draft_status !== 'Returning to school (announced Dec 24, 202
 if (!jkoby || jkoby.draft_status !== 'Returning to school (announced Dec 24, 2026)') fail("J'Koby Williams must be marked returning to school");
 if (!thompson || thompson.draft_status !== 'Returning to school (announced Dec 24, 2026)') fail('Jalen Thompson must be marked returning to school');
 if (!leavitt || leavitt.draft_status !== 'Entering transfer portal (Dec 12, 2026)') fail('Sam Leavitt must be marked entering the transfer portal');
+const hayward = d.prospects.find(p => p.name === 'Koron Hayward' && p.school === 'TCU');
+const strong = d.prospects.find(p => p.name === 'Ian Strong' && p.school === 'California');
+if (!hayward || hayward.draft_status !== 'Entering transfer portal (Dec 28, 2026)') fail('Koron Hayward must be marked entering the transfer portal');
+if (!strong || strong.draft_status !== 'Entering transfer portal (Dec 23, 2026)') fail('Ian Strong must be marked entering the transfer portal');
 const robertsMs = d.prospects.find(p => p.slug === 'ben-roberts-michigan-state');
 const robertsTt = d.prospects.find(p => p.slug === 'ben-roberts');
 if (!robertsMs || robertsMs.school !== 'Michigan State' || robertsMs.position !== 'DT') fail('Michigan State DT Ben Roberts missing');
@@ -59,7 +63,7 @@ const draftable = d.prospects.filter(p => !isOutOfDraft(p));
 if (draftable.length !== d.prospects.length - excluded.length) {
   fail('draftable pool ' + draftable.length + ' != tracked minus excluded ' + (d.prospects.length - excluded.length));
 }
-if (draftable.length !== 534) fail('draftable pool must be 534, got ' + draftable.length);
+if (draftable.length !== 532) fail('draftable pool must be 532, got ' + draftable.length);
 
 const orderSnapPath = sources.sources.find(x => x.id === 'tankathon-order').snapshot;
 if (fs.existsSync(orderSnapPath)) {
