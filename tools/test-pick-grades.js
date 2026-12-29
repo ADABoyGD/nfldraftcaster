@@ -96,6 +96,58 @@ assert.ok(Math.abs(top3Neutral - (82 + (posValue('CB') - 1) * 8)) < 0.05, 'A top
 
 assert.ok(html.includes('function haulPickScore'), 'Overall grades should use the stored new pick scores');
 assert.ok(html.includes('boardPlaceAtPick'), 'Best available rank should be captured at pick time');
+assert.ok(html.includes('grade=pickLetterGrade(score)'), 'Live makePick records should store pickLetterGrade');
+assert.ok(!html.includes('grade=letterGrade(score)'), 'Live makePick records should not store the old 5-letter grade');
+assert.ok(html.includes('displayedPickGrade(rec)'), 'Live draft rows should show the same plus/minus grade as recap');
+assert.ok(html.includes('displayedPickGrade(x)'), 'Haul, copy, export, and My Picks should use displayedPickGrade');
+
+const veltkamp = data.prospects.find(p => p.name === 'Caden Veltkamp');
+assert.ok(veltkamp, 'Caden Veltkamp missing from data.json');
+assert.strictEqual(veltkamp.consensus_rank, 340);
+assert.strictEqual(veltkamp.expected_draft_slot, 340);
+const veltkampPick = (data.picks || []).find(p => p.o === 240);
+assert.ok(veltkampPick && veltkampPick.r === 7, 'Pick 240 should be Round 7 on the current order');
+const veltkampScore = pickScore(240, veltkamp, 0, { bpa: 8, needTier: '', round: veltkampPick.r });
+const veltkampLive = {
+  pick: 240,
+  round: veltkampPick.r,
+  team: veltkampPick.team,
+  player: veltkamp,
+  need: 0,
+  needTier: '',
+  bpa: 8,
+  score: 20,
+  grade: 'F'
+};
+const veltkampLiveGrade = pickLetterGrade(veltkampScore);
+const veltkampRecapGrade = displayedPickGrade(veltkampLive);
+assert.ok(['A+', 'A', 'A-', 'B+', 'B'].includes(veltkampLiveGrade), 'Veltkamp at pick 240 should grade B or better, got ' + veltkampLiveGrade + ' (' + veltkampScore.toFixed(2) + ')');
+assert.strictEqual(veltkampRecapGrade, veltkampLiveGrade, 'Veltkamp live record and recap should show the same letter');
+assert.ok(haulPickScore(veltkampLive) >= 70, 'A stale stored F score should recompute from the current pickScore');
+
+const lateBoardPlayer = { name: 'Late Board', position: 'WR', consensus_rank: 400, expected_draft_slot: 400 };
+const lateOnSlotPlayer = { name: 'Late On Slot', position: 'WR', consensus_rank: 240, expected_draft_slot: 240 };
+const r7ReachScore = pickScore(240, lateBoardPlayer, 0, { bpa: 8, needTier: '' });
+const r7OnSlotScore = pickScore(240, lateOnSlotPlayer, 0, { bpa: 8, needTier: '' });
+assert.ok(Math.abs(r7ReachScore - r7OnSlotScore) < 0.05, 'A Round 7 pick on a player expected at 400 should not take a reach penalty, got ' + r7ReachScore.toFixed(2) + ' vs on-slot ' + r7OnSlotScore.toFixed(2));
+
+const r6ReachScore = pickScore(200, { name: 'R6 Reach', position: 'WR', consensus_rank: 280, expected_draft_slot: 280 }, 0, { bpa: 8, needTier: '' });
+const r6OnSlotScore = pickScore(200, { name: 'R6 Slot', position: 'WR', consensus_rank: 200, expected_draft_slot: 200 }, 0, { bpa: 8, needTier: '' });
+assert.ok(Math.abs(r6ReachScore - r6OnSlotScore) < 0.05, 'A Round 6 reach should not take a reach penalty');
+
+const r5ReachScore = pickScore(150, { name: 'R5 Reach', position: 'WR', consensus_rank: 190, expected_draft_slot: 190 }, 0, { bpa: 8, needTier: '' });
+const r5OnSlotScore = pickScore(150, { name: 'R5 Slot', position: 'WR', consensus_rank: 150, expected_draft_slot: 150 }, 0, { bpa: 8, needTier: '' });
+const r5ReachCost = r5OnSlotScore - r5ReachScore;
+assert.ok(r5ReachCost > 0.4 && r5ReachCost < 4, 'Round 5 reach penalty should be halved and still small, lost ' + r5ReachCost.toFixed(2));
+
+const day3FloorScore = pickScore(120, { name: 'Day 3 Floor', position: 'WR', consensus_rank: 400, expected_draft_slot: 400 }, 0, { bpa: 8, needTier: '' });
+assert.ok(day3FloorScore >= 52, 'A Day 3 skill pick should score at least 52, got ' + day3FloorScore.toFixed(2));
+assert.ok(['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C'].includes(gradeOf(day3FloorScore)), 'Day 3 floor should be C or better');
+
+const r2BigReachPlayer = { name: 'Round 2 Big Reach', position: 'WR', consensus_rank: 120, expected_draft_slot: 120 };
+const r2BigReachScore = pickScore(40, r2BigReachPlayer, 0, { bpa: 8, needTier: '' });
+const r2BigReachGrade = gradeOf(r2BigReachScore);
+assert.ok(['D+', 'D', 'F'].includes(r2BigReachGrade), 'A Round 2 big reach should still grade poorly, got ' + r2BigReachGrade + ' (' + r2BigReachScore.toFixed(2) + ')');
 
 console.log('pick grade examples');
 console.log('Smith No. 2 TEN Critical WR best available: ' + smithScore.toFixed(2) + ' ' + smithGrade);
@@ -107,4 +159,7 @@ console.log('Late small reach pick 120 expected 132: ' + lateSmallReachScore.toF
 console.log('Early big reach pick 5 expected 17: ' + earlyBigReachScore.toFixed(2) + ' ' + earlyBigReachGrade + ' (cost ' + earlyBigReachCost.toFixed(2) + ')');
 console.log('Steal pick 100 expected 60: ' + stealScore.toFixed(2) + ' ' + stealGrade);
 console.log('Kicker Round 2 pick 40: ' + kickerScore.toFixed(2) + ' ' + gradeOf(kickerScore));
+console.log('Veltkamp Round 7 pick 240: ' + veltkampScore.toFixed(2) + ' ' + veltkampLiveGrade + ' recap ' + veltkampRecapGrade);
+console.log('Round 7 expected 400 at pick 240: ' + r7ReachScore.toFixed(2) + ' ' + gradeOf(r7ReachScore));
+console.log('Round 2 big reach pick 40 expected 120: ' + r2BigReachScore.toFixed(2) + ' ' + r2BigReachGrade);
 console.log('test-pick-grades: ok');

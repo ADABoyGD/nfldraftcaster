@@ -2151,23 +2151,45 @@ function needTierOf(team,pos){
  let n=(t.needs||[]).find(x=>x.pos===pos);
  return n&&n.tier?String(n.tier):'';
 }
+function pickRound(pickNo,extra){
+ extra=extra||{};
+ if(extra.round!=null&&!Number.isNaN(+extra.round)&&+extra.round>0)return +extra.round;
+ let n=+pickNo||0;
+ if(typeof D!=='undefined'&&D&&Array.isArray(D.picks)){
+  for(let i=0;i<D.picks.length;i++){if(D.picks[i]&&D.picks[i].o==n)return +D.picks[i].r||0}
+ }
+ return 0;
+}
 function pickScore(pickNo,player,need,extra){
  extra=extra||{};
  let exp=Math.max(1,expectedSlot(player)),pick=Math.max(1,+pickNo||1);
+ let round=pickRound(pick,extra);
  let r=Math.log(pick/exp),rel;
  if(r>=0)rel=Math.min(12,20*r);
  else{let x=-r;rel=Math.max(-55,-(10*x+22*x*x))}
+ if(round>=6&&rel<0)rel=0;
+ else if(round===5&&rel<0)rel=rel/2;
  let bpa=+extra.bpa||0;
  let bpaBonus=bpa===1?4:(bpa>=2&&bpa<=3?2:0);
  let tier=extra.needTier||(extra.team?needTierOf(extra.team,player.position):'');
+ let kpPenalty=(player.position=='K'||player.position=='P')&&pick<140;
  let score=82+rel+bpaBonus+needGradeBonus(need,tier)+(posValue(player.position)-1)*8;
- if((player.position=='K'||player.position=='P')&&pick<140)score-=16;
+ if(kpPenalty)score-=16;
+ if(round>=4&&round<=7&&!kpPenalty)score=Math.max(score,52);
  return Math.max(20,Math.min(99,score));
 }
 function haulPickScore(x){
  if(!x)return 0;
+ if(x.player&&x.pick!=null){
+  let recomputed=pickScore(x.pick,x.player,x.need,{bpa:x.bpa,needTier:x.needTier,team:x.team,round:x.round});
+  if(Number.isFinite(recomputed))return recomputed;
+ }
  if(x.score!=null&&!Number.isNaN(+x.score))return +x.score;
- return pickScore(x.pick,x.player,x.need,{bpa:x.bpa,needTier:x.needTier,team:x.team});
+ return 0;
+}
+function displayedPickGrade(x){
+ if(!x)return '';
+ return pickLetterGrade(haulPickScore(x));
 }
 const NEED_MAP=new WeakMap();function needWeight(team,pos){let t=D&&D.teams[team];if(!t)return 0;let m=NEED_MAP.get(t);if(!m){m={};for(const x of t.needs)if(!(x.pos in m))m[x.pos]=x.weight??x.w??0;NEED_MAP.set(t,m)}return m[pos]??0}
 // Anti-repetition engine v2 (Dec 20 2026). Per-draft team war rooms, soft selection, QB sanity, blue-chip floor, organic trades.
@@ -2366,7 +2388,7 @@ function makePick(player,pick,byUser=false,quiet=false){
  let bpa=0;try{bpa=boardPlaceAtPick(player)}catch(e){bpa=0}
  ensureTakenSet().add(player.consensus_rank);
  let value=Math.round(pick.o-expectedSlot(player)), need=needWeight(pick.team,player.position), needTier=needTierOf(pick.team,player.position);
- let score=pickScore(pick.o,player,need,{bpa,needTier,team:pick.team}); let grade=letterGrade(score);
+ let score=pickScore(pick.o,player,need,{bpa,needTier,team:pick.team,round:pick.r}); let grade=pickLetterGrade(score);
  let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need,needTier,bpa,score};if(pick.tradeNote)rec.trade=pick.tradeNote;
  state.log.push(rec); if(isUserTeam(pick.team)){state.haul.push(rec);state.grades.push(score)}
  state.idx++; lastLitPick=pick.o; window.__lastPickAt=Date.now();
@@ -4774,12 +4796,12 @@ window.__undoCount=()=>undoStack.length;
 window.__draftDebug=()=>{
  if(!state)return null;
  let pick=cur();
- return {team:state.team,userTeams:userTeamsList(),idx:state.idx,paused:!!state.paused,done:!!state.done,rounds:currentRoundCount(),undo:undoStack.length,log:state.log.map(x=>({pick:x.pick,team:x.team,rank:x.player.consensus_rank,name:x.player.name,grade:x.grade})),haul:state.haul.map(x=>({pick:x.pick,rank:x.player.consensus_rank,name:x.player.name,grade:x.grade,team:x.team})),grades:Array.isArray(state.grades)?state.grades.slice():[],taken:[...(state.taken||[])],cur:pick?{o:pick.o,r:pick.r,team:pick.team}:null,picks:state.picks.map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),cpuTrades:(state.cpuTrades||[]).map(t=>t.line),userTrades:(state.userTrades||[]).map(t=>t.line),futureAssets:(state.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(state.vetAssets||[]).map(v=>({id:v.id,name:v.name,position:v.position,value:v.value,orig:v.orig,owner:v.owner}))};
+ return {team:state.team,userTeams:userTeamsList(),idx:state.idx,paused:!!state.paused,done:!!state.done,rounds:currentRoundCount(),undo:undoStack.length,log:state.log.map(x=>({pick:x.pick,team:x.team,rank:x.player.consensus_rank,name:x.player.name,grade:displayedPickGrade(x)})),haul:state.haul.map(x=>({pick:x.pick,rank:x.player.consensus_rank,name:x.player.name,grade:displayedPickGrade(x),team:x.team})),grades:Array.isArray(state.grades)?state.grades.slice():[],taken:[...(state.taken||[])],cur:pick?{o:pick.o,r:pick.r,team:pick.team}:null,picks:state.picks.map(p=>({o:p.o,team:p.team,orig:p.orig,r:p.r})),cpuTrades:(state.cpuTrades||[]).map(t=>t.line),userTrades:(state.userTrades||[]).map(t=>t.line),futureAssets:(state.futureAssets||[]).map(a=>({id:a.id,round:a.round,orig:a.orig,owner:a.owner})),vetAssets:(state.vetAssets||[]).map(v=>({id:v.id,name:v.name,position:v.position,value:v.value,orig:v.orig,owner:v.owner}))};
 };
 function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(typeof window.syncBestFilterChips==='function')window.syncBestFilterChips();if(typeof closeRoom==='function')closeRoom();else{let room=$('v2');if(room){room.classList.add('roomhidden');room.dataset.room=''}$('tradeRoomBtn')?.classList.remove('roomactive')}paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}syncDraftControls();renderAll();saveDraftState();if(window.syncPhoneDraft)syncPhoneDraft();if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available');if(typeof window.submitLiveAdp==='function')window.submitLiveAdp()}
 function restartDraft(){if(typeof hideTradeAcceptedPop==='function')hideTradeAcceptedPop();if(typeof hideTradeResponsePop==='function')hideTradeResponsePop();if(typeof window.closePreDraftBoard==='function')window.closePreDraftBoard();if(typeof window.closePreDraftTrades==='function')window.closePreDraftTrades();if(typeof closePreDraftOffersModal==='function')closePreDraftOffersModal();if(typeof window.leaveLobbySession==='function')window.leaveLobbySession(true);clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;clearDraftState();clearPreDraftState();if(typeof closeRoom==='function')closeRoom();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();closeTradeUpModal(false);let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings';$('status').textContent='Pick any of the 32 teams. The war room is yours.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}tradeRoomPartner=null;resetTradeRoomSel();tradeRoomMsg='';let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. Veterans can be packaged at full Rich Hill chart value. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;syncDraftControls();if(window.__resetFuturePicks)window.__resetFuturePicks();if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st){st.hidden=false;st.disabled=false;st.focus({preventScroll:true})}if(window.syncPhoneDraft)syncPhoneDraft()}
 function classScore(){if(state?.simAll){let rows=state.log||[];if(!rows.length)return 0;let w=0,s=0;for(const x of rows){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=haulPickScore(x)*wt}return w?s/w:0}if(!state?.haul?.length)return 0;let w=0,s=0;for(const x of state.haul){let wt=roundWeight(x.round)*posValue(x.player.position);w+=wt;s+=haulPickScore(x)*wt}return w?s/w:0}
-function classGrade(){if(state?.simAll){if(!state.log?.length)return'';let a=classScore();return a>=88?'A':a>=75?'B':a>=62?'C':a>=48?'D':'F'}if(!state?.haul?.length)return'';let a=classScore();return a>=88?'A':a>=75?'B':a>=62?'C':a>=48?'D':'F'}
+function classGrade(){if(state?.simAll){if(!state.log?.length)return'';return letterGrade(classScore())}if(!state?.haul?.length)return'';return letterGrade(classScore())}
 function futureCapitalMoves(st){
  st=st||state;if(!st)return {acquired:[],sent:[],vetsIn:[],vetsOut:[]};
  if(typeof ensureFutureAssets==='function')ensureFutureAssets(st);
@@ -4916,12 +4938,12 @@ function pickGradeRowsHtml(){
   return `<div class="pickgradecards">${remain.cards}</div>${remain.table}`;
  }
  let cards=state.haul.map(x=>{
-  let score=haulPickScore(x),grade=pickLetterGrade(score),spots=x.pick-x.player.consensus_rank;
+  let score=haulPickScore(x),grade=displayedPickGrade(x),spots=x.pick-x.player.consensus_rank;
   let value=`Consensus #${x.player.consensus_rank} vs #${x.pick} (${spots>=0?'+':''}${spots})`;
   return `<article class="pickgradecard"><div class="pickgradecard-top"><span class="pickgradebadge">R${x.round} #${x.pick}</span><span class="pickgradeletter">${escHtml(grade)}</span></div><div class="pickgradecard-mid"><b class="pickgradename">${escHtml(x.player.name)}</b><span class="pickgrademeta">${escHtml(x.player.position)} · ${escHtml(x.player.school)}</span></div><div class="pickgradecard-bot">${escHtml(value)}</div></article>`;
  }).join('');
  let rows=state.haul.map(x=>{
-  let score=haulPickScore(x),grade=pickLetterGrade(score),spots=x.pick-x.player.consensus_rank;
+  let score=haulPickScore(x),grade=displayedPickGrade(x),spots=x.pick-x.player.consensus_rank;
   return `<tr><td class="pg-pick">R${x.round} #${x.pick}</td><td class="pg-player">${escHtml(x.player.name)}</td><td class="pg-pos">${escHtml(x.player.position)}</td><td class="pg-school">${escHtml(x.player.school)}</td><td class="pg-value">Consensus #${x.player.consensus_rank} vs #${x.pick} (${spots>=0?'+':''}${spots})</td><td class="pg-grade"><b>${grade}</b></td></tr>`;
  }).join('');
  return `<div class="pickgradecards">${cards}${remain.cards}</div><table class="pickgradetable"><thead><tr><th class="pg-pick">Pick</th><th class="pg-player">Player</th><th class="pg-pos">Pos</th><th class="pg-school">School</th><th class="pg-value">Value</th><th class="pg-grade">Grade</th></tr></thead><tbody>${rows}</tbody></table>${remain.table||''}`;
@@ -5027,7 +5049,7 @@ function recapText(){
  let count=haulCountLabel(state);
  if(count)lines.push('Draft haul: '+count,'');
  lines.push('Pick-by-pick grades');
- state.haul.forEach(x=>{let g=pickLetterGrade(haulPickScore(x));lines.push(`R${x.round} #${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) consensus #${x.player.consensus_rank} ${g}`)});
+ state.haul.forEach(x=>{let g=displayedPickGrade(x);lines.push(`R${x.round} #${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) consensus #${x.player.consensus_rank} ${g}`)});
  let cap=futureCapitalSummary(state);
  if(cap.moves.vetsIn.length){
   lines.push('','Veteran acquisitions');
@@ -5167,7 +5189,7 @@ async function drawCard(w,h,name,targetCanvas){
   x.fillText(label,px+w*.048,py+rowH*.44);
   x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*(portrait?.021:.0125))}px Arial`;x.fillText(`${p.player.position} · ${p.player.school}`,px+w*.048,py+rowH*.74);
   if(!hideGrades){
-   let pg=pickLetterGrade(haulPickScore(p));
+   let pg=displayedPickGrade(p);
    x.fillStyle=gradeColor(pg);x.fillRect(px+colW-42,py+8,34,24);
    x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.013)}px Arial`;x.textAlign='center';x.fillText(pg,px+colW-25,py+25);x.textAlign='left';
   }
@@ -5573,7 +5595,7 @@ function paintBoardRow(row,p,rec,curPick,team){
   else{
    let undoBtn=(!window.__lobbyLive&&state&&!state.done)?`<button type="button" class="rowundo" data-pick="${p.o}" aria-label="Undo pick ${p.o}">Undo</button>`:'';
    let hideGrade=typeof isSimAll==='function'&&isSimAll();
-   grade.innerHTML=`${hideGrade?'':`<span class="badge">${rec.grade}</span>`}${undoBtn}`;
+   grade.innerHTML=`${hideGrade?'':`<span class="badge">${displayedPickGrade(rec)}</span>`}${undoBtn}`;
   }
  }
 }
@@ -5903,7 +5925,7 @@ function renderHaul(){
  if(!state||(!state.haul.length&&!vets.length)){$('haul').textContent='No picks yet.';$('grade').textContent='';return}
  $('grade').textContent=state.haul.length?('Class grade '+classGrade()):'';
  let count=vets.length?`<div class="small haulcount">${escHtml(haulCountLabel(state))}</div>`:'';
- $('haul').innerHTML=count+state.haul.map(x=>`<div class="pick" data-player-rank="${x.player.consensus_rank}" title="View ${escHtml(x.player.name)} profile"><b>R${x.round} #${x.pick}</b> <button type="button" class="haulplayer" aria-label="View profile for ${escHtml(x.player.name)}">${escHtml(x.player.name)}</button> (${x.player.position}) <span class="badge">${x.grade}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('')+vets.map(v=>haulVetRowHtml(v,state)).join('');
+ $('haul').innerHTML=count+state.haul.map(x=>`<div class="pick" data-player-rank="${x.player.consensus_rank}" title="View ${escHtml(x.player.name)} profile"><b>R${x.round} #${x.pick}</b> <button type="button" class="haulplayer" aria-label="View profile for ${escHtml(x.player.name)}">${escHtml(x.player.name)}</button> (${x.player.position}) <span class="badge">${displayedPickGrade(x)}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('')+vets.map(v=>haulVetRowHtml(v,state)).join('');
 }
 function share(){
  if(!state||!state.done)return;
@@ -6521,7 +6543,7 @@ window.__resetFuturePicks=()=>futureUsed.clear();
 window.__syncFutureUsed=()=>{futureUsed.clear();((state&&state.userFutureSent)||[]).forEach(r=>futureUsed.add(r))};
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replaceAll('-','+').replaceAll('_','/')))));
-function payload(){let vets=typeof acquiredVeterans==='function'?acquiredVeterans(state):[];return {t:state?.team||document.getElementById('team').value,g:typeof classGrade=='function'?classGrade():'',h:(state?.haul||[]).map(x=>[x.pick,x.player.consensus_rank,x.grade]),v:vets.map(v=>[v.name,v.position,v.orig]),d:new Date().toISOString().slice(0,10)}}
+function payload(){let vets=typeof acquiredVeterans==='function'?acquiredVeterans(state):[];return {t:state?.team||document.getElementById('team').value,g:typeof classGrade=='function'?classGrade():'',h:(state?.haul||[]).map(x=>[x.pick,x.player.consensus_rank,displayedPickGrade(x)]),v:vets.map(v=>[v.name,v.position,v.orig]),d:new Date().toISOString().slice(0,10)}}
 function shareURL(){return location.origin+'/#r='+enc(payload())}
 document.getElementById('shareLink').onclick=async()=>{await navigator.clipboard.writeText(shareURL());let box=document.getElementById('sharedRecap');if(box)box.innerHTML='<b>Share link copied.</b> It encodes team, picks, grades, and veteran acquisitions in the URL.';};
 if(location.hash.startsWith('#r=')){try{let r=dec(location.hash.slice(3));let names=r.h.map(x=>{let p=D?.prospects.find(y=>y.consensus_rank==x[1]);return `#${x[0]} ${p?p.name+' ('+p.position+', '+p.school+')':'Rank '+x[1]} ${x[2]}`});(r.v||[]).forEach(x=>names.push('VETERAN ACQUISITION '+x[0]+' ('+x[1]+', from '+x[2]+')'));document.getElementById('sharedRecap').innerHTML='<b>Shared recap:</b> '+r.t+' grade '+(r.g||'-')+'<br>'+names.join('<br>')}catch(e){}}
@@ -6533,7 +6555,7 @@ setInterval(()=>{
  let next=state.picks.slice(state.idx).find(p=>isUserTeam(p.team));
  let odds=next?avail().slice(0,8).map(p=>{let gap=next.o-expectedSlot(p);let scarcity=draftPool().filter(q=>q.position==p.position&&!state.taken.has(q.consensus_rank)).length;let pct=Math.max(2,Math.min(98,Math.round(88-gap*5-(p.position=='QB'?12:0))));return `${p.name}: ${pct}% to reach #${next.o} (${scarcity} ${p.position} left)`}).join('<br>'):'Draft complete.';
  let vetLedger=typeof acquiredVeterans==='function'?acquiredVeterans(state):[];
- document.getElementById('ledger').innerHTML=(state.haul.length?state.haul.map(x=>{let exp=Math.round(expectedSlot(x.player));let surplus=Math.round(exp-x.pick);return `<b>#${x.pick} ${x.player.name} ${x.grade}</b> consensus #${x.player.consensus_rank}, expected slot ${exp}, ${surplus>=0?'steal +'+surplus:'reach '+surplus}, need weight ${x.need}, value ${x.value>=0?'+':''}${x.value}. Grade starts at 80 for an at-slot pick, then adds steal/reach, need, and positional value.`}).join('<br>'):'No user picks yet.')+(vetLedger.length?'<hr><b>Veteran acquisitions</b><br>'+vetLedger.map(v=>{let info=typeof vetHaulDetail==='function'?vetHaulDetail(v,state):{from:v.orig,detail:''};return `<b>VETERAN ACQUISITION ${escHtml(v.name)}</b> ${escHtml(v.position)}, from ${escHtml(info.from)}. ${escHtml(info.detail)}`}).join('<br>'):'')+'<hr><b>Availability odds</b><br>'+odds;
+ document.getElementById('ledger').innerHTML=(state.haul.length?state.haul.map(x=>{let exp=Math.round(expectedSlot(x.player));let surplus=Math.round(exp-x.pick);return `<b>#${x.pick} ${x.player.name} ${displayedPickGrade(x)}</b> consensus #${x.player.consensus_rank}, expected slot ${exp}, ${surplus>=0?'steal +'+surplus:'reach '+surplus}, need weight ${x.need}, value ${x.value>=0?'+':''}${x.value}. Grade starts at 80 for an at-slot pick, then adds steal/reach, need, and positional value.`}).join('<br>'):'No user picks yet.')+(vetLedger.length?'<hr><b>Veteran acquisitions</b><br>'+vetLedger.map(v=>{let info=typeof vetHaulDetail==='function'?vetHaulDetail(v,state):{from:v.orig,detail:''};return `<b>VETERAN ACQUISITION ${escHtml(v.name)}</b> ${escHtml(v.position)}, from ${escHtml(info.from)}. ${escHtml(info.detail)}`}).join('<br>'):'')+'<hr><b>Availability odds</b><br>'+odds;
  let pick=cur();
  if(pick&&isUserTeam(pick.team)){let top=avail().slice(0,5);document.getElementById('votes').innerHTML='<b>Audience vote: who should we draft?</b>'+top.map(p=>`<div class="vote"><span>#${p.consensus_rank} ${p.name} (${p.position})</span><span><button class="ghost" onclick="window.__vote(${p.consensus_rank})">Vote</button> ${votes[p.consensus_rank]||0}</span></div>`).join('')}
 },1200);
@@ -6642,7 +6664,7 @@ window.toggleQueue=function(r){window.__queue.has(r)?window.__queue.delete(r):wi
 function renderTab(){
  let el=document.getElementById('draftBoard');if(!el||!window.D&&typeof D=='undefined')return;
  if(window.__tab=='order'){renderDraftBoard();return}
- if(window.__tab=='mine'){let vets=state&&typeof acquiredVeterans==='function'?acquiredVeterans(state):[];let rookies=state?.haul||[];el.innerHTML=((rookies.length||vets.length)?(rookies.map(x=>`<div class="brow mine" data-player-rank="${x.player.consensus_rank}" title="View ${x.player.name} profile"><div class="num">${x.pick}</div><div class="tm">${x.team}<div class="meta">Round ${x.round}</div></div><div><span class="pl"><button type="button" class="boardplayer" aria-label="View profile for ${x.player.name}">${x.player.name}</button></span><div class="meta">${x.player.position} · ${x.player.school}</div></div><div><span class="badge">${x.grade}</span></div></div>`).join('')+vets.map(v=>haulVetBoardHtml(v,state)).join('')):'<p class="small">No picks yet. Your picks will land here.</p>');return}
+ if(window.__tab=='mine'){let vets=state&&typeof acquiredVeterans==='function'?acquiredVeterans(state):[];let rookies=state?.haul||[];el.innerHTML=((rookies.length||vets.length)?(rookies.map(x=>`<div class="brow mine" data-player-rank="${x.player.consensus_rank}" title="View ${x.player.name} profile"><div class="num">${x.pick}</div><div class="tm">${x.team}<div class="meta">Round ${x.round}</div></div><div><span class="pl"><button type="button" class="boardplayer" aria-label="View profile for ${x.player.name}">${x.player.name}</button></span><div class="meta">${x.player.position} · ${x.player.school}</div></div><div><span class="badge">${displayedPickGrade(x)}</span></div></div>`).join('')+vets.map(v=>haulVetBoardHtml(v,state)).join('')):'<p class="small">No picks yet. Your picks will land here.</p>');return}
  if(window.__tab=='queue'){let qs=[...window.__queue].map(r=>D.prospects.find(p=>p.consensus_rank==r)).filter(Boolean);el.innerHTML=qs.length?qs.map(p=>`<div class="brow"><div class="num">${p.consensus_rank}</div><div class="tm">${p.position}</div><div><span class="pl">${p.name}</span><div class="meta">${p.school} · ${p.projected_range||''}</div></div><div>${state&&isUserTeam(cur()?.team)?`<button type="button" class="draftbtn" data-draft-rank="${p.consensus_rank}" onclick="draft(${p.consensus_rank})">Draft</button>`:''}</div></div>`).join(''):'<p class="small">Queue is empty. Tap + next to a prospect in Best Available.</p>';return}
  if(window.__tab=='depth'){let t=D.teams[document.getElementById('team').value];el.innerHTML='<p class="small"><b>'+t.name+' needs</b></p>'+t.needs.map(n=>`<div class="brow"><div class="num">${n.weight??n.w}</div><div class="tm">${n.pos}</div><div><span class="pl">Need weight</span><div class="meta">${(n.weight??n.w)>75?'Critical need':(n.weight??n.w)>50?'Real need':'Depth'}</div></div><div></div></div>`).join('')+'<p class="small">'+(t.tend||[]).join(' ')+'</p>';return}
 }
