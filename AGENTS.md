@@ -12,6 +12,8 @@ Every DraftCaster news story, including briefs and DraftCaster Staff columns in 
 - Headshot field: `media.headshots[{name, url, alt, credit}]`. Use a verified ESPN college headshot URL of the form `https://a.espncdn.com/i/headshots/college-football/players/full/{espn_id}.png`. Confirm the image returns HTTP 200 before publishing.
 - Tweet field: `embeds.tweets[{url, author, caption}]`. Use a real public `https://x.com/{user}/status/{id}` URL. Keep the fallback card so the story still reads if widgets are blocked.
 - Writing and SEO: sharp click-worthy titles under about 60 characters, meta descriptions 120-155 characters, no em dashes, verified facts only. Do not invent quotes, stats, tweet URLs, ranks, or image URLs.
+- Headlines must be click-baity and create a curiosity gap. Tease the key name, move, or number instead of giving away the whole story in the headline. Example: "One Cowboys Need Just Jumped to the Top of Our Board" rather than "Cowboys Now Projected to Take LB X at Pick 20". Headlines must still be accurate, with no false or misleading claims. The story body and `og:description` deliver the payoff. Do not rewrite existing published headlines unless the change is trivial. Share cards may use the clickbait headline.
+- Share URL pattern: `https://nfldraftcaster.com/news/<story-id>/`. That HTML is crawler-visible and includes story-specific `og:title`, `og:description`, `og:image`, `og:url`, and Twitter card tags. The OG image is `/news/<story-id>/og.png`. Keep `#news/<story-id>` and `/news/#story-<story-id>` working. In-site Share and Copy link buttons must use the `/news/<story-id>/` URL.
 - `npm run check` fails if a brief or column is missing both a verified headshot and a real tweet.
 
 ## Rankings and data refresh
