@@ -99,11 +99,22 @@ Use a real public `https://x.com/{user}/status/{id}` or `https://twitter.com/{us
 ### Writing and SEO rules
 
 - Sharp click-worthy titles under about 60 characters.
+- Headlines must be click-baity and create a curiosity gap. Tease the key name, move, or number instead of giving away the whole story in the headline. Example: "One Cowboys Need Just Jumped to the Top of Our Board" rather than "Cowboys Now Projected to Take LB X at Pick 20". Headlines must still be accurate, with no false or misleading claims. The story body and `og:description` deliver the payoff. Do not rewrite existing published headlines unless the change is trivial. Share cards may use the clickbait headline.
 - Meta descriptions 120-155 characters.
 - No em dashes in headlines, descriptions, or story copy.
 - Verified facts only. Do not invent quotes, stats, tweet URLs, ranks, or image URLs.
 - If a player is not in the top-300 tracked file, say so plainly.
 - `npm run check` fails when a brief or column is missing both a verified headshot and a real tweet.
+
+### News share URLs
+
+Crawlers never see hash routes such as `/#news/2026-12-28-08`. Share a story with:
+
+`https://nfldraftcaster.com/news/<story-id>/`
+
+Example: [https://nfldraftcaster.com/news/2026-12-28-08/](https://nfldraftcaster.com/news/2026-12-28-08/)
+
+That URL serves HTML without JavaScript, including story-specific `og:title`, `og:description`, `og:image`, `og:url`, `twitter:card=summary_large_image`, and matching Twitter title, description, and image tags. The 1200x630 share card is `/news/<story-id>/og.png` and uses the story headshot when one exists, otherwise a branded headline card. Humans who open the share URL land on the existing news reader. `#news/<story-id>` and `/news/#story-<story-id>` keep working. In-site Share and Copy link buttons use the `/news/<story-id>/` URL.
 
 ## Rankings, Data Refresh & Bot Operating Rules
 
@@ -276,6 +287,7 @@ These rules apply to Profiler/Draftcaster, Lil Webby, Muse, and every other bot 
 - Keep 32 teams, 257 picks, and 552 tracked prospects unless a documented board rebuild changes those counts.
 - Role details stay in the UI. Never restore mock/thin/count labels. Grading label is Our Verdict.
 - Share links are origin-based `/#r=...`.
+- News story share links are origin-based `/news/<story-id>/`. Do not share `/#news/<story-id>` on social or in texts.
 - Neutral all-32 default: query team, saved team, How Bout Wow referrer Dallas, otherwise No. 1 pick team.
 - No em dashes in public copy. No team or NFL logos.
 - Read `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` before editing `veterans.json`, pre-draft trading, Trade Room rumor tags, or War Room artwork. Keep the public 14-key roster schema.

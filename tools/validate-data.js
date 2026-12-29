@@ -313,5 +313,8 @@ if (!newsJs.includes('media.headshots') && !newsJs.includes('headshotsHtml')) {
   fail('news-central.js must render story headshots');
 }
 if (!newsJs.includes('embedsHtml')) fail('news-central.js must render embedded tweets');
+if (!newsJs.includes('storyShareUrl') || !newsJs.includes('data-copy-story')) {
+  fail('news-central.js must share stories with /news/<id>/ copy and share buttons');
+}
 
 console.log('OK 32 teams 257 picks 552 tracked', draftable.length, 'draftable Tankathon order scouting keys', Object.keys(s).length, 'veterans', veterans.length);
