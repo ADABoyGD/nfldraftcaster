@@ -2,7 +2,7 @@
   "hub": "NFL Draft News",
   "edition": "Dec. 29 Edition",
   "edition_date": "2026-12-29",
-  "generated_at": "2026-12-29T07:00:00-06:00",
+  "generated_at": "2026-12-29T11:55:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -17,10 +17,140 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 29 post-MNF order, McCarthy thumb, and Trotter ACL briefs verified against ESPN, Tankathon, NFL.com, and the cited public X posts. Dec. 26 Azzopardi declaration verified against his X post and attached graphic, plus the Washington athletics bio. Dec. 26 Lutmer exclusion verified against ESPN's Dec. 25 return report and Dane Brugler's Dec. 26 post. Dec. 25 Woodyard declaration verified against the Columbia Missourian, PFN Declarations Tracker, Missouri athletics bio and Aaron Ladd's Dec. 25 post. Dec. 24 Eagles order story verified against the Eagles recap, ESPN, Bleacher Report, GBN Report and the Dec. 26 Tankathon order in this repo. Dec. 25 Pieper and Lutmer return items verified against ESPN, Sports Illustrated and Eliot Clough's Dec. 25 post. Earlier items were verified live at launch. Every story links its original source. Every story includes a verified player headshot, a real embedded tweet, or both.",
+    "method": "Dec. 29 midday sweep (Xavier Gilliam and DeSean Bishop declarations, J.J. McCarthy fractured thumb) plus post-MNF order verified against ESPN, NFL Network, The Athletic, On3, and Tankathon.",
     "verified_count": 24
   },
   "briefs": [
+    {
+      "id": "2026-12-29-04",
+      "category": "Declaration",
+      "headline": "The Top Interior Lineman in College Football Just Locked In His 2027 Draft Decision",
+      "source": "ESPN / The Athletic / On3",
+      "url": "https://www.espn.com/college-football/story/_/id/50910559/vols-gilliam-espn-top-ranked-dt-declare-nfl-draft",
+      "published": "2026-12-29T11:55:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "Tennessee defensive tackle Xavier Gilliam officially declared for the 2027 NFL Draft on Tuesday, telling ESPN's Adam Schefter and Pete Thamel he is forgoing his remaining eligibility. The 6-foot-2, 305-pound Outland Trophy winner and AP first-team All-American posted 7.0 sacks, 11.5 tackles for loss, two forced fumbles, and 31 pressures in 2026 after transferring from Penn State. Ranked No. 8 overall and DT1 on the DraftCaster Consensus Big Board, Gilliam enters the class as a top-10 favorite and The Athletic's No. 6 overall prospect.",
+      "prospects": [
+        "Xavier Gilliam"
+      ],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137941731563762063",
+        "https://x.com/PeteThamel/status/2137941715621179893",
+        "https://x.com/dpbrugler/status/2137946017374896229",
+        "https://www.on3.com/news/tennessee-dl-xavier-gilliam-declares-2027-nfl-draft/"
+      ],
+      "prospect_links": [
+        {
+          "name": "Xavier Gilliam",
+          "consensus_rank": 8,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Xavier Gilliam",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5146422.png",
+            "alt": "Xavier Gilliam Tennessee headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137941731563762063",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports Outland Trophy winner Xavier Gilliam is declaring for the 2027 NFL Draft as a projected top-10 pick."
+          },
+          {
+            "url": "https://x.com/dpbrugler/status/2137946017374896229",
+            "author": "@dpbrugler",
+            "caption": "The Athletic's Dane Brugler highlights his No. 6 overall prospect Xavier Gilliam declaring for the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-05",
+      "category": "Declaration",
+      "headline": "A Second Tennessee All-American Just Announced He Is Headed to the 2027 NFL Draft",
+      "source": "On3 / Volquest",
+      "url": "https://www.on3.com/teams/tennessee-volunteers/news/desean-bishop-nfl-draft-projections-tennessee-football/",
+      "published": "2026-12-29T11:55:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "Tennessee running back DeSean Bishop joined teammate Xavier Gilliam in declaring for the 2027 NFL Draft on Tuesday, telling On3 and Volquest he is moving on after four seasons in Knoxville. The former walk-on won the 2026 Burlsworth Trophy and earned unanimous first-team All-SEC honors after rushing for 1,234 yards and 13 touchdowns on 251 carries, finishing his career with 2,765 rushing yards and 32 scores. Ranked No. 152 overall and RB12 on the DraftCaster Consensus Big Board, Bishop adds proven downhill production to a deep Day 3 running back group.",
+      "prospects": [
+        "DeSean Bishop"
+      ],
+      "also_verified": [
+        "https://x.com/Hayesfawcett3/status/2137947417920041348",
+        "https://www.on3.com/teams/tennessee-volunteers/news/desean-bishop-nfl-draft-projections-tennessee-football/"
+      ],
+      "prospect_links": [
+        {
+          "name": "DeSean Bishop",
+          "consensus_rank": 152,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "DeSean Bishop",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4921108.png",
+            "alt": "DeSean Bishop Tennessee headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Hayesfawcett3/status/2137947417920041348",
+            "author": "@Hayesfawcett3",
+            "caption": "On3's Hayes Fawcett reports Tennessee All-American and Burlsworth Trophy winner DeSean Bishop is declaring for the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-06",
+      "category": "Injury",
+      "headline": "This Playoff Contender Just Got Brutal News on Its Starting Quarterback",
+      "source": "ESPN / NFL Network",
+      "url": "https://www.espn.com/nfl/story/_/id/50907648/giants-qb-jj-mccarthy-injures-right-thumb-loss-lions",
+      "published": "2026-12-29T11:55:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "New York Giants quarterback J.J. McCarthy has been diagnosed with a fractured thumb that will sideline him for Sunday's Week 17 matchup against Dallas and likely beyond, with surgery under consideration, per ESPN and NFL Network. McCarthy becomes the second Giants starter injured on Monday Night Football this season after Jaxson Dart's Week 2 knee injury, handing the offense back to Jameis Winston as New York tries to clinch the NFC East. At 8-6-1 and currently slotted at No. 20 overall in the 2027 NFL Draft order, the Giants' Week 17 result directly affects both their own playoff seeding and the Jets' No. 8 pick via Dallas.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137947910205829129",
+        "https://x.com/RapSheet/status/2137949441311338551",
+        "https://x.com/MikeGarafolo/status/2137947949950734500"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137947910205829129",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports Giants QB J.J. McCarthy has a fractured thumb that sidelines him vs. Dallas and could require surgery, putting Jameis Winston at QB1."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137949441311338551",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport notes Jameis Winston takes over as QB1 with the NFC East title on the line in Week 17."
+          }
+        ],
+        "videos": []
+      }
+    },
     {
       "id": "2026-12-29-01",
       "category": "Draft Order",
