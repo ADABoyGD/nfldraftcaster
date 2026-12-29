@@ -7,7 +7,7 @@ Muse and other bots: start with `MUSE.md` for the Dec. 27, 2026 handoff. This fi
 Canonical repo ADABoyGD/nfldraftcaster main for nfldraftcaster.com only. How Bout Wow remains ADABoyGD/howboutwow-site. Tankathon draft order. No em dashes in public copy. No team/NFL logos. Our Verdict only. Mobile no clipping, Restart visible.
 
 ## DraftCaster News production rule
-Every DraftCaster news story, including briefs and DraftCaster Staff columns in `news/news_hub_feed.json`, must include at least one verified player headshot or a real embedded tweet for production value.
+Every DraftCaster news story, including briefs and columns in `news/news_hub_feed.json`, must include at least one verified player headshot or a real embedded tweet for production value.
 
 - Headshot field: `media.headshots[{name, url, alt, credit}]`. Use a verified ESPN college headshot URL of the form `https://a.espncdn.com/i/headshots/college-football/players/full/{espn_id}.png`. Confirm the image returns HTTP 200 before publishing.
 - Tweet field: `embeds.tweets[{url, author, caption}]`. Use a real public `https://x.com/{user}/status/{id}` URL. Keep the fallback card so the story still reads if widgets are blocked.
@@ -48,3 +48,7 @@ This file is the canonical 1-32 Round 1 graphic, updated after each game window.
 - Regeneration command: `npm run generate:draft-order-png`
 
 After a Tankathon order refresh, run `npm run generate:draft-order-png` and commit the updated PNG and `.b64`. `npm run refresh-order` already regenerates the graphic after the order sync. The generator renders the same `/draft-order/` canvas used by Download PNG.
+
+## Draft news byline rule (Gavin, Dec 28, 2026)
+
+No byline on any draft news unless it was written by actual Newbear Lesniewski. Do not use Newbair, NewbAIr, or DraftCaster Staff as a byline or author. The Newbair name is being repurposed and must not be used as an author. HBW Staff and Howard Boutwow bylines on How Bout Wow Cowboys news are unchanged.

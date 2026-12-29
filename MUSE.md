@@ -8,7 +8,7 @@ The main `howboutwow.com` daily job lives in `MUSE.md` in `ADABoyGD/howboutwow-s
 
 ## Standing Rules & Active Routines (as of Dec. 27, 2026)
 
-- Every DraftCaster news story, including briefs and DraftCaster Staff columns in `news/news_hub_feed.json`, must include at least one verified player headshot or a real embedded tweet. `npm run check` enforces that rule.
+- Every DraftCaster news story, including briefs and columns in `news/news_hub_feed.json`, must include at least one verified player headshot or a real embedded tweet. `npm run check` enforces that rule.
 - News headlines must be click-baity and create a curiosity gap. Tease the key name, move, or number instead of giving away the whole story. Headlines must stay accurate. The body and `og:description` deliver the payoff. Do not rewrite existing published headlines unless the change is trivial.
 - Share news stories with `https://nfldraftcaster.com/news/<story-id>/`, not the hash URL. Example: `https://nfldraftcaster.com/news/2026-12-28-08/`. The share card is `/news/<story-id>/og.png`.
 - Every public HTML page must keep the Vercel Web Analytics snippet that queues `window.va` and loads `/_vercel/insights/script.js`. Do not add a Content-Security-Policy or rewrite that blocks `/_vercel/insights/*`.
@@ -58,3 +58,7 @@ These ships live in `ADABoyGD/howboutwow-site`. Do not edit a duplicate DraftCas
 - DraftCaster has its own menu slot and homepage top tab, tagged `?from=howboutwow` (howboutwow-site #15, #16).
 - Talent tab renamed `Dawson&Newbear` (howboutwow-site #17).
 - Homepage portraits fixed to stay uncropped and moved into the top bar (howboutwow-site #18).
+
+## Draft news byline rule (Gavin, Dec 28, 2026)
+
+No byline on any draft news unless it was written by actual Newbear Lesniewski. Do not use Newbair, NewbAIr, or DraftCaster Staff as a byline or author. The Newbair name is being repurposed and must not be used as an author. HBW Staff and Howard Boutwow bylines on How Bout Wow Cowboys news are unchanged.

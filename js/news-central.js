@@ -163,7 +163,7 @@
       id: b.id,
       headline: b.title,
       category: (b.tags && b.tags[0]) || 'Column',
-      source: 'DraftCaster Staff',
+      source: '',
       published: b.published,
       byline: b.byline || '',
       dek: firstDek(b.body_markdown),
@@ -238,7 +238,7 @@
         <span class="nc-kicker"><span>${esc(item.category)}</span><span>${esc(relTime(item.published))}</span></span>
         <strong class="nc-hero-title">${esc(item.headline)}</strong>
         <span class="nc-dek">${esc(item.dek)}</span>
-        <span class="nc-hero-meta">${esc(item.source || 'DraftCaster Staff')}</span>
+        <span class="nc-hero-meta">${esc(item.source || '')}</span>
       </span>
     </a>`;
   }
@@ -285,7 +285,7 @@
 
   function readerHtml(story){
     if (!story) return '';
-    const byline = story.byline ? `<p class="nc-reader-byline">${esc(story.byline)}</p>` : '';
+    const byline = (story.byline && /Newbear Lesniewski/.test(story.byline)) ? `<p class="nc-reader-byline">${esc(story.byline)}</p>` : '';
     const body = story.kind === 'blog' ? md(story.body) : `<p>${esc(story.body)}</p>`;
     const context = story.context ? `<aside class="nc-context"><b>DraftCaster Context</b>${esc(story.context)}</aside>` : '';
     const sources = (story.sources || []).filter(Boolean);
@@ -306,7 +306,7 @@
         <p class="nc-kicker"><span>${esc(story.category)}</span><span>${esc(fmtCT(story.published))}</span></p>
         <h2 id="ncReaderTitle">${esc(story.headline)}</h2>
         ${byline}
-        <p class="nc-reader-source">${esc(story.source || 'DraftCaster Staff')}</p>
+        <p class="nc-reader-source">${esc(story.source || '')}</p>
         ${headshotsHtml(story.media)}
         <div class="nc-body">${body}</div>
         ${context}
@@ -593,7 +593,7 @@
     const rail=$('draftNewsRail'); if(!rail) return;
     loadNews().then(()=>{
       const items=normalizeStories().slice(0,4);
-      rail.innerHTML='<div class="nc-rail-head"><h2>Latest NFL Draft News</h2><a href="/news/">All draft news</a></div><div class="nc-rail-grid">'+items.map(b=>`<article class="nc-rail-card"><span class="nc-cat">${esc(b.category)}</span><h3><a href="${esc(storySharePath(b.id))}">${esc(b.headline)}</a></h3><p class="nc-meta">${b.byline ? esc(b.byline) + ' · ' : ''}${esc(b.source)} · ${esc(fmtCT(b.published))}</p><p>${esc(b.dek)}</p></article>`).join('')+'</div>';
+      rail.innerHTML='<div class="nc-rail-head"><h2>Latest NFL Draft News</h2><a href="/news/">All draft news</a></div><div class="nc-rail-grid">'+items.map(b=>`<article class="nc-rail-card"><span class="nc-cat">${esc(b.category)}</span><h3><a href="${esc(storySharePath(b.id))}">${esc(b.headline)}</a></h3><p class="nc-meta">${(b.byline && /Newbear Lesniewski/.test(b.byline)) ? esc(b.byline) + ' · ' : ''}${esc(b.source)} · ${esc(fmtCT(b.published))}</p><p>${esc(b.dek)}</p></article>`).join('')+'</div>';
     }).catch(()=>{});
   }
   function renderHero(){

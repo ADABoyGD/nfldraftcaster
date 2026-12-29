@@ -1,12 +1,10 @@
 {
   "hub": "NFL Draft News",
-  "reporter": "DraftCaster Staff",
-  "byline_format": "By DraftCaster Staff | NFL Draft News",
   "edition": "Dec. 28 Edition",
   "edition_date": "2026-12-28",
   "generated_at": "2026-12-28T18:05:00-06:00",
   "timezone": "America/Chicago",
-  "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
+  "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
     "CFP",
     "Declaration",
@@ -39,7 +37,6 @@
         "https://x.com/Jordan_Reid/status/2137661377812832304",
         "https://www.saturdaydownsouth.com/news/college-football/lsu-star-princewill-umanmielen-officially-declares-for-2027-nfl-draft/"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Princewill Umanmielen",
@@ -82,7 +79,6 @@
         "https://x.com/AdamSchefter/status/2137696122626044196",
         "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -119,7 +115,6 @@
         "https://x.com/PFF_College/status/2137617824365641891",
         "https://www.pff.com/news/2027-nfl-mock-draft-drew-mestemaker-jeremiah-smith-december"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Drew Mestemaker",
@@ -181,7 +176,6 @@
         "https://x.com/RapSheet/status/2137674044518563857",
         "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -218,7 +212,6 @@
         "https://x.com/fballforeverhq/status/2137588622002192735",
         "https://sports.yahoo.com/college-football/articles/jeremiah-smith-ohio-state-20-172641370.html"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
@@ -263,7 +256,6 @@
         "https://x.com/ChrisYBaldwin/status/2137599781895598250",
         "https://sports.yahoo.com/college-football/articles/weigman-henderson-starts-houston-alamo-170150651.html"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Conner Weigman",
@@ -300,7 +292,6 @@
         "https://x.com/AdamSchefter/status/2137668918328385564",
         "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -335,7 +326,6 @@
         "https://x.com/MikeGarafolo/status/2137583356921446626",
         "https://x.com/RapSheet/status/2137583491596664864"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -371,7 +361,6 @@
         "https://x.com/RapSheet/status/2137508012604682615",
         "https://x.com/RapSheet/status/2137510278359372124"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -413,7 +402,6 @@
         "https://x.com/mzenitz/status/2137366496057671912",
         "https://www.saturdaydownsouth.com/news/college-football/future-plans-revealed-for-tennessee-stars-arion-carter-and-mike-matthews-per-reports/"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Mike Matthews",
@@ -458,7 +446,6 @@
         "https://x.com/mzenitz/status/2137354959729418240",
         "https://www.saturdaydownsouth.com/news/college-football/future-plans-revealed-for-tennessee-stars-arion-carter-and-mike-matthews-per-reports/"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Arion Carter",
@@ -503,7 +490,6 @@
         "https://x.com/dpbrugler/status/2137294391895089330",
         "https://x.com/Jordan_Reid/status/2137296783373939005"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -548,7 +534,6 @@
         "https://x.com/AdamSchefter/status/2137299044607352999",
         "https://x.com/RapSheet/status/2137302189379112997"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -584,7 +569,6 @@
         "https://x.com/AdamSchefter/status/2137307571841122391",
         "https://x.com/Schultz_Report/status/2137306846235173363"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -626,7 +610,6 @@
         "https://x.com/BrettGreenberg_/status/2137244648158495024",
         "https://x.com/RollTideMedia/status/2137245248044568799"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Bray Hubbard",
@@ -677,7 +660,6 @@
         "https://x.com/PeteNakos/status/2137239594747703800",
         "https://x.com/mzenitz/status/2137240372505956398"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Brice Pollock",
@@ -727,7 +709,6 @@
         "https://x.com/AdamSchefter/status/2137211294843322463",
         "https://sports.yahoo.com/college-football/articles/report-miami-expected-offer-enough-150212947.html"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Darian Mensah",
@@ -776,7 +757,6 @@
         "https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/schefter-herbert-trade-has-never-come-up-in-la",
         "https://www.espn.com/nfl/story/_/id/50885832/nfl-braces-historically-busy-offseason-qbs"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -810,7 +790,6 @@
         "https://x.com/PeteThamel/status/2136985869441753410",
         "https://x.com/dpbrugler/status/2136988722956833062"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Nick Marsh",
@@ -865,7 +844,6 @@
         "https://x.com/AdamSchefter/status/2137164639897342312",
         "https://x.com/AdamSchefter/status/2137156773295403173"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
       "media": {
         "headshots": []
@@ -905,7 +883,6 @@
         "https://x.com/AdamSchefter/status/2137169603881206023",
         "https://x.com/AdamSchefter/status/2137168629879722324"
       ],
-      "byline": "By Newbair | NFL Draft News",
       "prospect_links": [
         {
           "name": "Drew Mestemaker",
@@ -958,7 +935,6 @@
       "also_verified": [
         "https://gohuskies.com/sports/football/roster/drew-azzopardi/17644"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Drew Azzopardi",
@@ -1004,7 +980,6 @@
       "also_verified": [
         "https://x.com/dpbrugler/status/2136838517409857614"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Zach Lutmer",
@@ -1055,7 +1030,6 @@
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://mutigers.com/sports/football/roster/player/robert-woodyard-jr"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Robert Woodyard Jr.",
@@ -1104,7 +1078,6 @@
         "https://www.espn.com/nfl/story/_/id/50874851/2026-nfl-philadelphia-eagles-houston-texans-christmas-eve",
         "https://gbnreport.com/"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jordan Seaton",
@@ -1168,7 +1141,6 @@
         "https://www.si.com/college/iowa/football/iowa-football-nfl-draft-kade-pieper-zach-lutmer-returning",
         "https://www.espn.com/college-football/story/_/id/50864366/iowa-returning-te-vonnahme-others-2027-seasons"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Kade Pieper",
@@ -1227,7 +1199,6 @@
         "Jeremiah Smith",
         "Drew Mestemaker"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
@@ -1272,7 +1243,6 @@
       "event_date": "2026-12-23",
       "brief": "Chargers coach Jim Harbaugh said his team wants to win like every game when asked about Sunday at Miami. The result carries real draft weight: Miami would pick first today, Los Angeles second, and a Dolphins win would flip the lead in the race for No. 1.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
@@ -1306,7 +1276,6 @@
       "event_date": "2026-12-22",
       "brief": "After Week 15, Miami leads the No. 1 race at 1-13, the Chargers are second at 2-12 and Tennessee is third at 3-11. The Jets hold No. 4 via Indianapolis, No. 11 via Dallas and their own No. 14, while Dallas keeps No. 18 via Green Bay.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
@@ -1342,7 +1311,6 @@
       "prospects": [
         "Ty Benefield"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ty Benefield",
@@ -1388,7 +1356,6 @@
       "also_verified": [
         "https://www.nfl.com/news/oklahoma-state-qb-drew-mestemaker-announces-intention-to-enter-2027-nfl-draft"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Drew Mestemaker",
@@ -1447,7 +1414,6 @@
       "prospects": [
         "Lee Beebe Jr."
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Lee Beebe Jr.",
@@ -1487,7 +1453,6 @@
       "event_date": "2026-12-18",
       "brief": "BYU beat Indiana 31-21 on Friday and earned an A in CBS Sports' first-round grades. Bear Bachmeier completed 15 of 20 passes for 169 yards and three touchdowns and added 73 rushing yards on 21 carries. Indiana QB Josh Hoover threw a 100-yard pick-six on the opening drive.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [
@@ -1533,7 +1498,6 @@
         "Cam Buffington",
         "Dejuan Lane"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ryan Wingo",
@@ -1603,7 +1567,6 @@
         "Luke Montgomery",
         "Austin Siereveld"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
@@ -1651,7 +1614,6 @@
         "Kade Pieper",
         "Deshaun Lee"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Trevor Lauck",
@@ -1722,7 +1684,6 @@
         "Ahmad Moten Sr.",
         "Marquise Lightfoot"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Darian Mensah",
@@ -1791,7 +1752,6 @@
       "also_verified": [
         "https://www.cbssports.com/college-football/news/college-football-playoff-grades-first-round-2026-each-team/"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ryan Wingo",
@@ -1858,7 +1818,6 @@
       "event_date": "2026-12-19",
       "brief": "Florida receiver Vernell Brown III announced he is returning to the Gators next season. He had surgery Dec 2 to repair the PCL in his right knee, with a six- to nine-month recovery. Brown finished 2026 with 17 catches for 271 yards and two scores.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
@@ -1888,7 +1847,6 @@
       "prospects": [
         "Arch Manning"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Arch Manning",
@@ -1927,7 +1885,6 @@
       "also_verified": [
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Kelley Jones",
@@ -1962,7 +1919,6 @@
     {
       "id": "blog-2026-12-26-pieper-iol",
       "title": "Pieper Returns, and the 2027 Interior Line Board Shifts",
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "published": "2026-12-26T16:20:00-06:00",
       "word_count": 362,
       "tags": [
@@ -2044,7 +2000,6 @@
     {
       "id": "blog-2026-12-20-trenches",
       "title": "The CFP Opening Weekend Was Won in the Trenches",
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 279,
       "tags": [
@@ -2131,7 +2086,6 @@
     {
       "id": "blog-2026-12-20-qb-purgatory",
       "title": "Quarterback Purgatory Starts Now: Mestemaker, Manning and the No. 1 Question",
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 332,
       "tags": [

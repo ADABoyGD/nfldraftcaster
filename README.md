@@ -60,7 +60,7 @@ npm run harvest-gsc
 
 ## DraftCaster News production rule
 
-Every DraftCaster news story must include at least one verified player headshot or a real embedded tweet for production value. That rule covers news cards and briefs plus full DraftCaster Staff columns in `news/news_hub_feed.json`.
+Every DraftCaster news story must include at least one verified player headshot or a real embedded tweet for production value. That rule covers news cards and briefs plus full columns in `news/news_hub_feed.json`.
 
 ### Headshot schema
 
@@ -331,3 +331,7 @@ Gavin supplied new DraftCaster art Dec 24, 2026. Canonical variants:
 header/recap logo, `assets/draftcaster-og.jpg` social card,
 `assets/draftcaster-icon.jpg` favicon. Recap/share cards must carry the
 logo prominently plus NFLDRAFTCASTER.COM and the war room tagline.
+
+## Draft news byline rule (Gavin, Dec 28, 2026)
+
+No byline on any draft news unless it was written by actual Newbear Lesniewski. Do not use Newbair, NewbAIr, or DraftCaster Staff as a byline or author. The Newbair name is being repurposed and must not be used as an author. HBW Staff and Howard Boutwow bylines on How Bout Wow Cowboys news are unchanged.
