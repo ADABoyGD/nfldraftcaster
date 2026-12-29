@@ -2178,7 +2178,7 @@ function scoutVar(team,rank){let h=(state.seed^Math.imul(teamHash(team),0x9E3779
 function warGauss(team,key){return 2*(scoutVar(team,key*3+1)+scoutVar(team,key*3+2)+scoutVar(team,key*3+3))}
 function chaosVal(){return Math.max(0,Math.min(1,(+$('chaos').value||0)/100))}
 function boardSlot(p){let eds=expectedSlot(p);return TUNE.blendEds*eds+(1-TUNE.blendEds)*p.consensus_rank}
-let BOARD_ORDER=null;function boardOrder(){let src=draftPool();if(!BOARD_ORDER||BOARD_ORDER.src!==src){let o=src.slice().sort((a,b)=>boardSlot(a)-boardSlot(b));BOARD_ORDER={src,list:o,rankOf:new Map(o.map((p,i)=>[p.consensus_rank,i+1]))}}return BOARD_ORDER}
+let BOARD_ORDER=null;function boardOrder(){let src=(D&&D.prospects)||[];if(!BOARD_ORDER||BOARD_ORDER.src!==src||BOARD_ORDER.len!==src.length){let o=draftPool().sort((a,b)=>boardSlot(a)-boardSlot(b));BOARD_ORDER={src,len:src.length,list:o,rankOf:new Map(o.map((p,i)=>[p.consensus_rank,i+1]))}}return BOARD_ORDER}
 function blendRank(p){return boardOrder().rankOf.get(p.consensus_rank)||999}
 function affinityBonus(team,pos,round){let a=D.teams[team].pos_affinity;if(!a||!a[pos]||round>TUNE.affinityRounds)return 0;return Math.min(TUNE.affCap,a[pos].bonus||0)}
 const POS_KEYS={QB:11,RB:12,WR:13,TE:14,OT:15,IOL:16,EDGE:17,DT:18,LB:19,CB:20,S:21,K:22,P:23};
@@ -2355,10 +2355,11 @@ function tickerLine(rec,pick){
 function boardPlaceAtPick(player){
  if(!player||!D)return 0;
  let taken=ensureTakenSet();
- let remaining=draftPool().filter(p=>p.consensus_rank===player.consensus_rank||!taken.has(p.consensus_rank));
- remaining.sort((a,b)=>(blendRank(a)-blendRank(b))||(a.consensus_rank-b.consensus_rank));
- let idx=remaining.findIndex(p=>p.consensus_rank===player.consensus_rank);
- return idx>=0?idx+1:0;
+ let rankOf=boardOrder().rankOf,mine=rankOf.get(player.consensus_rank);
+ if(!mine)return 0;
+ let place=1;
+ for(let p of draftPool()){if(p.consensus_rank!==player.consensus_rank&&!taken.has(p.consensus_rank)&&(rankOf.get(p.consensus_rank)||999)<mine)place++}
+ return place;
 }
 function makePick(player,pick,byUser=false,quiet=false){
  pushUndoSnapshot({persist:!quiet});
@@ -3942,7 +3943,7 @@ function renderRemaining(){
   return `<span class="fut">2028 R${a.round}${via}${who}</span>`;
  }).join('');
  if(futs.length>48)html+=`<span class="fut">+${futs.length-48} futures</span>`;
- rem.innerHTML=html||'<span>None</span>';
+ html=html||'<span>None</span>';if(rem.innerHTML!==html)rem.innerHTML=html;
 }
 function cpuFutureTaken(team,round){ensureFutureAssets(state);let a=futureAssetById('2028-R'+round+'-'+team);return !a||a.owner!==team}
 function userFutureTaken(round){ensureFutureAssets(state);let a=futureAssetById('2028-R'+round+'-'+state.team);return !a||a.owner!==state.team}
@@ -6528,7 +6529,7 @@ document.getElementById('card169').onclick=()=>drawCard(1920,1080,'draftcaster-1
 document.getElementById('card916').onclick=()=>drawCard(1080,1920,'draftcaster-9x16.png');
 // Ledger + voting refresh
 setInterval(()=>{
- if(!state)return;
+ if(!state||panel.classList.contains('roomhidden'))return;
  let next=state.picks.slice(state.idx).find(p=>isUserTeam(p.team));
  let odds=next?avail().slice(0,8).map(p=>{let gap=next.o-expectedSlot(p);let scarcity=draftPool().filter(q=>q.position==p.position&&!state.taken.has(q.consensus_rank)).length;let pct=Math.max(2,Math.min(98,Math.round(88-gap*5-(p.position=='QB'?12:0))));return `${p.name}: ${pct}% to reach #${next.o} (${scarcity} ${p.position} left)`}).join('<br>'):'Draft complete.';
  let vetLedger=typeof acquiredVeterans==='function'?acquiredVeterans(state):[];
