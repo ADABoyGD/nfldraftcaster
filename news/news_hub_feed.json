@@ -1,8 +1,8 @@
 {
   "hub": "NFL Draft News",
-  "edition": "Dec. 28 Edition",
-  "edition_date": "2026-12-28",
-  "generated_at": "2026-12-28T18:05:00-06:00",
+  "edition": "Dec. 29 Edition",
+  "edition_date": "2026-12-29",
+  "generated_at": "2026-12-29T07:00:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -17,10 +17,104 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 26 Azzopardi declaration verified against his X post and attached graphic, plus the Washington athletics bio. Dec. 26 Lutmer exclusion verified against ESPN's Dec. 25 return report and Dane Brugler's Dec. 26 post. Dec. 25 Woodyard declaration verified against the Columbia Missourian, PFN Declarations Tracker, Missouri athletics bio and Aaron Ladd's Dec. 25 post. Dec. 24 Eagles order story verified against the Eagles recap, ESPN, Bleacher Report, GBN Report and the Dec. 26 Tankathon order in this repo. Dec. 25 Pieper and Lutmer return items verified against ESPN, Sports Illustrated and Eliot Clough's Dec. 25 post. Earlier items were verified live at launch. Every story links its original source. Every story includes a verified player headshot, a real embedded tweet, or both.",
+    "method": "Dec. 29 post-MNF order, McCarthy thumb, and Trotter ACL briefs verified against ESPN, Tankathon, NFL.com, and the cited public X posts. Dec. 26 Azzopardi declaration verified against his X post and attached graphic, plus the Washington athletics bio. Dec. 26 Lutmer exclusion verified against ESPN's Dec. 25 return report and Dane Brugler's Dec. 26 post. Dec. 25 Woodyard declaration verified against the Columbia Missourian, PFN Declarations Tracker, Missouri athletics bio and Aaron Ladd's Dec. 25 post. Dec. 24 Eagles order story verified against the Eagles recap, ESPN, Bleacher Report, GBN Report and the Dec. 26 Tankathon order in this repo. Dec. 25 Pieper and Lutmer return items verified against ESPN, Sports Illustrated and Eliot Clough's Dec. 25 post. Earlier items were verified live at launch. Every story links its original source. Every story includes a verified player headshot, a real embedded tweet, or both.",
     "verified_count": 24
   },
   "briefs": [
+    {
+      "id": "2026-12-29-01",
+      "category": "Draft Order",
+      "headline": "One Monday Night Result Just Shook Up the Round 1 Order",
+      "source": "ESPN / NFL.com / Tankathon",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873155/giants-lions",
+      "published": "2026-12-29T07:00:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Detroit's 17-10 Monday Night Football win over the New York Giants closed Week 16 and immediately shifted the 2027 NFL Draft order. New York fell to 8-6-1 and moved up two spots from No. 22 to No. 20 overall, jumping ahead of Pittsburgh at No. 21 and Carolina at No. 22. Detroit improved to 12-3 at No. 28 and heads to Chicago in Week 17 with the NFC North title on the line, while Chicago's first-round pick belongs to Tennessee at No. 30.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/NFLDraft/status/2137767712021496254",
+        "https://x.com/MikeGarafolo/status/2137766561293517182",
+        "https://www.tankathon.com/nfl"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/NFLDraft/status/2137767712021496254",
+            "author": "@NFLDraft",
+            "caption": "NFL.com shares the updated 2027 NFL Draft order and team needs entering Week 17 after Monday Night Football."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-02",
+      "category": "Injury",
+      "headline": "A Late Monday Injury Just Put One Contender's QB in Doubt",
+      "source": "ESPN / NFL Network",
+      "url": "https://www.espn.com/nfl/story/_/id/50907648/giants-qb-jj-mccarthy-injures-right-thumb-loss-lions",
+      "published": "2026-12-29T07:00:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "New York Giants quarterback J.J. McCarthy injured his right throwing thumb late in Monday night's 17-10 loss to Detroit. McCarthy said the Giants are keeping X-ray results in house with more clarity expected Tuesday, while backup Jameis Winston acknowledged he could start Sunday in Dallas. Detroit also left the game bruised, with defensive back Brian Branch ruled out and taken to a nearby hospital for a back and concussion evaluation and running back Jahmyr Gibbs dealing with a hip contusion.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137840488577159342",
+        "https://x.com/AdamSchefter/status/2137888960252723357",
+        "https://x.com/RapSheet/status/2137751591151440223"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137840488577159342",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports Giants QB J.J. McCarthy injured his right throwing thumb late in Monday night's loss to Detroit."
+          },
+          {
+            "url": "https://x.com/AdamSchefter/status/2137888960252723357",
+            "author": "@AdamSchefter",
+            "caption": "Backup QB Jameis Winston says he could start Sunday in Dallas if called upon."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-03",
+      "category": "Injury",
+      "headline": "A Cruel Week 16 Injury Twist Just Hit This No. 12 Team",
+      "source": "ESPN",
+      "url": "https://www.espn.com/nfl/story/_/id/50905521/trotter-brothers-suffer-torn-acls",
+      "published": "2026-12-29T07:00:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Hours after Eagles linebacker Jeremiah Trotter Jr. was diagnosed with a torn ACL, ESPN's Adam Schefter reported Monday night that tests revealed his brother, Tampa Bay Buccaneers rookie linebacker Josiah Trotter, also tore his ACL in Sunday's win at Atlanta. Losing the young defender puts off-ball linebacker depth squarely on the offseason radar for a Buccaneers team currently holding the No. 12 overall pick in the 2027 NFL Draft.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137717032586235959",
+        "https://x.com/AdamSchefter/status/2137728357496418787"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137717032586235959",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports tests revealed Buccaneers LB Josiah Trotter tore his ACL in Sunday's win at Atlanta."
+          }
+        ],
+        "videos": []
+      }
+    },
     {
       "id": "2026-12-28-08",
       "category": "Declaration",
