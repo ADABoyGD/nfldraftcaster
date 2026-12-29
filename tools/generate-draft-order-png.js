@@ -211,7 +211,7 @@ async function renderFromDraftOrderPage() {
     if (!exported || !exported.dataUrl || exported.dataUrl.indexOf('base64,') < 0) {
       throw new Error('Draft order canvas did not return a PNG data URL');
     }
-    if (exported.name !== FILE_STEM + '.png') {
+    if (!new RegExp('^' + FILE_STEM + '_\\d{4}-\\d{2}-\\d{2}_\\d{6}\\.png$').test(exported.name)) {
       throw new Error('Download PNG filename mismatch: ' + exported.name);
     }
     if (exported.w !== EXPECTED_W || exported.h !== EXPECTED_H) {

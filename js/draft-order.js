@@ -1,6 +1,17 @@
 /* Live 2027 Round 1 draft order page and X-ready PNG export. */
 (function () {
-  const FILE_NAME = '2027-nfl-draft-order-round-1.png';
+  const FILE_STEM = '2027-nfl-draft-order-round-1';
+
+  function fileStamp() {
+    const d = new Date();
+    const p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+  }
+
+  function downloadFileName() {
+    return FILE_STEM + '_' + fileStamp() + '.png';
+  }
+
   const TEAM_COLORS = {
     ARI: '#97233F', ATL: '#A71930', BAL: '#241773', BUF: '#00338D',
     CAR: '#0085CA', CHI: '#0B162A', CIN: '#FB4F14', CLE: '#311D00',
@@ -294,11 +305,11 @@
     return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
 
-  function triggerDownload(blob) {
+  function triggerDownload(blob, name) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = FILE_NAME;
+    a.download = name;
     a.rel = 'noopener';
     document.body.appendChild(a);
     a.click();
@@ -307,8 +318,8 @@
     return url;
   }
 
-  async function shareBlob(blob) {
-    const file = new File([blob], FILE_NAME, { type: 'image/png' });
+  async function shareBlob(blob, name) {
+    const file = new File([blob], name, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title: '2027 NFL Draft Order', text: 'Round 1 picks 1-32 from DraftCaster' });
       return true;
@@ -331,27 +342,28 @@
       const canvas = drawPng();
       const blob = await canvasBlob(canvas);
       if (!blob || blob.size < 1000) throw new Error('PNG export was empty');
-      window.__draftOrderPng = { size: blob.size, type: blob.type, name: FILE_NAME };
+      const fileName = downloadFileName();
+      window.__draftOrderPng = { size: blob.size, type: blob.type, name: fileName };
       if (mode === 'share') {
-        const shared = await shareBlob(blob);
-        if (!shared) triggerDownload(blob);
+        const shared = await shareBlob(blob, fileName);
+        if (!shared) triggerDownload(blob, fileName);
         if (status) status.textContent = shared ? 'Share sheet opened for the Round 1 PNG.' : 'PNG download started.';
       } else if (isIos()) {
         try {
-          const shared = await shareBlob(blob);
+          const shared = await shareBlob(blob, fileName);
           if (!shared) {
-            const url = triggerDownload(blob);
+            const url = triggerDownload(blob, fileName);
             window.open(url, '_blank', 'noopener');
           }
           if (status) status.textContent = 'Use Share or Save Image to keep the Round 1 PNG on this phone.';
         } catch (err) {
-          const url = triggerDownload(blob);
+          const url = triggerDownload(blob, fileName);
           window.open(url, '_blank', 'noopener');
           if (status) status.textContent = 'PNG opened so you can save it from this phone.';
         }
       } else {
-        triggerDownload(blob);
-        if (status) status.textContent = 'PNG download started: ' + FILE_NAME;
+        triggerDownload(blob, fileName);
+        if (status) status.textContent = 'PNG download started: ' + fileName;
       }
     } catch (err) {
       if (status) { status.className = 'order-status err'; status.textContent = 'Could not build the PNG. Try again.'; }
