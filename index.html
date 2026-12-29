@@ -5069,8 +5069,9 @@ function recapText(){
  lines.push('','nfldraftcaster.com');
  return lines.join('\n');
 }
-function recapFileName(){return `draftcaster-${(state?.simAll?'sim-all':(state?.team||$('team').value||'team')).toLowerCase()}-2027-recap.png`}
-function round1FileName(){return 'draftcaster-2027-round-1-mock.png'}
+function fileStamp(){let d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())}
+function recapFileName(){return `draftcaster-${(state?.simAll?'sim-all':(state?.team||$('team').value||'team')).toLowerCase()}-2027-recap_${fileStamp()}.png`}
+function round1FileName(){return `draftcaster-2027-round-1-mock_${fileStamp()}.png`}
 function paintDraftComplete(){
  if(!state)return;
  let hideGrades=!!state.simAll;
@@ -5329,17 +5330,18 @@ async function downloadRound1Png(){
  let canvas=await drawRound1Card($('round1Canvas'));
  let blob=await canvasPngBlob(canvas);
  if(!blob||blob.size<1000)throw new Error('Round 1 PNG was empty');
- window.__round1Png=Object.assign(window.__round1Png||{},{size:blob.size,type:blob.type,name:round1FileName()});
+ let name=round1FileName();
+ window.__round1Png=Object.assign(window.__round1Png||{},{size:blob.size,type:blob.type,name:name});
  if(isIosShare()){
   try{
-   let file=new File([blob],round1FileName(),{type:'image/png'});
+   let file=new File([blob],name,{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'DraftCaster Round 1',text:'Full 32-pick Round 1 mock from DraftCaster'});return}
   }catch(e){}
-  let url=triggerPngDownload(blob,round1FileName());
+  let url=triggerPngDownload(blob,name);
   window.open(url,'_blank','noopener');
   return;
  }
- triggerPngDownload(blob,round1FileName());
+ triggerPngDownload(blob,name);
 }
 async function copyRound1Text(btn){
  let txt=round1Text();
@@ -6547,8 +6549,8 @@ function payload(){let vets=typeof acquiredVeterans==='function'?acquiredVeteran
 function shareURL(){return location.origin+'/#r='+enc(payload())}
 document.getElementById('shareLink').onclick=async()=>{await navigator.clipboard.writeText(shareURL());let box=document.getElementById('sharedRecap');if(box)box.innerHTML='<b>Share link copied.</b> It encodes team, picks, grades, and veteran acquisitions in the URL.';};
 if(location.hash.startsWith('#r=')){try{let r=dec(location.hash.slice(3));let names=r.h.map(x=>{let p=D?.prospects.find(y=>y.consensus_rank==x[1]);return `#${x[0]} ${p?p.name+' ('+p.position+', '+p.school+')':'Rank '+x[1]} ${x[2]}`});(r.v||[]).forEach(x=>names.push('VETERAN ACQUISITION '+x[0]+' ('+x[1]+', from '+x[2]+')'));document.getElementById('sharedRecap').innerHTML='<b>Shared recap:</b> '+r.t+' grade '+(r.g||'-')+'<br>'+names.join('<br>')}catch(e){}}
-document.getElementById('card169').onclick=()=>drawCard(1920,1080,'draftcaster-16x9.png');
-document.getElementById('card916').onclick=()=>drawCard(1080,1920,'draftcaster-9x16.png');
+document.getElementById('card169').onclick=()=>drawCard(1920,1080,'draftcaster-16x9_'+fileStamp()+'.png');
+document.getElementById('card916').onclick=()=>drawCard(1080,1920,'draftcaster-9x16_'+fileStamp()+'.png');
 // Ledger + voting refresh
 setInterval(()=>{
  if(!state||panel.classList.contains('roomhidden'))return;
@@ -6565,7 +6567,7 @@ document.getElementById('timerBtn').onclick=()=>{let s=60;clearInterval(timerInt
 document.getElementById('safeBtn').onclick=()=>document.body.classList.toggle('safe');
 // Custom board
 document.getElementById('boardCsv').onchange=async e=>{let txt=await e.target.files[0].text();let map={};txt.split(/\n/).forEach(l=>{let [name,rank]=l.split(',');if(name&&rank)map[name.trim().toLowerCase()]=+rank});draftPool().forEach(p=>{if(map[p.name.toLowerCase()])p.custom_rank=map[p.name.toLowerCase()]});D.prospects.sort((a,b)=>(a.custom_rank||a.consensus_rank)-(b.custom_rank||b.consensus_rank));renderBoard();let note=document.getElementById('tradeRoom');if(note)note.textContent='Custom board imported. Best Available reordered.';};
-document.getElementById('exportCsv').onclick=()=>{let csv='name,rank,position,school\n'+draftPool().map(p=>`"${p.name}",${p.custom_rank||p.consensus_rank},${p.position},"${p.school}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='draftcaster-board.csv';a.click()};
+document.getElementById('exportCsv').onclick=()=>{let csv='name,rank,position,school\n'+draftPool().map(p=>`"${p.name}",${p.custom_rank||p.consensus_rank},${p.position},"${p.school}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='draftcaster-board_'+fileStamp()+'.csv';a.click()};
 // Trade room
 function futureVal(round){return typeof futurePickVal==='function'?futurePickVal(round):0}
 function qbPremium(target){let best=avail()[0];return target.o<=10&&best?.position=='QB'?1.25:1}

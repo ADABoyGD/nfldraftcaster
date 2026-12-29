@@ -269,7 +269,7 @@ async function main() {
         return { w: canvas.width, h: canvas.height, size: window.__draftOrderPng.size, name: window.__draftOrderPng.name };
       })()`);
       assert(png.w >= 1600 && png.h >= 1040, viewport.name + ': PNG canvas too small ' + png.w + 'x' + png.h);
-      assert(png.name === '2027-nfl-draft-order-round-1.png', viewport.name + ': PNG filename mismatch');
+      assert(/^2027-nfl-draft-order-round-1_\d{4}-\d{2}-\d{2}_\d{6}\.png$/.test(png.name), viewport.name + ': PNG filename mismatch');
       assert(errors.length === 0, viewport.name + ': console errors: ' + errors.join(' | '));
       page.close();
 
