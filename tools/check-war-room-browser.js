@@ -193,7 +193,13 @@ async function main() {
     await page.send('Page.navigate', { url: origin + '/' });
     await waitFor(page, 'document.getElementById("startSettings") && !document.getElementById("startSettings").disabled && document.getElementById("startSettings").textContent === "Start Draft" && typeof openTradeDesk === "function"');
 
-    await evaluate(page, `document.getElementById('proposeBtn').click()`);
+    await evaluate(page, `(() => {
+      const team = document.getElementById('team');
+      team.value = 'DAL';
+      team.dispatchEvent(new Event('change'));
+      document.getElementById('proposeBtn').click();
+      return true;
+    })()`);
     await waitFor(page, 'document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && document.querySelectorAll("#tradeRoom .tradechip").length >= 8');
     const predraft = await evaluate(page, surfaceCheck('#v2'));
     assert(predraft.ok, 'Setup Propose Trade should use the war-room artwork: ' + JSON.stringify(predraft));

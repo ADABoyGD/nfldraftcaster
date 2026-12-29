@@ -206,6 +206,14 @@ async function main() {
     await setViewport(page, 1280, 800, false);
     await sleep(150);
 
+    await page.send('Page.navigate', { url: origin + '/' });
+    await waitFor(page, 'document.getElementById("startSettings") && typeof openTradeDesk === "function"');
+    await evaluate(page, `(() => {
+      const team = document.getElementById('team');
+      team.value = 'DAL';
+      team.dispatchEvent(new Event('change'));
+      return true;
+    })()`);
     await page.send('Page.navigate', { url: origin + '/#trades' });
     await waitFor(page, 'document.getElementById("startSettings") && typeof openTradeDesk === "function"');
     await waitFor(page, 'document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && !document.getElementById("v2").classList.contains("roomhidden")');
