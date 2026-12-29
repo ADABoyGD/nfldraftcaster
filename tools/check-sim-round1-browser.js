@@ -243,9 +243,13 @@ async function main() {
     const hbwDefault = await evaluate(hbwSetup.page, `({
       team: document.getElementById('team').value,
       hbw: document.documentElement.classList.contains('hbw-nav'),
-      cpuOff: !!(document.querySelector('#cpuTradesSeg button[data-cpu-trades="off"]') || {}).classList.contains('sel')
+      cpuOn: !!(document.querySelector('#cpuTradesSeg button[data-cpu-trades="on"]') || {}).classList.contains('sel')
     })`);
-    assert(hbwDefault.team === 'SIM' && !hbwDefault.hbw && hbwDefault.cpuOff, 'How Bout Wow Setup should stay neutral and default to No Team (Sim All): ' + JSON.stringify(hbwDefault));
+    assert(hbwDefault.team === 'DAL' && !hbwDefault.hbw && hbwDefault.cpuOn, 'How Bout Wow Setup should default to Dallas with CPU Trades On and no portal header: ' + JSON.stringify(hbwDefault));
+    await hbwSetup.page.send('Page.navigate', { url: origin + '/' });
+    await waitForSetup(hbwSetup.page);
+    const hbwSession = await evaluate(hbwSetup.page, `({ team: document.getElementById('team').value, header: !!document.querySelector('header.hbw-top') })`);
+    assert(hbwSession.team === 'DAL' && !hbwSession.header, 'How Bout Wow session should keep the Dallas default without restoring the header: ' + JSON.stringify(hbwSession));
     await closePage(launched.debugPort, hbwSetup.page, hbwSetup.target);
 
     const setup360 = await openPage(launched.debugPort, origin + '/');

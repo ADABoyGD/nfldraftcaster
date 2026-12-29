@@ -1702,8 +1702,24 @@ Promise.all([
  fetch('data.json?v=20261228a',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}),
  fetch('veterans.json?v=20261228a',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
 ]).then(([d,v])=>{D=d;VETS=Array.isArray(v)?v:[];init()}).catch(e=>{console.error(e);let msg='DraftCaster data failed to load. Hard refresh the page and try again.';let s=$('status');if(s)s.textContent=msg;let b=$('start');if(b)b.textContent='Data failed to load';let ss=$('startSettings');if(ss){ss.disabled=true;ss.textContent='Data failed to load'}let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}});
+function fromHowBoutWowPortal(){
+ let q=new URLSearchParams(location.search);
+ let from=String(q.get('from')||'').toLowerCase();
+ let hbw=String(q.get('hbw')||'').toLowerCase();
+ if(from==='direct'||hbw==='0'){try{sessionStorage.removeItem('nfldraftcasterHbwPortal')}catch(e){}return false}
+ let hit=from==='howboutwow';
+ if(!hit){
+  try{
+   let host=new URL(document.referrer).hostname.toLowerCase();
+   hit=host==='howboutwow.com'||host.endsWith('.howboutwow.com');
+  }catch(e){}
+ }
+ if(!hit){try{hit=sessionStorage.getItem('nfldraftcasterHbwPortal')==='1'}catch(e){}}
+ if(hit){try{sessionStorage.setItem('nfldraftcasterHbwPortal','1')}catch(e){}}
+ return hit;
+}
 function init(){
- let _q=new URLSearchParams(location.search).get('team'),_saved=lsGet('nfldraftcasterTeam'),curTeam=(_q==='SIM'||(!_q&&_saved==='SIM'))?'SIM':([_q,_saved,'SIM'].find(x=>x==='SIM'||(x&&D.teams[x]))||'SIM');$('team').innerHTML=`<option value="SIM"${curTeam==='SIM'?' selected':''}>No Team (Sim All)</option>`+Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
+ let _q=new URLSearchParams(location.search).get('team'),_saved=lsGet('nfldraftcasterTeam'),_fallback=fromHowBoutWowPortal()?'DAL':'SIM',curTeam=(_q==='SIM'||(!_q&&_saved==='SIM'))?'SIM':([_q,_saved,_fallback].find(x=>x==='SIM'||(x&&D.teams[x]))||_fallback);$('team').innerHTML=`<option value="SIM"${curTeam==='SIM'?' selected':''}>No Team (Sim All)</option>`+Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
  if($('q'))$('q').oninput=renderBoard;
  $('needW').oninput=e=>{$('needVal').textContent=e.target.value;if(state)saveDraftState()};$('chaos').oninput=e=>{$('chaosVal').textContent=e.target.value;if(state)saveDraftState()};
  let sb=$('start');sb.disabled=false;sb.textContent='Start Draft';sb.onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);if($('simRoundBtn'))$('simRoundBtn').onclick=()=>simRound();if($('simDraftBtn'))$('simDraftBtn').onclick=()=>simDraft();$('proposeBtn').onclick=()=>{if(typeof openTradeDesk==='function')openTradeDesk();else proposeTradeUp()};$('share').onclick=share;
