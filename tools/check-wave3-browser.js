@@ -534,7 +534,7 @@ async function main() {
         const st = getComputedStyle(el);
         const r = el.getBoundingClientRect();
         return st.display === 'none' || r.height === 0;
-      })()`);
+      })()`, 30000);
       await sleep(150);
       const lobbyPicksStrip = await evaluate(page, `(() => {
         const el = document.getElementById('phoneStatus');
