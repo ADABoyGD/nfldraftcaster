@@ -7285,7 +7285,7 @@ function openLegacyTradeLink(){
   let timer=setInterval(()=>{
     tries++;
     let ready=document.getElementById('startSettings')&&!document.getElementById('startSettings').disabled&&typeof openTradeDesk==='function';
-    if(!ready&&tries<80)return;
+    if(!ready&&tries<160)return;
     clearInterval(timer);
     if(!ready)return;
     document.querySelector('.dc-toptabs button[data-dc-tab="sim"]')?.click();
@@ -7293,6 +7293,7 @@ function openLegacyTradeLink(){
     clearLegacyTradeLink();
   },150);
 }
+window.openLegacyTradeLink=openLegacyTradeLink;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openLegacyTradeLink);
 else openLegacyTradeLink();
 window.addEventListener('hashchange',()=>{if(legacyTradeRequest())openLegacyTradeLink()});

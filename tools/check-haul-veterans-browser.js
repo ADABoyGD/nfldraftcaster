@@ -302,7 +302,7 @@ async function main() {
     await page.send('Page.enable');
     await setViewport(page, 1280, 800, false);
     await page.send('Page.navigate', { url: origin + '/?from=howboutwow' });
-    await waitFor(page, 'document.getElementById("startSettings") && document.getElementById("startSettings").textContent === "Start Draft" && typeof openTradeDesk === "function"');
+    await waitFor(page, 'document.getElementById("startSettings") && !document.getElementById("startSettings").disabled && document.getElementById("startSettings").textContent === "Start Draft" && typeof openTradeDesk === "function" && document.getElementById("team") && document.getElementById("team").options.length >= 33');
     await evaluate(page, 'window.__consoleErrors=[]; window.addEventListener("error", e => window.__consoleErrors.push(String(e.message||e.error||e))); const _ce=console.error; console.error=function(){window.__consoleErrors.push([].map.call(arguments,String).join(" ")); return _ce.apply(console, arguments)}');
 
     await evaluate(page, `(() => {
@@ -315,9 +315,9 @@ async function main() {
       document.getElementById('speed').value = '0';
       if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
       document.getElementById('proposeBtn').click();
-      return true;
+      return document.getElementById('team').value;
     })()`);
-    await waitFor(page, 'document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && document.querySelectorAll("#tradeRoom .tradechip[data-kind=vet]").length >= 20');
+    await waitFor(page, 'document.getElementById("team") && document.getElementById("team").value === "DAL" && document.getElementById("v2") && document.getElementById("v2").dataset.room === "trade" && document.querySelectorAll("#tradeRoom .tradechip[data-kind=vet]").length >= 20', 30000);
 
     const acquired = await acquireVeteran(page);
     assert(acquired && acquired.vet && acquired.deal, 'should acquire a rostered veteran before the draft: ' + JSON.stringify(acquired));
