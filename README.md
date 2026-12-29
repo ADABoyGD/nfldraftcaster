@@ -18,8 +18,9 @@ DraftCaster is a free NFL Draft simulator and consensus big board. Pick any of t
 - Add Rounds / Continue Draft: finish a short mock, then add one round or continue through Round 7.
 - 2027 and 2028 pick inventory: current-year picks and future picks can both move in trades.
 - Recap Draft Insights and Share: class grade, Our Verdict, needs filled, PNG recap card, copy, and share.
-- Full Round 1 download: after the draft finishes, Download Round 1 (PNG) and Copy Round 1 Text export the complete 32-pick board for social posts. Mid-draft, those same actions stay in the phone Menu after pick 32. The older team recap card stays available.
-- Sim All and Sim Round: Setup can start with No Team (Sim All) so CPU clubs make every pick. Sim Round finishes the current round, and Sim Draft or Jump advances CPU picks. In team mode, Sim Round stops if you are on the clock so you can still make that selection.
+- Full Round 1 download: after the draft finishes, Download Round 1 (PNG) and Copy Round 1 Text export the complete 32-pick board for social posts. The PNG uses the DraftCaster branded Round 1 graphic look with logo, site, and handle callouts. Mid-draft, those same actions stay in the phone Menu after pick 32. The older team recap card stays available.
+- Setup default team: a direct nfldraftcaster.com visit starts on No Team (Sim All). A How Bout Wow portal visit, using the same from=howboutwow, referrer, and session detection as the HBW header, still starts on Dallas Cowboys. Users can still pick any team.
+- Sim All and Sim Round: Setup can start with No Team (Sim All) so CPU clubs make every pick. Sim All runs hide pick grades and class grades. Setup and the phone Menu include a CPU Trades On/Off toggle. Off keeps picks on the synced draft order, including the real via tags. Sim All defaults CPU Trades Off, and single-team drafts default On. Sim Round finishes the current round, and Sim Draft or Jump advances CPU picks. In team mode, Sim Round stops if you are on the clock so you can still make that selection.
 - Multi-Team / All-32 mode: control more than one team, or every team, in a single draft.
 - Auto-Show Trade Offers toggle: keep on-the-clock offers automatic, or review them only when you ask.
 - Ranking Updates modal: dated board notes, risers, fallers, and source freshness.

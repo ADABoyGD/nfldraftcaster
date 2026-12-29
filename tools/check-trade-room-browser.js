@@ -302,7 +302,7 @@ async function main() {
     await page.send('Page.enable');
     await setViewport(page, 1280, 800, false);
     await page.send('Page.navigate', { url: origin + '/' });
-    await waitFor(page, 'document.getElementById("start") && typeof renderTradeRoom === "function"');
+    await waitFor(page, 'document.getElementById("startSettings") && !document.getElementById("startSettings").disabled && document.getElementById("startSettings").textContent === "Start Draft" && typeof renderTradeRoom === "function"', 30000);
     await evaluate(page, 'window.__consoleErrors=[]; window.addEventListener("error", e => window.__consoleErrors.push(String(e.message||e.error||e)));');
 
     await startDraft(page, 'DAL', 7);

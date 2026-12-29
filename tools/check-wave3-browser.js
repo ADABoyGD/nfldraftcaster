@@ -462,7 +462,7 @@ async function main() {
       return false;
     }
 
-    const clockDeadline = Date.now() + 30000;
+    const clockDeadline = Date.now() + 60000;
     let hostPicked = false;
     let friendPicked = false;
     while (Date.now() < clockDeadline && (!hostPicked || !friendPicked)) {
