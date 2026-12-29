@@ -372,6 +372,10 @@ html,body{overflow-x:hidden;max-width:100%}
 #recapModal h2{margin:0 0 10px;color:#e8c766}
 #recapModal canvas{width:100%;height:auto;display:block;border:1px solid #c8a84b;border-radius:8px;background:#061527}
 #recapModal .recapbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#recapModal .recaptopdl,.draftcomplete .dctopdl{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin:0 0 10px}
+#recapModal .recaptopdl button,.draftcomplete .dctopdl button{flex:1 1 120px;min-height:44px;padding:8px 10px;font-size:13px;letter-spacing:0;text-transform:none;line-height:1.2}
+#recapModal .recaptopdl button[hidden],.draftcomplete .dctopdl button[hidden],.dcactions button[hidden],.recapbtns button[hidden],#phoneMenu button[hidden]{display:none!important}
+.draftcomplete .dctopdl button{width:auto;background:#d3b56b;color:#071c31;border:2px solid #fffefa;border-radius:10px;font-weight:900;box-shadow:0 3px 0 #8a6d2f}
 .groupchips{display:flex;gap:5px;flex-wrap:wrap;flex:none;min-height:32px;padding:8px 12px 0;background:#f1f3f1}
 .groupchips button{background:#fff;border:1px solid #ced8da;color:#344e65;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:800;min-height:27px}
 .groupchips button.sel{background:#193a55;color:#fff;border-color:#193a55}
@@ -580,7 +584,9 @@ html,body{overflow-x:hidden;max-width:100%}
  .counteracts button{flex:1 1 140px}
  .rightrail .tradepanel .offer .offeracts button{flex:1 1 90px}
  #recapModal{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:12px;overflow-x:hidden;overflow-y:auto}
- #recapModal .recapbtns button,#recapModal .addrounds button{flex:1 1 140px;min-height:44px}
+ #recapModal .recapbtns button,#recapModal .addrounds button,#recapModal .recaptopdl button{flex:1 1 140px;min-height:44px}
+ #recapModal .recaptopdl button{flex:1 1 96px;font-size:12px;padding:8px 6px}
+ #recapModal #downloadRecapPngTop,.draftcomplete #downloadRecapPngLand{flex:1 1 100%}
 }
 @media(max-width:640px){
  .dcpickgrades,#recapPickGrades{overflow-x:hidden}
@@ -1438,6 +1444,8 @@ body.sim-all .gradecard,body.sim-all .draftcomplete .dcgrade{display:none!import
 <button type="button" id="phoneSimDraftBtn">Sim Draft</button>
 <button type="button" id="phoneRound1PngBtn" hidden>Download Round 1 (PNG)</button>
 <button type="button" id="phoneRound1TextBtn" hidden>Copy Round 1 Text</button>
+<button type="button" id="phoneRound2PngBtn" hidden>Download Round 2 (PNG)</button>
+<button type="button" id="phoneRound2TextBtn" hidden>Copy Round 2 Text</button>
 <button type="button" id="phoneUndoBtn" disabled>Undo Pick</button>
 <button type="button" id="phoneProposeBtn">Propose trade</button>
 <button type="button" id="phoneTradeRoomBtn">Trade Room</button>
@@ -1580,7 +1588,7 @@ body.sim-all .gradecard,body.sim-all .draftcomplete .dcgrade{display:none!import
 </section>
 <section class="lobbylive" id="lobbyLiveBar" hidden aria-live="polite"><div id="lobbyLiveText">Multiplayer lobby</div><button type="button" id="leaveLobbyBtn">Leave Lobby</button></section>
 <section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick any of the 32 teams. The war room is yours.</div><div id="intel" class="small"></div><button type="button" id="pause" hidden disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" hidden aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" hidden style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
-<section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="verdictbox" id="verdictBox"><div class="lbl">OUR VERDICT</div><p id="verdictText">Our verdict lands as soon as the last pick is in.</p></div><div class="dchaul" id="dcHaul" hidden></div><div class="dcrecapgrid"><div class="dcpickgrades" id="dcPickGrades"></div><div class="dcfuturecapital" id="dcFutureCapital"></div></div><div class="dcactions"><button type="button" id="downloadRound1Btn">Download Round 1 (PNG)</button><button type="button" id="copyRound1Btn">Copy Round 1 Text</button><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" id="shareRecapBtn">Share Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div><div class="addrounds" id="dcAddRounds" hidden><button type="button" id="dcAddOneRound">Add 1 Round</button><button type="button" id="dcAddToRound7">Continue through Round 7</button></div><p class="inlinestatus" id="shareStatus" aria-live="polite"></p><p class="inlinestatus" id="adpCompleteStatus" aria-live="polite"></p></section>
+<section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dctopdl" id="dcTopDownloads"><button type="button" id="downloadRecapPngLand">Download Recap PNG</button><button type="button" id="downloadRound1LandBtn" hidden>Round 1</button><button type="button" id="downloadRound2LandBtn" hidden>Round 2</button></div><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="verdictbox" id="verdictBox"><div class="lbl">OUR VERDICT</div><p id="verdictText">Our verdict lands as soon as the last pick is in.</p></div><div class="dchaul" id="dcHaul" hidden></div><div class="dcrecapgrid"><div class="dcpickgrades" id="dcPickGrades"></div><div class="dcfuturecapital" id="dcFutureCapital"></div></div><div class="dcactions"><button type="button" id="downloadRound1Btn">Download Round 1 (PNG)</button><button type="button" id="copyRound1Btn">Copy Round 1 Text</button><button type="button" id="downloadRound2Btn" hidden>Download Round 2 (PNG)</button><button type="button" id="copyRound2Btn" hidden>Copy Round 2 Text</button><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" id="shareRecapBtn">Share Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div><div class="addrounds" id="dcAddRounds" hidden><button type="button" id="dcAddOneRound">Add 1 Round</button><button type="button" id="dcAddToRound7">Continue through Round 7</button></div><p class="inlinestatus" id="shareStatus" aria-live="polite"></p><p class="inlinestatus" id="adpCompleteStatus" aria-live="polite"></p></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD <a class="orderjump" href="/draft-order/" target="_blank" rel="noopener noreferrer">1-32 Order</a></h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll" tabindex="0" aria-label="Live draft board picks, scrollable"></div></aside><section class="panel bestpanel" id="bestPanel"><div class="besthead"><h2>BEST AVAILABLE</h2>
 <div class="weeklypulse" id="weeklyPulse">Updated</div>
@@ -1593,7 +1601,7 @@ body.sim-all .gradecard,body.sim-all .draftcomplete .dcgrade{display:none!import
 </div>
 <canvas id="round1Canvas" width="3200" height="4480" hidden aria-hidden="true"></canvas>
 <dialog id="card"></dialog>
-<dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><canvas id="recapCanvas" width="1200" height="675"></canvas><div id="recapTeamPick" hidden><label>Needs team <select id="recapTeamSelect" aria-label="Team for needs filled"></select></label></div><div class="needsfilled" id="needsFilled"></div><div class="recapinsights" id="draftInsights"></div><div class="dchaul" id="recapHaul" hidden></div><div id="recapPickGrades"></div><div id="recapFutureCapital"></div><p class="inlinestatus" id="adpRecapStatus" aria-live="polite"></p><div class="addrounds" id="recapAddRounds" hidden><button type="button" id="recapAddOneRound">Add 1 Round</button><button type="button" id="recapAddToRound7">Continue through Round 7</button></div><div class="recapbtns"><button type="button" id="downloadRound1ModalBtn">Download Round 1 (PNG)</button><button type="button" id="copyRound1ModalBtn">Copy Round 1 Text</button><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" id="shareRecapModalBtn">Share Recap</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div><p class="inlinestatus" id="recapShareStatus" aria-live="polite"></p></dialog>
+<dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><div class="recaptopdl" id="recapTopDownloads"><button type="button" id="downloadRecapPngTop">Download Recap PNG</button><button type="button" id="downloadRound1TopBtn" hidden>Round 1</button><button type="button" id="downloadRound2TopBtn" hidden>Round 2</button></div><canvas id="recapCanvas" width="1200" height="675"></canvas><div id="recapTeamPick" hidden><label>Needs team <select id="recapTeamSelect" aria-label="Team for needs filled"></select></label></div><div class="needsfilled" id="needsFilled"></div><div class="recapinsights" id="draftInsights"></div><div class="dchaul" id="recapHaul" hidden></div><div id="recapPickGrades"></div><div id="recapFutureCapital"></div><p class="inlinestatus" id="adpRecapStatus" aria-live="polite"></p><div class="addrounds" id="recapAddRounds" hidden><button type="button" id="recapAddOneRound">Add 1 Round</button><button type="button" id="recapAddToRound7">Continue through Round 7</button></div><div class="recapbtns"><button type="button" id="downloadRound1ModalBtn">Download Round 1 (PNG)</button><button type="button" id="copyRound1ModalBtn">Copy Round 1 Text</button><button type="button" id="downloadRound2ModalBtn" hidden>Download Round 2 (PNG)</button><button type="button" id="copyRound2ModalBtn" hidden>Copy Round 2 Text</button><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" id="shareRecapModalBtn">Share Recap</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div><p class="inlinestatus" id="recapShareStatus" aria-live="polite"></p></dialog>
 <dialog id="rankModal" aria-label="Ranking Updates"><div class="rankhead"><h2>Ranking Updates</h2><button type="button" class="rankx" id="rankCloseX" aria-label="Close Ranking Updates">×</button></div><div id="rankBody"></div><button type="button" class="rankclose" id="rankCloseBtn">Close</button></dialog>
 <dialog id="counterModal" aria-label="Counter offer builder"><h2>Counter Offer</h2><p id="counterLead" class="small"></p><div class="countergrid"><div class="countercol"><h3>You Receive</h3><div id="counterReceive"></div></div><div class="countercol"><h3>You Give</h3><div id="counterGive"></div></div></div><div class="countermeta"><div class="counterstat"><div class="small">TRADE CHART</div><div id="counterChart">Select picks to price the deal.</div></div><div class="counterstat"><div class="willrow"><span class="small">GM WILLINGNESS</span><b id="counterWillLabel">-</b></div><div class="willbar" aria-hidden="true"><span id="counterWillBar" style="width:0%"></span></div><div class="small" id="counterWillNote">Live chart math updates as you toggle picks.</div></div></div><div id="counterMsg" aria-live="polite"></div><div class="counteracts"><button type="button" id="sendCounterBtn">Send Counter</button><button type="button" id="acceptRevisedBtn" hidden>Accept Revised Offer</button><button type="button" class="ghost" id="backCounterBtn">Back / Cancel</button></div></dialog>
 <dialog id="tradeUpModal" aria-label="Trade-up builder"><div class="tradeuphead"><h2>Trade-Up Builder</h2><button type="button" class="tradeupx" id="tradeUpCloseX" aria-label="Close Trade-Up Builder">×</button></div><p id="tradeUpLead" class="small"></p><label class="tradeuptargetlbl">Target pick<select id="tradeUpTarget" aria-label="Target pick to trade up for"></select></label><p id="tradeUpAsk" class="small"></p><div class="countergrid"><div class="countercol"><h3>You Receive</h3><div id="tradeUpReceive"></div></div><div class="countercol"><h3>You Give</h3><div id="tradeUpGive"></div></div></div><div class="countermeta"><div class="counterstat"><div class="small">TRADE CHART</div><div id="tradeUpChart">Select picks to price the deal.</div></div><div class="counterstat"><div class="willrow"><span class="small">GM WILLINGNESS</span><b id="tradeUpWillLabel">-</b></div><div class="willbar" aria-hidden="true"><span id="tradeUpWillBar" style="width:0%"></span></div><div class="small" id="tradeUpWillNote">Live chart math updates as you toggle picks.</div></div></div><div id="tradeUpMsg" aria-live="polite"></div><div class="counteracts"><button type="button" id="sendTradeUpBtn" disabled>Send Offer</button><button type="button" id="acceptTradeUpCounterBtn" hidden>Accept Counter</button><button type="button" class="ghost" id="cancelTradeUpBtn">Cancel</button></div></dialog>
@@ -4836,11 +4844,24 @@ function haulHasContent(st){
  if(st&&st.simAll&&st.log&&st.log.length)return true;
  return !!(st&&((st.haul&&st.haul.length)||acquiredVeterans(st).length));
 }
-function round1Results(){
+function roundResults(round){
  if(!state||!Array.isArray(state.log))return [];
- return state.log.filter(x=>x.round===1).slice().sort((a,b)=>a.pick-b.pick);
+ return state.log.filter(x=>x.round===round).slice().sort((a,b)=>a.pick-b.pick);
+}
+function round1Results(){return roundResults(1)}
+function round2Results(){return roundResults(2)}
+function scheduledRoundPicks(round){
+ let src=(state&&state.picks&&state.picks.length)?state.picks:((typeof D!=='undefined'&&D&&D.picks)||[]);
+ return src.filter(p=>p.r===round);
 }
 function round1Complete(){return round1Results().length>=32}
+function round2Complete(){
+ let rows=round2Results();
+ if(!rows.length)return false;
+ let scheduled=scheduledRoundPicks(2);
+ if(scheduled.length)return rows.length>=scheduled.length;
+ return rows.some(x=>x.pick>=64)&&rows.length>=32;
+}
 function pickTradeNote(rec){
  if(!rec)return '';
  let pick=state&&state.picks?state.picks.find(p=>p.o===rec.pick):null;
@@ -4849,9 +4870,13 @@ function pickTradeNote(rec){
 }
 function syncRound1ExportUi(){
  let ready=round1Complete();
+ let ready2=round2Complete();
  let recapReady=!!(state&&state.done&&ready);
- ['downloadRound1Btn','copyRound1Btn','downloadRound1ModalBtn','copyRound1ModalBtn'].forEach(id=>{let el=$(id);if(!el)return;el.hidden=!recapReady;el.disabled=!recapReady});
+ let recapReady2=!!(state&&state.done&&ready2);
+ ['downloadRound1Btn','copyRound1Btn','downloadRound1ModalBtn','copyRound1ModalBtn','downloadRound1TopBtn','downloadRound1LandBtn'].forEach(id=>{let el=$(id);if(!el)return;el.hidden=!recapReady;el.disabled=!recapReady});
+ ['downloadRound2Btn','copyRound2Btn','downloadRound2ModalBtn','copyRound2ModalBtn','downloadRound2TopBtn','downloadRound2LandBtn'].forEach(id=>{let el=$(id);if(!el)return;el.hidden=!recapReady2;el.disabled=!recapReady2});
  ['phoneRound1PngBtn','phoneRound1TextBtn'].forEach(id=>{let el=$(id);if(!el)return;el.hidden=!ready;el.disabled=!ready});
+ ['phoneRound2PngBtn','phoneRound2TextBtn'].forEach(id=>{let el=$(id);if(!el)return;el.hidden=!ready2;el.disabled=!ready2});
 }
 function haulCountLabel(st){
  st=st||state;if(!st)return '';
@@ -5023,10 +5048,13 @@ function ourVerdict(st){
  else if(cap.sent.length)out.push('2028 capital sent out: '+cap.sent.join(', ')+'.');
  return out.join(' ').replace(/\u2014/g,', ');
 }
-function round1Text(){
- let rows=round1Results();
- if(rows.length<32)return '';
- let lines=['DraftCaster 2027 Mock Draft Round 1','Picks 1-32',''];
+function roundExportText(round){
+ let rows=roundResults(round);
+ if(round===1&&rows.length<32)return '';
+ if(round===2&&!round2Complete())return '';
+ if(!rows.length)return '';
+ let first=rows[0].pick,last=rows[rows.length-1].pick;
+ let lines=['DraftCaster 2027 Mock Draft Round '+round,'Picks '+first+'-'+last,''];
  rows.forEach(x=>{
   let via=pickTradeNote(x);
   lines.push(`${x.pick}. ${x.team} ${x.player.name} ${x.player.position} ${x.player.school}${via?' ('+via+')':''}`);
@@ -5034,6 +5062,8 @@ function round1Text(){
  lines.push('','nfldraftcaster.com');
  return lines.join('\n');
 }
+function round1Text(){return roundExportText(1)}
+function round2Text(){return roundExportText(2)}
 function recapText(){
  if(!haulHasContent(state))return '';
  if(state.simAll){
@@ -5072,6 +5102,7 @@ function recapText(){
 function fileStamp(){let d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())}
 function recapFileName(){return `draftcaster-${(state?.simAll?'sim-all':(state?.team||$('team').value||'team')).toLowerCase()}-2027-recap_${fileStamp()}.png`}
 function round1FileName(){return `draftcaster-2027-round-1-mock_${fileStamp()}.png`}
+function round2FileName(){return `draftcaster-2027-round-2-mock_${fileStamp()}.png`}
 function paintDraftComplete(){
  if(!state)return;
  let hideGrades=!!state.simAll;
@@ -5089,6 +5120,7 @@ function paintDraftComplete(){
  let v=$('verdictText');if(v)v.textContent=ourVerdict(state);
  paintGradeRecap();
  syncAddRoundsUi();
+ if(typeof syncRound1ExportUi==='function')syncRound1ExportUi();
 }
 function wrapCanvasText(ctx,text,x,y,maxW,lineH,maxLines){
  let words=String(text||'').split(/\s+/),line='',lines=[];
@@ -5233,11 +5265,15 @@ function round1DateLabel(){
  let months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  return months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
 }
-async function drawRound1Card(targetCanvas){
- let rows=round1Results();
+async function drawRoundResultsCard(round,targetCanvas){
+ round=round===2?2:1;
+ let rows=roundResults(round);
  let brand=await dcBrandImage();
  let c=targetCanvas||$('round1Canvas')||document.createElement('canvas');
- let W=1600,H=2240,scale=2;
+ let W=1600,scale=2;
+ let split=Math.ceil(Math.max(rows.length,1)/2);
+ let rowsPerCol=Math.max(16,split,rows.length-split);
+ let H=2240+Math.max(0,rowsPerCol-16)*112;
  c.width=W*scale;c.height=H*scale;
  let x=c.getContext('2d');
  x.setTransform(scale,0,0,scale,0,0);
@@ -5258,11 +5294,11 @@ async function drawRound1Card(targetCanvas){
  x.textAlign='center';
  x.fillStyle='#e8c766';x.font='900 20px Inter, system-ui, sans-serif';x.fillText('DRAFTCASTER',W/2,132);
  x.fillStyle='#ffffff';x.font='900 42px Oswald, Impact, sans-serif';x.fillText('2027 NFL MOCK DRAFT',W/2,172);
- x.fillStyle='#d5e3f4';x.font='800 20px Inter, system-ui, sans-serif';x.fillText('ROUND 1 RESULTS',W/2,200);
+ x.fillStyle='#d5e3f4';x.font='800 20px Inter, system-ui, sans-serif';x.fillText(round===2?'ROUND 2 RESULTS':'ROUND 1 RESULTS',W/2,200);
  x.fillStyle='#e8c766';x.font='800 18px Inter, system-ui, sans-serif';x.fillText(round1DateLabel(),W/2,226);
  x.fillStyle='#ffffff';x.font='900 26px Inter, system-ui, sans-serif';x.fillText('nfldraftcaster.com',W/2-168,260);
  x.fillStyle='#e8c766';x.fillText('@nfldraftcaster',W/2+176,260);
- let colW=740,leftX=40,rightX=820,topY=284,footerTop=H-92,rowH=Math.floor((footerTop-topY)/16);
+ let colW=740,leftX=40,rightX=820,topY=284,footerTop=H-92,rowH=Math.floor((footerTop-topY)/rowsPerCol);
  function drawCol(list,px){
   list.forEach((rec,i)=>{
    let y=topY+i*rowH;
@@ -5296,8 +5332,8 @@ async function drawRound1Card(targetCanvas){
    }
   });
  }
- drawCol(rows.filter(r=>r.pick<=16),leftX);
- drawCol(rows.filter(r=>r.pick>=17),rightX);
+ drawCol(rows.slice(0,split),leftX);
+ drawCol(rows.slice(split),rightX);
  x.fillStyle='#071324';x.fillRect(0,H-92,W,82);
  x.fillStyle='#d3b56b';x.fillRect(0,H-92,W,4);
  x.textAlign='center';
@@ -5305,9 +5341,12 @@ async function drawRound1Card(targetCanvas){
  x.fillStyle='#e8c766';x.font='900 24px Inter, system-ui, sans-serif';
  x.fillText('nfldraftcaster.com     @nfldraftcaster',W/2,H-24);
  x.setTransform(1,0,0,1,0,0);
- window.__round1Png={width:c.width,height:c.height,picks:rows.length,scale:2};
+ let meta={width:c.width,height:c.height,picks:rows.length,scale:2,round:round};
+ if(round===2)window.__round2Png=meta;else window.__round1Png=meta;
  return c;
 }
+async function drawRound1Card(targetCanvas){return drawRoundResultsCard(1,targetCanvas)}
+async function drawRound2Card(targetCanvas){return drawRoundResultsCard(2,targetCanvas)}
 function canvasPngBlob(canvas){
  return new Promise((resolve,reject)=>{
   if(canvas.toBlob){canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG export failed')),'image/png');return}
@@ -5325,32 +5364,46 @@ function triggerPngDownload(blob,name){
  setTimeout(()=>URL.revokeObjectURL(url),4000);
  return url;
 }
-async function downloadRound1Png(){
- if(!round1Complete()){setInlineStatus('shareStatus','Finish Round 1 to download the full 32-pick board.');return}
- let canvas=await drawRound1Card($('round1Canvas'));
+async function downloadRoundPng(round){
+ round=round===2?2:1;
+ if(round===1&&!round1Complete()){setInlineStatus('shareStatus','Finish Round 1 to download the full 32-pick board.');return}
+ if(round===2&&!round2Complete()){setInlineStatus('shareStatus','Finish Round 2 to download the full Round 2 board.');return}
+ let canvas=await drawRoundResultsCard(round,$('round1Canvas'));
  let blob=await canvasPngBlob(canvas);
- if(!blob||blob.size<1000)throw new Error('Round 1 PNG was empty');
- let name=round1FileName();
- window.__round1Png=Object.assign(window.__round1Png||{},{size:blob.size,type:blob.type,name:name});
+ if(!blob||blob.size<1000)throw new Error('Round '+round+' PNG was empty');
+ let fileName=round===2?round2FileName():round1FileName();
+ let metaKey=round===2?'__round2Png':'__round1Png';
+ window[metaKey]=Object.assign(window[metaKey]||{},{size:blob.size,type:blob.type,name:fileName});
  if(isIosShare()){
   try{
-   let file=new File([blob],name,{type:'image/png'});
-   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'DraftCaster Round 1',text:'Full 32-pick Round 1 mock from DraftCaster'});return}
+   let file=new File([blob],fileName,{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'DraftCaster Round '+round,text:'Full Round '+round+' mock from DraftCaster'});return}
   }catch(e){}
-  let url=triggerPngDownload(blob,name);
+  let url=triggerPngDownload(blob,fileName);
   window.open(url,'_blank','noopener');
   return;
  }
- triggerPngDownload(blob,name);
+ triggerPngDownload(blob,fileName);
 }
-async function copyRound1Text(btn){
- let txt=round1Text();
- if(!txt){setInlineStatus('shareStatus','Finish Round 1 to copy the full board.');return}
+async function downloadRound1Png(){return downloadRoundPng(1)}
+async function downloadRound2Png(){return downloadRoundPng(2)}
+async function copyRoundExportText(round,btn){
+ let txt=round===2?round2Text():round1Text();
+ if(!txt){setInlineStatus('shareStatus',round===2?'Finish Round 2 to copy the full board.':'Finish Round 1 to copy the full board.');return}
  try{await navigator.clipboard.writeText(txt)}catch(e){let ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
- let b=btn||$('copyRound1Btn');if(b){let old=b.textContent;b.textContent='Copied!';setTimeout(()=>{b.textContent=old},1600)}
+ let b=btn||$(round===2?'copyRound2Btn':'copyRound1Btn');if(b){let old=b.textContent;b.textContent='Copied!';setTimeout(()=>{b.textContent=old},1600)}
+}
+async function copyRound1Text(btn){return copyRoundExportText(1,btn)}
+async function copyRound2Text(btn){return copyRoundExportText(2,btn)}
+async function downloadRecapPngFile(){
+ let canvas=$('recapCanvas');
+ await drawCard(1200,675,null,canvas);
+ let a=document.createElement('a');a.download=recapFileName();a.href=canvas.toDataURL('image/png');a.click();
 }
 window.downloadRound1Png=downloadRound1Png;
+window.downloadRound2Png=downloadRound2Png;
 window.drawRound1Card=drawRound1Card;
+window.drawRound2Card=drawRound2Card;
 function topFiveNeeds(team){return (D.teams[team].needs||[]).slice().sort((a,b)=>(b.weight??b.w??0)-(a.weight??a.w??0)).slice(0,5)}
 function needsFilledHtml(team){
  let needs=topFiveNeeds(team),haul=(state&&state.haul||[]).filter(x=>x.team===team);
@@ -5512,6 +5565,7 @@ function openRecapModal(){
  if(!haulHasContent(state)){setInlineStatus('shareStatus','Finish a draft to open the recap card.');return}
  paintDraftComplete();
  paintRecapExtras();
+ if(typeof syncRound1ExportUi==='function')syncRound1ExportUi();
  let canvas=$('recapCanvas');drawCard(1200,675,null,canvas);
  let dlg=$('recapModal');if(dlg.open)dlg.close();dlg.showModal();
 }
@@ -5524,10 +5578,12 @@ async function copyTextRecap(btn){
 function bindRecapUi(){
  let view=$('viewRecapBtn');if(view)view.onclick=openRecapModal;
  let copy=$('copyRecapBtn');if(copy)copy.onclick=()=>copyTextRecap(copy);
- let dl=$('downloadRecapPng');if(dl)dl.onclick=async()=>{let canvas=$('recapCanvas');await drawCard(1200,675,null,canvas);let a=document.createElement('a');a.download=recapFileName();a.href=canvas.toDataURL('image/png');a.click()};
+ ['downloadRecapPng','downloadRecapPngTop','downloadRecapPngLand'].forEach(id=>{let el=$(id);if(el)el.onclick=()=>downloadRecapPngFile()});
  let close=$('closeRecapModal');if(close)close.onclick=()=>$('recapModal').close();
- ['downloadRound1Btn','downloadRound1ModalBtn','phoneRound1PngBtn'].forEach(id=>{let el=$(id);if(el)el.onclick=()=>downloadRound1Png()});
+ ['downloadRound1Btn','downloadRound1ModalBtn','phoneRound1PngBtn','downloadRound1TopBtn','downloadRound1LandBtn'].forEach(id=>{let el=$(id);if(el)el.onclick=()=>downloadRound1Png()});
  ['copyRound1Btn','copyRound1ModalBtn','phoneRound1TextBtn'].forEach(id=>{let el=$(id);if(el)el.onclick=()=>copyRound1Text(el)});
+ ['downloadRound2Btn','downloadRound2ModalBtn','phoneRound2PngBtn','downloadRound2TopBtn','downloadRound2LandBtn'].forEach(id=>{let el=$(id);if(el)el.onclick=()=>downloadRound2Png()});
+ ['copyRound2Btn','copyRound2ModalBtn','phoneRound2TextBtn'].forEach(id=>{let el=$(id);if(el)el.onclick=()=>copyRound2Text(el)});
 }
 
 function syncRoundTabs(){document.querySelectorAll('[data-round]').forEach(b=>b.classList.toggle('sel',String(boardRound)==b.dataset.round))}
@@ -7078,6 +7134,8 @@ function bind(){
   let simDraftBtn=$('phoneSimDraftBtn');if(simDraftBtn)simDraftBtn.onclick=()=>{closeSheets();if(typeof simDraft==='function')simDraft()};
   let r1png=$('phoneRound1PngBtn');if(r1png)r1png.onclick=()=>{closeSheets();if(typeof downloadRound1Png==='function')downloadRound1Png()};
   let r1txt=$('phoneRound1TextBtn');if(r1txt)r1txt.onclick=()=>{closeSheets();if(typeof copyRound1Text==='function')copyRound1Text(r1txt)};
+  let r2png=$('phoneRound2PngBtn');if(r2png)r2png.onclick=()=>{closeSheets();if(typeof downloadRound2Png==='function')downloadRound2Png()};
+  let r2txt=$('phoneRound2TextBtn');if(r2txt)r2txt.onclick=()=>{closeSheets();if(typeof copyRound2Text==='function')copyRound2Text(r2txt)};
   let undo=$('phoneUndoBtn');if(undo)undo.onclick=()=>{closeSheets();if(typeof undoLastAction==='function')undoLastAction()};
   let propose=$('phoneProposeBtn');if(propose)propose.onclick=()=>{closeSheets();if(typeof openTradeDesk==='function')openTradeDesk();else if(typeof proposeTradeUp==='function')proposeTradeUp()};
   let room=$('phoneTradeRoomBtn');if(room)room.onclick=()=>{closeSheets();if(typeof showRoom==='function')showRoom('trade')};
