@@ -191,6 +191,9 @@ async function main() {
   const html = require('fs').readFileSync(join(root, 'index.html'), 'utf8');
   if (html.includes('\u2014')) throw new Error('em dash found in index.html');
   if (!html.includes('No Team (Sim All)')) throw new Error('Sim All setup option missing');
+  if (html.includes('id="simAllHint"') || html.includes('No team selected. CPU clubs make every pick')) {
+    throw new Error('Sim All setup should not show the No team selected helper paragraph');
+  }
   if (!html.includes('Download Round 1 (PNG)')) throw new Error('Round 1 PNG download missing');
   if (html.includes('id="round1ExportBar"') || html.includes('id="liveRound1PngBtn"')) throw new Error('Live Round 1 export bar should stay off the active draft room');
   if (!html.includes('id="simRoundBtn"')) throw new Error('Sim Round control missing');
