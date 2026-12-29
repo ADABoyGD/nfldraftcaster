@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "cycle": "2027 NFL Draft",
   "notes": "4-tier credibility model from the Dec 25, 2026 source audit. consensus_rank is a talent board. expected_draft_slot is mock-driven. Recalculate with npm run recalc-rankings. Do not invent a source, weight, or last_updated date. Do not re-add Tier 4 sources.",
   "pending_adds": {
@@ -266,8 +266,8 @@
       "role": "draft_order",
       "tier": 3,
       "weight": 0,
-      "last_updated": "2026-12-28",
-      "snapshot": "data/snapshots/tankathon-order-2026-12-28.json",
+      "last_updated": "2026-12-29",
+      "snapshot": "data/snapshots/tankathon-order-2026-12-29.json",
       "used_for": "Pick order and ownership for all 257 picks. Not a ranking input.",
       "excluded": false
     },

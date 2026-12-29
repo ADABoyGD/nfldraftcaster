@@ -195,6 +195,7 @@ async function main() {
         dalPicks: D.picks.filter(p => p.team === 'DAL').map(p => p.o).sort((a, b) => a - b),
         pick240: D.picks.find(p => p.o === 240),
         pick241: D.picks.find(p => p.o === 241),
+        pick242: D.picks.find(p => p.o === 242),
         quincyInPool: names.includes('Quincy Rhodes Jr.'),
         craverInPool: names.includes('Mario Craver'),
         pieperInPool: names.includes('Kade Pieper'),
@@ -224,7 +225,8 @@ async function main() {
     assert(top.pick18.team === 'DAL' && top.pick18.orig === 'GB', 'pick 18 should be DAL via GB');
     assert(JSON.stringify(top.dalPicks) === JSON.stringify([18, 41, 120, 240]), 'Dallas should hold picks 18, 41, 120, and 240, got ' + JSON.stringify(top.dalPicks));
     assert(top.pick240.team === 'DAL' && top.pick240.orig === 'NE', 'pick 240 should be DAL via NE');
-    assert(top.pick241.team === 'PIT' && top.pick241.orig === 'PIT', 'pick 241 should be PIT');
+    assert(top.pick241.team === 'MIA' && top.pick241.orig === 'NYG', 'pick 241 should be MIA via NYG');
+    assert(top.pick242.team === 'PIT' && top.pick242.orig === 'PIT', 'pick 242 should be PIT');
     assert(!top.quincyInPool && !top.craverInPool && !top.pieperInPool && !top.lutmerInPool && !top.perryInPool && !top.williamsInPool && !top.thompsonInPool && !top.leavittInPool, 'returning/portal players leaked into draftPool');
     assert(top.jeffersonInPool, 'Jett Jefferson missing from draftPool');
     assert(top.anthonyInPool, 'Anthony Smith Minnesota EDGE missing from draftPool');

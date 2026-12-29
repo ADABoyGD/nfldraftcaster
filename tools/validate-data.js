@@ -100,13 +100,15 @@ const p41 = d.picks.find(p => p.o === 41);
 const p120 = d.picks.find(p => p.o === 120);
 const p240 = d.picks.find(p => p.o === 240);
 const p241 = d.picks.find(p => p.o === 241);
+const p242 = d.picks.find(p => p.o === 242);
 if (!p16 || p16.team !== 'CLE' || p16.orig !== 'CLE') fail('pick 16 must be CLE');
 if (!p17 || p17.team !== 'CLE' || p17.orig !== 'LAR') fail('pick 17 must be CLE via LAR');
 if (!p18 || p18.team !== 'DAL' || p18.orig !== 'GB') fail('pick 18 must be DAL via GB');
 if (!p41 || p41.team !== 'DAL' || p41.orig !== 'DAL') fail('pick 41 must be DAL');
 if (!p120 || p120.team !== 'DAL' || p120.orig !== 'PIT') fail('pick 120 must be DAL via PIT');
 if (!p240 || p240.team !== 'DAL' || p240.orig !== 'NE') fail('pick 240 must be DAL via NE');
-if (!p241 || p241.team !== 'PIT' || p241.orig !== 'PIT') fail('pick 241 must be PIT');
+if (!p241 || p241.team !== 'MIA' || p241.orig !== 'NYG') fail('pick 241 must be MIA via NYG');
+if (!p242 || p242.team !== 'PIT' || p242.orig !== 'PIT') fail('pick 242 must be PIT');
 
 if (!d.board_meta || !d.board_meta.updated_label || !d.board_meta.methodology_note) fail('board_meta missing recalc fields');
 if (!sources.ranking_formula || !sources.sources.length) fail('sources.json incomplete');
