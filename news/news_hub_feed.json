@@ -4,7 +4,7 @@
   "byline_format": "By DraftCaster Staff | NFL Draft News",
   "edition": "Dec. 28 Edition",
   "edition_date": "2026-12-28",
-  "generated_at": "2026-12-28T12:05:00-06:00",
+  "generated_at": "2026-12-28T18:05:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -23,6 +23,185 @@
     "verified_count": 24
   },
   "briefs": [
+    {
+      "id": "2026-12-28-08",
+      "category": "Declaration",
+      "headline": "LSU EDGE Princewill Umanmielen Officially Declares for 2027 NFL Draft",
+      "source": "ESPN / Saturday Down South / NOLA.com",
+      "url": "https://www.saturdaydownsouth.com/news/college-football/lsu-star-princewill-umanmielen-officially-declares-for-2027-nfl-draft/",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "LSU defensive end Princewill Umanmielen announced Monday that he is officially declaring for the 2027 NFL Draft. Umanmielen led the Tigers with 9.5 sacks and 14 tackles for loss in his lone season in Baton Rouge after following Lane Kiffin from Ole Miss, having previously started his college career at Nebraska. Ranked No. 53 overall and EDGE8 on the DraftCaster Consensus Big Board, his declaration locks in another proven SEC edge rusher for the Day 2 mix.",
+      "prospects": [
+        "Princewill Umanmielen"
+      ],
+      "also_verified": [
+        "https://x.com/Jordan_Reid/status/2137661377812832304",
+        "https://www.saturdaydownsouth.com/news/college-football/lsu-star-princewill-umanmielen-officially-declares-for-2027-nfl-draft/"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Princewill Umanmielen",
+          "consensus_rank": 53,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Princewill Umanmielen",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4917971.png",
+            "alt": "Princewill Umanmielen LSU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Jordan_Reid/status/2137661377812832304",
+            "author": "@Jordan_Reid",
+            "caption": "ESPN's Jordan Reid reports LSU EDGE Princewill Umanmielen is declaring for the 2027 NFL Draft after leading the Tigers with 9.5 sacks."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-09",
+      "category": "Draft Order",
+      "headline": "Ravens Shut Down QB Lamar Jackson for Final Two Games, Putting Baltimore's Top-10 Pick in Play",
+      "source": "ESPN / NFL.com",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Baltimore head coach Jesse Minter confirmed Monday that quarterback Lamar Jackson will not return for the Ravens' final two regular-season games, ending his 2026 campaign. Jackson has not played since suffering a thumb injury in Week 8. At 5-9-1, Baltimore currently sits at No. 10 overall in the 2027 NFL Draft order, just half a game behind 5-10 New Orleans (No. 9) and 5-10 Dallas (No. 8, owned by the Jets), putting the Ravens in position to climb even higher into the top 10 over Weeks 17 and 18.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137696122626044196",
+        "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137696122626044196",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports Ravens head coach Jesse Minter confirmed Lamar Jackson will sit out Baltimore's final two games."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-10",
+      "category": "Stock Watch",
+      "headline": "PFF's Dec. 28 Mock Draft Sends Drew Mestemaker No. 1 to Miami, Six QBs in Round 1",
+      "source": "PFF",
+      "url": "https://www.pff.com/news/2027-nfl-mock-draft-drew-mestemaker-jeremiah-smith-december",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "PFF's Dalton Wasserman released a fresh 2027 first-round mock draft Monday that leans heavily into quarterback demand, projecting six passers in Round 1. Miami selects Oklahoma State QB Drew Mestemaker at No. 1 overall ahead of Ohio State WR Jeremiah Smith (No. 2 to Tennessee), while the Jets use their three first-rounders on Missouri QB Austin Simmons at No. 4, Notre Dame CB Leonard Moore, and Tennessee DL Xavier Gilliam. The projection also slots Arch Manning at No. 20 to Pittsburgh and Ole Miss QB Trinidad Chambliss at No. 26 to Minnesota.",
+      "prospects": [
+        "Drew Mestemaker",
+        "Jeremiah Smith",
+        "Austin Simmons",
+        "Leonard Moore",
+        "Arch Manning",
+        "Trinidad Chambliss"
+      ],
+      "also_verified": [
+        "https://x.com/PFF_College/status/2137617824365641891",
+        "https://www.pff.com/news/2027-nfl-mock-draft-drew-mestemaker-jeremiah-smith-december"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [
+        {
+          "name": "Drew Mestemaker",
+          "consensus_rank": 4,
+          "on_board": true
+        },
+        {
+          "name": "Jeremiah Smith",
+          "consensus_rank": 1,
+          "on_board": true
+        },
+        {
+          "name": "Austin Simmons",
+          "consensus_rank": 11,
+          "on_board": true
+        },
+        {
+          "name": "Leonard Moore",
+          "consensus_rank": 3,
+          "on_board": true
+        },
+        {
+          "name": "Arch Manning",
+          "consensus_rank": 31,
+          "on_board": true
+        },
+        {
+          "name": "Trinidad Chambliss",
+          "consensus_rank": 32,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PFF_College/status/2137617824365641891",
+            "author": "@PFF_College",
+            "caption": "PFF College unveils its Dec. 28 2027 NFL Mock Draft featuring Drew Mestemaker at No. 1 to Miami and Austin Simmons at No. 4 to the Jets."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-11",
+      "category": "Injury",
+      "headline": "Monday NFL Injury Fallout: Raiders Lose C Tyler Linderbaum, Browns DT Maliek Collins Tears Achilles, Jets Get Good News on Geno Smith",
+      "source": "NFL.com / ESPN / NFL Network",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "A busy Monday injury slate reshaped late-season depth charts for several teams jockeying for 2027 draft position. Las Vegas (6-9, No. 13) is placing center Tyler Linderbaum on injured reserve for season-ending bicep surgery, while Cleveland (8-7, Nos. 16 and 17) lost starting defensive tackle Maliek Collins to a torn Achilles. In New York, the 6-9 Jets got encouraging news as tests showed quarterback Geno Smith suffered a low-grade MCL sprain and has not been ruled out for Week 17, with Aaron Glenn confirming Smith remains the starter if healthy. Dallas (5-10, pick No. 8 owned by NYJ) also lost CB Shavon Revel Jr. to a fractured ankle and TE Luke Schoonmaker to a season-ending high-ankle sprain.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/RapSheet/status/2137697811517055295",
+        "https://x.com/RapSheet/status/2137674044518563857",
+        "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
+      ],
+      "byline": "By Newbair | NFL Draft News",
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/RapSheet/status/2137697811517055295",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport reports Jets QB Geno Smith suffered a low-grade MCL sprain and is not ruled out for Week 17."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137674044518563857",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport reports Cowboys TE Luke Schoonmaker suffered a high-ankle sprain and will miss the final two games."
+          }
+        ],
+        "videos": []
+      }
+    },
     {
       "id": "2026-12-28-04",
       "category": "Declaration Watch",
@@ -109,16 +288,17 @@
     {
       "id": "2026-12-28-06",
       "category": "Draft Order",
-      "headline": "Dolphins Weighing Shutting Down QB Malik Willis Ahead of Core Muscle Surgery With No. 1 Pick in Sight",
+      "headline": "Dolphins Officially Shut Down QB Malik Willis for Core Muscle Surgery With No. 1 Pick in Sight",
       "source": "NFL.com / ESPN",
       "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28",
-      "published": "2026-12-28T12:05:00-06:00",
+      "published": "2026-12-28T18:05:00-06:00",
       "event_date": "2026-12-28",
-      "brief": "Miami head coach Jeff Hafley said Monday that quarterback Malik Willis is dealing with soreness after Sunday's loss to the Chargers and will ultimately require surgery on his groin/core muscle injury whether he plays the final two games or not. The 1-14 Dolphins, who sit in pole position for the No. 1 overall pick in the 2027 NFL Draft with 97% to 98% odds, are weighing shutting Willis down for the remainder of the regular season. Quarterback remains Miami's top need on DraftCaster heading into the final two weeks.",
+      "brief": "It is now official: Miami quarterback Malik Willis will undergo core muscle surgery and miss the final two games of the regular season, NFL Network's Ian Rapoport reported Monday afternoon. Kyle McCord, who started five games while Willis was previously on injured reserve with the groin injury, is next up under center for the 1-14 Dolphins as they sit on the doorstep of clinching the No. 1 overall pick in the 2027 NFL Draft. Quarterback remains Miami's top need on DraftCaster heading into the offseason.",
       "prospects": [],
       "also_verified": [
-        "https://x.com/AdamSchefter/status/2137602357055951265",
-        "https://x.com/marcel_lj/status/2137599579763970336"
+        "https://x.com/RapSheet/status/2137668833385295944",
+        "https://x.com/AdamSchefter/status/2137668918328385564",
+        "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
       ],
       "byline": "By Newbair | NFL Draft News",
       "prospect_links": [],
@@ -128,14 +308,14 @@
       "embeds": {
         "tweets": [
           {
-            "url": "https://x.com/AdamSchefter/status/2137602357055951265",
-            "author": "@AdamSchefter",
-            "caption": "ESPN's Adam Schefter notes Dolphins QB Malik Willis could be done for the season."
+            "url": "https://x.com/RapSheet/status/2137668833385295944",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport confirms Dolphins QB Malik Willis will have core muscle surgery and miss the rest of the season."
           },
           {
-            "url": "https://x.com/marcel_lj/status/2137599579763970336",
-            "author": "@marcel_lj",
-            "caption": "Dolphins coach Jeff Hafley confirms Malik Willis will need groin/core surgery and Miami is weighing shutting him down."
+            "url": "https://x.com/AdamSchefter/status/2137668918328385564",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter confirms Malik Willis is officially done for the 2026 season."
           }
         ],
         "videos": []
