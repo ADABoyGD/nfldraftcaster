@@ -133,7 +133,7 @@ Example: [https://nfldraftcaster.com/news/2026-12-28-08/](https://nfldraftcaster
 
 That URL serves HTML without JavaScript, including the story headline, full story body, story-specific `og:title`, `og:description`, `og:image`, `og:url`, `twitter:card=summary_large_image`, and matching Twitter title, description, and image tags. The page is `index, follow` with a self-canonical URL. The 1200x630 share card is `/news/<story-id>/og.png` and uses the story headshot when one exists, otherwise a branded headline card. Humans who open the share URL land on the existing news reader. `#news/<story-id>` and `/news/#story-<story-id>` keep working. In-site Share and Copy link buttons use the `/news/<story-id>/` URL.
 
-`https://nfldraftcaster.com/sitemap.xml` lists the static pages plus every published brief and column at `/news/<story-id>/`, with `lastmod` set to the story publish date. `npm run build` and the Vercel build regenerate that sitemap from `news/news_hub_feed.json`, so a story committed only to the feed is included on the next deploy. `npm run check` fails if the committed sitemap is missing a published story or is stale. After adding stories locally, run `npm run generate:sitemap` and commit `sitemap.xml`.
+`https://nfldraftcaster.com/sitemap.xml` lists the static pages plus every published brief and column at `/news/<story-id>/`, with `lastmod` set to the story publish date. `npm run build` and the Vercel build regenerate that sitemap from `news/news_hub_feed.json`, so a feed-only news edit needs no extra sitemap commit. `npm run check` and `npm test` validate the sitemap the build generates, and they fail if the deploy build is not wired to generate it.
 
 ## Rankings, Data Refresh & Bot Operating Rules
 
