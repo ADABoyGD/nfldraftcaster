@@ -16,7 +16,7 @@ for (let i = 1; i <= 257; i++) {
   if (!pick) fail('missing pick ' + i);
   if (!d.teams[pick.team]) fail('unknown pick team ' + pick.team + ' at ' + i);
   if (!d.teams[pick.orig]) fail('unknown orig team ' + pick.orig + ' at ' + i);
-  const round = i <= 32 ? 1 : i <= 64 ? 2 : i <= 100 ? 3 : i <= 137 ? 4 : i <= 180 ? 5 : i <= 221 ? 6 : 7;
+  const round = i <= 32 ? 1 : i <= 64 ? 2 : i <= 100 ? 3 : i <= 137 ? 4 : i <= 181 ? 5 : i <= 221 ? 6 : 7;
   if (pick.r !== round) fail('pick ' + i + ' round ' + pick.r + ' expected ' + round);
 }
 
@@ -75,7 +75,7 @@ if (fs.existsSync(orderSnapPath)) {
   for (const live of snap.picks) {
     const pick = d.picks.find(p => p.o === live.o);
     const exp = expectedOwner(live);
-    if (!pick || pick.team !== exp.team || pick.orig !== exp.orig) diffs++;
+    if (!pick || pick.team !== exp.team || pick.orig !== exp.orig || pick.r !== live.r) diffs++;
   }
   if (diffs) fail('draft order differs from Tankathon snapshot on ' + diffs + ' picks');
   for (const ov of ORDER_OVERRIDES) {

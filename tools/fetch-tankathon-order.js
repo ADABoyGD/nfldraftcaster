@@ -18,17 +18,17 @@ const SVG = {
   det: 'DET', den: 'DEN', buf: 'BUF', sf: 'SF', ind: 'IND', gb: 'GB', lar: 'LAR', chi: 'CHI', jax: 'JAX'
 };
 
-function roundFor(o) {
-  if (o <= 32) return 1;
-  if (o <= 64) return 2;
-  if (o <= 100) return 3;
-  if (o <= 137) return 4;
-  if (o <= 180) return 5;
-  if (o <= 221) return 6;
-  return 7;
-}
-
 function parse(html) {
+  // Read round headings from Tankathon because compensatory picks can shift boundaries.
+  const rounds = new Map();
+  const sections = html.split('<div class="round-title">').slice(1);
+  const names = ['1st Round','2nd Round','3rd Round','4th Round','5th Round','6th Round','7th Round'];
+  if (sections.length !== 7) throw new Error('expected 7 Tankathon rounds, got ' + sections.length);
+  sections.forEach((section, i) => {
+    const title = section.slice(0, section.indexOf('<')).trim();
+    if (title !== names[i]) throw new Error('unexpected Tankathon round heading: ' + title);
+    for (const m of section.matchAll(/<td class="pick-number">([0-9]+)/g)) rounds.set(Number(m[1]), i + 1);
+  });
   const rows = [...html.matchAll(/<tr><td class="pick-number">(\d+)(?:<span class="primary"[\s\S]*?<\/span>)?<\/td>\s*<td>([\s\S]*?)<\/td><\/tr>/g)];
   if (rows.length !== 257) throw new Error('expected 257 Tankathon rows, got ' + rows.length);
   return rows.map(([, num, body]) => {
@@ -40,7 +40,8 @@ function parse(html) {
     const orig = traded && svgs[1] ? SVG[svgs[1]] : team;
     if (!orig) throw new Error('unmapped orig on pick ' + o);
     const marker = html.slice(html.indexOf('pick-number">' + o), html.indexOf('pick-number">' + o) + 220);
-    return { r: roundFor(o), o, team, orig, comp: marker.includes('Compensatory pick') };
+    if (!rounds.has(o)) throw new Error("Tankathon round missing for pick " + o);
+    return { r: rounds.get(o), o, team, orig, comp: marker.includes('Compensatory pick') };
   });
 }
 
