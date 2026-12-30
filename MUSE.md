@@ -26,6 +26,7 @@ The main `howboutwow.com` daily job lives in `MUSE.md` in `ADABoyGD/howboutwow-s
 - Every DraftCaster news story, including briefs and columns in `news/news_hub_feed.json`, must include at least one verified player headshot or a real embedded tweet. `npm run check` enforces that rule.
 - News headlines must be click-baity and create a curiosity gap. Tease the key name, move, or number instead of giving away the whole story. Headlines must stay accurate. The body and `og:description` deliver the payoff. Do not rewrite existing published headlines unless the change is trivial.
 - Share news stories with `https://nfldraftcaster.com/news/<story-id>/`, not the hash URL. Example: `https://nfldraftcaster.com/news/2026-12-28-08/`. The share card is `/news/<story-id>/og.png`.
+- The sitemap at `https://nfldraftcaster.com/sitemap.xml` includes every published story URL. The deploy build regenerates it from `news/news_hub_feed.json`. If you commit a feed locally, run `npm run generate:sitemap` and commit `sitemap.xml`. `npm run check` fails when a story URL is missing.
 - Every public HTML page must keep the Vercel Web Analytics snippet that queues `window.va` and loads `/_vercel/insights/script.js`. Do not add a Content-Security-Policy or rewrite that blocks `/_vercel/insights/*`.
 - Trade-value formulas stay private. Never publish valuation formulas, multipliers, weights, age curves, or dead-cap math in this repo. Keep the public 14-key `veterans.json` schema.
 - No em dashes in public copy. No team or NFL logos. Grading label is Our Verdict only.

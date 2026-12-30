@@ -2,6 +2,8 @@
 // SEO verification for the NFL DraftCaster site. npm run build && node tools/check-seo.js
 const fs = require('fs');
 const path = require('path');
+const { loadFeed, findStory, renderStoryHtml, escapeHtml, PRODUCTION_ORIGIN } = require('../lib/news-share');
+const { renderSitemap, publishedStories } = require('../lib/sitemap');
 
 const root = path.join(__dirname, '..');
 const ORIGIN = 'https://nfldraftcaster.com';
@@ -50,8 +52,51 @@ for (const loc of locs) {
   if (!/<changefreq>[^<]+<\/changefreq>/.test(block)) fail(`sitemap ${loc} missing changefreq`);
   if (!/<priority>[^<]+<\/priority>/.test(block)) fail(`sitemap ${loc} missing priority`);
   const urlPath = loc.slice(ORIGIN.length);
+  if (/^\/news\/[^/]+\/$/.test(urlPath) && urlPath !== '/news/') continue;
   const file = urlPath === '/' ? path.join(root, 'index.html') : path.join(root, urlPath.replace(/\/$/, ''), 'index.html');
   if (!fs.existsSync(file)) fail(`sitemap URL has no HTML page: ${loc} -> ${file}`);
+}
+
+let feed = null;
+try {
+  feed = loadFeed();
+} catch (err) {
+  fail('news feed could not be read for sitemap checks: ' + err.message);
+}
+
+if (feed && sitemap) {
+  let generated;
+  try {
+    generated = renderSitemap(feed);
+  } catch (err) {
+    fail(err.message);
+  }
+  if (generated) {
+    if (sitemap !== generated.xml) fail('sitemap.xml is stale; run npm run generate:sitemap after publishing news stories');
+    const stories = publishedStories(feed);
+    if (!stories.length) fail('news feed has no published stories for the sitemap');
+    for (const story of stories) {
+      const loc = ORIGIN + story.path;
+      if (!locs.includes(loc)) fail(`sitemap missing news story ${loc}`);
+      const block = sitemap.split('<url>').find(chunk => chunk.includes(`<loc>${loc}</loc>`)) || '';
+      if (!block.includes(`<lastmod>${story.lastmod}</lastmod>`)) fail(`sitemap ${loc} lastmod should be ${story.lastmod}`);
+      const rendered = findStory(feed, story.id);
+      if (!rendered) {
+        fail('sitemap story is not renderable: ' + story.id);
+        continue;
+      }
+      const html = renderStoryHtml(rendered, PRODUCTION_ORIGIN);
+      const canonical = PRODUCTION_ORIGIN + story.path;
+      if (!html.includes('<meta name="robots" content="index, follow">')) fail(story.id + ' story HTML is not index, follow');
+      if (!html.includes(`<link rel="canonical" href="${canonical}">`)) fail(story.id + ' story HTML canonical is not ' + canonical);
+      if (!html.includes('<h1')) fail(story.id + ' story HTML missing h1');
+      const bodyBit = String(rendered.body || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+      if (bodyBit && !html.includes(escapeHtml(bodyBit))) {
+        fail(story.id + ' story HTML is missing the published story body');
+      }
+      if (/noindex/i.test(html)) fail(story.id + ' story HTML contains noindex');
+    }
+  }
 }
 
 const walk = dir => fs.readdirSync(dir).flatMap(name => {
