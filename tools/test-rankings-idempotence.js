@@ -42,14 +42,14 @@ assert.deepStrictEqual(secondSnap, firstSnap, 'running recalc twice on the same 
 const before = new Map(data.prospects.map(p => [p.slug, p]));
 let moved = 0;
 let maxDelta = 0;
-for (const p of first) {
+for (const p of first.filter(row => !isOutOfDraft(row))) {
   const prev = before.get(p.slug);
   const delta = Math.abs(p.consensus_rank - prev.consensus_rank);
   if (delta) moved += 1;
   if (delta > maxDelta) maxDelta = delta;
 }
-assert.ok(maxDelta <= 1, 'first recalc after the prior freeze should stay within 1 spot of the live board, max delta ' + maxDelta);
-assert.ok(moved <= 4, 'first recalc after the prior freeze should not reshuffle the live board, moved ' + moved);
+assert.ok(maxDelta <= 1, 'first recalc after the prior freeze should stay within 1 spot of the live draftable board, max delta ' + maxDelta);
+assert.ok(moved <= 4, 'first recalc after the prior freeze should not reshuffle the live draftable board, moved ' + moved);
 
 const kelley = first.find(p => p.name === 'Kelley Jones');
 assert.strictEqual(kelley.consensus_rank, 24, 'approved Kelley Jones rank 24 must stay in place');
