@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node tools/decode-assets.js",
+  "buildCommand": "node tools/decode-assets.js && node tools/generate-sitemap.js",
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": true,

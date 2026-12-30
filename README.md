@@ -62,6 +62,7 @@ npm run check
 npm test
 npm run build
 npm run harvest-gsc
+npm run generate:sitemap
 ```
 
 `npm test` runs data validation, ranking tests, SEO checks, and the headless Chrome suites, including `tools/check-wave3-browser.js` for Live User ADP, private lobbies, inline board-row Undo, and mobile Restart fit, plus `tools/check-phone-back-browser.js` for mobile draft-room Back behavior, `tools/check-trade-accepted-browser.js` for the short TRADE ACCEPTED banner, `tools/check-recap-mobile-browser.js` for readable post-draft pick grades on phone and desktop, and `tools/check-sim-round1-browser.js` for Sim All, Sim Round, and the full Round 1 PNG export.
@@ -130,7 +131,9 @@ Crawlers never see hash routes such as `/#news/2026-12-28-08`. Share a story wit
 
 Example: [https://nfldraftcaster.com/news/2026-12-28-08/](https://nfldraftcaster.com/news/2026-12-28-08/)
 
-That URL serves HTML without JavaScript, including story-specific `og:title`, `og:description`, `og:image`, `og:url`, `twitter:card=summary_large_image`, and matching Twitter title, description, and image tags. The 1200x630 share card is `/news/<story-id>/og.png` and uses the story headshot when one exists, otherwise a branded headline card. Humans who open the share URL land on the existing news reader. `#news/<story-id>` and `/news/#story-<story-id>` keep working. In-site Share and Copy link buttons use the `/news/<story-id>/` URL.
+That URL serves HTML without JavaScript, including the story headline, full story body, story-specific `og:title`, `og:description`, `og:image`, `og:url`, `twitter:card=summary_large_image`, and matching Twitter title, description, and image tags. The page is `index, follow` with a self-canonical URL. The 1200x630 share card is `/news/<story-id>/og.png` and uses the story headshot when one exists, otherwise a branded headline card. Humans who open the share URL land on the existing news reader. `#news/<story-id>` and `/news/#story-<story-id>` keep working. In-site Share and Copy link buttons use the `/news/<story-id>/` URL.
+
+`https://nfldraftcaster.com/sitemap.xml` lists the static pages plus every published brief and column at `/news/<story-id>/`, with `lastmod` set to the story publish date. `npm run build` and the Vercel build regenerate that sitemap from `news/news_hub_feed.json`, so a feed-only news edit needs no extra sitemap commit. `npm run check` and `npm test` validate the sitemap the build generates, and they fail if the deploy build is not wired to generate it.
 
 ## Rankings, Data Refresh & Bot Operating Rules
 

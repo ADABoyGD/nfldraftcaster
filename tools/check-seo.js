@@ -2,6 +2,8 @@
 // SEO verification for the NFL DraftCaster site. npm run build && node tools/check-seo.js
 const fs = require('fs');
 const path = require('path');
+const { loadFeed, findStory, renderStoryHtml, escapeHtml, PRODUCTION_ORIGIN } = require('../lib/news-share');
+const { renderSitemap, publishedStories } = require('../lib/sitemap');
 
 const root = path.join(__dirname, '..');
 const ORIGIN = 'https://nfldraftcaster.com';
@@ -9,9 +11,7 @@ const errors = [];
 const fail = m => errors.push(m);
 
 const robotsPath = path.join(root, 'robots.txt');
-const sitemapPath = path.join(root, 'sitemap.xml');
 if (!fs.existsSync(robotsPath)) fail('robots.txt is missing');
-if (!fs.existsSync(sitemapPath)) fail('sitemap.xml is missing');
 
 const robots = fs.existsSync(robotsPath) ? fs.readFileSync(robotsPath, 'utf8') : '';
 if (robots) {
@@ -21,37 +21,88 @@ if (robots) {
   if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail('robots.txt missing Sitemap line for https://nfldraftcaster.com/sitemap.xml');
 }
 
-const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
-if (sitemap) {
-  if (!sitemap.startsWith('<?xml')) fail('sitemap.xml is not XML');
-  if (!sitemap.includes('<urlset')) fail('sitemap.xml missing urlset');
-  if (sitemap.includes('www.nfldraftcaster.com')) fail('sitemap.xml still uses www.nfldraftcaster.com');
-  if (/\/api\//.test(sitemap)) fail('sitemap.xml includes /api/');
-  if (/\/tools\//.test(sitemap)) fail('sitemap.xml includes /tools/');
-  if (/\.json/.test(sitemap)) fail('sitemap.xml includes a JSON data file');
-  if (/game\.html|iframe/i.test(sitemap)) fail('sitemap.xml includes a raw iframe target');
+const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const vercelJsonRaw = fs.existsSync(path.join(root, 'vercel.json')) ? fs.readFileSync(path.join(root, 'vercel.json'), 'utf8') : '';
+if (!String((packageJson.scripts || {}).build || '').includes('tools/generate-sitemap.js')) {
+  fail('package.json build script must regenerate sitemap.xml from the news feed');
+}
+if (!vercelJsonRaw.includes('tools/generate-sitemap.js')) {
+  fail('vercel.json buildCommand must regenerate sitemap.xml from the news feed');
+}
+if (!fs.existsSync(path.join(root, 'tools/generate-sitemap.js'))) fail('tools/generate-sitemap.js is missing');
+
+let feed = null;
+try {
+  feed = loadFeed();
+} catch (err) {
+  fail('news feed could not be read for sitemap checks: ' + err.message);
 }
 
-const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-if (sitemap && !locs.length) fail('sitemap.xml has no loc entries');
-if (sitemap && (!/<lastmod>/.test(sitemap) || !/<changefreq>/.test(sitemap) || !/<priority>/.test(sitemap))) {
-  fail('sitemap.xml missing lastmod, changefreq, or priority');
-}
+let sitemap = '';
+let locs = [];
+if (feed) {
+  let generated;
+  try {
+    generated = renderSitemap(feed);
+  } catch (err) {
+    fail(err.message);
+  }
+  if (generated) {
+    sitemap = generated.xml;
+    locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    if (!sitemap.startsWith('<?xml')) fail('generated sitemap is not XML');
+    if (!sitemap.includes('<urlset')) fail('generated sitemap missing urlset');
+    if (sitemap.includes('www.nfldraftcaster.com')) fail('generated sitemap still uses www.nfldraftcaster.com');
+    if (/\/api\//.test(sitemap)) fail('generated sitemap includes /api/');
+    if (/\/tools\//.test(sitemap)) fail('generated sitemap includes /tools/');
+    if (/\.json/.test(sitemap)) fail('generated sitemap includes a JSON data file');
+    if (/game\.html|iframe/i.test(sitemap)) fail('generated sitemap includes a raw iframe target');
+    if (!locs.length) fail('generated sitemap has no loc entries');
+    if (!/<lastmod>/.test(sitemap) || !/<changefreq>/.test(sitemap) || !/<priority>/.test(sitemap)) {
+      fail('generated sitemap missing lastmod, changefreq, or priority');
+    }
 
-const required = ['/', '/draft-order/', '/about/', '/privacy/', '/terms/', '/contact/', '/feedback/'];
-for (const p of required) {
-  if (!locs.includes(ORIGIN + p)) fail(`sitemap missing ${p}`);
-}
+    const required = ['/', '/draft-order/', '/news/', '/about/', '/privacy/', '/terms/', '/contact/', '/feedback/'];
+    for (const p of required) {
+      if (!locs.includes(ORIGIN + p)) fail(`generated sitemap missing ${p}`);
+    }
 
-for (const loc of locs) {
-  if (!loc.startsWith(ORIGIN + '/')) fail(`sitemap loc is not on ${ORIGIN}: ${loc}`);
-  const block = sitemap.split('<url>').find(chunk => chunk.includes(`<loc>${loc}</loc>`)) || '';
-  if (!/<lastmod>[^<]+<\/lastmod>/.test(block)) fail(`sitemap ${loc} missing lastmod`);
-  if (!/<changefreq>[^<]+<\/changefreq>/.test(block)) fail(`sitemap ${loc} missing changefreq`);
-  if (!/<priority>[^<]+<\/priority>/.test(block)) fail(`sitemap ${loc} missing priority`);
-  const urlPath = loc.slice(ORIGIN.length);
-  const file = urlPath === '/' ? path.join(root, 'index.html') : path.join(root, urlPath.replace(/\/$/, ''), 'index.html');
-  if (!fs.existsSync(file)) fail(`sitemap URL has no HTML page: ${loc} -> ${file}`);
+    for (const loc of locs) {
+      if (!loc.startsWith(ORIGIN + '/')) fail(`generated sitemap loc is not on ${ORIGIN}: ${loc}`);
+      const block = sitemap.split('<url>').find(chunk => chunk.includes(`<loc>${loc}</loc>`)) || '';
+      if (!/<lastmod>[^<]+<\/lastmod>/.test(block)) fail(`generated sitemap ${loc} missing lastmod`);
+      if (!/<changefreq>[^<]+<\/changefreq>/.test(block)) fail(`generated sitemap ${loc} missing changefreq`);
+      if (!/<priority>[^<]+<\/priority>/.test(block)) fail(`generated sitemap ${loc} missing priority`);
+      const urlPath = loc.slice(ORIGIN.length);
+      if (/^\/news\/[^/]+\/$/.test(urlPath) && urlPath !== '/news/') continue;
+      const file = urlPath === '/' ? path.join(root, 'index.html') : path.join(root, urlPath.replace(/\/$/, ''), 'index.html');
+      if (!fs.existsSync(file)) fail(`generated sitemap URL has no HTML page: ${loc} -> ${file}`);
+    }
+
+    const stories = publishedStories(feed);
+    if (!stories.length) fail('news feed has no published stories for the sitemap');
+    for (const story of stories) {
+      const loc = ORIGIN + story.path;
+      if (!locs.includes(loc)) fail(`generated sitemap missing news story ${loc}`);
+      const block = sitemap.split('<url>').find(chunk => chunk.includes(`<loc>${loc}</loc>`)) || '';
+      if (!block.includes(`<lastmod>${story.lastmod}</lastmod>`)) fail(`generated sitemap ${loc} lastmod should be ${story.lastmod}`);
+      const rendered = findStory(feed, story.id);
+      if (!rendered) {
+        fail('sitemap story is not renderable: ' + story.id);
+        continue;
+      }
+      const html = renderStoryHtml(rendered, PRODUCTION_ORIGIN);
+      const canonical = PRODUCTION_ORIGIN + story.path;
+      if (!html.includes('<meta name="robots" content="index, follow">')) fail(story.id + ' story HTML is not index, follow');
+      if (!html.includes(`<link rel="canonical" href="${canonical}">`)) fail(story.id + ' story HTML canonical is not ' + canonical);
+      if (!html.includes('<h1')) fail(story.id + ' story HTML missing h1');
+      const bodyBit = String(rendered.body || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+      if (bodyBit && !html.includes(escapeHtml(bodyBit))) {
+        fail(story.id + ' story HTML is missing the published story body');
+      }
+      if (/noindex/i.test(html)) fail(story.id + ' story HTML contains noindex');
+    }
+  }
 }
 
 const walk = dir => fs.readdirSync(dir).flatMap(name => {

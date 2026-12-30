@@ -12,7 +12,7 @@ Harvest Search Console data for `sc-domain:nfldraftcaster.com` once a month. Kee
 
 - Property: `sc-domain:nfldraftcaster.com`
 - Sitemap: `https://nfldraftcaster.com/sitemap.xml`
-- Inspect every sitemap URL: `/`, `/news/`, `/about/`, `/privacy/`, `/terms/`, `/contact/`, `/feedback/`
+- Inspect every sitemap URL. The sitemap lists the static pages and every published `/news/<story-id>/` story. Read the live sitemap instead of a frozen page list.
 
 ## Required pulls
 

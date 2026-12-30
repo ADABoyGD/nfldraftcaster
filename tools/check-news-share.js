@@ -73,6 +73,9 @@ async function main() {
         if (!html.includes(bit)) fail(ua + ' share HTML missing ' + bit);
       }
       if (html.includes('\u2014')) fail(ua + ' share HTML contains an em dash');
+      if (!html.includes('index, follow')) fail(ua + ' share HTML missing index, follow');
+      if (!html.includes('rel="canonical" href="' + origin + '/news/2026-12-28-08/"')) fail(ua + ' share HTML canonical is not the story URL');
+      if (!html.includes('Day 2 mix')) fail(ua + ' share HTML is missing the full story body');
     }
 
     const hashHome = await fetchBuf(origin + '/');
