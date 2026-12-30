@@ -166,13 +166,16 @@ const RESTART_FIT = `(() => {
     range.selectNodeContents(el);
     const tr = range.getBoundingClientRect();
     const st = getComputedStyle(el);
+    const dx = ((tr.left + tr.right) / 2) - ((r.left + r.right) / 2);
+    const dy = ((tr.top + tr.bottom) / 2) - ((r.top + r.bottom) / 2);
     return {
       id,
       text: el.textContent,
       ok: r.width > 0 && r.height > 0 && r.right <= window.innerWidth + 1 && r.left >= -1
         && tr.width > 0 && tr.left >= r.left - 1.5 && tr.right <= r.right + 1.5
-        && (st.justifyContent === 'center' || st.textAlign === 'center'),
-      left: r.left, right: r.right, textLeft: tr.left, textRight: tr.right
+        && Math.abs(dx) <= 1.5 && Math.abs(dy) <= 2
+        && st.justifyContent === 'center' && st.textAlign === 'center' && st.alignItems === 'center',
+      left: r.left, right: r.right, textLeft: tr.left, textRight: tr.right, dx, dy
     };
   });
   return {
@@ -283,8 +286,12 @@ async function main() {
     for (const spec of [
       { url: origin + '/', w: 360, h: 800, name: 'direct-360' },
       { url: origin + '/', w: 390, h: 844, name: 'direct-390' },
+      { url: origin + '/', w: 412, h: 844, name: 'direct-412' },
+      { url: origin + '/', w: 430, h: 844, name: 'direct-430' },
       { url: origin + '/?from=howboutwow', w: 360, h: 800, name: 'hbw-360' },
       { url: origin + '/?from=howboutwow', w: 390, h: 844, name: 'hbw-390' },
+      { url: origin + '/?from=howboutwow', w: 412, h: 844, name: 'hbw-412' },
+      { url: origin + '/?from=howboutwow', w: 430, h: 844, name: 'hbw-430' },
     ]) {
       const draft = await openPage(launched.debugPort, spec.url);
       await setViewport(draft.page, spec.w, spec.h, true);
