@@ -2,7 +2,7 @@
   "hub": "NFL Draft News",
   "edition": "Dec. 29 Edition",
   "edition_date": "2026-12-29",
-  "generated_at": "2026-12-29T11:55:00-06:00",
+  "generated_at": "2026-12-29T18:05:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -21,6 +21,111 @@
     "verified_count": 24
   },
   "briefs": [
+    {
+      "id": "2026-12-29-07",
+      "category": "Draft Order",
+      "headline": "A Top-6 Draft Team Just Fired Its GM Before the Season Even Ended",
+      "source": "AP News / NFL Network",
+      "url": "https://apnews.com/article/arizona-cardinals-monti-ossenfort-fired-de53c6f02ce4a0d914b4003b51175541",
+      "published": "2026-12-29T18:05:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "The Arizona Cardinals fired general manager Monti Ossenfort on Tuesday with two games remaining in a 4-11 season, ending a nearly four-year run that produced a 19-47 record and zero playoff appearances. The move followed back-to-back lopsided losses to the Jets and Saints, with owner Michael Bidwill launching a search for new front-office leadership. Arizona currently holds the No. 6 overall pick in the 2027 NFL Draft and enters the offseason with quarterback and wide receiver atop its board, putting the next GM in charge of a pivotal top-10 reset.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/RapSheet/status/2138053169771151458"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/RapSheet/status/2138053169771151458",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport reports the Arizona Cardinals have fired general manager Monti Ossenfort."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-08",
+      "category": "Declaration",
+      "headline": "One of the Most Versatile RBs in the CFP Just Declared for the 2027 Draft",
+      "source": "Salt Lake Tribune / FOX Sports / ESPN",
+      "url": "https://www.sltrib.com/sports/utah-utes/2026/12/29/utah-rb-wayshawn-parker-plans/",
+      "published": "2026-12-29T18:05:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "Utah running back Wayshawn Parker confirmed at Fiesta Bowl media day in Scottsdale on Tuesday that he plans to enter the 2027 NFL Draft once the Utes finish their College Football Playoff run against Miami. Through 13 games in 2026, the 5-foot-10, 205-pound junior rushed for 802 yards and nine touchdowns on 5.6 yards per carry while adding 35 receptions for 313 yards and six receiving scores despite late-season heel and ankle issues. Ranked No. 77 overall and RB3 on the DraftCaster Consensus Big Board, Parker enters the class as one of the top dual-threat backs available.",
+      "prospects": [
+        "Wayshawn Parker"
+      ],
+      "also_verified": [
+        "https://www.foxsports.com/stories/nfl/2027-nfl-draft-declarations-tracker-missouri-qb-austin-simmons-declares",
+        "https://x.com/Jordan_Reid/status/2138001773268754859"
+      ],
+      "prospect_links": [
+        {
+          "name": "Wayshawn Parker",
+          "consensus_rank": 77,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Wayshawn Parker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5173431.png",
+            "alt": "Wayshawn Parker Utah headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Jordan_Reid/status/2138001773268754859",
+            "author": "@Jordan_Reid",
+            "caption": "ESPN's Jordan Reid reports Utah RB Wayshawn Parker confirmed at the Fiesta Bowl that he plans to enter the 2027 NFL Draft after the CFP."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-09",
+      "category": "Injury",
+      "headline": "Another Brutal Offensive Tackle Injury Just Hit This Playoff Contender",
+      "source": "ESPN / NFL Network",
+      "url": "https://x.com/AdamSchefter/status/2138005992180715636",
+      "published": "2026-12-29T18:05:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "Detroit Lions head coach Dan Campbell announced Tuesday that left tackle Chris Hubbard suffered a season-ending knee injury in Monday night's 17-10 win over the Giants. Hubbard had stepped in to help stabilize the offensive line after Detroit lost star tackle Penei Sewell earlier this season. Currently slated to pick No. 28 overall in the 2027 NFL Draft, the Lions face a glaring test of their offensive tackle depth down the stretch and heading into the offseason.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/MikeGarafolo/status/2138005750006100246"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2138005992180715636",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports Lions LT Chris Hubbard suffered a season-ending knee injury, per head coach Dan Campbell."
+          },
+          {
+            "url": "https://x.com/MikeGarafolo/status/2138005750006100246",
+            "author": "@MikeGarafolo",
+            "caption": "NFL Network's Mike Garafolo notes Hubbard was helping offset the loss of Penei Sewell on Detroit's offensive line."
+          }
+        ],
+        "videos": []
+      }
+    },
     {
       "id": "2026-12-29-04",
       "category": "Declaration",
