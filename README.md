@@ -267,7 +267,7 @@ Spring: add a current Grinding the Mocks 2027 table at 10% of `expected_draft_sl
 
 `draftPool()` in `index.html` calls `isOutOfDraft()` and drops any prospect whose `draft_status` contains `returning to school` or `transfer portal`. Best Available, CPU picks, availability odds, and CSV export all use that pool.
 
-Excluded players, 20 total. The draftable pool is 532 of 552 tracked prospects:
+Excluded players, 21 total. The draftable pool is 531 of 552 tracked prospects:
 
 - Quincy Rhodes Jr. (returning per his Dec 15 post / Dec 25 tracker)
 - Mario Craver
@@ -289,6 +289,7 @@ Excluded players, 20 total. The draftable pool is 532 of 552 tracked prospects:
 - Sam Leavitt (entering the transfer portal, reported Dec 12, 2026)
 - Koron Hayward (entering the transfer portal, reported Dec 28, 2026)
 - Ian Strong (entering the transfer portal, announced Dec 23, 2026)
+- C.J. Baxter (returning to Kentucky, announced Dec 29, 2026)
 
 Do not remove Anthony Smith of Minnesota EDGE. He is a different player from the 2026 ECU WR.
 
