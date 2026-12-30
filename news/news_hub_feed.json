@@ -1,8 +1,8 @@
 {
   "hub": "NFL Draft News",
-  "edition": "Dec. 29 Edition",
-  "edition_date": "2026-12-29",
-  "generated_at": "2026-12-29T18:05:00-06:00",
+  "edition": "Dec. 30 Edition",
+  "edition_date": "2026-12-30",
+  "generated_at": "2026-12-30T07:00:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -17,10 +17,77 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 29 midday sweep (Xavier Gilliam and DeSean Bishop declarations, J.J. McCarthy fractured thumb) plus post-MNF order verified against ESPN, NFL Network, The Athletic, On3, and Tankathon.",
-    "verified_count": 24
+    "method": "Dec. 30 morning sweep (C.J. Baxter return to Kentucky, LaNorris Sellers Birmingham Bowl record) verified against On3, KSR+, CBS Sports, WKYT, and AP.",
+    "verified_count": 26
   },
   "briefs": [
+    {
+      "id": "2026-12-30-01",
+      "category": "Return",
+      "headline": "A Former Five-Star Back Just Took Himself Off the 2027 Board",
+      "source": "On3 / KSR+ / CBS Sports",
+      "url": "https://www.on3.com/sites/kentucky-wildcats/news/standout-rb-cj-baxter-agrees-to-return-deal-with-kentucky/",
+      "published": "2026-12-30T07:00:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "Kentucky running back C.J. Baxter is returning to the Wildcats for the 2027 season, according to KSR+ and CBS Sports. On3 reported Tuesday night that Baxter agreed to a return deal, and WKYT cited CBS Sports in confirming he is expected back in Lexington. Despite injuries, Baxter led Kentucky with 610 rushing yards and eight rushing touchdowns in 2026, adding 91 receiving yards and a score, and he is not expected to play in Wednesday's Music City Bowl. He had been ranked No. 480 overall and RB35 on the DraftCaster Consensus Big Board and is now marked returning to school and removed from the 2027 draftable pool.",
+      "prospects": [
+        "C.J. Baxter"
+      ],
+      "also_verified": [
+        "https://ukwildcatswire.usatoday.com/story/sports/college/kentucky/football/2026/12/29/kentucky-football-bringing-back-rb-cj-baxter/93418208007/",
+        "https://www.wkyt.com/2026/12/30/kentucky-running-back-cj-baxter-expected-return-2027/"
+      ],
+      "prospect_links": [
+        {
+          "name": "C.J. Baxter",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "C.J. Baxter",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870609.png",
+            "alt": "C.J. Baxter Kentucky headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-30-02",
+      "category": "Stock Watch",
+      "headline": "LaNorris Sellers Just Took Over a South Carolina Career Record",
+      "source": "AP News",
+      "url": "https://apnews.com/article/birmingham-bowl-south-carolina-east-carolina-1c6bd94a1db56dd07d991fb27f60de87",
+      "published": "2026-12-30T07:00:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "South Carolina quarterback LaNorris Sellers passed for 258 yards and a touchdown, rushed for 85 yards and another score, and became the Gamecocks' all-time leader in total offense as South Carolina beat East Carolina 35-27 in the Birmingham Bowl on Tuesday, the Associated Press reported. Sellers directed two fourth-quarter scoring drives as South Carolina shook off a mistake-filled start and finished 7-6, the program's fourth winning season under Shane Beamer. Sellers is not on the 2027 DraftCaster board after previously stepping away from this draft cycle, and On3 noted he is set to return to South Carolina for a fifth season.",
+      "prospects": [],
+      "also_verified": [
+        "https://www.on3.com/teams/south-carolina-gamecocks/news/south-carolina-quarterback-lanorris-sellers-ties-breaks-program-records-in-jlab-birmingham-bowl/"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "LaNorris Sellers",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4875127.png",
+            "alt": "LaNorris Sellers South Carolina headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
     {
       "id": "2026-12-29-07",
       "category": "Draft Order",
