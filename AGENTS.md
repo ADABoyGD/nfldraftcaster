@@ -40,6 +40,7 @@ Read `README.md` section **Rankings, Data Refresh & Bot Operating Rules** and `d
 - Tier 4 is dropped. Do not re-add stale Oct/Nov small-site boards, team-fan mocks, or the Tankathon big board.
 - Add Jeremiah and Zierlein in late January at about 10% combined, taken proportionally. Add GTM and Wide Left in spring.
 - After any status, note, prospect, or order edit, run `npm run recalc-rankings`, `npm run check`, `npm test`, and `npm run build`.
+- Recalc is idempotent: damping uses MDDB rank, else the frozen fallback in `data/rank-priors.json`, else the current rank, else 250. Do not refresh those anchors from output `consensus_rank`.
 - Never put returning or transfer-portal players back into `draftPool()`.
 - Update `board_meta` and source dates honestly. Do not hardcode stale Week 15 pick numbers.
 - Refresh snapshots with `npm run fetch-snapshots`. If a live fetch fails, keep the dated snapshot and do not invent ranks.

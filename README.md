@@ -208,7 +208,7 @@ Add Daniel Jeremiah and Lance Zierlein once their 2027 boards publish, around la
 2. For each player, take the weighted average of the Tier 1 and Tier 2 boards that actually rank him. Re-normalize over those boards only. A top-25 board does not punish a Day 3 player for being unranked.
 3. Damp thin samples with prior strength 6:
    `shrunk = (n / (n + 6)) * raw + (1 - n / (n + 6)) * prior`
-   Prior is the MDDB rank when present, otherwise the previous DraftCaster rank, otherwise 250.
+   Prior is the MDDB rank when present, otherwise the frozen fallback in `data/rank-priors.json`, otherwise the current DraftCaster rank, otherwise 250. Recalc must stay idempotent: do not feed output `consensus_rank` back in as the next prior.
 4. Sort draftable players by score and assign contiguous `consensus_rank` 1..N.
 5. Returning and transfer-portal players keep a record in `data.json` and receive ranks N+1..552. They never enter `draftPool()`.
 
