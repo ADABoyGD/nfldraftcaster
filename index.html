@@ -2347,7 +2347,7 @@ function tradeOfferRound(o){
   if(acquired!=null&&typeof pickRoundOf==='function')return pickRoundOf(+acquired);
   let pick=typeof cur==='function'?cur():null;
   if(pick)return pick.r;
-  if(acquired!=null){let n=+acquired;return n<=32?1:n<=64?2:n<=100?3:n<=137?4:n<=180?5:n<=221?6:7}
+  if(acquired!=null){let n=+acquired;return n<=32?1:n<=64?2:n<=100?3:n<=137?4:n<=181?5:n<=221?6:7}
   return 1;
 }
 function cpuQbTradeUpMotive(team,pickNo,round,named){
@@ -2973,7 +2973,7 @@ function pickRoundOf(o){
  let n=+o||0,found=typeof findCtxPick==='function'?findCtxPick(n):null;
  if(found&&found.r)return found.r;
  if(D&&D.picks){let p=D.picks.find(x=>x.o===n);if(p&&p.r)return p.r}
- return n<=32?1:n<=64?2:n<=100?3:n<=137?4:n<=180?5:n<=221?6:7;
+ return n<=32?1:n<=64?2:n<=100?3:n<=137?4:n<=181?5:n<=221?6:7;
 }
 function prospectFitsOfferWindow(p,pickNo){
  if(!p||typeof isOutOfDraft==='function'&&isOutOfDraft(p))return false;

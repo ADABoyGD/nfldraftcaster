@@ -22,6 +22,152 @@
   },
   "briefs": [
     {
+      "id": "2026-12-30-03",
+      "category": "Declaration Watch",
+      "headline": "Dylan Raiola Could Be Headed for a Third College Stop",
+      "source": "On3 / CBS Sports / ESPN",
+      "url": "https://www.on3.com/news/oregon-qb-dylan-raiola-enters-ncaa-transfer-portal/",
+      "published": "2026-12-30T11:54:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Oregon quarterback Dylan Raiola plans to enter the transfer portal, On3 reported Wednesday. CBS Sports also reports the former five-star recruit is expected to leave after Dante Moore announced he will return to Oregon in 2027. ESPN, however, reports Raiola had not informed Oregon coaches of a transfer and is still considering his future. Raiola started eight games this season after Moore was injured and led the Ducks to a 38-16 win over Houston in the Alamo Bowl, finishing with 2,435 passing yards, 18 touchdown passes and two interceptions, per ESPN. The portal opens Jan. 4. With no final confirmation, Raiola stays in the DraftCaster pool for now.",
+      "prospects": [
+        "Dylan Raiola"
+      ],
+      "prospect_links": [
+        {
+          "name": "Dylan Raiola",
+          "consensus_rank": 450,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Dylan Raiola",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079572.png",
+            "alt": "Dylan Raiola Oregon headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/On3/status/2138298248171340271",
+            "author": "@On3",
+            "caption": "On3 reports Oregon QB Dylan Raiola plans to enter the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.cbssports.com/college-football/news/dylan-raiola-transfer-portal-oregon-qb-with-dante/",
+        "https://www.espn.com/college-football/story/_/id/50920639/sources-raiola-informed-oregon-intention-transfer",
+        "https://x.com/On3/status/2138298248171340271"
+      ]
+    },
+    {
+      "id": "2026-12-30-04",
+      "category": "All-Star",
+      "headline": "Two New Names Just Accepted Their Road to Mobile",
+      "source": "Senior Bowl",
+      "url": "https://x.com/seniorbowl/status/2138330280519770561",
+      "published": "2026-12-30T11:54:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "South Carolina offensive lineman Jacarrius Peak and TCU quarterback Jaden Craig have accepted invitations to the 2027 Senior Bowl, the Senior Bowl announced Wednesday. Peak, DraftCaster's No. 100 overall prospect, declared for the 2027 NFL Draft on Dec. 15. Craig, a redshirt senior ranked No. 300, transferred to TCU from Harvard and threw for 2,664 yards and 13 touchdowns in 2026. Both will get a chance to work in front of NFL evaluators in Mobile.",
+      "prospects": [
+        "Jacarrius Peak",
+        "Jaden Craig"
+      ],
+      "prospect_links": [
+        {
+          "name": "Jacarrius Peak",
+          "consensus_rank": 100,
+          "on_board": true
+        },
+        {
+          "name": "Jaden Craig",
+          "consensus_rank": 300,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Jacarrius Peak",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4911915.png",
+            "alt": "Jacarrius Peak South Carolina headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Jaden Craig",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5083569.png",
+            "alt": "Jaden Craig TCU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/seniorbowl/status/2138311657508184362",
+            "author": "@seniorbowl",
+            "caption": "The Senior Bowl announces South Carolina OL Jacarrius Peak accepted his 2027 invitation."
+          },
+          {
+            "url": "https://x.com/seniorbowl/status/2138330280519770561",
+            "author": "@seniorbowl",
+            "caption": "The Senior Bowl announces TCU QB Jaden Craig accepted his 2027 invitation."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=r_N75W0Fo7M",
+            "title": "Jaden Craig Highlights vs. Grambling | 2026 Monster Energy Big 12 Football",
+            "channel": "Big 12 Conference"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/seniorbowl/status/2138311657508184362"
+      ]
+    },
+    {
+      "id": "2026-12-30-05",
+      "category": "Injury",
+      "headline": "Colts and Bucs Just Got Bad News on Two Starting Veterans",
+      "source": "NFL.com / Tampa Bay Buccaneers",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-wednesday-dec-30",
+      "published": "2026-12-30T11:54:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Indianapolis Colts left tackle Bernhard Raimann will miss the rest of the season and needs surgery for a labral tear in his hip, coach Shane Steichen said Wednesday. Steichen expects Raimann to be out around six months. In Tampa Bay, the Buccaneers placed safety Antoine Winfield Jr. on injured reserve with an ankle injury, ending his season after six games. Rookie linebacker Josiah Trotter, whose torn ACL was reported earlier, also went on injured reserve.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/ProFootballTalk/status/2138332067289018394",
+            "author": "@ProFootballTalk",
+            "caption": "Pro Football Talk reports Colts LT Bernhard Raimann will have hip surgery."
+          },
+          {
+            "url": "https://x.com/AdamSchefter/status/2138326096705732919",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reports the Bucs placed Josiah Trotter and Antoine Winfield Jr. on injured reserve."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.buccaneers.com/news/josiah-trotter-antoine-winfield-jr-to-i-r-as-bucs-make-series-of-moves",
+        "https://nfltraderumors.co/colts-lt-bernhard-raimann-to-miss-six-months-with-hip-injury/",
+        "https://x.com/AdamSchefter/status/2138326096705732919"
+      ]
+    },
+    {
       "id": "2026-12-30-01",
       "category": "Return",
       "headline": "A Former Five-Star Back Just Took Himself Off the 2027 Board",

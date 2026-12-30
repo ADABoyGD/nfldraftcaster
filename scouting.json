@@ -6445,6 +6445,11 @@
     "type": "scouting",
     "label": "PFF: 2027 NFL Draft Top 150 Big Board",
     "url": "https://www.pff.com/news/draft-big-board-2027"
+   },
+   {
+    "type": "news",
+    "label": "Senior Bowl: Jacarrius Peak accepts 2027 invitation (Dec 30, 2026)",
+    "url": "https://x.com/seniorbowl/status/2138311657508184362"
    }
   ]
  },
@@ -15044,6 +15049,11 @@
     "type": "film",
     "label": "ESPN video: Jaden Craig throws 5-yard touchdown",
     "url": "https://www.espn.com/video/clip?id=50482801"
+   },
+   {
+    "type": "news",
+    "label": "Senior Bowl: Jaden Craig accepts 2027 invitation (Dec 30, 2026)",
+    "url": "https://x.com/seniorbowl/status/2138330280519770561"
    }
   ]
  },
@@ -21108,6 +21118,16 @@
     "type": "stats",
     "label": "ESPN player page: Dylan Raiola",
     "url": "https://www.espn.com/college-football/player/_/id/5079572"
+   },
+   {
+    "type": "news",
+    "label": "On3: Dylan Raiola plans to enter NCAA transfer portal (Dec 30, 2026)",
+    "url": "https://www.on3.com/news/oregon-qb-dylan-raiola-enters-ncaa-transfer-portal/"
+   },
+   {
+    "type": "news",
+    "label": "ESPN: Raiola has yet to inform Oregon coaches of his transfer intentions (Dec 30, 2026)",
+    "url": "https://www.espn.com/college-football/story/_/id/50920639/sources-raiola-informed-oregon-intention-transfer"
    }
   ]
  },
