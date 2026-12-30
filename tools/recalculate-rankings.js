@@ -5,7 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const {
   ROOT, readJson, writeJson, isOutOfDraft, rankProspects,
-  movementLists, validateRanks, loadBoards
+  movementLists, validateRanks, loadBoards, loadRankPriors,
+  captureMissingPriors, writeRankPriors
 } = require('./rankings-lib');
 const { applyOrderOverrides } = require('./order-overrides');
 
@@ -140,7 +141,10 @@ function main() {
   let orderChanges = 0;
   if (REFRESH_ORDER) orderChanges = applyOrder(data, order);
 
-  const ranked = rankProspects(data.prospects, sources);
+  const priors = loadRankPriors();
+  const addedPriors = captureMissingPriors(data.prospects, sources, priors);
+  const ranked = rankProspects(data.prospects, sources, priors);
+  if (addedPriors) writeRankPriors(priors);
   data.prospects.sort((a, b) => a.consensus_rank - b.consensus_rank);
   updateBoardMeta(data, sources, before, ranked.draftable);
   const errors = validateRanks(data.prospects);
