@@ -1,8 +1,8 @@
 {
   "hub": "NFL Draft News",
-  "edition": "Dec. 30 Edition",
-  "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T18:03:00-06:00",
+  "edition": "Dec. 31 Edition",
+  "edition_date": "2026-12-31",
+  "generated_at": "2026-12-31T07:00:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -17,10 +17,173 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 30 evening sweep (Jackson Harris declaration, portal moves, bowl games, Senior Bowl acceptance, and Saints quarterback news) verified against ESPN, CBS Sports, On3, 247Sports, Yahoo Sports, AP, Senior Bowl, and Pro Football Talk.",
-    "verified_count": 26
+    "method": "Dec. 31 morning sweep (Fiesta Bowl, Darian Mensah draft decision, Dak Prescott trade speculation, and Giants quarterback news) verified against ESPN, AP, On3, PFF, NFL Network, and Pro Football Talk.",
+    "verified_count": 4
   },
   "briefs": [
+    {
+      "id": "2026-12-31-01",
+      "category": "CFP",
+      "headline": "One Declared Running Back Just Made Fiesta Bowl History Against Miami",
+      "source": "AP / ESPN",
+      "url": "https://www.espn.com/ncf/recap?gameId=401874299",
+      "published": "2026-12-31T07:00:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Utah running back Wayshawn Parker ran for 153 yards and two touchdowns on 16 carries, including an 85-yard score, as No. 2 Utah came from behind to beat Miami 35-18 in Wednesday night's Fiesta Bowl. Parker, who declared for the 2027 NFL Draft, also caught five passes for 40 yards. Devon Dampier threw two touchdown passes and ran for another as Utah rallied from a 10-7 halftime deficit to improve to 14-0. Utah advanced to the College Football Playoff semifinals in the Jan. 15 Sugar Bowl.",
+      "prospects": [
+        "Wayshawn Parker"
+      ],
+      "prospect_links": [
+        {
+          "name": "Wayshawn Parker",
+          "consensus_rank": 77,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Wayshawn Parker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5173431.png",
+            "alt": "Wayshawn Parker Utah headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Devon Dampier",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5105849.png",
+            "alt": "Devon Dampier Utah headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/On3/status/2138487263029866823",
+            "author": "@On3",
+            "caption": "On3 reports Utah beat Miami 35-18 to advance to the Sugar Bowl."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=_keJME-Aqx8",
+            "title": "Utah's Wayshawn Parker Highlights vs. #7 Miami | 2026 Vrbo Fiesta Bowl (CFP Quarterfinal)",
+            "channel": "Big 12 Conference"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=BVDGyeWLerY",
+            "title": "CFP Quarterfinal: Miami Hurricanes vs. Utah Utes | Full Game Highlights | ESPN College Football",
+            "channel": "ESPN College Football"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/PFF_College/status/2138496474480807944"
+      ]
+    },
+    {
+      "id": "2026-12-31-02",
+      "category": "Declaration Watch",
+      "headline": "Miami's Season Ended in Glendale, and Its QB Now Faces a Big Decision",
+      "source": "ESPN / AP",
+      "url": "https://www.espn.com/college-football/story/_/id/50925815/2026-college-football-playoff-quarterfinals-elimination-teams",
+      "published": "2026-12-31T07:00:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Darian Mensah is still undecided on entering the 2027 NFL Draft or using his final season of eligibility at Miami after the Hurricanes were eliminated by Utah 35-18 in Wednesday's Fiesta Bowl. Mensah completed 31 of 41 passes for 255 yards, with one touchdown and one interception. He said Utah played a lot of soft zone and acknowledged that he was not at his best. ESPN reports that Miami needs his decision ahead of the transfer portal opening on Jan. 4.",
+      "prospects": [
+        "Darian Mensah"
+      ],
+      "prospect_links": [
+        {
+          "name": "Darian Mensah",
+          "consensus_rank": 17,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Darian Mensah",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5121169.png",
+            "alt": "Darian Mensah Miami (FL) headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PFF_College/status/2138495481970151690",
+            "author": "@PFF_College",
+            "caption": "PFF College lists Darian Mensah passing stats from the Fiesta Bowl."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=BVDGyeWLerY",
+            "title": "CFP Quarterfinal: Miami Hurricanes vs. Utah Utes | Full Game Highlights | ESPN College Football",
+            "channel": "ESPN College Football"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://www.espn.com/ncf/recap?gameId=401874299"
+      ]
+    },
+    {
+      "id": "2026-12-31-03",
+      "category": "Stock Watch",
+      "headline": "Trade Talk Followed Dak Prescott. His Answer Leaves Little Room for Doubt",
+      "source": "ESPN / Pro Football Talk",
+      "url": "https://www.espn.com/nfl/story/_/id/50925593/cowboy",
+      "published": "2026-12-31T07:00:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Dak Prescott pushed back Wednesday on speculation that he could leave Dallas, telling the Dallas Morning News, \"I ain't going nowhere. I'm a Cowboy, man.\" Prescott is under contract through 2028 and has a no-trade clause. The comments follow an ESPN report Sunday in which executives from other teams wondered whether Prescott might ask to leave during a disappointing Cowboys season.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/ProFootballTalk/status/2138601657092952466",
+            "author": "@ProFootballTalk",
+            "caption": "Pro Football Talk reports Dak Prescott made his position clear amid trade speculation."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/dak-prescott-wont-waive-no-trade-clause-in-offseason"
+      ]
+    },
+    {
+      "id": "2026-12-31-04",
+      "category": "Stock Watch",
+      "headline": "The Giants Nearly Brought Back a Former Starting QB This Week",
+      "source": "ESPN / NFL Network",
+      "url": "https://www.espn.com/nfl/story/_/id/50928261/sources-giants-explored-reunion-former-qb-daniel-jones",
+      "published": "2026-12-31T07:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "The New York Giants explored signing Daniel Jones off the Atlanta Falcons' practice squad, but Jones chose to stay in Atlanta, sources told NFL Network. New York needed quarterback depth after J.J. McCarthy fractured his right thumb, and Jones would have backed up Jameis Winston there. Jones started for Atlanta on Sunday and is in line to start again against New Orleans. Atlanta added him to its active roster Wednesday.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/RapSheet/status/2138606084743205162",
+            "author": "@RapSheet",
+            "caption": "Ian Rapoport reports the Giants explored a Daniel Jones reunion before Jones stayed with the Falcons."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": []
+    },
     {
       "id": "2026-12-30-06",
       "category": "Declaration",
