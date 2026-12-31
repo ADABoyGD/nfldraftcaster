@@ -45,7 +45,7 @@ function updateBoardMeta(data, sources, before, draftable) {
   data.board_meta = data.board_meta || {};
   data.board_meta.updated_label = 'Dec 31, 2026 (4-Tier Recalc)';
   data.board_meta.cycle = 'Pre-Combine Twice-Weekly';
-  data.board_meta.headline = 'Dec 31 morning update: Wayshawn Parker stars as Utah beats Miami in the Fiesta Bowl, and Darian Mensah remains undecided on the 2027 NFL Draft. consensus_rank stays the 4-tier talent board and expected_draft_slot stays mock-driven.';
+  data.board_meta.headline = 'Dec 31 midday update: Cody Sigler declares for the 2027 NFL Draft, Arch Manning remains undecided, and Atlanta releases James Pearce Jr. consensus_rank stays the 4-tier talent board and expected_draft_slot stays mock-driven.';
   data.board_meta.top_risers = risers;
   data.board_meta.top_fallers = fallers;
   data.board_meta.sources_note = 'consensus_rank is rebuilt by tools/recalculate-rankings.js from data/sources.json. Tier 1 and Tier 2 talent boards set the board. expected_draft_slot is computed separately from the MDDB consensus mock, MDDB consensus board, and latest Tier 1 and Tier 2 analyst mocks. Tankathon is order only. Tier 3 sources are single-job only. Tier 4 sources stay dropped.';

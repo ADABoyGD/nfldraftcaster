@@ -2,7 +2,7 @@
   "hub": "NFL Draft News",
   "edition": "Dec. 31 Edition",
   "edition_date": "2026-12-31",
-  "generated_at": "2026-12-31T07:00:00-06:00",
+  "generated_at": "2026-12-31T12:00:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -17,10 +17,212 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 31 morning sweep (Fiesta Bowl, Darian Mensah draft decision, Dak Prescott trade speculation, and Giants quarterback news) verified against ESPN, AP, On3, PFF, NFL Network, and Pro Football Talk.",
-    "verified_count": 4
+    "method": "Dec. 31 midday sweep (James Pearce Jr. release, Marcel Reed and Mazeo Bennett Jr. portal moves, Cody Sigler declaration, and Arch Manning draft decision) verified against ESPN, NFL Network, 247Sports, AL.com, Montgomery Advertiser, and On3.",
+    "verified_count": 5
   },
   "briefs": [
+    {
+      "id": "2026-12-31-05",
+      "category": "Stock Watch",
+      "headline": "The Falcons Suddenly Cut This Former First-Rounder",
+      "source": "ESPN / Adam Schefter",
+      "url": "https://www.espn.com/nfl/story/_/id/50930690/sources-falcons-release-pearce-fights-teammate",
+      "published": "2026-12-31T12:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "The Atlanta Falcons released edge rusher James Pearce Jr. on Thursday, Adam Schefter reported. The 2025 first-round pick got into two fights with fellow pass rusher Za'Darius Smith, first at practice and then in the locker room. Smith was injured and is questionable for Sunday's game against the New Orleans Saints. Pearce, 23, had already served an eight-game NFL suspension this season for violating the personal conduct policy.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2138695647905611867",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reports the Falcons announced they released James Pearce Jr."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/RapSheet/status/2138689648302207228",
+        "https://x.com/AdamSchefter/status/2138690728301617375"
+      ]
+    },
+    {
+      "id": "2026-12-31-06",
+      "category": "Portal",
+      "headline": "Marcel Reed Is Taking His Final College Season Elsewhere",
+      "source": "ESPN / 247Sports",
+      "url": "https://www.espn.com/college-football/story/_/id/50930575/after-late-season-slide-qb-marcel-reed-headed-portal",
+      "published": "2026-12-31T12:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Texas A&M quarterback Marcel Reed is set to enter the transfer portal with one year of eligibility remaining, his agent told ESPN on Thursday. Reed threw for 1,712 yards, eight touchdowns and nine interceptions as the Aggies went 4-8 this season. A year earlier, he passed for 3,169 yards and 25 touchdowns and helped Texas A&M reach the College Football Playoff for the first time. Reed is not in DraftCaster's top 300 or its tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "Marcel Reed",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870971.png",
+            "alt": "Marcel Reed Texas A&M headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2138666078477717519",
+            "author": "@mzenitz",
+            "caption": "Matt Zenitz reports Marcel Reed informed the Texas A&M staff he is entering the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/247Sports/status/2138667059881894087"
+      ]
+    },
+    {
+      "id": "2026-12-31-07",
+      "category": "Declaration",
+      "headline": "Cody Sigler Had Two Paths Open. He Just Picked One",
+      "source": "AL.com / Montgomery Advertiser",
+      "url": "https://sports.yahoo.com/nfl/articles/auburn-cody-sigler-declares-nfl-143703565.html",
+      "published": "2026-12-31T12:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Auburn defensive tackle Cody Sigler declared for the 2027 NFL Draft on Thursday after one season with the Tigers. Sigler had requested an NCAA waiver for an extra year of eligibility, but he opted for the draft. In 2026 he recorded 34 tackles, 9.5 tackles for loss, 2.5 sacks and three forced fumbles, including a fourth-quarter strip sack against Alabama in the Iron Bowl. He has accepted an invitation to the Senior Bowl.",
+      "prospects": [
+        "Cody Sigler"
+      ],
+      "prospect_links": [
+        {
+          "name": "Cody Sigler",
+          "consensus_rank": 197,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Cody Sigler",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5294521.png",
+            "alt": "Cody Sigler Auburn headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/TheBarn_Auburn/status/2138680300599124211",
+            "author": "@TheBarn_Auburn",
+            "caption": "The Barn reports Auburn defensive lineman Cody Sigler has declared for the 2027 NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=lWKBl8FOglE",
+            "title": "Cody Sigler Iron Bowl",
+            "channel": "48 News"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://www.montgomeryadvertiser.com/story/sports/college/auburn/2026/12/31/cody-sigler-auburn-football-defensive-tackle-nfl-draft/93166926007/",
+        "https://x.com/CodySigler3/status/2138638978031009844"
+      ]
+    },
+    {
+      "id": "2026-12-31-08",
+      "category": "Declaration Watch",
+      "headline": "Arch Manning Just Set a Timeline for His Big Decision",
+      "source": "On3",
+      "url": "https://on3.com/news/texas-qb-arch-manning-addresses-future-ahead-of-rose-bowl/",
+      "published": "2026-12-31T12:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Texas quarterback Arch Manning said Thursday that he has not decided whether to enter the 2027 NFL Draft, return to Texas or transfer. Ahead of Friday's Rose Bowl against Wake Forest, Manning told On3's Brett McMurphy, \"I haven't thought about any of that. I haven't laid out a list.\" He said he hopes to decide after the national championship game. Manning has thrown for 3,070 yards, 26 touchdowns and 12 interceptions this season.",
+      "prospects": [
+        "Arch Manning"
+      ],
+      "prospect_links": [
+        {
+          "name": "Arch Manning",
+          "consensus_rank": 29,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Arch Manning",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870906.png",
+            "alt": "Arch Manning Texas headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/On3/status/2138694463442571501",
+            "author": "@On3",
+            "caption": "On3 reports Arch Manning has yet to decide on his plans for next season."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=uUw9aFzTgbM",
+            "title": "Arch Manning ties CAREER HIGH with 4 TDs in Texas’ big win vs. Texas State | ESPN College Football",
+            "channel": "ESPN"
+          }
+        ]
+      },
+      "also_verified": []
+    },
+    {
+      "id": "2026-12-31-09",
+      "category": "Portal",
+      "headline": "South Carolina's Top Receiver Is Packing His Bags",
+      "source": "On3",
+      "url": "https://on3.com/news/south-carolina-wide-receiver-mazeo-bennett-jr-plans-to-enter-the-ncaa-transfer-portal/",
+      "published": "2026-12-31T12:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "South Carolina junior wide receiver Mazeo Bennett Jr. plans to enter the transfer portal, On3 reported Thursday. The team captain skipped the Gamecocks' Birmingham Bowl game against East Carolina. Bennett led South Carolina this season with 47 catches for 604 yards and five touchdowns, all career highs. He finished three seasons there with 87 receptions for 1,003 yards and eight touchdowns. Bennett is not in DraftCaster's top 300 or its tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "Mazeo Bennett Jr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079329.png",
+            "alt": "Mazeo Bennett Jr. South Carolina headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/On3/status/2138655189867311594",
+            "author": "@On3",
+            "caption": "On3 reports South Carolina receiver Mazeo Bennett Jr. plans to enter the transfer portal."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=HVv4c0vTxL0",
+            "title": "Mazeo Bennett Jr. Highlights | 2026 Season",
+            "channel": "Gamecocknat1on"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/Hayesfawcett3/status/2138655241897746857"
+      ]
+    },
     {
       "id": "2026-12-31-01",
       "category": "CFP",
