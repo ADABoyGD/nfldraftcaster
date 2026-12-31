@@ -2,7 +2,7 @@
   "hub": "NFL Draft News",
   "edition": "Dec. 30 Edition",
   "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T07:00:00-06:00",
+  "generated_at": "2026-12-30T18:03:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -17,10 +17,324 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 30 morning sweep (C.J. Baxter return to Kentucky, LaNorris Sellers Birmingham Bowl record) verified against On3, KSR+, CBS Sports, WKYT, and AP.",
+    "method": "Dec. 30 evening sweep (Jackson Harris declaration, portal moves, bowl games, Senior Bowl acceptance, and Saints quarterback news) verified against ESPN, CBS Sports, On3, 247Sports, Yahoo Sports, AP, Senior Bowl, and Pro Football Talk.",
     "verified_count": 26
   },
   "briefs": [
+    {
+      "id": "2026-12-30-06",
+      "category": "Declaration",
+      "headline": "LSU Fans Just Got an Answer on Jackson Harris",
+      "source": "ESPN / CBS Sports / WAFB",
+      "url": "https://x.com/Jordan_Reid/status/2138381373035708789",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "LSU wide receiver Jackson Harris declared for the 2027 NFL Draft on Wednesday, forgoing his final year of college eligibility. In his only season at LSU, Harris led the Tigers with 61 catches, 925 receiving yards and nine touchdowns in 12 games, per WAFB. He remains on the DraftCaster board at No. 22 overall, where he is the fourth-ranked receiver.",
+      "prospects": [
+        "Jackson Harris"
+      ],
+      "prospect_links": [
+        {
+          "name": "Jackson Harris",
+          "consensus_rank": 22,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Jackson Harris",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5114311.png",
+            "alt": "Jackson Harris LSU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Jordan_Reid/status/2138381373035708789",
+            "author": "@Jordan_Reid",
+            "caption": "Jordan Reid reports LSU WR Jackson Harris is declaring for the 2027 NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=eku9Usi_KFg",
+            "title": "Jackson Harris LSU Wide Receiver 2026 Highlights",
+            "channel": "Ball Game Productions"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://www.wafb.com/2026/12/30/lsus-top-wr-declares-2027-nfl-draft/",
+        "https://x.com/mzenitz/status/2138378394635001898"
+      ]
+    },
+    {
+      "id": "2026-12-30-07",
+      "category": "Portal",
+      "headline": "Aycen Stevens Is One of Three Players in Motion",
+      "source": "CBS Sports / ESPN / On3",
+      "url": "https://www.seattletimes.com/sports/washington-huskies-football/washington-huskies-te-decker-degraaf-to-enter-transfer-portal/",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Virginia Tech edge rusher Aycen Stevens, Washington tight end Decker DeGraaf and Oregon safety Aaron Flowers are headed to the transfer portal, according to reports Wednesday. Stevens, an All-ACC pick, recorded 8.5 sacks this season and has one year of eligibility left. DeGraaf has two years remaining after catching five touchdown passes in 2026. Flowers missed most of this season after a September shoulder injury. None of the three was in DraftCaster's top 300, and all three are now out of the 2027 draft pool.",
+      "prospects": [
+        "Aycen Stevens",
+        "Decker DeGraaf",
+        "Aaron Flowers"
+      ],
+      "prospect_links": [
+        {
+          "name": "Aycen Stevens",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Decker DeGraaf",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Aaron Flowers",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Aycen Stevens",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4920136.png",
+            "alt": "Aycen Stevens Virginia Tech headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Decker DeGraaf",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079373.png",
+            "alt": "Decker DeGraaf Washington headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Aaron Flowers",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079428.png",
+            "alt": "Aaron Flowers Oregon headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2138335334010368188",
+            "author": "@mzenitz",
+            "caption": "Matt Zenitz reports Virginia Tech edge rusher Aycen Stevens is set to enter the transfer portal."
+          },
+          {
+            "url": "https://x.com/PeteThamel/status/2138390014803189844",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel reports Washington tight end Decker DeGraaf intends to enter the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.si.com/college/virginiatech/football/virginia-tech-edge-rusher-aycen-stevens-intends-to-enter-transfer-portal-01mb43ry8pfz",
+        "https://www.on3.com/teams/oregon-ducks/news/aaron-flowers-plans-to-enter-the-transfer-portal/"
+      ]
+    },
+    {
+      "id": "2026-12-30-08",
+      "category": "Portal",
+      "headline": "Jesse Legree Had Already Signed. Now What?",
+      "source": "ESPN / 247Sports",
+      "url": "https://www.espn.com/college-football/story/_/id/50921723/oregon-state-wr-jesse-legree-plans-enter-transfer-portal",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Oregon State true freshman wide receiver Jesse Legree plans to enter the transfer portal, ESPN reported Wednesday. The consensus All-American led the country with 1,573 receiving yards and finished with 90 catches and 17 touchdowns. Legree had re-signed with Oregon State on Oct. 23 for the 2027 season, 247Sports noted. He has four years of eligibility remaining and is not in DraftCaster's top 300 or its tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2138352392387363172",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel reports Oregon State WR Jesse Legree plans to enter the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/247Sports/status/2138356052970406060"
+      ]
+    },
+    {
+      "id": "2026-12-30-09",
+      "category": "Injury",
+      "headline": "What Happened to Rocco Becht in His Bowl Finale?",
+      "source": "Yahoo Sports / ESPN",
+      "url": "https://sports.yahoo.com/college-football/article/penn-state-qb-rocco-becht-knocked-out-of-final-college-game-with-shoulder-injury-after-strip-sack-versus-kentucky-in-music-city-bowl-224940139.html",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Penn State quarterback Rocco Becht left Wednesday's Music City Bowl against Kentucky with an apparent right shoulder injury in the second quarter and did not return. Kentucky's Cedric Works sacked him, and the resulting fumble was returned for a touchdown. Penn State still came back to win 27-20. Becht, a redshirt senior outside DraftCaster's top 300 who has accepted an East-West Shrine Bowl invitation, finished the game 8 of 10 for 144 yards, one touchdown and one interception.",
+      "prospects": [
+        "Rocco Becht"
+      ],
+      "prospect_links": [
+        {
+          "name": "Rocco Becht",
+          "consensus_rank": 305,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Rocco Becht",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4801299.png",
+            "alt": "Rocco Becht Penn State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/ESPNCFB/status/2138400295814058110",
+            "author": "@ESPNCFB",
+            "caption": "ESPN College Football shows Rocco Becht after his Music City Bowl injury."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/YahooSports/status/2138422875140886623"
+      ]
+    },
+    {
+      "id": "2026-12-30-10",
+      "category": "Stock Watch",
+      "headline": "Byrum Brown Saved Something Big for the Gator Bowl",
+      "source": "AP",
+      "url": "https://apnews.com/article/louisville-auburn-score-gator-bowl-c19a78a67c1034b4033a807c5116a75d",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Auburn quarterback Byrum Brown accounted for 383 total yards and five touchdowns in Wednesday's 61-17 Gator Bowl win over Louisville, the Associated Press reported. Auburn cornerback Rayshawn Pleasant, who has accepted a Senior Bowl invitation, added a 100-yard kickoff return for a touchdown. Louisville played the bowl game short-handed. Neither Auburn player is in DraftCaster's top 300, but both remain in the 2027 draft pool.",
+      "prospects": [
+        "Byrum Brown",
+        "Rayshawn Pleasant"
+      ],
+      "prospect_links": [
+        {
+          "name": "Byrum Brown",
+          "consensus_rank": 470,
+          "on_board": true
+        },
+        {
+          "name": "Rayshawn Pleasant",
+          "consensus_rank": 383,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Byrum Brown",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4880272.png",
+            "alt": "Byrum Brown Auburn headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Rayshawn Pleasant",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4868900.png",
+            "alt": "Rayshawn Pleasant Auburn headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=Blt3CM0k-bo",
+            "title": "Gator Bowl: Louisville Cardinals vs. Auburn Tigers Full Game Highlights",
+            "channel": "ESPN College Football"
+          }
+        ]
+      },
+      "also_verified": []
+    },
+    {
+      "id": "2026-12-30-11",
+      "category": "All-Star",
+      "headline": "J'Mond Tapp Just Locked In His Next Big Stage",
+      "source": "Senior Bowl",
+      "url": "https://x.com/seniorbowl/status/2138358818614415432",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Memphis defensive lineman J'Mond Tapp has accepted an invitation to the 2027 Senior Bowl, the Senior Bowl announced Wednesday. Tapp is DraftCaster's No. 193 overall prospect and is listed as an edge rusher. The Mobile game will put him in front of NFL evaluators during the pre-draft process.",
+      "prospects": [
+        "J'Mond Tapp"
+      ],
+      "prospect_links": [
+        {
+          "name": "J'Mond Tapp",
+          "consensus_rank": 193,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "J'Mond Tapp",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4685575.png",
+            "alt": "J'Mond Tapp Memphis headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/seniorbowl/status/2138358818614415432",
+            "author": "@seniorbowl",
+            "caption": "The Senior Bowl announces Memphis DL J'Mond Tapp accepted his 2027 invitation."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": []
+    },
+    {
+      "id": "2026-12-30-12",
+      "category": "Injury",
+      "headline": "The Saints Made One Quarterback Decision Official",
+      "source": "ESPN / Pro Football Talk",
+      "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/saints-place-tyler-shough-on-ir-officially-ending-his-2026-season",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "The New Orleans Saints placed quarterback Tyler Shough on injured reserve Wednesday, officially ending his 2026 season. Shough has been dealing with the shoulder injury he suffered Nov. 29 against Cincinnati. Spencer Rattler is set to start New Orleans' final two games.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2138379496327929870",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reports the Saints are placing QB Tyler Shough on season-ending injured reserve."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": []
+    },
     {
       "id": "2026-12-30-03",
       "category": "Declaration Watch",
