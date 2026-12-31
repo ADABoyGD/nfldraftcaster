@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "cycle": "2027 NFL Draft",
   "notes": "4-tier credibility model from the Dec 25, 2026 source audit. consensus_rank is a talent board. expected_draft_slot is mock-driven. Recalculate with npm run recalc-rankings. Do not invent a source, weight, or last_updated date. Do not re-add Tier 4 sources.",
   "pending_adds": {
@@ -74,8 +74,8 @@
       "role": "consensus_rankings",
       "tier": 1,
       "weight": 0.08,
-      "last_updated": "2026-12-27",
-      "snapshot": "data/snapshots/mddb-consensus-2026-12-27.json",
+      "last_updated": "2026-12-31",
+      "snapshot": "data/snapshots/mddb-consensus-2026-12-31.json",
       "used_for": "Daily freshness anchor for consensus_rank at 8%. Also 20% of expected_draft_slot. Public page currently exposes the top 100. Player pages fill verified ranks beyond 100 when fetched.",
       "excluded": false
     },
@@ -86,8 +86,8 @@
       "role": "consensus_rankings",
       "tier": 1,
       "weight": 0.07,
-      "last_updated": "2026-12-23",
-      "snapshot": "data/snapshots/walterfootball-2026-12-27.json",
+      "last_updated": "2026-12-31",
+      "snapshot": "data/snapshots/walterfootball-2026-12-31.json",
       "used_for": "Tier 1 talent board.",
       "excluded": false
     },
@@ -98,8 +98,8 @@
       "role": "consensus_rankings",
       "tier": 2,
       "weight": 0.10,
-      "last_updated": "2026-12-27",
-      "snapshot": "data/snapshots/pfn-board-2026-12-27.json",
+      "last_updated": "2026-12-31",
+      "snapshot": "data/snapshots/pfn-board-2026-12-31.json",
       "used_for": "Tier 2 supporting signal and Day 3 depth.",
       "excluded": false
     },
@@ -110,8 +110,8 @@
       "role": "consensus_rankings",
       "tier": 2,
       "weight": 0.09,
-      "last_updated": "2026-12-23",
-      "snapshot": "data/snapshots/drafttek-2026-12-27.json",
+      "last_updated": "2026-12-31",
+      "snapshot": "data/snapshots/drafttek-2026-12-31.json",
       "used_for": "Tier 2 supporting signal. Strongest Day 3 depth board.",
       "excluded": false
     },
@@ -158,8 +158,8 @@
       "role": "consensus_rankings",
       "tier": 2,
       "weight": 0.03,
-      "last_updated": "2026-12-23",
-      "snapshot": "data/snapshots/scouting-grade-2026-12-27.json",
+      "last_updated": "2026-12-31",
+      "snapshot": "data/snapshots/scouting-grade-2026-12-31.json",
       "used_for": "Tier 2 supporting signal and Day 3 depth.",
       "excluded": false
     },
@@ -182,8 +182,8 @@
       "role": "expected_draft_slot",
       "tier": "slot",
       "weight": 0.55,
-      "last_updated": "2026-12-27",
-      "snapshot": "data/snapshots/mddb-consensus-mock-2026-12-27.json",
+      "last_updated": "2026-12-31",
+      "snapshot": "data/snapshots/mddb-consensus-mock-2026-12-31.json",
       "used_for": "Primary mock input for expected_draft_slot. 55% until Grinding the Mocks publishes a current 2027 public table, then 45% with 10% GTM.",
       "excluded": false
     },
@@ -422,7 +422,11 @@
       "C.J. Baxter",
       "Aycen Stevens",
       "Decker DeGraaf",
-      "Aaron Flowers"
+      "Aaron Flowers",
+      "Edwin Spillman",
+      "Peyton Williams",
+      "Dom Nichols",
+      "LJ McCray"
     ],
     "keep_note": "Do not remove Anthony Smith of Minnesota EDGE. He is a different player from the 2026 ECU WR."
   },
