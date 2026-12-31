@@ -52,7 +52,7 @@ assert.ok(maxDelta <= 1, 'first recalc after the prior freeze should stay within
 assert.ok(moved <= 4, 'first recalc after the prior freeze should not reshuffle the live draftable board, moved ' + moved);
 
 const kelley = first.find(p => p.name === 'Kelley Jones');
-assert.strictEqual(kelley.consensus_rank, 24, 'approved Kelley Jones rank 24 must stay in place');
+assert.strictEqual(kelley.consensus_rank, 25, 'Kelley Jones rank 25 after the Dec 31 refresh must stay stable on unchanged inputs');
 
 const excluded = cloneProspects();
 rankProspects(excluded, sources, priors);

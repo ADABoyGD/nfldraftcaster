@@ -55,7 +55,7 @@ const day3 = data.prospects.filter(p => !isOutOfDraft(p) && p.consensus_rank >= 
 assert.ok(day3.filter(p => p.big_boards_counted >= 3).length >= 60, 'Day 3 ranks 101-200 should be driven by live deep boards');
 
 const excluded = sources.draftable_pool.dec25_excluded;
-assert.strictEqual(excluded.length, 24);
+assert.strictEqual(excluded.length, 28);
 for (const name of excluded) {
   const p = data.prospects.find(x => x.name === name);
   assert.ok(p, name + ' should remain in data.json');
@@ -89,9 +89,9 @@ assert.ok(!html.includes('function draftPool(){return (D&&D.prospects||[]).slice
 const draftable = data.prospects.filter(p => !isOutOfDraft(p));
 assert.strictEqual(draftable.length, data.prospects.length - excluded.length);
 assert.deepStrictEqual(validateRanks(data.prospects), []);
-assert.strictEqual(draftable.length, 528);
-assert.ok(draftable.every(p => p.consensus_rank >= 1 && p.consensus_rank <= 528));
-assert.ok(data.prospects.filter(isOutOfDraft).every(p => p.consensus_rank >= 529));
+assert.strictEqual(draftable.length, 524);
+assert.ok(draftable.every(p => p.consensus_rank >= 1 && p.consensus_rank <= 524));
+assert.ok(data.prospects.filter(isOutOfDraft).every(p => p.consensus_rank >= 525));
 assert.ok(draftable.every(p => p.expected_draft_slot != null));
 
 const cheeks = data.prospects.find(p => p.name === 'Sebastian Cheeks');
