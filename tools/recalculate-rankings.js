@@ -45,7 +45,7 @@ function updateBoardMeta(data, sources, before, draftable) {
   data.board_meta = data.board_meta || {};
   data.board_meta.updated_label = 'Jan 1, 2027 (4-Tier Recalc)';
   data.board_meta.cycle = 'Pre-Combine Twice-Weekly';
-  data.board_meta.headline = 'Jan 1 morning update: Will Echoles declares, LJ Martin signals the NFL, Lee Beebe Jr. returns to Indiana, Trinidad Chambliss stars in the Las Vegas Bowl, and Minnesota moves ahead of Cincinnati after Thursday night. consensus_rank stays the 4-tier talent board and expected_draft_slot stays mock-driven.';
+  data.board_meta.headline = 'Jan 1 midday update: KJ Duff and Andrew Marshall declare, Amare Campbell is expected to enter the NFL Draft, and Nyck Harbor and TJ Moore head to the transfer portal. consensus_rank stays the 4-tier talent board and expected_draft_slot stays mock-driven.';
   data.board_meta.top_risers = risers;
   data.board_meta.top_fallers = fallers;
   data.board_meta.sources_note = 'consensus_rank is rebuilt by tools/recalculate-rankings.js from data/sources.json. Tier 1 and Tier 2 talent boards set the board. expected_draft_slot is computed separately from the MDDB consensus mock, MDDB consensus board, and latest Tier 1 and Tier 2 analyst mocks. Tankathon is order only. Tier 3 sources are single-job only. Tier 4 sources stay dropped.';

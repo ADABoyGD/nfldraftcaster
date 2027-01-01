@@ -2,7 +2,7 @@
   "hub": "NFL Draft News",
   "edition": "Jan. 1 Edition",
   "edition_date": "2027-01-01",
-  "generated_at": "2027-01-01T07:05:00-06:00",
+  "generated_at": "2027-01-01T12:05:04-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -17,10 +17,309 @@
     "Injury"
   ],
   "verification": {
-    "method": "Jan. 1 morning sweep (Echoles declaration, LJ Martin NFL plans, Lee Beebe Jr. return, Las Vegas Bowl, and post-TNF Tankathon order) verified against Clarion Ledger, KSL Sports, Deseret News, On3, ESPN, AP, and Tankathon.",
-    "verified_count": 5
+    "method": "Jan. 1 midday sweep (KJ Duff and Andrew Marshall declarations, Amare Campbell NFL plans, Nyck Harbor and TJ Moore portal moves, and Luke Wafle and Jackson Arnold returns) verified against ESPN, On3, CBS Sports, and 247Sports.",
+    "verified_count": 7
   },
   "briefs": [
+    {
+      "id": "2027-01-01-06",
+      "category": "Declaration",
+      "headline": "Rutgers' Long Wait Could End With This Receiver",
+      "source": "ESPN / Pete Thamel",
+      "url": "https://www.espn.com/college-football/story/_/id/50937992/rutgers-wr-duff-entering-nfl-draft-sources-say",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Rutgers wide receiver KJ Duff is entering the 2027 NFL Draft, ESPN sources told Pete Thamel on Friday. The 6-foot-6 Duff finished three seasons at Rutgers with 132 catches for 2,283 yards and 17 touchdowns. Thamel projects him as Rutgers' first first-round pick since 2010. Duff missed the end of his college season after high ankle surgery.",
+      "prospects": [
+        "KJ Duff"
+      ],
+      "prospect_links": [
+        {
+          "name": "KJ Duff",
+          "consensus_rank": 39,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "KJ Duff",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5084771.png",
+            "alt": "KJ Duff Rutgers headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2138995975163101224",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel reports Rutgers wide receiver KJ Duff is entering the NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=hTiapFn_6-4",
+            "title": "KJ Duff 2026 Rutgers Season Highlights",
+            "channel": "The Highlight Hub"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/Hayesfawcett3/status/2138996094738567581"
+      ]
+    },
+    {
+      "id": "2027-01-01-07",
+      "category": "Portal",
+      "headline": "Nyck Harbor Just Made His Call for 2027",
+      "source": "247Sports / CBS Sports",
+      "url": "https://x.com/chris_hummer/status/2138998565489754451",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "South Carolina wide receiver Nyck Harbor will enter the transfer portal for a fifth college season instead of entering the 2027 NFL Draft, his representative told 247Sports and CBS Sports on Friday. The former five-star recruit recorded 93 catches for 1,607 yards and 13 touchdowns with the Gamecocks. He was No. 1 on Bruce Feldman's Freaks List three times. Harbor is now out of DraftCaster's active 2027 draft pool.",
+      "prospects": [
+        "Nyck Harbor"
+      ],
+      "prospect_links": [
+        {
+          "name": "Nyck Harbor",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Nyck Harbor",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870745.png",
+            "alt": "Nyck Harbor South Carolina headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/chris_hummer/status/2138998565489754451",
+            "author": "@chris_hummer",
+            "caption": "Chris Hummer reports Nyck Harbor will enter the transfer portal instead of the NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=XTgCfgC4DRQ",
+            "title": "Nyck Harbor College Football Highlights | South Carolina Wide Receiver | NFL Draft Film",
+            "channel": "The NFL Film Room"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/mzenitz/status/2138998562897760418"
+      ]
+    },
+    {
+      "id": "2027-01-01-08",
+      "category": "Portal",
+      "headline": "Another Big Clemson Receiver Is Ready to Move On",
+      "source": "ESPN / On3",
+      "url": "https://www.espn.com/college-football/story/_/id/50938711/clemson-wr-tj-moore-enter-transfer-portal",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Clemson wide receiver TJ Moore is entering the transfer portal, he told On3 on Friday. Moore caught 141 passes for 1,945 yards and 10 touchdowns in three seasons with the Tigers. He earned honorable mention All-ACC honors in 2025. Moore is now out of DraftCaster's active 2027 draft pool.",
+      "prospects": [
+        "TJ Moore"
+      ],
+      "prospect_links": [
+        {
+          "name": "TJ Moore",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "TJ Moore",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5218753.png",
+            "alt": "TJ Moore Clemson headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Hayesfawcett3/status/2139034731501273186",
+            "author": "@Hayesfawcett3",
+            "caption": "On3 reports Clemson wide receiver TJ Moore is entering the transfer portal."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=EN9a4S3BJmo",
+            "title": "Clemson WR T.J. Moore Regular Season Highlights | 2026 ACC Football",
+            "channel": "ACC Digital Network"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/max_olson/status/2139036228167049377"
+      ]
+    },
+    {
+      "id": "2027-01-01-09",
+      "category": "Declaration",
+      "headline": "Andrew Marshall Could Have Kept Another Nebraska Season",
+      "source": "On3 / Sean Callahan",
+      "url": "https://www.on3.com/teams/nebraska-cornhuskers/news/nebraska-cornerback-andrew-marshall-declares-for-the-2027-nfl-draft/",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Nebraska cornerback Andrew Marshall declared for the 2027 NFL Draft on Friday, passing on another season with the Huskers. The second-team All-Big Ten selection recorded 73 tackles, 10 pass breakups and two interceptions in 22 starts for Nebraska.",
+      "prospects": [
+        "Andrew Marshall"
+      ],
+      "prospect_links": [
+        {
+          "name": "Andrew Marshall",
+          "consensus_rank": 84,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Andrew Marshall",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5165110.png",
+            "alt": "Andrew Marshall Nebraska headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Sean_Callahan/status/2139034967137305067",
+            "author": "@Sean_Callahan",
+            "caption": "Sean Callahan reports Nebraska cornerback Andrew Marshall declared for the 2027 NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=O7sXEQrIy18",
+            "title": "Andrew Marshall with the INT vs. USC | Nebraska Football | 11/01/25",
+            "channel": "Big Ten Football"
+          }
+        ]
+      },
+      "also_verified": []
+    },
+    {
+      "id": "2027-01-01-10",
+      "category": "Declaration Watch",
+      "headline": "Tennessee's Tackling Machine Is Eyeing the Pros",
+      "source": "CBS Sports / 247Sports",
+      "url": "https://x.com/mzenitz/status/2139057446542889429",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Tennessee linebacker Amare Campbell is expected to enter the 2027 NFL Draft instead of returning for a fifth college season, sources told CBS Sports and 247Sports on Friday. Campbell has 274 career tackles, including 81 tackles, 12 tackles for loss and six sacks this season.",
+      "prospects": [
+        "Amare Campbell"
+      ],
+      "prospect_links": [
+        {
+          "name": "Amare Campbell",
+          "consensus_rank": 266,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Amare Campbell",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5093333.png",
+            "alt": "Amare Campbell Tennessee headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2139057446542889429",
+            "author": "@mzenitz",
+            "caption": "A CBS Sports report says Tennessee linebacker Amare Campbell is expected to enter the 2027 NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=v774CEr-rVg",
+            "title": "AMARE CAMPBELL - Junior Highlights (2025)",
+            "channel": "Arc-Lite"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://247sports.com/college/tennessee/board/114/contents/amare-campbell-update--295122574/"
+      ]
+    },
+    {
+      "id": "2027-01-01-11",
+      "category": "Return",
+      "headline": "USC Thought Luke Wafle Was Leaving. Not Anymore",
+      "source": "ESPN / Pete Thamel",
+      "url": "https://x.com/PeteThamel/status/2139000604189929945",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "USC defensive end Luke Wafle has agreed to a new two-year deal that keeps him with the Trojans through the 2028 season, ESPN sources told Pete Thamel on Friday. Wafle reversed course after missing bowl practices, and USC had been informed he intended to transfer. As a true freshman, he recorded 12.5 tackles for loss and shared Big Ten Freshman of the Year honors. Wafle is not in DraftCaster's top 300 or its tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2139000604189929945",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel reports Luke Wafle agreed to a new two-year deal with USC."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/PeteThamel/status/2139000606639477102"
+      ]
+    },
+    {
+      "id": "2027-01-01-12",
+      "category": "Return",
+      "headline": "Power Four Interest Was Not Enough to Move This QB",
+      "source": "On3 / Pete Nakos",
+      "url": "https://x.com/PeteNakos/status/2139039793497751732",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "UNLV quarterback Jackson Arnold will return to the Rebels in 2027, sources told On3 on Friday. Some Power Four teams had shown interest in Arnold as a potential transfer, CBS Sports reported. Arnold is the Mountain West Offensive Player of the Year. He is not in DraftCaster's top 300 or its tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteNakos/status/2139039793497751732",
+            "author": "@PeteNakos",
+            "caption": "Pete Nakos reports UNLV quarterback Jackson Arnold will return to the Rebels in 2027."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/mzenitz/status/2139038977181004173"
+      ]
+    },
     {
       "id": "2027-01-01-01",
       "category": "Declaration",
@@ -681,7 +980,7 @@
       "prospect_links": [
         {
           "name": "Cody Sigler",
-          "consensus_rank": 194,
+          "consensus_rank": 193,
           "on_board": true
         }
       ],
@@ -1133,7 +1432,7 @@
       "prospect_links": [
         {
           "name": "Rocco Becht",
-          "consensus_rank": 299,
+          "consensus_rank": 298,
           "on_board": true
         }
       ],
@@ -1177,12 +1476,12 @@
       "prospect_links": [
         {
           "name": "Byrum Brown",
-          "consensus_rank": 463,
+          "consensus_rank": 462,
           "on_board": true
         },
         {
           "name": "Rayshawn Pleasant",
-          "consensus_rank": 377,
+          "consensus_rank": 376,
           "on_board": true
         }
       ],
@@ -1229,7 +1528,7 @@
       "prospect_links": [
         {
           "name": "J'Mond Tapp",
-          "consensus_rank": 190,
+          "consensus_rank": 189,
           "on_board": true
         }
       ],
@@ -1296,7 +1595,7 @@
       "prospect_links": [
         {
           "name": "Dylan Raiola",
-          "consensus_rank": 439,
+          "consensus_rank": 438,
           "on_board": true
         }
       ],
@@ -1347,7 +1646,7 @@
         },
         {
           "name": "Jaden Craig",
-          "consensus_rank": 294,
+          "consensus_rank": 293,
           "on_board": true
         }
       ],
@@ -3308,7 +3607,7 @@
         },
         {
           "name": "Deshaun Lee",
-          "consensus_rank": 223,
+          "consensus_rank": 222,
           "on_board": true
         },
         {
@@ -3323,7 +3622,7 @@
         },
         {
           "name": "Dejuan Lane",
-          "consensus_rank": 254,
+          "consensus_rank": 253,
           "on_board": true
         }
       ],
@@ -3429,7 +3728,7 @@
         },
         {
           "name": "Deshaun Lee",
-          "consensus_rank": 223,
+          "consensus_rank": 222,
           "on_board": true
         }
       ],

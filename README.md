@@ -270,7 +270,7 @@ Spring: add a current Grinding the Mocks 2027 table at 10% of `expected_draft_sl
 
 `draftPool()` in `index.html` calls `isOutOfDraft()` and drops any prospect whose `draft_status` contains `returning to school` or `transfer portal`. Best Available, CPU picks, availability odds, and CSV export all use that pool.
 
-Excluded players, 37 total. The draftable pool is 515 of 552 tracked prospects:
+Excluded players, 38 total. The draftable pool is 514 of 552 tracked prospects:
 
 - Quincy Rhodes Jr. (returning per his Dec 15 post / Dec 25 tracker)
 - Mario Craver
@@ -304,8 +304,10 @@ Excluded players, 37 total. The draftable pool is 515 of 552 tracked prospects:
 - Tyree Adams (entering the transfer portal, reported Dec 27, 2026)
 - Amare Thomas (entering the transfer portal, reported Dec 31, 2026)
 - Matthew Fobbs-White (entering the transfer portal, reported Dec 31, 2026)
+- Lee Beebe Jr. (returning to Indiana, announced Dec 31, 2026)
+- Nyck Harbor (entering the transfer portal, reported Jan 1, 2027)
+- TJ Moore (entering the transfer portal, reported Jan 1, 2027)
 - Jett Jefferson (entering the transfer portal, reported Dec 24, 2026)
-- Nyck Harbor (entering the transfer portal, announced Jan 1, 2027)
 - Dylan Wade (entering the transfer portal, reported Dec 28, 2026)
 - Charles Pierre Jr. (entering the transfer portal, reported Dec 22, 2026)
 
