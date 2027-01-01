@@ -71,6 +71,69 @@ function loadMddbMap(snapshot) {
   return loadRankMap(snapshot);
 }
 
+const RANK_PRIORS_REL = 'data/rank-priors.json';
+
+function loadRankPriors(file) {
+  const rel = file || RANK_PRIORS_REL;
+  const abs = path.isAbsolute(rel) ? rel : path.join(ROOT, rel);
+  if (!fs.existsSync(abs)) return new Map();
+  const raw = JSON.parse(fs.readFileSync(abs, 'utf8'));
+  const rows = raw && raw.priors && typeof raw.priors === 'object' ? raw.priors : raw;
+  const map = new Map();
+  if (!rows || typeof rows !== 'object') return map;
+  for (const [key, value] of Object.entries(rows)) {
+    if (key === 'updated' || key === 'note' || key === 'priors') continue;
+    const prior = Number(value);
+    if (!Number.isNaN(prior)) map.set(key, prior);
+  }
+  return map;
+}
+
+function writeRankPriors(priors, extra) {
+  const sorted = {};
+  for (const key of Array.from(priors.keys()).sort()) {
+    sorted[key] = Math.round(Number(priors.get(key)) * 1e6) / 1e6;
+  }
+  writeJson(RANK_PRIORS_REL, {
+    updated: (extra && extra.updated) || 'Dec 30, 2026',
+    note: 'Frozen damping fallback priors used when a player has no MDDB consensus rank. Do not refresh these from output consensus_rank.',
+    priors: sorted
+  }, true);
+}
+
+function recoverFallbackPrior(prospect, boards, priorStrength) {
+  const talent = talentScore(prospect, boards, 250, priorStrength);
+  const score = Number(prospect.rank_score);
+  if (!Number.isNaN(score)) {
+    if (!talent.n || talent.raw == null) return score;
+    const w = talent.n / (talent.n + priorStrength);
+    if (w >= 1) return score;
+    return (score - w * talent.raw) / (1 - w);
+  }
+  return prospect.consensus_rank || 250;
+}
+
+function fallbackPrior(prospect, priors) {
+  if (prospect && prospect.slug && priors && priors.has(prospect.slug)) {
+    return priors.get(prospect.slug);
+  }
+  const named = prospect && priors ? priors.get(normName(prospect.name)) : null;
+  if (named != null) return named;
+  return (prospect && prospect.consensus_rank) || 250;
+}
+
+function captureMissingPriors(prospects, sources, priors) {
+  const boards = loadBoards(sources);
+  const priorStrength = sources.ranking_formula.prior_strength;
+  let added = 0;
+  for (const prospect of prospects || []) {
+    if (!prospect || !prospect.slug || priors.has(prospect.slug)) continue;
+    priors.set(prospect.slug, recoverFallbackPrior(prospect, boards, priorStrength));
+    added += 1;
+  }
+  return added;
+}
+
 function loadBoards(sources) {
   return (sources.sources || [])
     .filter(s => s.role === 'consensus_rankings' && !s.excluded && s.snapshot && s.weight > 0)
@@ -157,15 +220,16 @@ function assignPositionRanks(list) {
   }
 }
 
-function rankProspects(prospects, sources) {
+function rankProspects(prospects, sources, priors) {
   const formula = sources.ranking_formula;
   const boards = loadBoards(sources);
   const slotInputs = loadSlotInputs(sources);
   const mddbMap = slotInputs.boardMap;
   const boardTotal = boards.length;
+  const priorMap = priors || loadRankPriors();
 
   const scored = prospects.map(p => {
-    const prior = mddbMap.get(normName(p.name)) || p.consensus_rank || 250;
+    const prior = mddbMap.get(normName(p.name)) || fallbackPrior(p, priorMap);
     const talent = talentScore(p, boards, prior, formula.prior_strength);
     return {
       prospect: p,
@@ -254,6 +318,11 @@ module.exports = {
   damp,
   projectedRange,
   loadMddbMap,
+  loadRankPriors,
+  writeRankPriors,
+  recoverFallbackPrior,
+  fallbackPrior,
+  captureMissingPriors,
   loadBoards,
   loadSlotInputs,
   talentScore,

@@ -115,7 +115,7 @@ async function main() {
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
 
   const errors = [];
-  const pages = ['/', '/about/', '/privacy/', '/terms/', '/contact/'];
+  const pages = ['/', '/draft-order/', '/about/', '/privacy/', '/terms/', '/contact/', '/feedback/'];
   const viewports = [
     { name: 'desktop', width: 1280, height: 800, mobile: false },
     { name: 'mobile', width: 390, height: 844, mobile: true },

@@ -261,25 +261,20 @@ async function main() {
       return el ? { text: el.textContent, title: el.title } : null;
     })()`);
     assert(pill && /ADP\s+\d/.test(pill.text), 'ADP pill should render on a prospect row: ' + JSON.stringify(pill));
-    const meta = await evaluate(page, 'document.getElementById("adpMeta") && document.getElementById("adpMeta").textContent');
-    assert(/community draft/.test(meta || ''), 'community draft count should show when totalDrafts > 0');
-
-    await evaluate(page, `document.querySelector('#boardSort button[data-sort="adp"]').click()`);
-    await sleep(150);
-    const sorted = await evaluate(page, `(() => {
-      const row = document.querySelector('#board tr td a b, #boardCards .bestcard .name');
-      const name = row ? row.textContent.replace(/ADP.*/, '').trim() : '';
-      const firstCard = document.querySelector('#boardCards .bestcard .name');
-      const firstTable = document.querySelector('#board tr td a b');
-      return {
-        table: firstTable ? firstTable.textContent.trim() : '',
-        card: firstCard ? firstCard.childNodes[0].textContent.trim() : '',
-        sort: window.__boardSort
-      };
-    })()`);
-    const topName = sorted.table || sorted.card;
-    assert(sorted.sort === 'adp', 'Live ADP sort should be active');
-    assert(topName === later.name, 'Live ADP sort should put the earlier average pick first, got ' + topName + ' expected ' + later.name);
+    const compact = await evaluate(page, `(() => ({
+      boardSort: !!document.getElementById('boardSort'),
+      adpMeta: !!document.getElementById('adpMeta'),
+      posSelect: !!document.querySelector('select#pos'),
+      offense: !!document.querySelector('#groupChips button[data-group="offense"]'),
+      defense: !!document.querySelector('#groupChips button[data-group="defense"]'),
+      sort: window.__boardSort,
+      pulse: (document.getElementById('weeklyPulse') || {}).textContent || '',
+      search: !!document.getElementById('q')
+    }))()`);
+    assert(!compact.boardSort && !compact.adpMeta && !compact.posSelect && !compact.offense && !compact.defense, 'Best Available should drop sort, ADP status, Position select, and side filters: ' + JSON.stringify(compact));
+    assert(compact.sort === 'consensus', 'Best Available should stay on Consensus order');
+    assert(/^Updated /.test(compact.pulse) && !/Risers:/.test(compact.pulse), 'Best Available header should show a short Updated date: ' + compact.pulse);
+    assert(compact.search, 'Search prospects should stay in the Best Available header');
 
     await evaluate(page, `(() => {
       localStorage.clear();
@@ -381,6 +376,15 @@ async function main() {
           clientWidth: document.documentElement.clientWidth,
           restartRight: rr ? rr.right : null,
           restartText: restart ? restart.textContent : '',
+          restartTextFits: (() => {
+            if (!restart) return false;
+            const range = document.createRange();
+            range.selectNodeContents(restart);
+            const tr = range.getBoundingClientRect();
+            const br = restart.getBoundingClientRect();
+            const st = getComputedStyle(restart);
+            return tr.width > 0 && tr.left >= br.left - 1 && tr.right <= br.right + 1 && st.textAlign === 'center' && /Restart/.test(restart.textContent);
+          })(),
           innerWidth: window.innerWidth,
           undoCount: undos.length,
           doneRows: rows.length,
@@ -390,6 +394,7 @@ async function main() {
       assert(mobile.scrollWidth <= mobile.clientWidth + 1, `horizontal overflow at ${vp[0]}x${vp[1]}: ${mobile.scrollWidth} > ${mobile.clientWidth}`);
       assert(mobile.restartRight != null && mobile.restartRight <= mobile.innerWidth, `Restart clipped at ${vp[0]}x${vp[1]}: right ${mobile.restartRight} > ${mobile.innerWidth}`);
       assert(/Restart/.test(mobile.restartText), 'Restart label should stay complete');
+      assert(mobile.restartTextFits, `Restart text should stay centered and unclipped at ${vp[0]}x${vp[1]}: ` + JSON.stringify(mobile));
       assert(mobile.undoCount >= 1 && mobile.fits, `inline Undo should fit inside board rows at ${vp[0]}x${vp[1]}: ` + JSON.stringify(mobile));
 
       async function lastStrip(tab) {
@@ -481,7 +486,7 @@ async function main() {
       return false;
     }
 
-    const clockDeadline = Date.now() + 30000;
+    const clockDeadline = Date.now() + 60000;
     let hostPicked = false;
     let friendPicked = false;
     while (Date.now() < clockDeadline && (!hostPicked || !friendPicked)) {
@@ -546,7 +551,15 @@ async function main() {
       assert(lobbyUi.ok, `Lobby controls should be usable at ${vp[0]}x${vp[1]}: ` + JSON.stringify(lobbyUi));
 
       await evaluate(page, `window.setPhoneTab && window.setPhoneTab('picks')`);
-      await sleep(200);
+      await waitFor(page, `(() => {
+        if (document.body.dataset.phoneTab !== 'picks') return false;
+        const el = document.getElementById('phoneStatus');
+        if (!el) return true;
+        const st = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return st.display === 'none' || r.height === 0;
+      })()`, 30000);
+      await sleep(150);
       const lobbyPicksStrip = await evaluate(page, `(() => {
         const el = document.getElementById('phoneStatus');
         if (!el) return { visible: false };

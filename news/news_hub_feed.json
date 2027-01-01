@@ -1,12 +1,10 @@
 {
   "hub": "NFL Draft News",
-  "reporter": "DraftCaster Staff",
-  "byline_format": "By DraftCaster Staff | NFL Draft News",
-  "edition": "Dec. 24 Edition",
-  "edition_date": "2026-12-24",
-  "generated_at": "2026-12-24T11:10:00-06:00",
+  "edition": "Jan. 1 Edition",
+  "edition_date": "2027-01-01",
+  "generated_at": "2027-01-01T12:05:04-06:00",
   "timezone": "America/Chicago",
-  "disclosure": "DraftCaster Staff aggregates and summarizes public reporting with links to every original source.",
+  "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
     "CFP",
     "Declaration",
@@ -19,10 +17,3276 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 24 items verified against Draft Wire, NBC Sports and Pro Football Rumors reporting on Dec. 24, 2026. Earlier Dec. 20 items were verified live at launch. Every story links its original source. Embeds are added only when a real public post or video is verified.",
-    "verified_count": 15
+    "method": "Jan. 1 midday sweep (KJ Duff and Andrew Marshall declarations, Amare Campbell NFL plans, Nyck Harbor and TJ Moore portal moves, and Luke Wafle and Jackson Arnold returns) verified against ESPN, On3, CBS Sports, and 247Sports.",
+    "verified_count": 7
   },
   "briefs": [
+    {
+      "id": "2027-01-01-06",
+      "category": "Declaration",
+      "headline": "Rutgers' Long Wait Could End With This Receiver",
+      "source": "ESPN / Pete Thamel",
+      "url": "https://www.espn.com/college-football/story/_/id/50937992/rutgers-wr-duff-entering-nfl-draft-sources-say",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Rutgers wide receiver KJ Duff is entering the 2027 NFL Draft, ESPN sources told Pete Thamel on Friday. The 6-foot-6 Duff finished three seasons at Rutgers with 132 catches for 2,283 yards and 17 touchdowns. Thamel projects him as Rutgers' first first-round pick since 2010. Duff missed the end of his college season after high ankle surgery.",
+      "prospects": [
+        "KJ Duff"
+      ],
+      "prospect_links": [
+        {
+          "name": "KJ Duff",
+          "consensus_rank": 39,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "KJ Duff",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5084771.png",
+            "alt": "KJ Duff Rutgers headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2138995975163101224",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel reports Rutgers wide receiver KJ Duff is entering the NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=hTiapFn_6-4",
+            "title": "KJ Duff 2026 Rutgers Season Highlights",
+            "channel": "The Highlight Hub"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/Hayesfawcett3/status/2138996094738567581"
+      ]
+    },
+    {
+      "id": "2027-01-01-07",
+      "category": "Portal",
+      "headline": "Nyck Harbor Just Made His Call for 2027",
+      "source": "247Sports / CBS Sports",
+      "url": "https://x.com/chris_hummer/status/2138998565489754451",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "South Carolina wide receiver Nyck Harbor will enter the transfer portal for a fifth college season instead of entering the 2027 NFL Draft, his representative told 247Sports and CBS Sports on Friday. The former five-star recruit recorded 93 catches for 1,607 yards and 13 touchdowns with the Gamecocks. He was No. 1 on Bruce Feldman's Freaks List three times. Harbor is now out of DraftCaster's active 2027 draft pool.",
+      "prospects": [
+        "Nyck Harbor"
+      ],
+      "prospect_links": [
+        {
+          "name": "Nyck Harbor",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Nyck Harbor",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870745.png",
+            "alt": "Nyck Harbor South Carolina headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/chris_hummer/status/2138998565489754451",
+            "author": "@chris_hummer",
+            "caption": "Chris Hummer reports Nyck Harbor will enter the transfer portal instead of the NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=XTgCfgC4DRQ",
+            "title": "Nyck Harbor College Football Highlights | South Carolina Wide Receiver | NFL Draft Film",
+            "channel": "The NFL Film Room"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/mzenitz/status/2138998562897760418"
+      ]
+    },
+    {
+      "id": "2027-01-01-08",
+      "category": "Portal",
+      "headline": "Another Big Clemson Receiver Is Ready to Move On",
+      "source": "ESPN / On3",
+      "url": "https://www.espn.com/college-football/story/_/id/50938711/clemson-wr-tj-moore-enter-transfer-portal",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Clemson wide receiver TJ Moore is entering the transfer portal, he told On3 on Friday. Moore caught 141 passes for 1,945 yards and 10 touchdowns in three seasons with the Tigers. He earned honorable mention All-ACC honors in 2025. Moore is now out of DraftCaster's active 2027 draft pool.",
+      "prospects": [
+        "TJ Moore"
+      ],
+      "prospect_links": [
+        {
+          "name": "TJ Moore",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "TJ Moore",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5218753.png",
+            "alt": "TJ Moore Clemson headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Hayesfawcett3/status/2139034731501273186",
+            "author": "@Hayesfawcett3",
+            "caption": "On3 reports Clemson wide receiver TJ Moore is entering the transfer portal."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=EN9a4S3BJmo",
+            "title": "Clemson WR T.J. Moore Regular Season Highlights | 2026 ACC Football",
+            "channel": "ACC Digital Network"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/max_olson/status/2139036228167049377"
+      ]
+    },
+    {
+      "id": "2027-01-01-09",
+      "category": "Declaration",
+      "headline": "Andrew Marshall Could Have Kept Another Nebraska Season",
+      "source": "On3 / Sean Callahan",
+      "url": "https://www.on3.com/teams/nebraska-cornhuskers/news/nebraska-cornerback-andrew-marshall-declares-for-the-2027-nfl-draft/",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Nebraska cornerback Andrew Marshall declared for the 2027 NFL Draft on Friday, passing on another season with the Huskers. The second-team All-Big Ten selection recorded 73 tackles, 10 pass breakups and two interceptions in 22 starts for Nebraska.",
+      "prospects": [
+        "Andrew Marshall"
+      ],
+      "prospect_links": [
+        {
+          "name": "Andrew Marshall",
+          "consensus_rank": 84,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Andrew Marshall",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5165110.png",
+            "alt": "Andrew Marshall Nebraska headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Sean_Callahan/status/2139034967137305067",
+            "author": "@Sean_Callahan",
+            "caption": "Sean Callahan reports Nebraska cornerback Andrew Marshall declared for the 2027 NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=O7sXEQrIy18",
+            "title": "Andrew Marshall with the INT vs. USC | Nebraska Football | 11/01/25",
+            "channel": "Big Ten Football"
+          }
+        ]
+      },
+      "also_verified": []
+    },
+    {
+      "id": "2027-01-01-10",
+      "category": "Declaration Watch",
+      "headline": "Tennessee's Tackling Machine Is Eyeing the Pros",
+      "source": "CBS Sports / 247Sports",
+      "url": "https://x.com/mzenitz/status/2139057446542889429",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Tennessee linebacker Amare Campbell is expected to enter the 2027 NFL Draft instead of returning for a fifth college season, sources told CBS Sports and 247Sports on Friday. Campbell has 274 career tackles, including 81 tackles, 12 tackles for loss and six sacks this season.",
+      "prospects": [
+        "Amare Campbell"
+      ],
+      "prospect_links": [
+        {
+          "name": "Amare Campbell",
+          "consensus_rank": 266,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Amare Campbell",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5093333.png",
+            "alt": "Amare Campbell Tennessee headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2139057446542889429",
+            "author": "@mzenitz",
+            "caption": "A CBS Sports report says Tennessee linebacker Amare Campbell is expected to enter the 2027 NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=v774CEr-rVg",
+            "title": "AMARE CAMPBELL - Junior Highlights (2025)",
+            "channel": "Arc-Lite"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://247sports.com/college/tennessee/board/114/contents/amare-campbell-update--295122574/"
+      ]
+    },
+    {
+      "id": "2027-01-01-11",
+      "category": "Return",
+      "headline": "USC Thought Luke Wafle Was Leaving. Not Anymore",
+      "source": "ESPN / Pete Thamel",
+      "url": "https://x.com/PeteThamel/status/2139000604189929945",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "USC defensive end Luke Wafle has agreed to a new two-year deal that keeps him with the Trojans through the 2028 season, ESPN sources told Pete Thamel on Friday. Wafle reversed course after missing bowl practices, and USC had been informed he intended to transfer. As a true freshman, he recorded 12.5 tackles for loss and shared Big Ten Freshman of the Year honors. Wafle is not in DraftCaster's top 300 or its tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2139000604189929945",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel reports Luke Wafle agreed to a new two-year deal with USC."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/PeteThamel/status/2139000606639477102"
+      ]
+    },
+    {
+      "id": "2027-01-01-12",
+      "category": "Return",
+      "headline": "Power Four Interest Was Not Enough to Move This QB",
+      "source": "On3 / Pete Nakos",
+      "url": "https://x.com/PeteNakos/status/2139039793497751732",
+      "published": "2027-01-01T12:05:04-06:00",
+      "event_date": "2027-01-01",
+      "brief": "UNLV quarterback Jackson Arnold will return to the Rebels in 2027, sources told On3 on Friday. Some Power Four teams had shown interest in Arnold as a potential transfer, CBS Sports reported. Arnold is the Mountain West Offensive Player of the Year. He is not in DraftCaster's top 300 or its tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteNakos/status/2139039793497751732",
+            "author": "@PeteNakos",
+            "caption": "Pete Nakos reports UNLV quarterback Jackson Arnold will return to the Rebels in 2027."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/mzenitz/status/2139038977181004173"
+      ]
+    },
+    {
+      "id": "2027-01-01-01",
+      "category": "Declaration",
+      "headline": "Ole Miss Just Lost a First-Round Name After Vegas",
+      "source": "Clarion Ledger",
+      "url": "https://www.clarionledger.com/story/sports/college/ole-miss/2027/01/01/will-echoles-nfl-draft-2027-ole-miss-football/93151879007/",
+      "published": "2027-01-01T07:05:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Ole Miss defensive lineman Will Echoles declared for the 2027 NFL Draft on Thursday after the Rebels beat USC 35-24 in the Las Vegas Bowl. Echoles announced the decision on Instagram. The 6-foot-3, 315-pound junior earned All-SEC second-team honors with 7.5 tackles for loss and 3.5 sacks. He is No. 16 on the DraftCaster board.",
+      "prospects": [
+        "Will Echoles"
+      ],
+      "prospect_links": [
+        {
+          "name": "Will Echoles",
+          "consensus_rank": 16,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Will Echoles",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5218778.png",
+            "alt": "Will Echoles Ole Miss headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.hattiesburgamerican.com/story/sports/college/ole-miss/2027/01/01/will-echoles-nfl-draft-2027-ole-miss-football/93151879007/"
+      ]
+    },
+    {
+      "id": "2027-01-01-02",
+      "category": "Declaration Watch",
+      "headline": "BYU's Lead Back Just Made His NFL Plans Clear",
+      "source": "KSL Sports / Deseret News",
+      "url": "https://www.deseret.com/sports/2026/12/31/lj-martin-declaring-nfl-draft-tre-alexander-remaining-at-byu/",
+      "published": "2027-01-01T07:05:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "BYU running back LJ Martin told KSL Sports at Peach Bowl media day that his plan to enter the NFL is pretty much set in stone. Martin could have used a fifth year of eligibility, but said there is not much he could improve by coming back another year. He has 3,239 career rushing yards and 33 total touchdowns. He is No. 94 on the DraftCaster board, and BYU plays Georgia on Friday.",
+      "prospects": [
+        "LJ Martin"
+      ],
+      "prospect_links": [
+        {
+          "name": "LJ Martin",
+          "consensus_rank": 94,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "LJ Martin",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4918126.png",
+            "alt": "LJ Martin BYU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/kslsports/status/2138711301224559021",
+            "author": "@kslsports",
+            "caption": "KSL Sports reports BYU running back LJ Martin is NFL-bound after the Peach Bowl."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://universe.byu.edu/sports/byus-lj-martin-to-nfl-pretty-much-set-in-stone"
+      ]
+    },
+    {
+      "id": "2027-01-01-03",
+      "category": "Return",
+      "headline": "Indiana's Top Rusher Is Not Leaving Bloomington",
+      "source": "On3 / Pete Nakos",
+      "url": "https://www.on3.com/news/lee-beebe-jr-signs-deal-to-return-to-indiana-for-2027-season/",
+      "published": "2027-01-01T07:05:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Indiana running back Lee Beebe Jr. has re-signed with the Hoosiers for 2027, On3's Pete Nakos reported Thursday. Beebe led the Big Ten with 1,093 rushing yards and scored six touchdowns, and he had accepted a Senior Bowl invite before choosing to return. DraftCaster has moved him out of the active 2027 draft pool.",
+      "prospects": [
+        "Lee Beebe Jr."
+      ],
+      "prospect_links": [
+        {
+          "name": "Lee Beebe Jr.",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Lee Beebe Jr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5091725.png",
+            "alt": "Lee Beebe Jr. Indiana headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteNakos/status/2138708269195575691",
+            "author": "@PeteNakos",
+            "caption": "Pete Nakos reports Indiana running back Lee Beebe Jr. has re-signed with the Hoosiers for 2027."
+          },
+          {
+            "url": "https://x.com/On3/status/2138708054031954059",
+            "author": "@On3",
+            "caption": "On3 reports Indiana RB Lee Beebe Jr. will return in 2027 after 1,093 rushing yards and six touchdowns."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2027-01-01-04",
+      "category": "Stock Watch",
+      "headline": "A Hurt Ole Miss QB Just Closed His Career Loud",
+      "source": "ESPN / AP",
+      "url": "https://www.espn.com/college-football/recap/_/gameId/401874430",
+      "published": "2027-01-01T07:05:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Trinidad Chambliss threw for 345 yards and three touchdowns as Ole Miss beat USC 35-24 in Thursday's Las Vegas Bowl. Chambliss played through a lower-back strain and said sitting out was never a consideration. Deuce Alexander caught six passes for a career-high 164 yards, including a 75-yard touchdown. Chambliss is No. 33 on the DraftCaster board, and Alexander is No. 63.",
+      "prospects": [
+        "Trinidad Chambliss",
+        "Deuce Alexander"
+      ],
+      "prospect_links": [
+        {
+          "name": "Trinidad Chambliss",
+          "consensus_rank": 33,
+          "on_board": true
+        },
+        {
+          "name": "Deuce Alexander",
+          "consensus_rank": 63,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Trinidad Chambliss",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4911529.png",
+            "alt": "Trinidad Chambliss Ole Miss headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Deuce Alexander",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5152158.png",
+            "alt": "Deuce Alexander Ole Miss headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/On3/status/2138794174216388872",
+            "author": "@On3",
+            "caption": "On3 reports Ole Miss beat USC 35-24 in the Las Vegas Bowl."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=aExfoUmUkbQ",
+            "title": "345 passing yards and 3 TDs for Trinidad Chambliss vs. USC",
+            "channel": "ESPN"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=Wta53SojHp4",
+            "title": "HIGHLIGHTS: Football vs. USC (Las Vegas Bowl) (12-31-2026)",
+            "channel": "Ole Miss Rebels"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://www.clarionledger.com/story/sports/college/ole-miss/2026/12/31/trinidad-chambliss-injury-ole-miss-football-las-vegas-bowl/93287440007/",
+        "https://olemisssports.com/news/2026/12/31/football-postgame-notes-vs-usc"
+      ]
+    },
+    {
+      "id": "2027-01-01-05",
+      "category": "Draft Order",
+      "headline": "One Thursday Night Win Just Flipped Two Draft Slots",
+      "source": "ESPN / Tankathon",
+      "url": "https://www.espn.com/nfl/story/_/id/50931670",
+      "published": "2027-01-01T07:05:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Cincinnati beat Baltimore 37-30 in overtime Thursday night to clinch the AFC North. The win moved the Bengals to 11-5 and dropped them behind Minnesota in the 2027 draft order. Minnesota now holds No. 25 and Cincinnati holds No. 26, with matching swaps later in the draft. Baltimore stays at No. 10 after falling to 5-10-1. DraftCaster synced the full 7-round Tankathon order and kept Dallas's Round 7 pick via New England at No. 240.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2138860690475532380",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reports the Bengals clinched the AFC North with a win over the Ravens."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2138857696040272269",
+            "author": "@RapSheet",
+            "caption": "Ian Rapoport reports the Bengals are AFC North champions."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.tankathon.com/nfl/full-draft"
+      ]
+    },
+    {
+      "id": "2026-12-31-10",
+      "category": "Declaration",
+      "headline": "Jyaire Hill Just Took the Next Step Out of Michigan",
+      "source": "CBS Sports / Matt Zenitz",
+      "url": "https://x.com/mzenitz/status/2138781100461965451",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Michigan cornerback Jyaire Hill is entering the 2027 NFL Draft, his agents told CBS Sports' Matt Zenitz on Thursday. Hill, a redshirt junior, started three seasons for the Wolverines, and CBS reports that NFL scouts view him as an early-round prospect. The 6-foot-2 corner is No. 77 on the DraftCaster board.",
+      "prospects": [
+        "Jyaire Hill"
+      ],
+      "prospect_links": [
+        {
+          "name": "Jyaire Hill",
+          "consensus_rank": 77,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Jyaire Hill",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4918449.png",
+            "alt": "Jyaire Hill Michigan headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2138781100461965451",
+            "author": "@mzenitz",
+            "caption": "Matt Zenitz reports Michigan cornerback Jyaire Hill is entering the NFL Draft."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-31-11",
+      "category": "Declaration",
+      "headline": "Kingston Lopa Just Made His Call on Next Season",
+      "source": "On3 / Hayes Fawcett",
+      "url": "https://x.com/Hayesfawcett3/status/2138749775059263749",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "California safety Kingston Lopa is forgoing his remaining eligibility and declaring for the 2027 NFL Draft, he told On3's Hayes Fawcett on Thursday. The redshirt sophomore finished the season with 58 tackles, five interceptions and three pass breakups, earning All-American and first-team All-ACC honors. Lopa is No. 55 on the DraftCaster board.",
+      "prospects": [
+        "Kingston Lopa"
+      ],
+      "prospect_links": [
+        {
+          "name": "Kingston Lopa",
+          "consensus_rank": 55,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Kingston Lopa",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5087950.png",
+            "alt": "Kingston Lopa California headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Hayesfawcett3/status/2138749775059263749",
+            "author": "@Hayesfawcett3",
+            "caption": "Hayes Fawcett reports Cal safety Kingston Lopa declared for the NFL Draft."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/Jordan_Reid/status/2138759446251868447"
+      ]
+    },
+    {
+      "id": "2026-12-31-12",
+      "category": "Portal",
+      "headline": "Houston's Star Receiver Is Eyeing a Different Home",
+      "source": "ESPN / Max Olson",
+      "url": "https://www.espn.com/college-football/story/_/id/50932422/houston-receiver-amare-thomas-plans-enter-transfer-portal",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Houston wide receiver Amare Thomas plans to enter the transfer portal, he told ESPN on Thursday. Thomas, a potential top-100 prospect in the 2027 NFL Draft, intends to explore transferring and could use his fifth year of eligibility. He led Houston this season with 73 catches for 971 yards and 10 touchdowns, and he has 3,044 career receiving yards across Houston and UAB. With Thomas headed toward the portal, DraftCaster has moved him out of its active 2027 draft pool.",
+      "prospects": [
+        "Amare Thomas"
+      ],
+      "prospect_links": [
+        {
+          "name": "Amare Thomas",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Amare Thomas",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5077060.png",
+            "alt": "Amare Thomas Houston headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/max_olson/status/2138747830957470022",
+            "author": "@max_olson",
+            "caption": "Max Olson reports Houston wide receiver Amare Thomas plans to enter the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/On3/status/2138743793826586993",
+        "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+      ]
+    },
+    {
+      "id": "2026-12-31-13",
+      "category": "Portal",
+      "headline": "Alabama and Virginia Could Lose These Standout Linemen",
+      "source": "On3 / ESPN",
+      "url": "https://x.com/Hayesfawcett3/status/2138780565730181322",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Alabama starting offensive tackle Jayvin James and Virginia edge rusher Matthew Fobbs-White plan to enter the transfer portal, according to reports Thursday. James told On3 he is entering the portal with one year of eligibility left after earning PFN first-team All-SEC honors in 2026. Fobbs-White, who previously played at Tulane and Baylor, led Virginia this season with 6.5 sacks and 11 tackles for loss. Fobbs-White is now out of DraftCaster's active 2027 draft pool, and James is not in DraftCaster's tracked draft database.",
+      "prospects": [
+        "Matthew Fobbs-White"
+      ],
+      "prospect_links": [
+        {
+          "name": "Matthew Fobbs-White",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Matthew Fobbs-White",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4918427.png",
+            "alt": "Matthew Fobbs-White Virginia headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Hayesfawcett3/status/2138780565730181322",
+            "author": "@Hayesfawcett3",
+            "caption": "Hayes Fawcett reports Alabama offensive tackle Jayvin James is entering the transfer portal."
+          },
+          {
+            "url": "https://x.com/max_olson/status/2138737679030272315",
+            "author": "@max_olson",
+            "caption": "Max Olson reports Virginia edge rusher Matthew Fobbs-White plans to enter the transfer portal."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-31-14",
+      "category": "Injury",
+      "headline": "CJ Carr Just Answered the Rumors About His Health",
+      "source": "ESPN",
+      "url": "https://www.espn.com/college-football/story/_/id/50933078/cj-carr-notre-dame-cfp-quarterfinal-iowa",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Notre Dame quarterback CJ Carr said Thursday he is \"100 percent\" physically ahead of Friday's College Football Playoff quarterfinal against Iowa. Carr and coach Marcus Freeman addressed rumors of a back injury, with Carr saying he has no restrictions and Freeman saying Carr had been practicing fully. Carr has thrown for 2,966 yards, 27 touchdowns and four interceptions this season. He is No. 7 on the DraftCaster board.",
+      "prospects": [
+        "CJ Carr"
+      ],
+      "prospect_links": [
+        {
+          "name": "CJ Carr",
+          "consensus_rank": 7,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "CJ Carr",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079369.png",
+            "alt": "CJ Carr Notre Dame headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-31-15",
+      "category": "Return",
+      "headline": "Iowa's Starting QB Is Not Ready to Leave the Hawkeyes",
+      "source": "ESPN",
+      "url": "https://www.espn.com/college-football/story/_/id/50932454/hank-brown-latest-starter-announce-return-iowa-27",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Iowa quarterback Hank Brown said Thursday that he will return to the Hawkeyes next season. Brown made the announcement ahead of Friday's College Football Playoff quarterfinal against Notre Dame, telling reporters, \"I'm definitely coming back.\" He is 10-1 as Iowa's starter this season, with 1,992 passing yards, 12 passing touchdowns and five interceptions. Brown is not in DraftCaster's tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "Hank Brown",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5089314.png",
+            "alt": "Hank Brown Iowa headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-31-16",
+      "category": "Declaration",
+      "headline": "Ty Bryant Had Another Year Left. He Chose Differently",
+      "source": "WKYT",
+      "url": "https://www.wkyt.com/2026/12/31/kentucky-defensive-back-ty-bryant-declares-2027-nfl-draft/",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Kentucky safety Ty Bryant declared for the 2027 NFL Draft on Thursday, ending his college career with one year of eligibility remaining. In Wednesday's 27-20 Music City Bowl loss to Penn State, Bryant had six tackles, an interception and a 42-yard fumble return for a touchdown. The Lexington native became a starter as a true freshman and tied for the SEC lead with four interceptions in 2025. Bryant is not in DraftCaster's tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "Ty Bryant",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4966262.png",
+            "alt": "Ty Bryant Kentucky headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.on3.com/sites/kentucky-wildcats/news/ty-bryant-2027-nfl-draft-kentucky-football/"
+      ]
+    },
+    {
+      "id": "2026-12-31-17",
+      "category": "Stock Watch",
+      "headline": "This UCLA Pass Rusher Made Life Miserable for SMU",
+      "source": "UCLA Athletics",
+      "url": "https://uclabruins.com/news/2026/12/31/no-15-ucla-sets-program-record-with-sun-bowl-romp",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "UCLA edge rusher Sahir West recorded three sacks, five tackles and a forced fumble as the No. 15 Bruins shut out SMU 30-0 in Thursday's Sun Bowl. UCLA's defense piled up seven sacks and held SMU to 139 yards from scrimmage as the Bruins finished with a program-record 11 wins. West is No. 128 on the DraftCaster board.",
+      "prospects": [
+        "Sahir West"
+      ],
+      "prospect_links": [
+        {
+          "name": "Sahir West",
+          "consensus_rank": 127,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Sahir West",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5197086.png",
+            "alt": "Sahir West UCLA headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      },
+      "also_verified": [
+        "https://apnews.com/article/smu-ucla-score-sun-bowl-954be74d7a988b4703592f269fdbe96a"
+      ]
+    },
+    {
+      "id": "2026-12-31-18",
+      "category": "Return",
+      "headline": "Missouri's Captain Made His Choice on the 2027 NFL Draft",
+      "source": "KMIZ / On3",
+      "url": "https://abc17news.com/sports/2026/12/31/mizzou-starting-safety-announces-return-for-2027-season/",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Missouri senior safety Santana Banner announced Thursday that he will pass on the 2027 NFL Draft and return to the Tigers for 2027. Banner, a team captain and second-team All-SEC selection, said he wants to finish his degree and continue leading at Missouri. The news came ahead of Missouri's Texas Bowl game against Baylor. Banner is not in DraftCaster's tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "Santana Banner",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5121688.png",
+            "alt": "Santana Banner Missouri headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.on3.com/sites/mizzou-today/news/mizzou-safety-santana-banner-to-return-for-third-year-with-the-tigers/"
+      ]
+    },
+    {
+      "id": "2026-12-31-19",
+      "category": "Stock Watch",
+      "headline": "The Vikings Had Four QBs. Now One Is Available",
+      "source": "ESPN / NFL Network",
+      "url": "https://www.espn.com/nfl/story/_/id/50931510/vikings-glut-qbs-waive-veteran-carson-wentz",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "The Minnesota Vikings waived quarterback Carson Wentz on Thursday to ease a crowded quarterback room. Kyler Murray and Max Brosmer will back up starter Kirk Cousins, and Wentz could return to Minnesota's practice squad if he clears waivers. Later Thursday, the New York Post's Paul Schwartz reported that the Giants will discuss bringing in Wentz as a backup to Jameis Winston. The Giants are looking for quarterback help after J.J. McCarthy fractured his thumb.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/RapSheet/status/2138706937252622703",
+            "author": "@RapSheet",
+            "caption": "Ian Rapoport reports the Vikings waived quarterback Carson Wentz."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/TomPelissero/status/2138706918151717158",
+        "https://www.profootballrumors.com/2026/12/giants-to-consider-adding-carson-wentz"
+      ]
+    },
+    {
+      "id": "2026-12-31-05",
+      "category": "Stock Watch",
+      "headline": "The Falcons Suddenly Cut This Former First-Rounder",
+      "source": "ESPN / Adam Schefter",
+      "url": "https://www.espn.com/nfl/story/_/id/50930690/sources-falcons-release-pearce-fights-teammate",
+      "published": "2026-12-31T12:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "The Atlanta Falcons released edge rusher James Pearce Jr. on Thursday, Adam Schefter reported. The 2025 first-round pick got into two fights with fellow pass rusher Za'Darius Smith, first at practice and then in the locker room. Smith was injured and is questionable for Sunday's game against the New Orleans Saints. Pearce, 23, had already served an eight-game NFL suspension this season for violating the personal conduct policy.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2138695647905611867",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reports the Falcons announced they released James Pearce Jr."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/RapSheet/status/2138689648302207228",
+        "https://x.com/AdamSchefter/status/2138690728301617375"
+      ]
+    },
+    {
+      "id": "2026-12-31-06",
+      "category": "Portal",
+      "headline": "Marcel Reed Is Taking His Final College Season Elsewhere",
+      "source": "ESPN / 247Sports",
+      "url": "https://www.espn.com/college-football/story/_/id/50930575/after-late-season-slide-qb-marcel-reed-headed-portal",
+      "published": "2026-12-31T12:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Texas A&M quarterback Marcel Reed is set to enter the transfer portal with one year of eligibility remaining, his agent told ESPN on Thursday. Reed threw for 1,712 yards, eight touchdowns and nine interceptions as the Aggies went 4-8 this season. A year earlier, he passed for 3,169 yards and 25 touchdowns and helped Texas A&M reach the College Football Playoff for the first time. Reed is not in DraftCaster's top 300 or its tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "Marcel Reed",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870971.png",
+            "alt": "Marcel Reed Texas A&M headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2138666078477717519",
+            "author": "@mzenitz",
+            "caption": "Matt Zenitz reports Marcel Reed informed the Texas A&M staff he is entering the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/247Sports/status/2138667059881894087"
+      ]
+    },
+    {
+      "id": "2026-12-31-07",
+      "category": "Declaration",
+      "headline": "Cody Sigler Had Two Paths Open. He Just Picked One",
+      "source": "AL.com / Montgomery Advertiser",
+      "url": "https://sports.yahoo.com/nfl/articles/auburn-cody-sigler-declares-nfl-143703565.html",
+      "published": "2026-12-31T12:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Auburn defensive tackle Cody Sigler declared for the 2027 NFL Draft on Thursday after one season with the Tigers. Sigler had requested an NCAA waiver for an extra year of eligibility, but he opted for the draft. In 2026 he recorded 34 tackles, 9.5 tackles for loss, 2.5 sacks and three forced fumbles, including a fourth-quarter strip sack against Alabama in the Iron Bowl. He has accepted an invitation to the Senior Bowl.",
+      "prospects": [
+        "Cody Sigler"
+      ],
+      "prospect_links": [
+        {
+          "name": "Cody Sigler",
+          "consensus_rank": 193,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Cody Sigler",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5294521.png",
+            "alt": "Cody Sigler Auburn headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/TheBarn_Auburn/status/2138680300599124211",
+            "author": "@TheBarn_Auburn",
+            "caption": "The Barn reports Auburn defensive lineman Cody Sigler has declared for the 2027 NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=lWKBl8FOglE",
+            "title": "Cody Sigler Iron Bowl",
+            "channel": "48 News"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://www.montgomeryadvertiser.com/story/sports/college/auburn/2026/12/31/cody-sigler-auburn-football-defensive-tackle-nfl-draft/93166926007/",
+        "https://x.com/CodySigler3/status/2138638978031009844"
+      ]
+    },
+    {
+      "id": "2026-12-31-08",
+      "category": "Declaration Watch",
+      "headline": "Arch Manning Just Set a Timeline for His Big Decision",
+      "source": "On3",
+      "url": "https://on3.com/news/texas-qb-arch-manning-addresses-future-ahead-of-rose-bowl/",
+      "published": "2026-12-31T12:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Texas quarterback Arch Manning said Thursday that he has not decided whether to enter the 2027 NFL Draft, return to Texas or transfer. Ahead of Friday's Rose Bowl against Wake Forest, Manning told On3's Brett McMurphy, \"I haven't thought about any of that. I haven't laid out a list.\" He said he hopes to decide after the national championship game. Manning has thrown for 3,070 yards, 26 touchdowns and 12 interceptions this season.",
+      "prospects": [
+        "Arch Manning"
+      ],
+      "prospect_links": [
+        {
+          "name": "Arch Manning",
+          "consensus_rank": 29,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Arch Manning",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870906.png",
+            "alt": "Arch Manning Texas headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/On3/status/2138694463442571501",
+            "author": "@On3",
+            "caption": "On3 reports Arch Manning has yet to decide on his plans for next season."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=uUw9aFzTgbM",
+            "title": "Arch Manning ties CAREER HIGH with 4 TDs in Texas’ big win vs. Texas State | ESPN College Football",
+            "channel": "ESPN"
+          }
+        ]
+      },
+      "also_verified": []
+    },
+    {
+      "id": "2026-12-31-09",
+      "category": "Portal",
+      "headline": "South Carolina's Top Receiver Is Packing His Bags",
+      "source": "On3",
+      "url": "https://on3.com/news/south-carolina-wide-receiver-mazeo-bennett-jr-plans-to-enter-the-ncaa-transfer-portal/",
+      "published": "2026-12-31T12:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "South Carolina junior wide receiver Mazeo Bennett Jr. plans to enter the transfer portal, On3 reported Thursday. The team captain skipped the Gamecocks' Birmingham Bowl game against East Carolina. Bennett led South Carolina this season with 47 catches for 604 yards and five touchdowns, all career highs. He finished three seasons there with 87 receptions for 1,003 yards and eight touchdowns. Bennett is not in DraftCaster's top 300 or its tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "Mazeo Bennett Jr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079329.png",
+            "alt": "Mazeo Bennett Jr. South Carolina headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/On3/status/2138655189867311594",
+            "author": "@On3",
+            "caption": "On3 reports South Carolina receiver Mazeo Bennett Jr. plans to enter the transfer portal."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=HVv4c0vTxL0",
+            "title": "Mazeo Bennett Jr. Highlights | 2026 Season",
+            "channel": "Gamecocknat1on"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/Hayesfawcett3/status/2138655241897746857"
+      ]
+    },
+    {
+      "id": "2026-12-31-01",
+      "category": "CFP",
+      "headline": "One Declared Running Back Just Made Fiesta Bowl History Against Miami",
+      "source": "AP / ESPN",
+      "url": "https://www.espn.com/ncf/recap?gameId=401874299",
+      "published": "2026-12-31T07:00:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Utah running back Wayshawn Parker ran for 153 yards and two touchdowns on 16 carries, including an 85-yard score, as No. 2 Utah came from behind to beat Miami 35-18 in Wednesday night's Fiesta Bowl. Parker, who declared for the 2027 NFL Draft, also caught five passes for 40 yards. Devon Dampier threw two touchdown passes and ran for another as Utah rallied from a 10-7 halftime deficit to improve to 14-0. Utah advanced to the College Football Playoff semifinals in the Jan. 15 Sugar Bowl.",
+      "prospects": [
+        "Wayshawn Parker"
+      ],
+      "prospect_links": [
+        {
+          "name": "Wayshawn Parker",
+          "consensus_rank": 74,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Wayshawn Parker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5173431.png",
+            "alt": "Wayshawn Parker Utah headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Devon Dampier",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5105849.png",
+            "alt": "Devon Dampier Utah headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/On3/status/2138487263029866823",
+            "author": "@On3",
+            "caption": "On3 reports Utah beat Miami 35-18 to advance to the Sugar Bowl."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=_keJME-Aqx8",
+            "title": "Utah's Wayshawn Parker Highlights vs. #7 Miami | 2026 Vrbo Fiesta Bowl (CFP Quarterfinal)",
+            "channel": "Big 12 Conference"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=BVDGyeWLerY",
+            "title": "CFP Quarterfinal: Miami Hurricanes vs. Utah Utes | Full Game Highlights | ESPN College Football",
+            "channel": "ESPN College Football"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/PFF_College/status/2138496474480807944"
+      ]
+    },
+    {
+      "id": "2026-12-31-02",
+      "category": "Declaration Watch",
+      "headline": "Miami's Season Ended in Glendale, and Its QB Now Faces a Big Decision",
+      "source": "ESPN / AP",
+      "url": "https://www.espn.com/college-football/story/_/id/50925815/2026-college-football-playoff-quarterfinals-elimination-teams",
+      "published": "2026-12-31T07:00:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Darian Mensah is still undecided on entering the 2027 NFL Draft or using his final season of eligibility at Miami after the Hurricanes were eliminated by Utah 35-18 in Wednesday's Fiesta Bowl. Mensah completed 31 of 41 passes for 255 yards, with one touchdown and one interception. He said Utah played a lot of soft zone and acknowledged that he was not at his best. ESPN reports that Miami needs his decision ahead of the transfer portal opening on Jan. 4.",
+      "prospects": [
+        "Darian Mensah"
+      ],
+      "prospect_links": [
+        {
+          "name": "Darian Mensah",
+          "consensus_rank": 17,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Darian Mensah",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5121169.png",
+            "alt": "Darian Mensah Miami (FL) headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PFF_College/status/2138495481970151690",
+            "author": "@PFF_College",
+            "caption": "PFF College lists Darian Mensah passing stats from the Fiesta Bowl."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=BVDGyeWLerY",
+            "title": "CFP Quarterfinal: Miami Hurricanes vs. Utah Utes | Full Game Highlights | ESPN College Football",
+            "channel": "ESPN College Football"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://www.espn.com/ncf/recap?gameId=401874299"
+      ]
+    },
+    {
+      "id": "2026-12-31-03",
+      "category": "Stock Watch",
+      "headline": "Trade Talk Followed Dak Prescott. His Answer Leaves Little Room for Doubt",
+      "source": "ESPN / Pro Football Talk",
+      "url": "https://www.espn.com/nfl/story/_/id/50925593/cowboy",
+      "published": "2026-12-31T07:00:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Dak Prescott pushed back Wednesday on speculation that he could leave Dallas, telling the Dallas Morning News, \"I ain't going nowhere. I'm a Cowboy, man.\" Prescott is under contract through 2028 and has a no-trade clause. The comments follow an ESPN report Sunday in which executives from other teams wondered whether Prescott might ask to leave during a disappointing Cowboys season.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/ProFootballTalk/status/2138601657092952466",
+            "author": "@ProFootballTalk",
+            "caption": "Pro Football Talk reports Dak Prescott made his position clear amid trade speculation."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/dak-prescott-wont-waive-no-trade-clause-in-offseason"
+      ]
+    },
+    {
+      "id": "2026-12-31-04",
+      "category": "Stock Watch",
+      "headline": "The Giants Nearly Brought Back a Former Starting QB This Week",
+      "source": "ESPN / NFL Network",
+      "url": "https://www.espn.com/nfl/story/_/id/50928261/sources-giants-explored-reunion-former-qb-daniel-jones",
+      "published": "2026-12-31T07:00:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "The New York Giants explored signing Daniel Jones off the Atlanta Falcons' practice squad, but Jones chose to stay in Atlanta, sources told NFL Network. New York needed quarterback depth after J.J. McCarthy fractured his right thumb, and Jones would have backed up Jameis Winston there. Jones started for Atlanta on Sunday and is in line to start again against New Orleans. Atlanta added him to its active roster Wednesday.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/RapSheet/status/2138606084743205162",
+            "author": "@RapSheet",
+            "caption": "Ian Rapoport reports the Giants explored a Daniel Jones reunion before Jones stayed with the Falcons."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": []
+    },
+    {
+      "id": "2026-12-30-06",
+      "category": "Declaration",
+      "headline": "LSU Fans Just Got an Answer on Jackson Harris",
+      "source": "ESPN / CBS Sports / WAFB",
+      "url": "https://x.com/Jordan_Reid/status/2138381373035708789",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "LSU wide receiver Jackson Harris declared for the 2027 NFL Draft on Wednesday, forgoing his final year of college eligibility. In his only season at LSU, Harris led the Tigers with 61 catches, 925 receiving yards and nine touchdowns in 12 games, per WAFB. He remains on the DraftCaster board at No. 22 overall, where he is the fourth-ranked receiver.",
+      "prospects": [
+        "Jackson Harris"
+      ],
+      "prospect_links": [
+        {
+          "name": "Jackson Harris",
+          "consensus_rank": 23,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Jackson Harris",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5114311.png",
+            "alt": "Jackson Harris LSU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Jordan_Reid/status/2138381373035708789",
+            "author": "@Jordan_Reid",
+            "caption": "Jordan Reid reports LSU WR Jackson Harris is declaring for the 2027 NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=eku9Usi_KFg",
+            "title": "Jackson Harris LSU Wide Receiver 2026 Highlights",
+            "channel": "Ball Game Productions"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://www.wafb.com/2026/12/30/lsus-top-wr-declares-2027-nfl-draft/",
+        "https://x.com/mzenitz/status/2138378394635001898"
+      ]
+    },
+    {
+      "id": "2026-12-30-07",
+      "category": "Portal",
+      "headline": "Aycen Stevens Is One of Three Players in Motion",
+      "source": "CBS Sports / ESPN / On3",
+      "url": "https://www.seattletimes.com/sports/washington-huskies-football/washington-huskies-te-decker-degraaf-to-enter-transfer-portal/",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Virginia Tech edge rusher Aycen Stevens, Washington tight end Decker DeGraaf and Oregon safety Aaron Flowers are headed to the transfer portal, according to reports Wednesday. Stevens, an All-ACC pick, recorded 8.5 sacks this season and has one year of eligibility left. DeGraaf has two years remaining after catching five touchdown passes in 2026. Flowers missed most of this season after a September shoulder injury. None of the three was in DraftCaster's top 300, and all three are now out of the 2027 draft pool.",
+      "prospects": [
+        "Aycen Stevens",
+        "Decker DeGraaf",
+        "Aaron Flowers"
+      ],
+      "prospect_links": [
+        {
+          "name": "Aycen Stevens",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Decker DeGraaf",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Aaron Flowers",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Aycen Stevens",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4920136.png",
+            "alt": "Aycen Stevens Virginia Tech headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Decker DeGraaf",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079373.png",
+            "alt": "Decker DeGraaf Washington headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Aaron Flowers",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079428.png",
+            "alt": "Aaron Flowers Oregon headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2138335334010368188",
+            "author": "@mzenitz",
+            "caption": "Matt Zenitz reports Virginia Tech edge rusher Aycen Stevens is set to enter the transfer portal."
+          },
+          {
+            "url": "https://x.com/PeteThamel/status/2138390014803189844",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel reports Washington tight end Decker DeGraaf intends to enter the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.si.com/college/virginiatech/football/virginia-tech-edge-rusher-aycen-stevens-intends-to-enter-transfer-portal-01mb43ry8pfz",
+        "https://www.on3.com/teams/oregon-ducks/news/aaron-flowers-plans-to-enter-the-transfer-portal/"
+      ]
+    },
+    {
+      "id": "2026-12-30-08",
+      "category": "Portal",
+      "headline": "Jesse Legree Had Already Signed. Now What?",
+      "source": "ESPN / 247Sports",
+      "url": "https://www.espn.com/college-football/story/_/id/50921723/oregon-state-wr-jesse-legree-plans-enter-transfer-portal",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Oregon State true freshman wide receiver Jesse Legree plans to enter the transfer portal, ESPN reported Wednesday. The consensus All-American led the country with 1,573 receiving yards and finished with 90 catches and 17 touchdowns. Legree had re-signed with Oregon State on Oct. 23 for the 2027 season, 247Sports noted. He has four years of eligibility remaining and is not in DraftCaster's top 300 or its tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2138352392387363172",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel reports Oregon State WR Jesse Legree plans to enter the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/247Sports/status/2138356052970406060"
+      ]
+    },
+    {
+      "id": "2026-12-30-09",
+      "category": "Injury",
+      "headline": "What Happened to Rocco Becht in His Bowl Finale?",
+      "source": "Yahoo Sports / ESPN",
+      "url": "https://sports.yahoo.com/college-football/article/penn-state-qb-rocco-becht-knocked-out-of-final-college-game-with-shoulder-injury-after-strip-sack-versus-kentucky-in-music-city-bowl-224940139.html",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Penn State quarterback Rocco Becht left Wednesday's Music City Bowl against Kentucky with an apparent right shoulder injury in the second quarter and did not return. Kentucky's Cedric Works sacked him, and the resulting fumble was returned for a touchdown. Penn State still came back to win 27-20. Becht, a redshirt senior outside DraftCaster's top 300 who has accepted an East-West Shrine Bowl invitation, finished the game 8 of 10 for 144 yards, one touchdown and one interception.",
+      "prospects": [
+        "Rocco Becht"
+      ],
+      "prospect_links": [
+        {
+          "name": "Rocco Becht",
+          "consensus_rank": 298,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Rocco Becht",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4801299.png",
+            "alt": "Rocco Becht Penn State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/ESPNCFB/status/2138400295814058110",
+            "author": "@ESPNCFB",
+            "caption": "ESPN College Football shows Rocco Becht after his Music City Bowl injury."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/YahooSports/status/2138422875140886623"
+      ]
+    },
+    {
+      "id": "2026-12-30-10",
+      "category": "Stock Watch",
+      "headline": "Byrum Brown Saved Something Big for the Gator Bowl",
+      "source": "AP",
+      "url": "https://apnews.com/article/louisville-auburn-score-gator-bowl-c19a78a67c1034b4033a807c5116a75d",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Auburn quarterback Byrum Brown accounted for 383 total yards and five touchdowns in Wednesday's 61-17 Gator Bowl win over Louisville, the Associated Press reported. Auburn cornerback Rayshawn Pleasant, who has accepted a Senior Bowl invitation, added a 100-yard kickoff return for a touchdown. Louisville played the bowl game short-handed. Neither Auburn player is in DraftCaster's top 300, but both remain in the 2027 draft pool.",
+      "prospects": [
+        "Byrum Brown",
+        "Rayshawn Pleasant"
+      ],
+      "prospect_links": [
+        {
+          "name": "Byrum Brown",
+          "consensus_rank": 462,
+          "on_board": true
+        },
+        {
+          "name": "Rayshawn Pleasant",
+          "consensus_rank": 376,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Byrum Brown",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4880272.png",
+            "alt": "Byrum Brown Auburn headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Rayshawn Pleasant",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4868900.png",
+            "alt": "Rayshawn Pleasant Auburn headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=Blt3CM0k-bo",
+            "title": "Gator Bowl: Louisville Cardinals vs. Auburn Tigers Full Game Highlights",
+            "channel": "ESPN College Football"
+          }
+        ]
+      },
+      "also_verified": []
+    },
+    {
+      "id": "2026-12-30-11",
+      "category": "All-Star",
+      "headline": "J'Mond Tapp Just Locked In His Next Big Stage",
+      "source": "Senior Bowl",
+      "url": "https://x.com/seniorbowl/status/2138358818614415432",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Memphis defensive lineman J'Mond Tapp has accepted an invitation to the 2027 Senior Bowl, the Senior Bowl announced Wednesday. Tapp is DraftCaster's No. 193 overall prospect and is listed as an edge rusher. The Mobile game will put him in front of NFL evaluators during the pre-draft process.",
+      "prospects": [
+        "J'Mond Tapp"
+      ],
+      "prospect_links": [
+        {
+          "name": "J'Mond Tapp",
+          "consensus_rank": 189,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "J'Mond Tapp",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4685575.png",
+            "alt": "J'Mond Tapp Memphis headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/seniorbowl/status/2138358818614415432",
+            "author": "@seniorbowl",
+            "caption": "The Senior Bowl announces Memphis DL J'Mond Tapp accepted his 2027 invitation."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": []
+    },
+    {
+      "id": "2026-12-30-12",
+      "category": "Injury",
+      "headline": "The Saints Made One Quarterback Decision Official",
+      "source": "ESPN / Pro Football Talk",
+      "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/saints-place-tyler-shough-on-ir-officially-ending-his-2026-season",
+      "published": "2026-12-30T18:03:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "The New Orleans Saints placed quarterback Tyler Shough on injured reserve Wednesday, officially ending his 2026 season. Shough has been dealing with the shoulder injury he suffered Nov. 29 against Cincinnati. Spencer Rattler is set to start New Orleans' final two games.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2138379496327929870",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reports the Saints are placing QB Tyler Shough on season-ending injured reserve."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": []
+    },
+    {
+      "id": "2026-12-30-03",
+      "category": "Declaration Watch",
+      "headline": "Dylan Raiola Could Be Headed for a Third College Stop",
+      "source": "On3 / CBS Sports / ESPN",
+      "url": "https://www.on3.com/news/oregon-qb-dylan-raiola-enters-ncaa-transfer-portal/",
+      "published": "2026-12-30T11:54:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Oregon quarterback Dylan Raiola plans to enter the transfer portal, On3 reported Wednesday. CBS Sports also reports the former five-star recruit is expected to leave after Dante Moore announced he will return to Oregon in 2027. ESPN, however, reports Raiola had not informed Oregon coaches of a transfer and is still considering his future. Raiola started eight games this season after Moore was injured and led the Ducks to a 38-16 win over Houston in the Alamo Bowl, finishing with 2,435 passing yards, 18 touchdown passes and two interceptions, per ESPN. The portal opens Jan. 4. With no final confirmation, Raiola stays in the DraftCaster pool for now.",
+      "prospects": [
+        "Dylan Raiola"
+      ],
+      "prospect_links": [
+        {
+          "name": "Dylan Raiola",
+          "consensus_rank": 438,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Dylan Raiola",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079572.png",
+            "alt": "Dylan Raiola Oregon headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/On3/status/2138298248171340271",
+            "author": "@On3",
+            "caption": "On3 reports Oregon QB Dylan Raiola plans to enter the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.cbssports.com/college-football/news/dylan-raiola-transfer-portal-oregon-qb-with-dante/",
+        "https://www.espn.com/college-football/story/_/id/50920639/sources-raiola-informed-oregon-intention-transfer",
+        "https://x.com/On3/status/2138298248171340271"
+      ]
+    },
+    {
+      "id": "2026-12-30-04",
+      "category": "All-Star",
+      "headline": "Two New Names Just Accepted Their Road to Mobile",
+      "source": "Senior Bowl",
+      "url": "https://x.com/seniorbowl/status/2138330280519770561",
+      "published": "2026-12-30T11:54:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "South Carolina offensive lineman Jacarrius Peak and TCU quarterback Jaden Craig have accepted invitations to the 2027 Senior Bowl, the Senior Bowl announced Wednesday. Peak, DraftCaster's No. 100 overall prospect, declared for the 2027 NFL Draft on Dec. 15. Craig, a redshirt senior ranked No. 300, transferred to TCU from Harvard and threw for 2,664 yards and 13 touchdowns in 2026. Both will get a chance to work in front of NFL evaluators in Mobile.",
+      "prospects": [
+        "Jacarrius Peak",
+        "Jaden Craig"
+      ],
+      "prospect_links": [
+        {
+          "name": "Jacarrius Peak",
+          "consensus_rank": 99,
+          "on_board": true
+        },
+        {
+          "name": "Jaden Craig",
+          "consensus_rank": 293,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Jacarrius Peak",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4911915.png",
+            "alt": "Jacarrius Peak South Carolina headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Jaden Craig",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5083569.png",
+            "alt": "Jaden Craig TCU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/seniorbowl/status/2138311657508184362",
+            "author": "@seniorbowl",
+            "caption": "The Senior Bowl announces South Carolina OL Jacarrius Peak accepted his 2027 invitation."
+          },
+          {
+            "url": "https://x.com/seniorbowl/status/2138330280519770561",
+            "author": "@seniorbowl",
+            "caption": "The Senior Bowl announces TCU QB Jaden Craig accepted his 2027 invitation."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=r_N75W0Fo7M",
+            "title": "Jaden Craig Highlights vs. Grambling | 2026 Monster Energy Big 12 Football",
+            "channel": "Big 12 Conference"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://x.com/seniorbowl/status/2138311657508184362"
+      ]
+    },
+    {
+      "id": "2026-12-30-05",
+      "category": "Injury",
+      "headline": "Colts and Bucs Just Got Bad News on Two Starting Veterans",
+      "source": "NFL.com / Tampa Bay Buccaneers",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-wednesday-dec-30",
+      "published": "2026-12-30T11:54:00-06:00",
+      "event_date": "2026-12-30",
+      "brief": "Indianapolis Colts left tackle Bernhard Raimann will miss the rest of the season and needs surgery for a labral tear in his hip, coach Shane Steichen said Wednesday. Steichen expects Raimann to be out around six months. In Tampa Bay, the Buccaneers placed safety Antoine Winfield Jr. on injured reserve with an ankle injury, ending his season after six games. Rookie linebacker Josiah Trotter, whose torn ACL was reported earlier, also went on injured reserve.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/ProFootballTalk/status/2138332067289018394",
+            "author": "@ProFootballTalk",
+            "caption": "Pro Football Talk reports Colts LT Bernhard Raimann will have hip surgery."
+          },
+          {
+            "url": "https://x.com/AdamSchefter/status/2138326096705732919",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reports the Bucs placed Josiah Trotter and Antoine Winfield Jr. on injured reserve."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.buccaneers.com/news/josiah-trotter-antoine-winfield-jr-to-i-r-as-bucs-make-series-of-moves",
+        "https://nfltraderumors.co/colts-lt-bernhard-raimann-to-miss-six-months-with-hip-injury/",
+        "https://x.com/AdamSchefter/status/2138326096705732919"
+      ]
+    },
+    {
+      "id": "2026-12-30-01",
+      "category": "Return",
+      "headline": "A Former Five-Star Back Just Took Himself Off the 2027 Board",
+      "source": "On3 / KSR+ / CBS Sports",
+      "url": "https://www.on3.com/sites/kentucky-wildcats/news/standout-rb-cj-baxter-agrees-to-return-deal-with-kentucky/",
+      "published": "2026-12-30T07:00:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "Kentucky running back C.J. Baxter is returning to the Wildcats for the 2027 season, according to KSR+ and CBS Sports. On3 reported Tuesday night that Baxter agreed to a return deal, and WKYT cited CBS Sports in confirming he is expected back in Lexington. Despite injuries, Baxter led Kentucky with 610 rushing yards and eight rushing touchdowns in 2026, adding 91 receiving yards and a score, and he is not expected to play in Wednesday's Music City Bowl. He had been ranked No. 480 overall and RB35 on the DraftCaster Consensus Big Board and is now marked returning to school and removed from the 2027 draftable pool.",
+      "prospects": [
+        "C.J. Baxter"
+      ],
+      "also_verified": [
+        "https://ukwildcatswire.usatoday.com/story/sports/college/kentucky/football/2026/12/29/kentucky-football-bringing-back-rb-cj-baxter/93418208007/",
+        "https://www.wkyt.com/2026/12/30/kentucky-running-back-cj-baxter-expected-return-2027/"
+      ],
+      "prospect_links": [
+        {
+          "name": "C.J. Baxter",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "C.J. Baxter",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870609.png",
+            "alt": "C.J. Baxter Kentucky headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-30-02",
+      "category": "Stock Watch",
+      "headline": "LaNorris Sellers Just Took Over a South Carolina Career Record",
+      "source": "AP News",
+      "url": "https://apnews.com/article/birmingham-bowl-south-carolina-east-carolina-1c6bd94a1db56dd07d991fb27f60de87",
+      "published": "2026-12-30T07:00:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "South Carolina quarterback LaNorris Sellers passed for 258 yards and a touchdown, rushed for 85 yards and another score, and became the Gamecocks' all-time leader in total offense as South Carolina beat East Carolina 35-27 in the Birmingham Bowl on Tuesday, the Associated Press reported. Sellers directed two fourth-quarter scoring drives as South Carolina shook off a mistake-filled start and finished 7-6, the program's fourth winning season under Shane Beamer. Sellers is not on the 2027 DraftCaster board after previously stepping away from this draft cycle, and On3 noted he is set to return to South Carolina for a fifth season.",
+      "prospects": [],
+      "also_verified": [
+        "https://www.on3.com/teams/south-carolina-gamecocks/news/south-carolina-quarterback-lanorris-sellers-ties-breaks-program-records-in-jlab-birmingham-bowl/"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "LaNorris Sellers",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4875127.png",
+            "alt": "LaNorris Sellers South Carolina headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-07",
+      "category": "Draft Order",
+      "headline": "A Top-6 Draft Team Just Fired Its GM Before the Season Even Ended",
+      "source": "AP News / NFL Network",
+      "url": "https://apnews.com/article/arizona-cardinals-monti-ossenfort-fired-de53c6f02ce4a0d914b4003b51175541",
+      "published": "2026-12-29T18:05:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "The Arizona Cardinals fired general manager Monti Ossenfort on Tuesday with two games remaining in a 4-11 season, ending a nearly four-year run that produced a 19-47 record and zero playoff appearances. The move followed back-to-back lopsided losses to the Jets and Saints, with owner Michael Bidwill launching a search for new front-office leadership. Arizona currently holds the No. 6 overall pick in the 2027 NFL Draft and enters the offseason with quarterback and wide receiver atop its board, putting the next GM in charge of a pivotal top-10 reset.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/RapSheet/status/2138053169771151458"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/RapSheet/status/2138053169771151458",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport reports the Arizona Cardinals have fired general manager Monti Ossenfort."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-08",
+      "category": "Declaration",
+      "headline": "One of the Most Versatile RBs in the CFP Just Declared for the 2027 Draft",
+      "source": "Salt Lake Tribune / FOX Sports / ESPN",
+      "url": "https://www.sltrib.com/sports/utah-utes/2026/12/29/utah-rb-wayshawn-parker-plans/",
+      "published": "2026-12-29T18:05:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "Utah running back Wayshawn Parker confirmed at Fiesta Bowl media day in Scottsdale on Tuesday that he plans to enter the 2027 NFL Draft once the Utes finish their College Football Playoff run against Miami. Through 13 games in 2026, the 5-foot-10, 205-pound junior rushed for 802 yards and nine touchdowns on 5.6 yards per carry while adding 35 receptions for 313 yards and six receiving scores despite late-season heel and ankle issues. Ranked No. 77 overall and RB3 on the DraftCaster Consensus Big Board, Parker enters the class as one of the top dual-threat backs available.",
+      "prospects": [
+        "Wayshawn Parker"
+      ],
+      "also_verified": [
+        "https://www.foxsports.com/stories/nfl/2027-nfl-draft-declarations-tracker-missouri-qb-austin-simmons-declares",
+        "https://x.com/Jordan_Reid/status/2138001773268754859"
+      ],
+      "prospect_links": [
+        {
+          "name": "Wayshawn Parker",
+          "consensus_rank": 74,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Wayshawn Parker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5173431.png",
+            "alt": "Wayshawn Parker Utah headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Jordan_Reid/status/2138001773268754859",
+            "author": "@Jordan_Reid",
+            "caption": "ESPN's Jordan Reid reports Utah RB Wayshawn Parker confirmed at the Fiesta Bowl that he plans to enter the 2027 NFL Draft after the CFP."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-09",
+      "category": "Injury",
+      "headline": "Another Brutal Offensive Tackle Injury Just Hit This Playoff Contender",
+      "source": "ESPN / NFL Network",
+      "url": "https://x.com/AdamSchefter/status/2138005992180715636",
+      "published": "2026-12-29T18:05:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "Detroit Lions head coach Dan Campbell announced Tuesday that left tackle Chris Hubbard suffered a season-ending knee injury in Monday night's 17-10 win over the Giants. Hubbard had stepped in to help stabilize the offensive line after Detroit lost star tackle Penei Sewell earlier this season. Currently slated to pick No. 28 overall in the 2027 NFL Draft, the Lions face a glaring test of their offensive tackle depth down the stretch and heading into the offseason.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/MikeGarafolo/status/2138005750006100246"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2138005992180715636",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports Lions LT Chris Hubbard suffered a season-ending knee injury, per head coach Dan Campbell."
+          },
+          {
+            "url": "https://x.com/MikeGarafolo/status/2138005750006100246",
+            "author": "@MikeGarafolo",
+            "caption": "NFL Network's Mike Garafolo notes Hubbard was helping offset the loss of Penei Sewell on Detroit's offensive line."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-04",
+      "category": "Declaration",
+      "headline": "The Top Interior Lineman in College Football Just Locked In His 2027 Draft Decision",
+      "source": "ESPN / The Athletic / On3",
+      "url": "https://www.espn.com/college-football/story/_/id/50910559/vols-gilliam-espn-top-ranked-dt-declare-nfl-draft",
+      "published": "2026-12-29T11:55:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "Tennessee defensive tackle Xavier Gilliam officially declared for the 2027 NFL Draft on Tuesday, telling ESPN's Adam Schefter and Pete Thamel he is forgoing his remaining eligibility. The 6-foot-2, 305-pound Outland Trophy winner and AP first-team All-American posted 7.0 sacks, 11.5 tackles for loss, two forced fumbles, and 31 pressures in 2026 after transferring from Penn State. Ranked No. 8 overall and DT1 on the DraftCaster Consensus Big Board, Gilliam enters the class as a top-10 favorite and The Athletic's No. 6 overall prospect.",
+      "prospects": [
+        "Xavier Gilliam"
+      ],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137941731563762063",
+        "https://x.com/PeteThamel/status/2137941715621179893",
+        "https://x.com/dpbrugler/status/2137946017374896229",
+        "https://www.on3.com/news/tennessee-dl-xavier-gilliam-declares-2027-nfl-draft/"
+      ],
+      "prospect_links": [
+        {
+          "name": "Xavier Gilliam",
+          "consensus_rank": 8,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Xavier Gilliam",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5146422.png",
+            "alt": "Xavier Gilliam Tennessee headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137941731563762063",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports Outland Trophy winner Xavier Gilliam is declaring for the 2027 NFL Draft as a projected top-10 pick."
+          },
+          {
+            "url": "https://x.com/dpbrugler/status/2137946017374896229",
+            "author": "@dpbrugler",
+            "caption": "The Athletic's Dane Brugler highlights his No. 6 overall prospect Xavier Gilliam declaring for the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-05",
+      "category": "Declaration",
+      "headline": "A Second Tennessee All-American Just Announced He Is Headed to the 2027 NFL Draft",
+      "source": "On3 / Volquest",
+      "url": "https://www.on3.com/teams/tennessee-volunteers/news/desean-bishop-nfl-draft-projections-tennessee-football/",
+      "published": "2026-12-29T11:55:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "Tennessee running back DeSean Bishop joined teammate Xavier Gilliam in declaring for the 2027 NFL Draft on Tuesday, telling On3 and Volquest he is moving on after four seasons in Knoxville. The former walk-on won the 2026 Burlsworth Trophy and earned unanimous first-team All-SEC honors after rushing for 1,234 yards and 13 touchdowns on 251 carries, finishing his career with 2,765 rushing yards and 32 scores. Ranked No. 152 overall and RB12 on the DraftCaster Consensus Big Board, Bishop adds proven downhill production to a deep Day 3 running back group.",
+      "prospects": [
+        "DeSean Bishop"
+      ],
+      "also_verified": [
+        "https://x.com/Hayesfawcett3/status/2137947417920041348",
+        "https://www.on3.com/teams/tennessee-volunteers/news/desean-bishop-nfl-draft-projections-tennessee-football/"
+      ],
+      "prospect_links": [
+        {
+          "name": "DeSean Bishop",
+          "consensus_rank": 151,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "DeSean Bishop",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4921108.png",
+            "alt": "DeSean Bishop Tennessee headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Hayesfawcett3/status/2137947417920041348",
+            "author": "@Hayesfawcett3",
+            "caption": "On3's Hayes Fawcett reports Tennessee All-American and Burlsworth Trophy winner DeSean Bishop is declaring for the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-06",
+      "category": "Injury",
+      "headline": "This Playoff Contender Just Got Brutal News on Its Starting Quarterback",
+      "source": "ESPN / NFL Network",
+      "url": "https://www.espn.com/nfl/story/_/id/50907648/giants-qb-jj-mccarthy-injures-right-thumb-loss-lions",
+      "published": "2026-12-29T11:55:00-06:00",
+      "event_date": "2026-12-29",
+      "brief": "New York Giants quarterback J.J. McCarthy has been diagnosed with a fractured thumb that will sideline him for Sunday's Week 17 matchup against Dallas and likely beyond, with surgery under consideration, per ESPN and NFL Network. McCarthy becomes the second Giants starter injured on Monday Night Football this season after Jaxson Dart's Week 2 knee injury, handing the offense back to Jameis Winston as New York tries to clinch the NFC East. At 8-6-1 and currently slotted at No. 20 overall in the 2027 NFL Draft order, the Giants' Week 17 result directly affects both their own playoff seeding and the Jets' No. 8 pick via Dallas.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137947910205829129",
+        "https://x.com/RapSheet/status/2137949441311338551",
+        "https://x.com/MikeGarafolo/status/2137947949950734500"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137947910205829129",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports Giants QB J.J. McCarthy has a fractured thumb that sidelines him vs. Dallas and could require surgery, putting Jameis Winston at QB1."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137949441311338551",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport notes Jameis Winston takes over as QB1 with the NFC East title on the line in Week 17."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-01",
+      "category": "Draft Order",
+      "headline": "One Monday Night Result Just Shook Up the Round 1 Order",
+      "source": "ESPN / NFL.com / Tankathon",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873155/giants-lions",
+      "published": "2026-12-29T07:00:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Detroit's 17-10 Monday Night Football win over the New York Giants closed Week 16 and immediately shifted the 2027 NFL Draft order. New York fell to 8-6-1 and moved up two spots from No. 22 to No. 20 overall, jumping ahead of Pittsburgh at No. 21 and Carolina at No. 22. Detroit improved to 12-3 at No. 28 and heads to Chicago in Week 17 with the NFC North title on the line, while Chicago's first-round pick belongs to Tennessee at No. 30.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/NFLDraft/status/2137767712021496254",
+        "https://x.com/MikeGarafolo/status/2137766561293517182",
+        "https://www.tankathon.com/nfl"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/NFLDraft/status/2137767712021496254",
+            "author": "@NFLDraft",
+            "caption": "NFL.com shares the updated 2027 NFL Draft order and team needs entering Week 17 after Monday Night Football."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-02",
+      "category": "Injury",
+      "headline": "A Late Monday Injury Just Put One Contender's QB in Doubt",
+      "source": "ESPN / NFL Network",
+      "url": "https://www.espn.com/nfl/story/_/id/50907648/giants-qb-jj-mccarthy-injures-right-thumb-loss-lions",
+      "published": "2026-12-29T07:00:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "New York Giants quarterback J.J. McCarthy injured his right throwing thumb late in Monday night's 17-10 loss to Detroit. McCarthy said the Giants are keeping X-ray results in house with more clarity expected Tuesday, while backup Jameis Winston acknowledged he could start Sunday in Dallas. Detroit also left the game bruised, with defensive back Brian Branch ruled out and taken to a nearby hospital for a back and concussion evaluation and running back Jahmyr Gibbs dealing with a hip contusion.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137840488577159342",
+        "https://x.com/AdamSchefter/status/2137888960252723357",
+        "https://x.com/RapSheet/status/2137751591151440223"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137840488577159342",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports Giants QB J.J. McCarthy injured his right throwing thumb late in Monday night's loss to Detroit."
+          },
+          {
+            "url": "https://x.com/AdamSchefter/status/2137888960252723357",
+            "author": "@AdamSchefter",
+            "caption": "Backup QB Jameis Winston says he could start Sunday in Dallas if called upon."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-29-03",
+      "category": "Injury",
+      "headline": "A Cruel Week 16 Injury Twist Just Hit This No. 12 Team",
+      "source": "ESPN",
+      "url": "https://www.espn.com/nfl/story/_/id/50905521/trotter-brothers-suffer-torn-acls",
+      "published": "2026-12-29T07:00:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Hours after Eagles linebacker Jeremiah Trotter Jr. was diagnosed with a torn ACL, ESPN's Adam Schefter reported Monday night that tests revealed his brother, Tampa Bay Buccaneers rookie linebacker Josiah Trotter, also tore his ACL in Sunday's win at Atlanta. Losing the young defender puts off-ball linebacker depth squarely on the offseason radar for a Buccaneers team currently holding the No. 12 overall pick in the 2027 NFL Draft.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137717032586235959",
+        "https://x.com/AdamSchefter/status/2137728357496418787"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137717032586235959",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports tests revealed Buccaneers LB Josiah Trotter tore his ACL in Sunday's win at Atlanta."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-08",
+      "category": "Declaration",
+      "headline": "LSU EDGE Princewill Umanmielen Officially Declares for 2027 NFL Draft",
+      "source": "ESPN / Saturday Down South / NOLA.com",
+      "url": "https://www.saturdaydownsouth.com/news/college-football/lsu-star-princewill-umanmielen-officially-declares-for-2027-nfl-draft/",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "LSU defensive end Princewill Umanmielen announced Monday that he is officially declaring for the 2027 NFL Draft. Umanmielen led the Tigers with 9.5 sacks and 14 tackles for loss in his lone season in Baton Rouge after following Lane Kiffin from Ole Miss, having previously started his college career at Nebraska. Ranked No. 53 overall and EDGE8 on the DraftCaster Consensus Big Board, his declaration locks in another proven SEC edge rusher for the Day 2 mix.",
+      "prospects": [
+        "Princewill Umanmielen"
+      ],
+      "also_verified": [
+        "https://x.com/Jordan_Reid/status/2137661377812832304",
+        "https://www.saturdaydownsouth.com/news/college-football/lsu-star-princewill-umanmielen-officially-declares-for-2027-nfl-draft/"
+      ],
+      "prospect_links": [
+        {
+          "name": "Princewill Umanmielen",
+          "consensus_rank": 49,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Princewill Umanmielen",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4917971.png",
+            "alt": "Princewill Umanmielen LSU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Jordan_Reid/status/2137661377812832304",
+            "author": "@Jordan_Reid",
+            "caption": "ESPN's Jordan Reid reports LSU EDGE Princewill Umanmielen is declaring for the 2027 NFL Draft after leading the Tigers with 9.5 sacks."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-09",
+      "category": "Draft Order",
+      "headline": "Ravens Shut Down QB Lamar Jackson for Final Two Games, Putting Baltimore's Top-10 Pick in Play",
+      "source": "ESPN / NFL.com",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Baltimore head coach Jesse Minter confirmed Monday that quarterback Lamar Jackson will not return for the Ravens' final two regular-season games, ending his 2026 campaign. Jackson has not played since suffering a thumb injury in Week 8. At 5-9-1, Baltimore currently sits at No. 10 overall in the 2027 NFL Draft order, just half a game behind 5-10 New Orleans (No. 9) and 5-10 Dallas (No. 8, owned by the Jets), putting the Ravens in position to climb even higher into the top 10 over Weeks 17 and 18.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137696122626044196",
+        "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137696122626044196",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reports Ravens head coach Jesse Minter confirmed Lamar Jackson will sit out Baltimore's final two games."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-10",
+      "category": "Stock Watch",
+      "headline": "PFF's Dec. 28 Mock Draft Sends Drew Mestemaker No. 1 to Miami, Six QBs in Round 1",
+      "source": "PFF",
+      "url": "https://www.pff.com/news/2027-nfl-mock-draft-drew-mestemaker-jeremiah-smith-december",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "PFF's Dalton Wasserman released a fresh 2027 first-round mock draft Monday that leans heavily into quarterback demand, projecting six passers in Round 1. Miami selects Oklahoma State QB Drew Mestemaker at No. 1 overall ahead of Ohio State WR Jeremiah Smith (No. 2 to Tennessee), while the Jets use their three first-rounders on Missouri QB Austin Simmons at No. 4, Notre Dame CB Leonard Moore, and Tennessee DL Xavier Gilliam. The projection also slots Arch Manning at No. 20 to Pittsburgh and Ole Miss QB Trinidad Chambliss at No. 26 to Minnesota.",
+      "prospects": [
+        "Drew Mestemaker",
+        "Jeremiah Smith",
+        "Austin Simmons",
+        "Leonard Moore",
+        "Arch Manning",
+        "Trinidad Chambliss"
+      ],
+      "also_verified": [
+        "https://x.com/PFF_College/status/2137617824365641891",
+        "https://www.pff.com/news/2027-nfl-mock-draft-drew-mestemaker-jeremiah-smith-december"
+      ],
+      "prospect_links": [
+        {
+          "name": "Drew Mestemaker",
+          "consensus_rank": 3,
+          "on_board": true
+        },
+        {
+          "name": "Jeremiah Smith",
+          "consensus_rank": 1,
+          "on_board": true
+        },
+        {
+          "name": "Austin Simmons",
+          "consensus_rank": 10,
+          "on_board": true
+        },
+        {
+          "name": "Leonard Moore",
+          "consensus_rank": 4,
+          "on_board": true
+        },
+        {
+          "name": "Arch Manning",
+          "consensus_rank": 29,
+          "on_board": true
+        },
+        {
+          "name": "Trinidad Chambliss",
+          "consensus_rank": 33,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PFF_College/status/2137617824365641891",
+            "author": "@PFF_College",
+            "caption": "PFF College unveils its Dec. 28 2027 NFL Mock Draft featuring Drew Mestemaker at No. 1 to Miami and Austin Simmons at No. 4 to the Jets."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-11",
+      "category": "Injury",
+      "headline": "Monday NFL Injury Fallout: Raiders Lose C Tyler Linderbaum, Browns DT Maliek Collins Tears Achilles, Jets Get Good News on Geno Smith",
+      "source": "NFL.com / ESPN / NFL Network",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "A busy Monday injury slate reshaped late-season depth charts for several teams jockeying for 2027 draft position. Las Vegas (6-9, No. 13) is placing center Tyler Linderbaum on injured reserve for season-ending bicep surgery, while Cleveland (8-7, Nos. 16 and 17) lost starting defensive tackle Maliek Collins to a torn Achilles. In New York, the 6-9 Jets got encouraging news as tests showed quarterback Geno Smith suffered a low-grade MCL sprain and has not been ruled out for Week 17, with Aaron Glenn confirming Smith remains the starter if healthy. Dallas (5-10, pick No. 8 owned by NYJ) also lost CB Shavon Revel Jr. to a fractured ankle and TE Luke Schoonmaker to a season-ending high-ankle sprain.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/RapSheet/status/2137697811517055295",
+        "https://x.com/RapSheet/status/2137674044518563857",
+        "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/RapSheet/status/2137697811517055295",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport reports Jets QB Geno Smith suffered a low-grade MCL sprain and is not ruled out for Week 17."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137674044518563857",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport reports Cowboys TE Luke Schoonmaker suffered a high-ankle sprain and will miss the final two games."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-04",
+      "category": "Declaration Watch",
+      "headline": "Mark Ingram Reports Ohio State Readying $20M NIL Push to Keep No. 1 Prospect Jeremiah Smith",
+      "source": "FOX NFL Sunday / Yahoo Sports / Buckeyes Wire",
+      "url": "https://sports.yahoo.com/college-football/articles/jeremiah-smith-ohio-state-20-172641370.html",
+      "published": "2026-12-28T12:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Ohio State is reportedly putting together a massive NIL retention push for DraftCaster's No. 1 overall prospect, wide receiver Jeremiah Smith. Speaking on FOX NFL Sunday, former Heisman Trophy winner Mark Ingram said he hears Ohio State is assembling a $20 million package to give Smith something to think about before deciding on the 2027 NFL Draft. Smith has not announced his decision yet, and any surprise return to Columbus would reshape the very top of the 2027 board.",
+      "prospects": [
+        "Jeremiah Smith"
+      ],
+      "also_verified": [
+        "https://x.com/fballforeverhq/status/2137588622002192735",
+        "https://sports.yahoo.com/college-football/articles/jeremiah-smith-ohio-state-20-172641370.html"
+      ],
+      "prospect_links": [
+        {
+          "name": "Jeremiah Smith",
+          "consensus_rank": 1,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/fballforeverhq/status/2137588622002192735",
+            "author": "@fballforeverhq",
+            "caption": "Mark Ingram's FOX NFL Sunday report that Ohio State is putting together a $20 million NIL package to try to keep Jeremiah Smith for 2027."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-05",
+      "category": "Injury",
+      "headline": "Houston QB Conner Weigman Ruled Out of Alamo Bowl With Shoulder Injury, Targets Senior Bowl",
+      "source": "Houston Chronicle / Sports Illustrated / Yahoo Sports",
+      "url": "https://www.si.com/college/houston/football/keisean-henderson-will-get-the-starting-qb-call-in-alamo-bowl-vs-no-17-oregon",
+      "published": "2026-12-28T12:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Houston redshirt senior quarterback Conner Weigman has been ruled out of Tuesday's Alamo Bowl against No. 17 Oregon due to the shoulder injury that sidelined him for the final two games of the regular season, with freshman Keisean Henderson taking the start. At Monday's final pre-game press conference, Cougars head coach Willie Fritz called Weigman a draft pick and said the program expects him to be ready for the Senior Bowl on Jan. 30, noting the next two months will be critical for his NFL evaluation. Weigman currently ranks No. 110 overall on the DraftCaster Consensus Big Board.",
+      "prospects": [
+        "Conner Weigman"
+      ],
+      "also_verified": [
+        "https://x.com/ChrisYBaldwin/status/2137599781895598250",
+        "https://sports.yahoo.com/college-football/articles/weigman-henderson-starts-houston-alamo-170150651.html"
+      ],
+      "prospect_links": [
+        {
+          "name": "Conner Weigman",
+          "consensus_rank": 111,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/ChrisYBaldwin/status/2137599781895598250",
+            "author": "@ChrisYBaldwin",
+            "caption": "Houston coach Willie Fritz says Conner Weigman is a draft pick and expects him to be ready for the Jan. 30 Senior Bowl."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-06",
+      "category": "Draft Order",
+      "headline": "Dolphins Officially Shut Down QB Malik Willis for Core Muscle Surgery With No. 1 Pick in Sight",
+      "source": "NFL.com / ESPN",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28",
+      "published": "2026-12-28T18:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "It is now official: Miami quarterback Malik Willis will undergo core muscle surgery and miss the final two games of the regular season, NFL Network's Ian Rapoport reported Monday afternoon. Kyle McCord, who started five games while Willis was previously on injured reserve with the groin injury, is next up under center for the 1-14 Dolphins as they sit on the doorstep of clinching the No. 1 overall pick in the 2027 NFL Draft. Quarterback remains Miami's top need on DraftCaster heading into the offseason.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/RapSheet/status/2137668833385295944",
+        "https://x.com/AdamSchefter/status/2137668918328385564",
+        "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-28"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/RapSheet/status/2137668833385295944",
+            "author": "@RapSheet",
+            "caption": "NFL Network's Ian Rapoport confirms Dolphins QB Malik Willis will have core muscle surgery and miss the rest of the season."
+          },
+          {
+            "url": "https://x.com/AdamSchefter/status/2137668918328385564",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter confirms Malik Willis is officially done for the 2026 season."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-07",
+      "category": "Injury",
+      "headline": "Eagles Starting LB Jeremiah Trotter Jr. Tears ACL, Putting Front-Seven Depth on Philly's 2027 Radar",
+      "source": "NFL Network",
+      "url": "https://x.com/MikeGarafolo/status/2137583356921446626",
+      "published": "2026-12-28T12:05:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Philadelphia Eagles linebacker Jeremiah Trotter Jr. suffered a torn ACL in Thursday's loss to Houston, NFL Network's Mike Garafolo reported Monday. Trotter seized a starting job in a breakout season with 97 tackles and 1.5 sacks across 14 games and eight starts, and NFL Network's Ian Rapoport noted the late-December tear could roll into next season as well. The 4-11 Eagles currently hold two first-round selections in the 2027 NFL Draft at No. 5 overall and No. 27 overall via Jacksonville.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/MikeGarafolo/status/2137583356921446626",
+        "https://x.com/RapSheet/status/2137583491596664864"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/MikeGarafolo/status/2137583356921446626",
+            "author": "@MikeGarafolo",
+            "caption": "NFL Network's Mike Garafolo reports Eagles LB Jeremiah Trotter Jr. suffered a torn ACL against Houston."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137583491596664864",
+            "author": "@RapSheet",
+            "caption": "Ian Rapoport notes Trotter's late-season ACL tear could carry over into the 2027 season."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-03",
+      "category": "Draft Order",
+      "headline": "Jets Climb to No. 8 via Cowboys' SNF Loss as Jerry Jones Signals 2027 Changes",
+      "source": "NFL.com / ESPN / NFL Network / Tankathon",
+      "url": "https://www.nfl.com/news/jerry-jones-admits-changes-are-coming-for-cowboys-but-stops-short-of-naming-potential-candidates",
+      "published": "2026-12-28T06:55:00-06:00",
+      "event_date": "2026-12-28",
+      "brief": "Jacksonville's 30-24 win over Dallas on Sunday Night Football dropped the Cowboys to 5-10 and pushed the New York Jets' 2027 first-round pick via Dallas up to No. 8 overall, ahead of New Orleans at No. 9. Elsewhere in Round 1, San Francisco moved to No. 31 and Buffalo slipped to No. 32, with corresponding tiebreaker swaps across Rounds 2 through 7. After the loss, Cowboys owner Jerry Jones said changes are coming in 2027 and responded to fans pushing for a big-time head coach by saying they might have a great idea, while Dallas also lost cornerback Shavon Revel Jr. for the season to a dislocated ankle. DraftCaster's full 7-round, 257-pick order and Round 1 PNG are synced to the post-SNF Tankathon standings, preserving Dallas's Round 7 pick via New England/Houston at No. 240.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137524307865854404",
+        "https://x.com/RapSheet/status/2137508012604682615",
+        "https://x.com/RapSheet/status/2137510278359372124"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137524307865854404",
+            "author": "@AdamSchefter",
+            "caption": "ESPN report noting Jerry Jones said changes are coming for Dallas in 2027 following Sunday night's loss to Jacksonville."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137508012604682615",
+            "author": "@RapSheet",
+            "caption": "Jerry Jones responds to fans urging the Cowboys to pursue a big-time head coach this offseason."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137510278359372124",
+            "author": "@RapSheet",
+            "caption": "NFL Network update confirming Cowboys CB Shavon Revel Jr. suffered a season-ending dislocated ankle against Jacksonville."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-02",
+      "category": "Return",
+      "headline": "Tennessee WR Mike Matthews Expected to Return to College for 2027",
+      "source": "CBS Sports",
+      "url": "https://x.com/mzenitz/status/2137366496057671912",
+      "published": "2026-12-28T06:50:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Tennessee junior wide receiver Mike Matthews is currently believed to be returning to college rather than entering the 2027 NFL Draft, according to CBS Sports insider Matt Zenitz. Matthews recorded 39 catches for 608 yards and four touchdowns in 10 games in 2026 before a season-ending injury, following a 53-catch, 813-yard, four-touchdown sophomore campaign in 2025. He sits at No. 137 overall and WR19 on the DraftCaster Consensus Big Board, where his draft_status is now flagged as Expected to return to school pending an official announcement.",
+      "prospects": [
+        "Mike Matthews"
+      ],
+      "also_verified": [
+        "https://x.com/mzenitz/status/2137366496057671912",
+        "https://www.saturdaydownsouth.com/news/college-football/future-plans-revealed-for-tennessee-stars-arion-carter-and-mike-matthews-per-reports/"
+      ],
+      "prospect_links": [
+        {
+          "name": "Mike Matthews",
+          "consensus_rank": 135,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Mike Matthews",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079580.png",
+            "alt": "Mike Matthews Tennessee headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2137366496057671912",
+            "author": "@mzenitz",
+            "caption": "CBS Sports report indicating Tennessee wide receiver Mike Matthews is expected to return to college for 2027."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-28-01",
+      "category": "Declaration",
+      "headline": "Tennessee LB Arion Carter Expected to Enter 2027 NFL Draft",
+      "source": "CBS Sports",
+      "url": "https://x.com/mzenitz/status/2137354959729418240",
+      "published": "2026-12-28T06:45:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Tennessee first-team All-SEC linebacker Arion Carter is expected to enter the 2027 NFL Draft instead of returning for a fifth college season, according to CBS Sports insider Matt Zenitz. Viewed by NFL scouts as a top-100 prospect, Carter finished the 2026 season with 85 tackles, 11.5 tackles for loss, and five sacks. He currently ranks No. 145 overall and LB11 on the DraftCaster Consensus Big Board, where his simulator draft_status is now updated to Expected to declare.",
+      "prospects": [
+        "Arion Carter"
+      ],
+      "also_verified": [
+        "https://x.com/mzenitz/status/2137354959729418240",
+        "https://www.saturdaydownsouth.com/news/college-football/future-plans-revealed-for-tennessee-stars-arion-carter-and-mike-matthews-per-reports/"
+      ],
+      "prospect_links": [
+        {
+          "name": "Arion Carter",
+          "consensus_rank": 140,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Arion Carter",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5081886.png",
+            "alt": "Arion Carter Tennessee headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2137354959729418240",
+            "author": "@mzenitz",
+            "caption": "CBS Sports report that Tennessee first-team All-SEC linebacker Arion Carter is expected to enter the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-27-08",
+      "category": "Draft Order",
+      "headline": "Dolphins Fall to 1-14, Reach 98% Odds for No. 1 Pick as Week 16 Shakes Up 2027 Draft Order",
+      "source": "ESPN / NFL Network / Tankathon",
+      "url": "https://www.espn.com/nfl/story/_/id/50895354/dolphins-cusp-securing-no-1-pick-preach-urgency-win",
+      "published": "2026-12-27T18:00:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Miami dropped to 1-14 after a 22-20 loss to the Los Angeles Chargers on Sunday, pushing the Dolphins to a 98% chance of clinching the No. 1 overall pick in the 2027 NFL Draft for the first time since 2008. Across the rest of the top 18, Tennessee (3-12) jumped the Chargers (3-12) to No. 2 on strength of schedule, New Orleans (5-10) won and slid from No. 6 to No. 8, Baltimore (5-9-1) snapped a nine-game skid to drop to No. 10, and Dallas's pick via Green Bay shifted from No. 17 to No. 18. DraftCaster's full 7-round, 257-pick simulator order is synced to the post-Week 16 Sunday afternoon Tankathon standings, with Dallas's Round 7 pick via New England/Houston tracking NE's original slot to No. 240.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137294571969409034",
+        "https://x.com/RapSheet/status/2137295197981851969",
+        "https://x.com/dpbrugler/status/2137294391895089330",
+        "https://x.com/Jordan_Reid/status/2137296783373939005"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137294571969409034",
+            "author": "@AdamSchefter",
+            "caption": "ESPN report noting Miami now holds a 98 percent chance of clinching the No. 1 overall pick after Sunday's 22-20 loss to the Chargers."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137295197981851969",
+            "author": "@RapSheet",
+            "caption": "NFL Network confirmation of Miami's 98% odds for the 2027 No. 1 overall selection."
+          },
+          {
+            "url": "https://x.com/dpbrugler/status/2137294391895089330",
+            "author": "@dpbrugler",
+            "caption": "Reaction to Miami's late missed field goal sealing the Dolphins' grip on the No. 1 overall pick."
+          },
+          {
+            "url": "https://x.com/Jordan_Reid/status/2137296783373939005",
+            "author": "@Jordan_Reid",
+            "caption": "ESPN draft analyst Jordan Reid breaks down the major decision facing Miami at No. 1 overall."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-27-09",
+      "category": "Draft Order",
+      "headline": "Jets Lose Geno Smith to Suspected MCL Sprain While Holding Three Top-14 Picks",
+      "source": "ESPN / NFL Network",
+      "url": "https://x.com/AdamSchefter/status/2137299044607352999",
+      "published": "2026-12-27T18:00:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "New York Jets head coach Aaron Glenn told reporters Sunday that quarterback Geno Smith is believed to have suffered an MCL sprain, likely turning the offense over to Cade Klubnik for the final two games if tests confirm the injury. The evaluation window carries heavy 2027 NFL Draft implications: following Sunday's games, the Jets hold three first-round selections at No. 4 (via Indianapolis), No. 9 (via Dallas), and No. 14 (own), giving New York premier ammunition either to target a franchise quarterback or fortify the roster around Klubnik.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137299044607352999",
+        "https://x.com/RapSheet/status/2137302189379112997"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137299044607352999",
+            "author": "@AdamSchefter",
+            "caption": "Report relaying Jets HC Aaron Glenn's postgame update that QB Geno Smith is believed to have suffered an MCL injury."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2137302189379112997",
+            "author": "@RapSheet",
+            "caption": "NFL Network update noting Cade Klubnik is likely in line to start the Jets' final two games if tests confirm Smith's MCL sprain."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-27-10",
+      "category": "Stock Watch",
+      "headline": "Steelers Turn to Rookie Drew Allar as Fourth Starting QB in Seven Games",
+      "source": "NFL Network / ESPN / CBS Sports",
+      "url": "https://www.cbssports.com/nfl/news/mike-mccarthy-names-drew-allar-starting-qb-after-disaster-vs-panthers/",
+      "published": "2026-12-27T18:00:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Pittsburgh head coach Mike McCarthy announced Sunday that rookie quarterback Drew Allar will start Week 17 at Tennessee, making him the Steelers' fourth different starting quarterback in their past seven games. Allar relieved Will Howard after Howard threw four interceptions in his first NFL start against Carolina, while postgame frustration boiled over from T.J. Watt and DK Metcalf. Sitting at No. 20 in the updated 2027 draft order, Pittsburgh's final two games will double as a live audition for whether the Steelers still need a long-term quarterback answer in April.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/TomPelissero/status/2137309117941452997",
+        "https://x.com/AdamSchefter/status/2137307571841122391",
+        "https://x.com/Schultz_Report/status/2137306846235173363"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/TomPelissero/status/2137309117941452997",
+            "author": "@TomPelissero",
+            "caption": "Report confirming Mike McCarthy's announcement that rookie QB Drew Allar will start Week 17 at Tennessee."
+          },
+          {
+            "url": "https://x.com/AdamSchefter/status/2137307571841122391",
+            "author": "@AdamSchefter",
+            "caption": "Note highlighting that Drew Allar will become Pittsburgh's fourth different starting quarterback in its past seven games."
+          },
+          {
+            "url": "https://x.com/Schultz_Report/status/2137306846235173363",
+            "author": "@Schultz_Report",
+            "caption": "Postgame reaction from Steelers edge rusher T.J. Watt following Sunday's loss to Carolina."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-27-07",
+      "category": "Declaration",
+      "headline": "Alabama Safety Bray Hubbard Declares for 2027 NFL Draft",
+      "source": "Alabama Football / Beat Reports",
+      "url": "https://x.com/BrettGreenberg_/status/2137244648158495024",
+      "published": "2026-12-27T11:50:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Alabama senior safety and team captain Bray Hubbard officially declared for the 2027 NFL Draft on Sunday. Over four seasons in Tuscaloosa, Hubbard totaled 203 tackles, 3 sacks, 6 forced fumbles, 13 pass deflections, and 9 interceptions. He sits at No. 87 overall and S7 on the DraftCaster Consensus Big Board, where his simulator draft_status is now updated to Declared (Dec 27, 2026).",
+      "prospects": [
+        "Bray Hubbard"
+      ],
+      "also_verified": [
+        "https://x.com/BrettGreenberg_/status/2137244648158495024",
+        "https://x.com/RollTideMedia/status/2137245248044568799"
+      ],
+      "prospect_links": [
+        {
+          "name": "Bray Hubbard",
+          "consensus_rank": 95,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Bray Hubbard",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5077638.png",
+            "alt": "Bray Hubbard Alabama headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/BrettGreenberg_/status/2137244648158495024",
+            "author": "@BrettGreenberg_",
+            "caption": "Report confirming Alabama senior safety and captain Bray Hubbard has officially declared for the 2027 NFL Draft."
+          },
+          {
+            "url": "https://x.com/RollTideMedia/status/2137245248044568799",
+            "author": "@RollTideMedia",
+            "caption": "Career stat breakdown for Alabama safety Bray Hubbard following his Sunday draft declaration."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-27-06",
+      "category": "Declaration",
+      "headline": "Texas Tech CB Brice Pollock Declares for 2027 NFL Draft",
+      "source": "Texas Tech Athletics / On3 / CBS Sports",
+      "url": "https://texastech.com/news/2026/12/27/football-pollock-declares-for-2027-nfl-draft",
+      "published": "2026-12-27T11:30:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Texas Tech cornerback Brice Pollock announced Sunday he will forgo his final year of eligibility and enter the 2027 NFL Draft. A two-time All-Big 12 selection who transferred from Mississippi State ahead of 2025, Pollock started all 28 games over two seasons with the Red Raiders, tallied 7 interceptions, and helped lead Texas Tech to back-to-back College Football Playoff appearances. He checks in at No. 102 overall and CB14 on the DraftCaster Consensus Big Board, with his simulator draft_status updated to Declared (Dec 27, 2026).",
+      "prospects": [
+        "Brice Pollock"
+      ],
+      "also_verified": [
+        "https://texastech.com/news/2026/12/27/football-pollock-declares-for-2027-nfl-draft",
+        "https://x.com/PeteNakos/status/2137239594747703800",
+        "https://x.com/mzenitz/status/2137240372505956398"
+      ],
+      "prospect_links": [
+        {
+          "name": "Brice Pollock",
+          "consensus_rank": 97,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Brice Pollock",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5075540.png",
+            "alt": "Brice Pollock Texas Tech headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteNakos/status/2137239594747703800",
+            "author": "@PeteNakos",
+            "caption": "On3's Pete Nakos reporting Texas Tech CB Brice Pollock is forgoing his final season to enter the 2027 NFL Draft."
+          },
+          {
+            "url": "https://x.com/mzenitz/status/2137240372505956398",
+            "author": "@mzenitz",
+            "caption": "CBS Sports' Matt Zenitz confirming Texas Tech cornerback Brice Pollock is entering the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-27-05",
+      "category": "Declaration Watch",
+      "headline": "Miami Readies Lucrative NIL Push to Keep QB Darian Mensah Out of 2027 Draft",
+      "source": "ESPN / Yahoo Sports",
+      "url": "https://sports.yahoo.com/college-football/articles/report-miami-expected-offer-enough-150212947.html",
+      "published": "2026-12-27T09:37:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Miami is expected to offer quarterback Darian Mensah enough NIL money to return to the Hurricanes in 2027 to make him seriously weigh staying in school, ESPN's Adam Schefter reported Sunday morning. Mensah, a Heisman finalist and potential top-10 pick, remains undecided on his 2027 NFL Draft status. He currently sits at No. 17 overall and QB4 on the DraftCaster Consensus Big Board, where his draft_status has been updated to reflect Miami's Dec 27 retention push.",
+      "prospects": [
+        "Darian Mensah"
+      ],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137211294843322463",
+        "https://sports.yahoo.com/college-football/articles/report-miami-expected-offer-enough-150212947.html"
+      ],
+      "prospect_links": [
+        {
+          "name": "Darian Mensah",
+          "consensus_rank": 17,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Darian Mensah",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5121169.png",
+            "alt": "Darian Mensah Miami headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137211294843322463",
+            "author": "@AdamSchefter",
+            "caption": "ESPN's Adam Schefter reporting Miami is expected to offer Darian Mensah enough money to seriously consider returning to school."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=u4SUZ5cd6rY",
+            "title": "Darian Mensah spins out of trouble, throws spectacular TD in ACC title game | ESPN College Football",
+            "channel": "ESPN College Football"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-27-04",
+      "category": "Stock Watch",
+      "headline": "Chargers Pour Cold Water on Justin Herbert Trade Rumors",
+      "source": "ESPN / NBC Sports",
+      "url": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/schefter-herbert-trade-has-never-come-up-in-la",
+      "published": "2026-12-27T10:30:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "Despite a 2-12 season entering Sunday's pivotal No. 1 pick showdown in Miami, ESPN's Adam Schefter reported Sunday that the idea of trading Justin Herbert has never come up or been uttered inside the Chargers organization. Herbert owns a no-trade clause and would trigger a massive dead-cap hit if moved, cooling outside quarterback trade speculation. In DraftCaster's Pre-Draft Trades pool, Justin Herbert has been removed from on_trade_block while his rumor note is updated to reflect the Dec 27 pushback.",
+      "prospects": [],
+      "also_verified": [
+        "https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/schefter-herbert-trade-has-never-come-up-in-la",
+        "https://www.espn.com/nfl/story/_/id/50885832/nfl-braces-historically-busy-offseason-qbs"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137168629879722324",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter previewing a potentially historic 2027 NFL offseason of quarterback trades, extensions, and draft intrigue."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-27-01",
+      "category": "Declaration",
+      "headline": "Indiana WR Nick Marsh Declares for 2027 NFL Draft",
+      "source": "ESPN",
+      "url": "https://www.espn.com/college-football/story/_/id/50887926/indiana-nick-marsh-leaves-hoosiers-declares-nfl-draft",
+      "published": "2026-12-26T19:20:00-06:00",
+      "event_date": "2026-12-26",
+      "brief": "Indiana wide receiver Nick Marsh officially declared for the 2027 NFL Draft on Saturday night after one breakout season in Bloomington. The former Michigan State transfer earned second-team All-Big Ten honors with 50 catches, 861 yards, and 10 touchdowns in 2026, finishing his college career with 150 receptions, 2,172 yards, and 19 scores. Marsh joins teammate Charlie Becker in the 2027 class and sits at No. 21 overall and WR3 on the DraftCaster Consensus Big Board, where his simulator draft_status is now updated to Declared (Dec 26, 2026).",
+      "prospects": [
+        "Nick Marsh",
+        "Charlie Becker"
+      ],
+      "also_verified": [
+        "https://www.foxsports.com/stories/nfl/2027-nfl-draft-declarations-tracker-missouri-qb-austin-simmons-declares",
+        "https://x.com/PeteThamel/status/2136985869441753410",
+        "https://x.com/dpbrugler/status/2136988722956833062"
+      ],
+      "prospect_links": [
+        {
+          "name": "Nick Marsh",
+          "consensus_rank": 21,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Nick Marsh",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079600.png",
+            "alt": "Nick Marsh Indiana headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2136985869441753410",
+            "author": "@PeteThamel",
+            "caption": "ESPN's Pete Thamel reporting Indiana WR Nick Marsh has declared for the 2027 NFL Draft."
+          },
+          {
+            "url": "https://x.com/dpbrugler/status/2136988722956833062",
+            "author": "@dpbrugler",
+            "caption": "The Athletic's Dane Brugler noting Nick Marsh's projected first-round stock as one of the youngest players in the 2027 class."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=atujpiso2e8",
+            "title": "UCLA vs. Indiana | Extended Highlights | 2026 Big Ten Football Championship",
+            "channel": "Big Ten Football"
+          }
+        ]
+      },
+      "draft_context": "Marsh is No. 21 overall and WR3 on the DraftCaster Consensus Big Board (6-3, 210), giving the 2027 receiver class another verified first-round entrant alongside Indiana teammate Charlie Becker."
+    },
+    {
+      "id": "2026-12-27-02",
+      "category": "Stock Watch",
+      "headline": "Bucky Irving Signals Exit From Tampa Bay, Placed on Trade Block",
+      "source": "ESPN",
+      "url": "https://www.espn.com/nfl/story/_/id/50890541/sources-bucky-irving-not-expected-play-again-season",
+      "published": "2026-12-27T06:32:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "ESPN's Adam Schefter reported Sunday morning that Buccaneers running back Bucky Irving is not expected to play again this season. Irving also posted on Instagram Sunday morning that he will not be playing for Tampa Bay again and that nobody in this world can change how he feels. With the 24-year-old starter signaling a split from Tampa Bay, DraftCaster has moved Irving onto the trade block while Tampa Bay's backfield outlook shifts heading into the 2027 offseason.",
+      "prospects": [],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137164639897342312",
+        "https://x.com/AdamSchefter/status/2137156773295403173"
+      ],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137164639897342312",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter relaying Bucky Irving's Sunday morning Instagram post stating he will not play for Tampa Bay again."
+          },
+          {
+            "url": "https://x.com/AdamSchefter/status/2137156773295403173",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reporting Buccaneers RB Bucky Irving is not expected to play again this season."
+          }
+        ],
+        "videos": []
+      },
+      "draft_context": "Irving is now flagged on the trade block (TB, RB), and Tampa Bay could become a bigger factor for veteran or 2027 draft running backs if the sides part ways."
+    },
+    {
+      "id": "2026-12-27-03",
+      "category": "Draft Order",
+      "headline": "Ravens Expected to Shut Down Lamar Jackson as Historic 2027 QB Carousel Looms",
+      "source": "ESPN",
+      "url": "https://www.espn.com/nfl/story/_/id/50885832/nfl-braces-historically-busy-offseason-qbs",
+      "published": "2026-12-27T06:51:00-06:00",
+      "event_date": "2026-12-27",
+      "brief": "ESPN's Adam Schefter reported Sunday morning that with three games left and Baltimore eliminated from playoff contention, league sources do not expect the Ravens to play Lamar Jackson again this season. Entering the final year of his deal with an $84.3 million cap hit, a no-trade clause, and a no-tag clause, Jackson holds leverage to push for an extension or a trade while Baltimore eyes a top-10 pick. Schefter also flagged Philadelphia's Jalen Hurts ($22 million guaranteed in 2027 with the Eagles picking in the top five), Matthew Stafford's retirement question, and a crowded group of QB-needy teams including the Jets, Cardinals, Falcons, Colts, Saints, and Steelers, putting 2027 prospects like Drew Mestemaker, CJ Carr, and Austin Simmons squarely in the spotlight.",
+      "prospects": [
+        "Drew Mestemaker",
+        "CJ Carr",
+        "Austin Simmons"
+      ],
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2137169603881206023",
+        "https://x.com/AdamSchefter/status/2137168629879722324"
+      ],
+      "prospect_links": [
+        {
+          "name": "Drew Mestemaker",
+          "consensus_rank": 3,
+          "on_board": true
+        },
+        {
+          "name": "CJ Carr",
+          "consensus_rank": 7,
+          "on_board": true
+        },
+        {
+          "name": "Austin Simmons",
+          "consensus_rank": 10,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2137169603881206023",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reporting sources do not expect the Ravens to play Lamar Jackson again this season."
+          },
+          {
+            "url": "https://x.com/AdamSchefter/status/2137168629879722324",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter previewing a potentially historic 2027 NFL offseason of quarterback trades, extensions, and draft intrigue."
+          }
+        ],
+        "videos": []
+      },
+      "draft_context": "DraftCaster has updated the trade-block rumor notes for Lamar Jackson (BAL) and Jalen Hurts (PHI) in veterans.json as both franchises weigh top-10 draft capital alongside major 2027 quarterback decisions."
+    },
+    {
+      "id": "2026-12-26-01",
+      "category": "Declaration",
+      "headline": "Washington RT Drew Azzopardi Declares for 2027 Draft",
+      "source": "X (@DrewAzzo)",
+      "url": "https://x.com/DrewAzzo/status/2136921309477322851",
+      "published": "2026-12-26T14:25:16-06:00",
+      "event_date": "2026-12-26",
+      "brief": "Washington right tackle Drew Azzopardi announced Saturday that he is entering the 2027 NFL Draft. The Huskies captain started every game at right tackle in 2026 and blocked two field goals against Indiana. He sits at No. 144 overall and OT18 on the DraftCaster Consensus Big Board, and his simulator draft_status is now updated to Declared (Dec 26, 2026).",
+      "prospects": [
+        "Drew Azzopardi"
+      ],
+      "also_verified": [
+        "https://gohuskies.com/sports/football/roster/drew-azzopardi/17644"
+      ],
+      "prospect_links": [
+        {
+          "name": "Drew Azzopardi",
+          "consensus_rank": 128,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Drew Azzopardi",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4900754.png",
+            "alt": "Drew Azzopardi Washington headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/DrewAzzo/status/2136921309477322851",
+            "author": "@DrewAzzo",
+            "caption": "Washington right tackle Drew Azzopardi thanking Huskies fans as he declares for the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      },
+      "draft_context": "Azzopardi is No. 144 overall and OT18 on the DraftCaster Consensus Big Board. Washington lists him as a team captain who started every game at right tackle in 2026."
+    },
+    {
+      "id": "2026-12-26-02",
+      "category": "Return",
+      "headline": "Iowa Safety Zach Lutmer Leaves the 2027 Board",
+      "source": "ESPN / The Athletic",
+      "url": "https://www.espn.com/nfl/story/_/id/50879376/iowa-ol-pieper-db-lutmer-announce-returns-2027-season",
+      "published": "2026-12-26T08:56:17-06:00",
+      "event_date": "2026-12-26",
+      "brief": "Iowa safety Zach Lutmer is officially off the 2027 NFL Draft board after announcing his return to the Hawkeyes alongside All-America guard Kade Pieper, ESPN reported. On Saturday, The Athletic's Dane Brugler called Lutmer's return a slight surprise and noted he carried a Day 2 projection. Lutmer finished third on Iowa with 86 tackles, one forced fumble, and one interception for the nation's top scoring defense (12.7 points per game).",
+      "prospects": [
+        "Zach Lutmer",
+        "Kade Pieper"
+      ],
+      "also_verified": [
+        "https://x.com/dpbrugler/status/2136838517409857614"
+      ],
+      "prospect_links": [
+        {
+          "name": "Zach Lutmer",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Kade Pieper",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Zach Lutmer",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5067875.png",
+            "alt": "Zach Lutmer Iowa headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/dpbrugler/status/2136838517409857614",
+            "author": "@dpbrugler",
+            "caption": "The Athletic's Dane Brugler reacting to Kade Pieper and Zach Lutmer returning to Iowa for 2027."
+          }
+        ],
+        "videos": []
+      },
+      "draft_context": "Lutmer was No. 114 overall and S8 on the DraftCaster board and is now excluded from the 2027 draftable pool, which drops to 294 prospects."
+    },
+    {
+      "id": "2026-12-25-02",
+      "category": "Declaration",
+      "headline": "Mizzou LB Woodyard Declares for 2027 Draft",
+      "source": "Columbia Missourian",
+      "url": "https://www.columbiamissourian.com/sports/mizzou_football/mizzou-linebacker-robert-woodyard-jr-declares-for-nfl-draft/article_a3b510c6-f35c-45c4-ade6-ef2c350b852a.html",
+      "published": "2026-12-25",
+      "event_date": "2026-12-25",
+      "brief": "Missouri linebacker Robert Woodyard Jr. declared for the 2027 NFL Draft on Christmas Day in an Instagram post, the Columbia Missourian reported. PFN's declarations tracker lists him as Declared, a senior at Missouri, and not ranked on the PFN Big Board. Missouri's official bio says the Auburn transfer started all 12 games, made 84 tackles, forced two fumbles and returned an interception 27 yards to set up a touchdown at Kansas. He accepted a Hula Bowl invite on Dec. 13.",
+      "prospects": [
+        "Robert Woodyard Jr."
+      ],
+      "also_verified": [
+        "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
+        "https://mutigers.com/sports/football/roster/player/robert-woodyard-jr"
+      ],
+      "prospect_links": [
+        {
+          "name": "Robert Woodyard Jr.",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Robert Woodyard Jr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4685604.png",
+            "alt": "Robert Woodyard Jr. Missouri headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/aaronladdtv/status/2136559800272007194",
+            "author": "@aaronladdtv",
+            "caption": "Aaron Ladd on Robert Woodyard Jr. declaring for the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      },
+      "draft_context": "Woodyard is not in the DraftCaster top-300 tracked file, so he has no consensus_rank. He goes on the next board review list. Missouri lists 84 tackles; ESPN's unofficial total is 82."
+    },
+    {
+      "id": "2026-12-24-02",
+      "category": "Draft Order",
+      "headline": "Eagles Jump to No. 4 After Christmas Eve Loss",
+      "source": "Bleacher Report",
+      "url": "https://bleacherreport.com/articles/25548843-updated-2027-nfl-draft-order-after-eagles-loss-texans-week-16-result-shakes-top-5",
+      "published": "2026-12-24T22:30:00-06:00",
+      "event_date": "2026-12-24",
+      "brief": "Houston beat Philadelphia 17-13 on Christmas Eve at Lincoln Financial Field in the rain. C.J. Stroud threw a 29-yard touchdown to Marvin Harrison Jr. with 46 seconds left, and the Eagles fell to 4-11. Bleacher Report and Tankathon moved them from No. 6 to No. 4, behind Miami, the Chargers and Tennessee. DraftCaster's Dec. 26 Tankathon order still has Philadelphia at No. 4, plus No. 26 via Jacksonville.",
+      "prospects": [
+        "Jordan Seaton",
+        "Leonard Moore",
+        "Dylan Stewart"
+      ],
+      "also_verified": [
+        "https://www.philadelphiaeagles.com/news/game-recap-texans-vs-eagles-nfl-week-16-2026-thursday-night-football-christmas-eve",
+        "https://www.espn.com/nfl/story/_/id/50874851/2026-nfl-philadelphia-eagles-houston-texans-christmas-eve",
+        "https://gbnreport.com/"
+      ],
+      "prospect_links": [
+        {
+          "name": "Jordan Seaton",
+          "consensus_rank": 11,
+          "on_board": true
+        },
+        {
+          "name": "Leonard Moore",
+          "consensus_rank": 4,
+          "on_board": true
+        },
+        {
+          "name": "Dylan Stewart",
+          "consensus_rank": 6,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Jordan Seaton",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079682.png",
+            "alt": "Jordan Seaton LSU headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Leonard Moore",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079629.png",
+            "alt": "Leonard Moore Notre Dame headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Dylan Stewart",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079709.png",
+            "alt": "Dylan Stewart South Carolina headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      },
+      "draft_context": "Philadelphia's top DraftCaster need is OT at Critical, then DT at High. LSU tackle Jordan Seaton is No. 10 overall. The No. 4 slot can still move this weekend if the 4-10 teams lose."
+    },
+    {
+      "id": "2026-12-25-01",
+      "category": "Return",
+      "headline": "Kade Pieper Returns to Iowa, Leaves the 2027 Board",
+      "source": "ESPN",
+      "url": "https://www.espn.com/nfl/story/_/id/50879376/iowa-ol-pieper-db-lutmer-announce-returns-2027-season",
+      "published": "2026-12-25T13:46:00-06:00",
+      "event_date": "2026-12-25",
+      "brief": "Iowa All-America guard Kade Pieper announced Friday that he will return to the Hawkeyes in 2027, ESPN reported. Safety Zach Lutmer is returning as well. Three days earlier, ESPN reported Pieper was still undecided. Pieper allowed two pressures and no sacks in 12 regular-season starts and was named the Big Ten Rimington-Pace Offensive Lineman of the Year.",
+      "prospects": [
+        "Kade Pieper",
+        "Zach Lutmer",
+        "Trevor Lauck"
+      ],
+      "also_verified": [
+        "https://www.si.com/college/iowa/football/iowa-football-nfl-draft-kade-pieper-zach-lutmer-returning",
+        "https://www.espn.com/college-football/story/_/id/50864366/iowa-returning-te-vonnahme-others-2027-seasons"
+      ],
+      "prospect_links": [
+        {
+          "name": "Kade Pieper",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Zach Lutmer",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Trevor Lauck",
+          "consensus_rank": 18,
+          "on_board": true
+        }
+      ],
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/EliotClough/status/2136530868420407374",
+            "author": "@EliotClough",
+            "caption": "HawkeyeInsider reporter Eliot Clough on Kade Pieper and Zach Lutmer announcing their 2027 returns."
+          }
+        ],
+        "videos": []
+      },
+      "draft_context": "Pieper was No. 24 overall and IOL2 on the DraftCaster board. He is now excluded from the 2027 draftable pool, which sits at 294 prospects. Greg Johnson remains IOL1 at No. 19, and Anthonie Knapp is now IOL2 at No. 45.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Kade Pieper",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5112633.png",
+            "alt": "Kade Pieper Iowa headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Zach Lutmer",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5067875.png",
+            "alt": "Zach Lutmer Iowa headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
+    },
     {
       "id": "2026-12-24-01",
       "category": "Draft Order",
@@ -36,7 +3300,6 @@
         "Jeremiah Smith",
         "Drew Mestemaker"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
@@ -45,7 +3308,7 @@
         },
         {
           "name": "Drew Mestemaker",
-          "consensus_rank": 4,
+          "consensus_rank": 3,
           "on_board": true
         }
       ],
@@ -53,7 +3316,23 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Our talent board has Smith at No. 1 and Mestemaker at No. 4 after the Dec 25 4-tier recalc. Mock-driven expected slot still has Mestemaker going first, so Sunday can still flip the top of every mock."
+      "draft_context": "Our talent board has Smith at No. 1 and Mestemaker at No. 4 after the Dec 25 4-tier recalc. Mock-driven expected slot still has Mestemaker going first, so Sunday can still flip the top of every mock.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Drew Mestemaker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5219834.png",
+            "alt": "Drew Mestemaker Oklahoma State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-23-01",
@@ -65,13 +3344,28 @@
       "event_date": "2026-12-23",
       "brief": "Chargers coach Jim Harbaugh said his team wants to win like every game when asked about Sunday at Miami. The result carries real draft weight: Miami would pick first today, Los Angeles second, and a Dolphins win would flip the lead in the race for No. 1.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
         "videos": []
       },
-      "draft_context": "No tank talk from the podium, but the standings do the talking. Tankathon order in DraftCaster keeps Miami first and Los Angeles second until Sunday settles it."
+      "draft_context": "No tank talk from the podium, but the standings do the talking. Tankathon order in DraftCaster keeps Miami first and Los Angeles second until Sunday settles it.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Drew Mestemaker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5219834.png",
+            "alt": "Drew Mestemaker Oklahoma State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-22-02",
@@ -83,13 +3377,28 @@
       "event_date": "2026-12-22",
       "brief": "After Week 15, Miami leads the No. 1 race at 1-13, the Chargers are second at 2-12 and Tennessee is third at 3-11. The Jets hold No. 4 via Indianapolis, No. 11 via Dallas and their own No. 14, while Dallas keeps No. 18 via Green Bay.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Three Jets first-rounders makes New York the trade-up team to watch in every DraftCaster run."
+      "draft_context": "Three Jets first-rounders makes New York the trade-up team to watch in every DraftCaster run.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Leonard Moore",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079629.png",
+            "alt": "Leonard Moore Notre Dame headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Darian Mensah",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5121169.png",
+            "alt": "Darian Mensah Miami (FL) headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-22-01",
@@ -103,19 +3412,34 @@
       "prospects": [
         "Ty Benefield"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ty Benefield",
-          "consensus_rank": 33,
+          "consensus_rank": 30,
           "on_board": true
         }
       ],
       "embeds": {
-        "tweets": [],
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2135137089088078308",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel on Ty Benefield declaring for the 2027 NFL Draft."
+          }
+        ],
         "videos": []
       },
-      "draft_context": "Benefield sits at No. 41 on our board with first-round mock buzz, so his declaration locks in one of the safety class headliners."
+      "draft_context": "Benefield sits at No. 41 on our board with first-round mock buzz, so his declaration locks in one of the safety class headliners.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Ty Benefield",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5117455.png",
+            "alt": "Ty Benefield LSU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-07",
@@ -133,11 +3457,10 @@
       "also_verified": [
         "https://www.nfl.com/news/oklahoma-state-qb-drew-mestemaker-announces-intention-to-enter-2027-nfl-draft"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Drew Mestemaker",
-          "consensus_rank": 4,
+          "consensus_rank": 3,
           "on_board": true
         },
         {
@@ -162,7 +3485,23 @@
           }
         ]
       },
-      "draft_context": "Mestemaker announced his intention to enter the draft on Dec 12 per NFL.com, and Smith is still deciding."
+      "draft_context": "Mestemaker announced his intention to enter the draft on Dec 12 per NFL.com, and Smith is still deciding.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Drew Mestemaker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5219834.png",
+            "alt": "Drew Mestemaker Oklahoma State headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-11",
@@ -176,7 +3515,6 @@
       "prospects": [
         "Lee Beebe Jr."
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Lee Beebe Jr.",
@@ -194,7 +3532,17 @@
         ],
         "videos": []
       },
-      "draft_context": "Beebe is not on the Draftcaster 300 yet; Mobile week is where backs like him earn a look."
+      "draft_context": "Beebe is not on the Draftcaster 300 yet; Mobile week is where backs like him earn a look.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Lee Beebe Jr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5091725.png",
+            "alt": "Lee Beebe Jr. Indiana headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-04",
@@ -206,7 +3554,6 @@
       "event_date": "2026-12-18",
       "brief": "BYU beat Indiana 31-21 on Friday and earned an A in CBS Sports' first-round grades. Bear Bachmeier completed 15 of 20 passes for 169 yards and three touchdowns and added 73 rushing yards on 21 carries. Indiana QB Josh Hoover threw a 100-yard pick-six on the opening drive.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [
@@ -224,7 +3571,17 @@
           }
         ]
       },
-      "draft_context": "Neither starting quarterback is on the current Draftcaster 300, so this one is about the bracket, not the board."
+      "draft_context": "Neither starting quarterback is on the current Draftcaster 300, so this one is about the bracket, not the board.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Bear Bachmeier",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5141367.png",
+            "alt": "Bear Bachmeier BYU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-06",
@@ -242,21 +3599,20 @@
         "Cam Buffington",
         "Dejuan Lane"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ryan Wingo",
-          "consensus_rank": 67,
+          "consensus_rank": 66,
           "on_board": true
         },
         {
           "name": "Deshaun Lee",
-          "consensus_rank": 256,
+          "consensus_rank": 222,
           "on_board": true
         },
         {
           "name": "A.J. Holmes Jr",
-          "consensus_rank": 27,
+          "consensus_rank": 24,
           "on_board": true
         },
         {
@@ -266,15 +3622,37 @@
         },
         {
           "name": "Dejuan Lane",
-          "consensus_rank": null,
-          "on_board": false
+          "consensus_rank": 253,
+          "on_board": true
         }
       ],
       "embeds": {
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Holmes is 38th on the Draftcaster board (DT4) and Lee is 284th; Buffington and Lane are not on the 300 yet, so they go on the next board review list."
+      "draft_context": "Holmes is 38th on the Draftcaster board (DT4) and Lee is 284th; Buffington and Lane are not on the 300 yet, so they go on the next board review list.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Ryan Wingo",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5218633.png",
+            "alt": "Ryan Wingo Texas headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "A.J. Holmes Jr",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4702828.png",
+            "alt": "A.J. Holmes Jr Texas Tech headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Deshaun Lee",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4831986.png",
+            "alt": "Deshaun Lee Iowa headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-08",
@@ -290,7 +3668,6 @@
         "Luke Montgomery",
         "Austin Siereveld"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
@@ -299,12 +3676,12 @@
         },
         {
           "name": "Luke Montgomery",
-          "consensus_rank": 80,
+          "consensus_rank": 85,
           "on_board": true
         },
         {
           "name": "Austin Siereveld",
-          "consensus_rank": 63,
+          "consensus_rank": 60,
           "on_board": true
         }
       ],
@@ -312,7 +3689,17 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Smith is No. 1 on the DraftCaster talent board after the Dec 25 4-tier recalc. Eleven Warriors still says it would be stunning if he does not declare."
+      "draft_context": "Smith is No. 1 on the DraftCaster talent board after the Dec 25 4-tier recalc. Eleven Warriors still says it would be stunning if he does not declare.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-01",
@@ -328,7 +3715,6 @@
         "Kade Pieper",
         "Deshaun Lee"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Trevor Lauck",
@@ -337,12 +3723,12 @@
         },
         {
           "name": "Kade Pieper",
-          "consensus_rank": 24,
-          "on_board": true
+          "consensus_rank": null,
+          "on_board": false
         },
         {
           "name": "Deshaun Lee",
-          "consensus_rank": 256,
+          "consensus_rank": 222,
           "on_board": true
         }
       ],
@@ -367,7 +3753,23 @@
           }
         ]
       },
-      "draft_context": "Two Iowa linemen sit inside the Draftcaster top 25 (OT Trevor Lauck at 23, IOL Kade Pieper at 25), and Notre Dame is their next showcase."
+      "draft_context": "Iowa tackle Trevor Lauck is No. 18 on the DraftCaster board and still deciding. Interior lineman Kade Pieper announced a 2027 return on Dec. 25 and is out of the draftable pool. Notre Dame is Iowa's next showcase on Jan. 1.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Hank Brown",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5089314.png",
+            "alt": "Hank Brown Iowa headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Trevor Lauck",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4920139.png",
+            "alt": "Trevor Lauck Iowa headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-02",
@@ -383,7 +3785,6 @@
         "Ahmad Moten Sr.",
         "Marquise Lightfoot"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Darian Mensah",
@@ -392,12 +3793,12 @@
         },
         {
           "name": "Ahmad Moten Sr.",
-          "consensus_rank": 50,
+          "consensus_rank": 53,
           "on_board": true
         },
         {
           "name": "Marquise Lightfoot",
-          "consensus_rank": 75,
+          "consensus_rank": 83,
           "on_board": true
         }
       ],
@@ -417,7 +3818,23 @@
           }
         ]
       },
-      "draft_context": "Mensah (19), Moten (56) and Lightfoot (160) are all on the Draftcaster 300."
+      "draft_context": "Mensah (19), Moten (56) and Lightfoot (160) are all on the Draftcaster 300.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Darian Mensah",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5121169.png",
+            "alt": "Darian Mensah Miami (FL) headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Ahmad Moten Sr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4916996.png",
+            "alt": "Ahmad Moten Sr. Miami (FL) headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-03",
@@ -436,21 +3853,20 @@
       "also_verified": [
         "https://www.cbssports.com/college-football/news/college-football-playoff-grades-first-round-2026-each-team/"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Ryan Wingo",
-          "consensus_rank": 67,
+          "consensus_rank": 66,
           "on_board": true
         },
         {
           "name": "Cam Coleman",
-          "consensus_rank": 42,
+          "consensus_rank": 45,
           "on_board": true
         },
         {
           "name": "Arch Manning",
-          "consensus_rank": 31,
+          "consensus_rank": 29,
           "on_board": true
         }
       ],
@@ -475,7 +3891,23 @@
           }
         ]
       },
-      "draft_context": "Wingo (68), Cam Coleman (31) and Arch Manning (32) all live on the Draftcaster board, and the Rose Bowl is a tougher test."
+      "draft_context": "Wingo (68), Cam Coleman (31) and Arch Manning (32) all live on the Draftcaster board, and the Rose Bowl is a tougher test.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Ryan Wingo",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5218633.png",
+            "alt": "Ryan Wingo Texas headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Arch Manning",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870906.png",
+            "alt": "Arch Manning Texas headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-10",
@@ -487,13 +3919,22 @@
       "event_date": "2026-12-19",
       "brief": "Florida receiver Vernell Brown III announced he is returning to the Gators next season. He had surgery Dec 2 to repair the PCL in his right knee, with a six- to nine-month recovery. Brown finished 2026 with 17 catches for 271 yards and two scores.",
       "prospects": [],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
         "videos": []
       },
-      "draft_context": "A 2028 name to file away, not a 2027 board change."
+      "draft_context": "A 2028 name to file away, not a 2027 board change.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Vernell Brown III",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5295811.png",
+            "alt": "Vernell Brown III Florida headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-05",
@@ -507,11 +3948,10 @@
       "prospects": [
         "Arch Manning"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Arch Manning",
-          "consensus_rank": 31,
+          "consensus_rank": 29,
           "on_board": true
         }
       ],
@@ -519,7 +3959,17 @@
         "tweets": [],
         "videos": []
       },
-      "draft_context": "Manning sits 32nd on the Draftcaster board (QB6). On Dec 10"
+      "draft_context": "Manning sits 32nd on the Draftcaster board (QB6). On Dec 10",
+      "media": {
+        "headshots": [
+          {
+            "name": "Arch Manning",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870906.png",
+            "alt": "Arch Manning Texas headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-20-09",
@@ -536,7 +3986,6 @@
       "also_verified": [
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
       ],
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "prospect_links": [
         {
           "name": "Kelley Jones",
@@ -545,17 +3994,113 @@
         }
       ],
       "embeds": {
-        "tweets": [],
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2133940090401701965",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel on Kelley Jones declaring for the 2027 NFL Draft."
+          }
+        ],
         "videos": []
       },
-      "draft_context": "Jones is 25th on the DraftCaster board (CB4), and PFN's board logs him at No. 25."
+      "draft_context": "Jones is 25th on the DraftCaster board (CB4), and PFN's board logs him at No. 25.",
+      "media": {
+        "headshots": [
+          {
+            "name": "Kelley Jones",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5076950.png",
+            "alt": "Kelley Jones Mississippi State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
     }
   ],
   "blogs": [
     {
+      "id": "blog-2026-12-26-pieper-iol",
+      "title": "Pieper Returns, and the 2027 Interior Line Board Shifts",
+      "published": "2026-12-26T16:20:00-06:00",
+      "word_count": 362,
+      "tags": [
+        "Return",
+        "Stock Watch",
+        "IOL"
+      ],
+      "body_markdown": "Iowa guard Kade Pieper announced Friday that he is returning to the Hawkeyes for the 2027 season. ESPN reported the decision on Dec. 25, and Sports Illustrated confirmed that Pieper and Iowa safety Zach Lutmer are both coming back.\n\nThe decision landed fast. On Dec. 22, ESPN reported that Pieper had not decided whether to enter the draft or return for a fifth year. He said he was still talking about it with his family and was zeroing in on it a little bit. Friday's announcement closed that question before Iowa's Cotton Bowl date with Notre Dame on Jan. 1.\n\nESPN lists Pieper as an All-America selection and a possible first-round pick, currently No. 22 overall on Mel Kiper Jr.'s draft board. The same report says he allowed two pressures and no sacks in 12 regular-season starts and was named the Big Ten Rimington-Pace Offensive Lineman of the Year. Sports Illustrated called him a Unanimous All-American and Iowa's 18th unanimous All-American, and said he would have likely projected as a first- or second-round pick if he had declared.\n\nBefore the announcement, DraftCaster had Pieper at No. 24 overall and IOL2, with a mock-driven expected slot of 25.1. He is now marked Returning to school (announced Dec 25, 2026). He remains in the tracked file and is out of the 2027 draftable pool, which is 295 prospects.\n\nThe interior line board moves with him. Minnesota's Greg Johnson stays IOL1 at No. 19 overall after declaring on Dec. 12. Notre Dame's Anthonie Knapp is now IOL2 at No. 45, with a decision still pending as of Dec. 25. Ohio State's Austin Siereveld is IOL3 at No. 62, also still deciding. Iowa tackle Trevor Lauck remains No. 18 overall and OT3, and his decision is still pending.\n\nLutmer's return is the other half of Friday's Iowa news. He is still listed on the DraftCaster board at No. 114 as a decision pending, so that status is the next item to watch.\n\nFor 2027 draft rooms, the immediate board change is clear: Pieper is no longer a 2027 option, Johnson remains the top interior lineman, and Knapp is the next IOL name on the consensus board.",
+      "sources": [
+        "https://www.espn.com/nfl/story/_/id/50879376/iowa-ol-pieper-db-lutmer-announce-returns-2027-season",
+        "https://www.si.com/college/iowa/football/iowa-football-nfl-draft-kade-pieper-zach-lutmer-returning",
+        "https://www.espn.com/college-football/story/_/id/50864366/iowa-returning-te-vonnahme-others-2027-seasons"
+      ],
+      "prospect_links": [
+        {
+          "name": "Kade Pieper",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Greg Johnson",
+          "consensus_rank": 20,
+          "on_board": true
+        },
+        {
+          "name": "Anthonie Knapp",
+          "consensus_rank": 42,
+          "on_board": true
+        },
+        {
+          "name": "Austin Siereveld",
+          "consensus_rank": 60,
+          "on_board": true
+        },
+        {
+          "name": "Trevor Lauck",
+          "consensus_rank": 18,
+          "on_board": true
+        },
+        {
+          "name": "Zach Lutmer",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/EliotClough/status/2136530868420407374",
+            "author": "@EliotClough",
+            "caption": "HawkeyeInsider reporter Eliot Clough on Kade Pieper and Zach Lutmer announcing their 2027 returns."
+          }
+        ],
+        "videos": []
+      },
+      "media": {
+        "headshots": [
+          {
+            "name": "Kade Pieper",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5112633.png",
+            "alt": "Kade Pieper Iowa headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Greg Johnson",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5090565.png",
+            "alt": "Greg Johnson Minnesota headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Anthonie Knapp",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5139001.png",
+            "alt": "Anthonie Knapp Notre Dame headshot",
+            "credit": "ESPN"
+          }
+        ]
+      }
+    },
+    {
       "id": "blog-2026-12-20-trenches",
       "title": "The CFP Opening Weekend Was Won in the Trenches",
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 279,
       "tags": [
@@ -563,7 +4108,7 @@
         "Stock Watch",
         "Trenches"
       ],
-      "body_markdown": "The first round of the College Football Playoff had controversy, overtime and special-teams blunders. But turn the sound off and watch the big guys, because the trenches decided this weekend.\n\nStart in Knoxville. Iowa trailed late, gave up a 16-point lead, and still walked out 25-24 winners over Tennessee. The Hawkeyes did it the old way: hold the line, run the quarterback, survive. Hank Brown fumbled on his 17-yard touchdown run and fell on it in the end zone with 2:35 left. That line in front of him has two names on the Draftcaster board, tackle Trevor Lauck at 23 and interior lineman Kade Pieper at 25. Next up is Notre Dame in the Cotton Bowl on Jan. 1. That is a real audition against a real front.\n\nThen Miami and Texas Tech went to double overtime, and the play everyone is talking about came from a defensive lineman. Marquise Lightfoot sacked Thomas Castellanos, Ahmad Moten scooped the loose ball, and the officials blew it dead. Replay said Castellanos was down. Miami won anyway, 35-33. Moten sits at 56 on our board and Lightfoot at 160.\n\nOn the other side, Texas Tech's A.J. Holmes Jr. kept making his case. Pro Football Network credited him with five tackles and an 11-yard sack while he drew extra attention, and analyst Ian Cummings said Holmes is \"worthy of Round 1 capital.\" He is 38th on our board right now, so the gap between our consensus and that grade is the story to watch.\n\nSo when you open the Draftcaster big board this week, don't just sort by stars. Check the trenches. Quarterfinal weekend comes next, and the big uglies are auditioning again.",
+      "body_markdown": "The first round of the College Football Playoff had controversy, overtime and special-teams blunders. But turn the sound off and watch the big guys, because the trenches decided this weekend.\n\nStart in Knoxville. Iowa trailed late, gave up a 16-point lead, and still walked out 25-24 winners over Tennessee. The Hawkeyes did it the old way: hold the line, run the quarterback, survive. Hank Brown fumbled on his 17-yard touchdown run and fell on it in the end zone with 2:35 left. That line in front of him still has Iowa tackle Trevor Lauck at No. 18 on the DraftCaster board. Interior lineman Kade Pieper later announced a 2027 return and left the draftable pool. Next up is Notre Dame in the Cotton Bowl on Jan. 1. That is a real audition against a real front.\n\nThen Miami and Texas Tech went to double overtime, and the play everyone is talking about came from a defensive lineman. Marquise Lightfoot sacked Thomas Castellanos, Ahmad Moten scooped the loose ball, and the officials blew it dead. Replay said Castellanos was down. Miami won anyway, 35-33. Moten sits at 56 on our board and Lightfoot at 160.\n\nOn the other side, Texas Tech's A.J. Holmes Jr. kept making his case. Pro Football Network credited him with five tackles and an 11-yard sack while he drew extra attention, and analyst Ian Cummings said Holmes is \"worthy of Round 1 capital.\" He is 38th on our board right now, so the gap between our consensus and that grade is the story to watch.\n\nSo when you open the Draftcaster big board this week, don't just sort by stars. Check the trenches. Quarterfinal weekend comes next, and the big uglies are auditioning again.",
       "sources": [
         "https://www.espn.com/college-football/story/_/id/50830042/iowa-moves-cfp-thriller-vs-tennessee",
         "https://www.cbssports.com/college-football/news/miami-overcomes-controversial-calls-beat-texas-tech-college-football-playoff/",
@@ -572,23 +4117,28 @@
       "prospect_links": [
         {
           "name": "Trevor Lauck",
-          "consensus_rank": 23
+          "consensus_rank": 18,
+          "on_board": true
         },
         {
           "name": "Kade Pieper",
-          "consensus_rank": 25
+          "consensus_rank": null,
+          "on_board": false
         },
         {
           "name": "Ahmad Moten Sr.",
-          "consensus_rank": 56
+          "consensus_rank": 53,
+          "on_board": true
         },
         {
           "name": "Marquise Lightfoot",
-          "consensus_rank": 160
+          "consensus_rank": 83,
+          "on_board": true
         },
         {
           "name": "A.J. Holmes Jr",
-          "consensus_rank": 38
+          "consensus_rank": 24,
+          "on_board": true
         }
       ],
       "embeds": {
@@ -616,12 +4166,27 @@
             "channel": "ESPN College Football"
           }
         ]
+      },
+      "media": {
+        "headshots": [
+          {
+            "name": "Trevor Lauck",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4920139.png",
+            "alt": "Trevor Lauck Iowa headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "A.J. Holmes Jr",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4702828.png",
+            "alt": "A.J. Holmes Jr Texas Tech headshot",
+            "credit": "ESPN"
+          }
+        ]
       }
     },
     {
       "id": "blog-2026-12-20-qb-purgatory",
       "title": "Quarterback Purgatory Starts Now: Mestemaker, Manning and the No. 1 Question",
-      "byline": "By DraftCaster Staff | NFL Draft News",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 332,
       "tags": [
@@ -640,15 +4205,18 @@
       "prospect_links": [
         {
           "name": "Drew Mestemaker",
-          "consensus_rank": 6
+          "consensus_rank": 3,
+          "on_board": true
         },
         {
           "name": "Jeremiah Smith",
-          "consensus_rank": 1
+          "consensus_rank": 1,
+          "on_board": true
         },
         {
           "name": "Arch Manning",
-          "consensus_rank": 32
+          "consensus_rank": 29,
+          "on_board": true
         }
       ],
       "embeds": {
@@ -669,6 +4237,28 @@
             "youtube_id": "VnzV4nHVhYM",
             "title": "CFP First Round: Boise State Broncos vs. Texas Longhorns Full Game Highlights",
             "channel": "ESPN College Football"
+          }
+        ]
+      },
+      "media": {
+        "headshots": [
+          {
+            "name": "Drew Mestemaker",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5219834.png",
+            "alt": "Drew Mestemaker Oklahoma State headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Arch Manning",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870906.png",
+            "alt": "Arch Manning Texas headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Jeremiah Smith",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+            "alt": "Jeremiah Smith Ohio State headshot",
+            "credit": "ESPN"
           }
         ]
       }

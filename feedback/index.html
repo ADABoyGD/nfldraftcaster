@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send DraftCaster Feedback | NFL DraftCaster</title>
+<meta name="description" content="Send DraftCaster feedback on bugs, feature ideas, rankings or player notes, and general comments. Optional name and email if you want a reply.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nfldraftcaster.com/feedback/">
+<link rel="icon" type="image/jpeg" href="/assets/draftcaster-icon.jpg">
+<link rel="apple-touch-icon" href="/assets/draftcaster-icon.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NFL DraftCaster">
+<meta property="og:title" content="Send DraftCaster Feedback | NFL DraftCaster">
+<meta property="og:description" content="Send DraftCaster feedback on bugs, feature ideas, rankings or player notes, and general comments. Optional name and email if you want a reply.">
+<meta property="og:url" content="https://nfldraftcaster.com/feedback/">
+<meta property="og:image" content="https://nfldraftcaster.com/assets/draftcaster-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Send DraftCaster Feedback | NFL DraftCaster">
+<meta name="twitter:description" content="Send DraftCaster feedback on bugs, feature ideas, rankings or player notes, and general comments. Optional name and email if you want a reply.">
+<meta name="twitter:image" content="https://nfldraftcaster.com/assets/draftcaster-og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://nfldraftcaster.com/feedback/#webpage","url":"https://nfldraftcaster.com/feedback/","name":"Send DraftCaster Feedback | NFL DraftCaster","description":"Send DraftCaster feedback on bugs, feature ideas, rankings or player notes, and general comments. Optional name and email if you want a reply.","isPartOf":{"@id":"https://nfldraftcaster.com/#website"},"publisher":{"@id":"https://nfldraftcaster.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DraftCaster","item":"https://nfldraftcaster.com/"},{"@type":"ListItem","position":2,"name":"Feedback","item":"https://nfldraftcaster.com/feedback/"}]}]}</script>
+<link rel="stylesheet" href="/css/feedback.css">
+
+
+</head>
+<body class="feedback-page">
+<header class="feedback-mast"><a href="/" aria-label="DraftCaster home"><img src="/assets/draftcaster-logo.jpg" width="1408" height="394" alt="DraftCaster: The Ultimate NFL Draft Simulator"></a></header>
+<nav class="dc-toptabs" aria-label="DraftCaster sections">
+<a href="/"><span class="tabfull">Simulator</span><span class="tabshort">Sim</span></a>
+<a href="/"><span class="tabfull">Big Board</span><span class="tabshort">Board</span></a>
+<a href="/draft-order/"><span class="tabfull">Draft Order</span><span class="tabshort">Order</span></a>
+<a href="/#news"><span class="tabfull">NFL Draft News</span><span class="tabshort">News</span></a>
+<a href="/feedback/" class="sel" aria-current="page"><span class="tabfull">Feedback</span><span class="tabshort">Feedback</span></a>
+</nav>
+<main class="feedback-main">
+<section class="feedback-card">
+<h1>Send DraftCaster Feedback</h1>
+<p>Tell us about a bug, a feature idea, a rankings or player note, or anything else on the site. Name and email are optional. If the form cannot send, use <a id="feedbackMailto" href="mailto:gavindawson22@gmail.com">email DraftCaster</a>.</p>
+<form class="feedback-form" id="feedbackForm" action="https://formsubmit.co/gavindawson22@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="DraftCaster feedback">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://nfldraftcaster.com/feedback/?sent=1">
+<label class="hp" aria-hidden="true">Leave blank<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+<label>Category
+<select name="category" id="feedbackCategory" required>
+<option value="">Choose a topic</option>
+<option value="Bug">Bug</option>
+<option value="Feature Idea">Feature Idea</option>
+<option value="Rankings/Player Note">Rankings/Player Note</option>
+<option value="General">General</option>
+</select>
+</label>
+<label>Message
+<textarea name="message" id="feedbackMessage" required minlength="8" maxlength="4000" placeholder="What should we know?"></textarea>
+</label>
+<label>Name <span class="hint">optional</span>
+<input type="text" name="name" id="feedbackName" maxlength="80" autocomplete="name">
+</label>
+<label>Email <span class="hint">optional, only if you want a reply</span>
+<input type="email" name="email" id="feedbackEmail" maxlength="120" autocomplete="email">
+</label>
+<div class="feedback-actions">
+<button type="submit" id="feedbackSubmit">Send feedback</button>
+</div>
+<p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
+</form>
+<p class="feedback-fallback">Prefer your own mail app? <a href="mailto:gavindawson22@gmail.com">Write to DraftCaster</a>.</p>
+<p class="feedback-nav"><a href="/">Run a draft</a> · <a href="/draft-order/">Draft Order</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/feedback/">Feedback</a></p>
+</section>
+</main>
+<script src="/js/feedback.js" defer></script>
+
+<script src="/js/analytics.js" defer></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

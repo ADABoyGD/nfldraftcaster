@@ -1,4 +1,4 @@
-/* Shared production embeds for regular news stories and Newbair draft stories.
+/* Shared production embeds for regular news stories and draft stories.
    Schema: embeds.tweets[{url, author, caption}] and embeds.videos[{youtube_id, title, channel}].
    Written words only. No audio or voice. */
 (function (root) {

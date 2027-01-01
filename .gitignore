@@ -1,4 +1,7 @@
 # Image binaries are generated at build time from .b64 sources (see tools/decode-assets.js)
 assets/*.jpg
 assets/*.png
+assets/*.webp
+# Canonical Round 1 draft order graphic stays committed so Muse and social workflows can find it
+!assets/2027-nfl-draft-order-round-1.png
 node_modules/

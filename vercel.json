@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node tools/decode-assets.js",
+  "buildCommand": "node tools/decode-assets.js && node tools/generate-sitemap.js",
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": true,
@@ -20,8 +20,19 @@
     { "source": "/api/adp", "destination": "/api/adp" },
     { "source": "/api/adp/", "destination": "/api/adp" },
     { "source": "/api/lobby", "destination": "/api/lobby" },
-    { "source": "/api/lobby/", "destination": "/api/lobby" }
+    { "source": "/api/lobby/", "destination": "/api/lobby" },
+    { "source": "/news/:id/og.png", "destination": "/api/news-og?id=:id" },
+    { "source": "/news/:id/", "destination": "/api/news-story?id=:id" },
+    { "source": "/news/:id", "destination": "/api/news-story?id=:id" }
   ],
+  "functions": {
+    "api/news-story.js": {
+      "includeFiles": "news/news_hub_feed.json"
+    },
+    "api/news-og.js": {
+      "includeFiles": "{news/news_hub_feed.json,assets/fonts/**,assets/draftcaster-icon.jpg,assets/draftcaster-logo.jpg}"
+    }
+  },
   "headers": [
     {
       "source": "/api/(.*)",
@@ -47,6 +58,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/news/:id/og.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
         }
       ]
     },

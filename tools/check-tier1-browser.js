@@ -271,6 +271,7 @@ async function main() {
     await evaluate(page, 'document.getElementById("autoShowOffers").click()');
 
     // Needs filters
+    await waitFor(page, 'document.querySelector(\'#posChips button[data-group="needs"]\') && document.querySelector(\'#posChips button[data-pos="EDGE"]\')');
     await evaluate(page, `(() => {
       const team = document.getElementById('team');
       team.value = 'DAL';
@@ -280,14 +281,28 @@ async function main() {
     })()`);
     const needsCount = await evaluate(page, 'document.querySelectorAll("#board tr, #boardCards .bestcard").length');
     assert(needsCount > 0, 'My Needs should show matching prospects');
-    await evaluate(page, 'document.querySelector(\'#groupChips button[data-group="offense"]\').click()');
-    const offenseOk = await evaluate(page, `(() => {
+    await evaluate(page, 'document.querySelector(\'#posChips button[data-pos="EDGE"]\').click()');
+    const edgeOk = await evaluate(page, `(() => {
       const pos = [...document.querySelectorAll('#board td:nth-child(3) .badge, #boardCards .meta')].map(el => el.textContent);
-      return pos.length > 0;
+      return pos.length > 0 && pos.every(text => /EDGE/.test(text));
     })()`);
-    assert(offenseOk, 'Offense filter should keep prospects visible');
-    await evaluate(page, 'document.querySelector(\'#groupChips button[data-group="defense"]\').click()');
-    await evaluate(page, 'document.querySelector(\'#groupChips button[data-group=""]\').click()');
+    assert(edgeOk, 'EDGE position chip should keep only EDGE prospects visible');
+    const chipFit = await evaluate(page, `(() => {
+      const edge = document.querySelector('#posChips button[data-pos="EDGE"]');
+      const iol = document.querySelector('#posChips button[data-pos="IOL"]');
+      if (!edge || !iol) return null;
+      const er = edge.getBoundingClientRect();
+      const ir = iol.getBoundingClientRect();
+      return {
+        edgeText: edge.textContent,
+        iolText: iol.textContent,
+        overlap: !(er.right <= ir.left + 0.5 || ir.right <= er.left + 0.5 || er.bottom <= ir.top + 0.5 || ir.bottom <= er.top + 0.5),
+        edgeW: er.width,
+        iolW: ir.width
+      };
+    })()`);
+    assert(chipFit && chipFit.edgeText === 'EDGE' && chipFit.iolText === 'IOL' && !chipFit.overlap && chipFit.edgeW >= 36, 'EDGE chip should stay fully readable and not overlap IOL: ' + JSON.stringify(chipFit));
+    await evaluate(page, 'document.querySelector(\'#posChips button[data-pos=""]\').click()');
 
     // 1-round draft, needs pills, remaining inventory, add rounds
     await startDraft(page, 'DAL', 1);

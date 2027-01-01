@@ -25,7 +25,11 @@ s=s.replace('src="news-central.js"','src="/js/news-central.js"')
 extra='''<style>html,body{max-width:100%;overflow-x:clip}*,*::before,*::after{box-sizing:border-box}img,iframe,video,canvas{max-width:100%}.wrap{margin-left:auto;margin-right:auto}.sitefoot{max-width:1600px;margin:0 auto;padding:18px 14px 28px;text-align:center;color:#536578;font-size:13px;line-height:1.6}.sitefoot a{color:#10283e;font-weight:700}@media(max-width:768px){.wrap{width:100%;padding-left:8px;padding-right:8px}.masthead img{max-width:100%}.clockstrip,.toolbar,.settingsheet{max-width:100%}}</style>'''
 if '</head>' in s: s=s.replace('</head>',extra+'</head>',1)
 else: s=s.replace('<body>',extra+'<body>',1)
-foot='''<footer class="sitefoot"><nav><a href="/">Simulator</a> · <a href="/#news">Draft News</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></nav><div>DraftCaster is an independent fan simulator, not affiliated with the NFL or any team. Built by <a href="https://howboutwow.com/">How Bout Wow</a>.</div></footer><script src="/js/analytics.js" defer></script>'''
+foot='''<footer class="sitefoot"><nav><a href="/">Simulator</a> · <a href="/#news">Draft News</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/feedback/">Feedback</a></nav><div>DraftCaster is an independent fan simulator, not affiliated with the NFL or any team. Built by <a href="https://howboutwow.com/">How Bout Wow</a>.</div></footer><script src="/js/analytics.js" defer></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>'''
 s=s.replace('</body>',foot+'</body>')
 p.write_text(s)
 
@@ -44,21 +48,24 @@ s=s.replace("    } else if (openTake) {\n      $('story-' + openTake)?.scrollInt
 s=re.sub(r"    loadP = Promise\.all\(\[.*?\]\)\.then\(\(\[f, t\]\) => \{\n      feed = f;\n      takes = \{\};\n      \(t\.takes \|\| \[\]\)\.forEach\(x => \{ if \(x && x\.id && x\.confidence === 'confirmed_show_take'\) takes\[x\.id\] = x; \}\);\n      return feed;\n    \}\)", "    loadP = fetch(FEED_URL + '?v=2026-12-24', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('news_hub_feed.json HTTP ' + r.status); return r.json(); }).then(f => { feed = f; return feed; })", s, flags=re.S)
 # remove take click handlers if any
 s=re.sub(r".*data-take.*\n", "", s)
-s=s.replace('Newbair','DraftCaster Staff')
+s=s.replace('Newbair','NFL Draft News')  # bylines stripped below; no author replacement
 p.write_text(s)
 
 # feed clean
 p=root/'news/news_hub_feed.json'; d=json.loads(p.read_text())
 d.pop('newbear_db',None); d.pop('newbear_takes',None)
-d['disclosure']='DraftCaster Staff is an AI draft reporter for NFL DraftCaster. It aggregates and summarizes public reporting with links to every original source.'
-d['bio']='DraftCaster Staff is NFL DraftCaster News Central AI draft reporter. It reads the wire, tracks the board, and tells you what the news means for all 32 teams.'
+d.pop('reporter',None); d.pop('byline_format',None)
+d['disclosure']='NFL Draft News aggregates and summarizes public reporting with links to every original source.'
+d['bio']='Draft order, declarations, stock watch, College Football Playoff risers and all-star invites, with what the news means for all 32 teams and the DraftCaster board.'
 d['avatar']='/assets/nfl-draft-news-hero.jpg'
 for b in d.get('briefs',[]):
+    b.pop('byline',None)  # no draft news byline unless actual Newbear Lesniewski
     b.pop('newbear_take_ref',None)
     ctx=b.get('draft_context','')
     ctx=re.split(r'\s+(?:Newbear|fact-based / no verified Newbear)',ctx)[0].strip()
     b['draft_context']=ctx
 for b in d.get('blogs',[]):
+    b.pop('byline',None)
     b.pop('newbear_takes_cited',None)
     paras=[x for x in b.get('body_markdown','').split('\n\n') if 'Newbear' not in x and 'How Bout Wow' not in x and 'Noll Road' not in x]
     b['body_markdown']='\n\n'.join(paras)

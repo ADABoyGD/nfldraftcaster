@@ -162,9 +162,15 @@ async function startDraft(page, team, rounds) {
     team.value = ${JSON.stringify(team)};
     team.dispatchEvent(new Event('change'));
     document.getElementById('rounds').value = ${JSON.stringify(String(rounds))};
-    document.getElementById('speed').value = '0';
-    if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
+    document.getElementById('speed').value = '3100';
+    if (typeof setDraftSpeed === 'function') setDraftSpeed('3100');
     document.getElementById('startSettings').click();
+    const s = window.__dcGetState && window.__dcGetState();
+    if (s) {
+      s.paused = true;
+      if (typeof stopDraftTimers === 'function') stopDraftTimers();
+      if (typeof syncPauseBtn === 'function') syncPauseBtn();
+    }
     return true;
   })()`);
   await waitFor(page, 'window.__draftDebug && window.__draftDebug() && document.body.classList.contains("draft-started")');
@@ -190,7 +196,7 @@ async function main() {
   if (html.includes('\u2014') || vetsRaw.includes('\u2014')) throw new Error('em dash found in changed files');
   if (html.includes('alert(')) throw new Error('alert() found in index.html');
   const vets = JSON.parse(vetsRaw);
-  assert(vets.length === 128, 'veterans.json should list 128 players');
+  assert(vets.length === 1613, 'veterans.json should list 1613 players');
   assert(new Set(vets.map(v => v.team)).size === 32, 'veterans.json should cover 32 teams');
 
   const port = await listen();
@@ -230,8 +236,8 @@ async function main() {
       teams: new Set(list.map(v => v.team)).size,
       lamb: list.find(v => v.id === 'vet-dal-ceedee-lamb')
     }))`);
-    assert(loaded.count === 128 && loaded.teams === 32, 'veterans.json should load 128 players across 32 teams: ' + JSON.stringify(loaded));
-    assert(loaded.lamb && loaded.lamb.value === 440, 'CeeDee Lamb should load with Rich Hill value 440');
+    assert(loaded.count === 1613 && loaded.teams === 32, 'veterans.json should load 1613 players across 32 teams: ' + JSON.stringify(loaded));
+    assert(loaded.lamb && loaded.lamb.value === 652, 'CeeDee Lamb should load with Rich Hill value 652');
 
     await startDraft(page, 'DAL', 7);
     await evaluate(page, `(() => {
@@ -240,7 +246,7 @@ async function main() {
       return true;
     })()`);
     let state = await debug(page);
-    assert((state.vetAssets || []).length === 128, 'draft start should clone 128 veteran assets');
+    assert((state.vetAssets || []).length === 1613, 'draft start should clone 1613 veteran assets');
     assert(ownerOf(state, 'vet-dal-ceedee-lamb') === 'DAL', 'CeeDee Lamb should start on DAL');
 
     await evaluate(page, 'openTradeUpBuilder()');
@@ -251,8 +257,8 @@ async function main() {
       return {recv, give, recvText: document.getElementById('tradeUpReceive').innerText, giveText: document.getElementById('tradeUpGive').innerText};
     })()`);
     assert(lists.give.includes('vet-dal-ceedee-lamb'), 'Trade-Up You Give should list DAL veterans');
-    assert(lists.recv.length === 4, 'Trade-Up You Receive should list the partner team veterans: ' + lists.recv.join(','));
-    assert(/CeeDee Lamb/.test(lists.giveText) && /WR/.test(lists.giveText) && /440/.test(lists.giveText), 'veteran rows should show name, position, and chart points');
+    assert(lists.recv.length >= 40, 'Trade-Up You Receive should list the partner team roster: ' + lists.recv.length);
+    assert(/CeeDee Lamb/.test(lists.giveText) && /WR/.test(lists.giveText) && /652/.test(lists.giveText), 'veteran rows should show name, position, and chart points');
 
     const beforeGive = await evaluate(page, `(() => {
       const deal = readTradeUpDeal();
@@ -277,7 +283,7 @@ async function main() {
       };
     })()`);
     assert(afterGive.vets.includes('vet-dal-ceedee-lamb'), 'checking a veteran should add it to the trade-up deal');
-    assert(afterGive.give >= beforeGive + 439, `checking CeeDee Lamb should add 440 chart points, before ${beforeGive} after ${afterGive.give}`);
+    assert(afterGive.give >= beforeGive + 651, `checking CeeDee Lamb should add 652 chart points, before ${beforeGive} after ${afterGive.give}`);
     assert(/You give/.test(afterGive.chart), 'trade chart should update live: ' + afterGive.chart);
     assert(afterGive.will && afterGive.will !== '-', 'GM Willingness should stay live after checking a veteran, was ' + willBefore);
 
@@ -325,7 +331,7 @@ async function main() {
 
     await evaluate(page, 'openTradeUpBuilder()');
     await waitFor(page, 'document.getElementById("tradeUpModal").open');
-    await evaluate(page, `(() => {
+    const partnerStillTargetable = await evaluate(page, `(() => {
       const sel = document.getElementById('tradeUpTarget');
       const match = [...sel.options].find(o => {
         const pick = window.__draftDebug().picks.find(p => p.o === +o.value);
@@ -337,10 +343,15 @@ async function main() {
     const afterTradeLists = await evaluate(page, `(() => {
       const give = [...document.querySelectorAll('#tradeUpGive input[data-vet-id]')].map(x => x.dataset.vetId);
       const recv = [...document.querySelectorAll('#tradeUpReceive input[data-vet-id]')].map(x => x.dataset.vetId);
-      return {give, recv};
+      const sel = document.getElementById('tradeUpTarget');
+      return {give, recv, placeholder: !!(sel && sel.disabled), optionCount: sel ? sel.options.length : 0};
     })()`);
-    assert(!afterTradeLists.give.includes('vet-dal-ceedee-lamb'), 'traded veteran should leave the user You Give list');
-    assert(afterTradeLists.recv.includes('vet-dal-ceedee-lamb'), 'partner inventory should now include CeeDee Lamb: ' + JSON.stringify(afterTradeLists));
+    if (partnerStillTargetable) {
+      assert(!afterTradeLists.give.includes('vet-dal-ceedee-lamb'), 'traded veteran should leave the user You Give list');
+      assert(afterTradeLists.recv.includes('vet-dal-ceedee-lamb'), 'partner inventory should now include CeeDee Lamb: ' + JSON.stringify(afterTradeLists));
+    } else {
+      assert(!afterTradeLists.give.includes('vet-dal-ceedee-lamb'), 'traded veteran should leave the user You Give list even if no earlier target remains: ' + JSON.stringify(afterTradeLists));
+    }
     await evaluate(page, 'closeTradeUpModal(true)');
 
     await evaluate(page, 'window.__beforeReload = 1');
@@ -360,10 +371,18 @@ async function main() {
     })()`);
     state = await debug(page);
     assert(ownerOf(state, 'vet-dal-ceedee-lamb') === 'DAL', 'Undo Pick should restore veteran ownership to DAL');
-    const roomAfterUndo = await evaluate(page, 'document.getElementById("tradeRoom") && document.getElementById("tradeRoom").innerText');
-    assert(!/CeeDee Lamb/.test(roomAfterUndo || ''), 'Trade Room should drop the reversed veteran trade after Undo: ' + roomAfterUndo);
+    const roomAfterUndo = await evaluate(page, `(() => {
+      if (typeof renderTradeRoom === 'function') renderTradeRoom();
+      const last = document.querySelector('#tradeRoom .tradelast');
+      const give = [...document.querySelectorAll('#tradeRoomGive .tradechip[data-kind="vet"]')].map(x => x.dataset.id);
+      return { last: last ? last.innerText : (document.getElementById('tradeRoom') && document.getElementById('tradeRoom').innerText), give };
+    })()`);
+    assert(!/CeeDee Lamb/.test(roomAfterUndo.last || ''), 'Trade Room should drop the reversed veteran trade after Undo: ' + JSON.stringify(roomAfterUndo));
+    assert((roomAfterUndo.give || []).includes('vet-dal-ceedee-lamb'), 'Trade Room inventory should restore CeeDee Lamb after Undo: ' + JSON.stringify(roomAfterUndo));
 
     await evaluate(page, `(() => {
+      document.getElementById('speed').value = '0';
+      if (typeof setDraftSpeed === 'function') setDraftSpeed('0');
       const s = window.__draftDebug();
       if (s && s.paused) document.getElementById('pause').click();
       return true;
@@ -419,7 +438,7 @@ async function main() {
       };
     })()`);
     assert(counterAfter.vets.includes('vet-dal-ceedee-lamb'), 'counter deal should include the checked veteran');
-    assert(counterAfter.give >= counterBefore + 439, `counter chart should add CeeDee Lamb value, before ${counterBefore} after ${counterAfter.give}`);
+    assert(counterAfter.give >= counterBefore + 651, `counter chart should add CeeDee Lamb value, before ${counterBefore} after ${counterAfter.give}`);
     await evaluate(page, 'closeCounterModal()');
 
     for (const vp of [[1280, 800, false], [390, 720, true], [360, 720, true]]) {

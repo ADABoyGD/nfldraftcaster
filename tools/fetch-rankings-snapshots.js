@@ -194,9 +194,15 @@ async function loadLiveOrCache(url, cacheName) {
 }
 
 function existingSnapshot(id) {
-  const file = path.join(ROOT, 'data', 'snapshots', snapshotName(id));
-  if (!fs.existsSync(file)) return null;
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
+  const dir = path.join(ROOT, 'data', 'snapshots');
+  const exact = path.join(dir, snapshotName(id));
+  if (fs.existsSync(exact)) return JSON.parse(fs.readFileSync(exact, 'utf8'));
+  const previous = fs.readdirSync(dir)
+    .filter(name => name.startsWith(id + '-') && name.endsWith('.json'))
+    .sort()
+    .pop();
+  if (!previous) return null;
+  return JSON.parse(fs.readFileSync(path.join(dir, previous), 'utf8'));
 }
 
 async function main() {
@@ -240,8 +246,8 @@ async function main() {
       id: 'pfn-board',
       name: 'PFN 2027 big board, Cummings and Infante',
       url: 'https://www.profootballnetwork.com/nfl-draft-hq/big-board',
-      updated: '2026-12-14',
-      coverage: 'Top 340'
+      updated: '2026-12-27',
+      coverage: 'Top 385'
     }, parsePfn(info.text), info);
   }
   {
@@ -323,7 +329,7 @@ async function main() {
     if (md) {
       const players = parseMarkdownHeadings(md);
       if (players.length) {
-        await saveBoard(meta, players, { status: 'live', note: 'Readable article capture on Dec 25, 2026. Direct curl from this VM was blocked or empty.' });
+        await saveBoard(meta, players, { status: 'live', note: 'Readable article capture on Dec 27, 2026. Direct curl from this VM was blocked or empty.' });
         return;
       }
     }
