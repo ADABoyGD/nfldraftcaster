@@ -205,13 +205,17 @@ async function main() {
         thompsonInPool: names.includes('Jalen Thompson'),
         leavittInPool: names.includes('Sam Leavitt'),
         jeffersonInPool: names.includes('Jett Jefferson'),
+        harborInPool: names.includes('Nyck Harbor'),
+        wadeInPool: names.includes('Dylan Wade'),
+        pierreInPool: names.includes('Charles Pierre Jr.'),
+        duffInPool: names.includes('KJ Duff'),
         anthonyInPool: names.includes('Anthony Smith'),
         ticker: document.getElementById('dcTickerTrack') ? document.getElementById('dcTickerTrack').innerText : ''
       };
     })()`);
 
     assert(top.tracked === 552, 'tracked prospects != 552');
-    assert(top.pool === 517, 'draftPool != 517, got ' + top.pool);
+    assert(top.pool === 514, 'draftPool != 514, got ' + top.pool);
     assert(top.first === 'Jeremiah Smith', 'top of board is ' + top.first);
     assert(/Jeremiah Smith/.test(top.rows[0] || ''), 'Best Available first row is not Jeremiah Smith: ' + top.rows[0]);
     assert(top.pick4.team === 'NYJ' && top.pick4.orig === 'IND', 'pick 4 should be NYJ via IND, got ' + JSON.stringify(top.pick4));
@@ -228,7 +232,8 @@ async function main() {
     assert(top.pick241.team === 'MIA' && top.pick241.orig === 'NYG', 'pick 241 should be MIA via NYG');
     assert(top.pick242.team === 'PIT' && top.pick242.orig === 'PIT', 'pick 242 should be PIT');
     assert(!top.quincyInPool && !top.craverInPool && !top.pieperInPool && !top.lutmerInPool && !top.perryInPool && !top.williamsInPool && !top.thompsonInPool && !top.leavittInPool, 'returning/portal players leaked into draftPool');
-    assert(top.jeffersonInPool, 'Jett Jefferson missing from draftPool');
+    assert(!top.jeffersonInPool && !top.harborInPool && !top.wadeInPool && !top.pierreInPool, 'portal players leaked into draftPool');
+    assert(top.duffInPool, 'KJ Duff missing from draftPool');
     assert(top.anthonyInPool, 'Anthony Smith Minnesota EDGE missing from draftPool');
     await evaluate(page, `document.querySelector('.bestscroll').scrollIntoView({block:'start'}); document.querySelector('#board tr').scrollIntoView({block:'center'});`);
     await sleep(250);
@@ -253,7 +258,7 @@ async function main() {
     await evaluate(page, `document.getElementById('q').value = 'Jett Jefferson'; document.getElementById('q').dispatchEvent(new Event('input'));`);
     await sleep(200);
     const jeffersonSearch = await evaluate(page, `document.getElementById('board').innerText`);
-    assert(/Jett Jefferson/.test(jeffersonSearch) && /Mississippi State/.test(jeffersonSearch), 'Jett Jefferson missing from Best Available: ' + jeffersonSearch);
+    assert(/No matching prospects/.test(jeffersonSearch), 'Jett Jefferson still appears in Best Available: ' + jeffersonSearch);
 
     await evaluate(page, `document.getElementById('q').value = 'Anthony Smith'; document.getElementById('q').dispatchEvent(new Event('input'));`);
     await sleep(200);
@@ -281,7 +286,7 @@ async function main() {
     })`);
     assert(!mobile.overflowX, 'mobile horizontal overflow');
     assert(mobile.restart, 'mobile Restart control missing');
-    assert(mobile.pool === 517, 'mobile draftPool != 517');
+    assert(mobile.pool === 514, 'mobile draftPool != 514');
     await evaluate(page, `document.getElementById('startSettings').click()`);
     await waitFor(page, `document.body.classList.contains('draft-started')`);
     const started = await evaluate(page, `({
@@ -290,7 +295,7 @@ async function main() {
       quincy: draftPool().some(p => p.name === 'Quincy Rhodes Jr.')
     })`);
     assert(started.restartVisible, 'mobile Restart is clipped or missing after Start Draft');
-    assert(started.pool === 517 && !started.quincy, 'started draft pool still includes returning players');
+    assert(started.pool === 514 && !started.quincy, 'started draft pool still includes returning players');
     await screenshot(page, 'mobile_started_restart.png');
 
     page.close();
