@@ -211,7 +211,7 @@ async function main() {
     })()`);
 
     assert(top.tracked === 552, 'tracked prospects != 552');
-    assert(top.pool === 522, 'draftPool != 522, got ' + top.pool);
+    assert(top.pool === 520, 'draftPool != 520, got ' + top.pool);
     assert(top.first === 'Jeremiah Smith', 'top of board is ' + top.first);
     assert(/Jeremiah Smith/.test(top.rows[0] || ''), 'Best Available first row is not Jeremiah Smith: ' + top.rows[0]);
     assert(top.pick4.team === 'NYJ' && top.pick4.orig === 'IND', 'pick 4 should be NYJ via IND, got ' + JSON.stringify(top.pick4));
@@ -281,7 +281,7 @@ async function main() {
     })`);
     assert(!mobile.overflowX, 'mobile horizontal overflow');
     assert(mobile.restart, 'mobile Restart control missing');
-    assert(mobile.pool === 522, 'mobile draftPool != 522');
+    assert(mobile.pool === 520, 'mobile draftPool != 520');
     await evaluate(page, `document.getElementById('startSettings').click()`);
     await waitFor(page, `document.body.classList.contains('draft-started')`);
     const started = await evaluate(page, `({
@@ -290,7 +290,7 @@ async function main() {
       quincy: draftPool().some(p => p.name === 'Quincy Rhodes Jr.')
     })`);
     assert(started.restartVisible, 'mobile Restart is clipped or missing after Start Draft');
-    assert(started.pool === 522 && !started.quincy, 'started draft pool still includes returning players');
+    assert(started.pool === 520 && !started.quincy, 'started draft pool still includes returning players');
     await screenshot(page, 'mobile_started_restart.png');
 
     page.close();

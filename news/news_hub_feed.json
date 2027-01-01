@@ -2,7 +2,7 @@
   "hub": "NFL Draft News",
   "edition": "Dec. 31 Edition",
   "edition_date": "2026-12-31",
-  "generated_at": "2026-12-31T12:00:00-06:00",
+  "generated_at": "2026-12-31T18:01:28-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -17,10 +17,366 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 31 midday sweep (James Pearce Jr. release, Marcel Reed and Mazeo Bennett Jr. portal moves, Cody Sigler declaration, and Arch Manning draft decision) verified against ESPN, NFL Network, 247Sports, AL.com, Montgomery Advertiser, and On3.",
-    "verified_count": 5
+    "method": "Dec. 31 evening sweep (declarations, returns, portal moves, Sun Bowl and playoff updates, and Carson Wentz waiver) verified against ESPN, CBS Sports, NFL Network, On3, WKYT, KMIZ, UCLA Athletics, and Pro Football Rumors.",
+    "verified_count": 10
   },
   "briefs": [
+    {
+      "id": "2026-12-31-10",
+      "category": "Declaration",
+      "headline": "Jyaire Hill Just Took the Next Step Out of Michigan",
+      "source": "CBS Sports / Matt Zenitz",
+      "url": "https://x.com/mzenitz/status/2138781100461965451",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Michigan cornerback Jyaire Hill is entering the 2027 NFL Draft, his agents told CBS Sports' Matt Zenitz on Thursday. Hill, a redshirt junior, started three seasons for the Wolverines, and CBS reports that NFL scouts view him as an early-round prospect. The 6-foot-2 corner is No. 77 on the DraftCaster board.",
+      "prospects": [
+        "Jyaire Hill"
+      ],
+      "prospect_links": [
+        {
+          "name": "Jyaire Hill",
+          "consensus_rank": 77,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Jyaire Hill",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4918449.png",
+            "alt": "Jyaire Hill Michigan headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/mzenitz/status/2138781100461965451",
+            "author": "@mzenitz",
+            "caption": "Matt Zenitz reports Michigan cornerback Jyaire Hill is entering the NFL Draft."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-31-11",
+      "category": "Declaration",
+      "headline": "Kingston Lopa Just Made His Call on Next Season",
+      "source": "On3 / Hayes Fawcett",
+      "url": "https://x.com/Hayesfawcett3/status/2138749775059263749",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "California safety Kingston Lopa is forgoing his remaining eligibility and declaring for the 2027 NFL Draft, he told On3's Hayes Fawcett on Thursday. The redshirt sophomore finished the season with 58 tackles, five interceptions and three pass breakups, earning All-American and first-team All-ACC honors. Lopa is No. 55 on the DraftCaster board.",
+      "prospects": [
+        "Kingston Lopa"
+      ],
+      "prospect_links": [
+        {
+          "name": "Kingston Lopa",
+          "consensus_rank": 55,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Kingston Lopa",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5087950.png",
+            "alt": "Kingston Lopa California headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Hayesfawcett3/status/2138749775059263749",
+            "author": "@Hayesfawcett3",
+            "caption": "Hayes Fawcett reports Cal safety Kingston Lopa declared for the NFL Draft."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/Jordan_Reid/status/2138759446251868447"
+      ]
+    },
+    {
+      "id": "2026-12-31-12",
+      "category": "Portal",
+      "headline": "Houston's Star Receiver Is Eyeing a Different Home",
+      "source": "ESPN / Max Olson",
+      "url": "https://www.espn.com/college-football/story/_/id/50932422/houston-receiver-amare-thomas-plans-enter-transfer-portal",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Houston wide receiver Amare Thomas plans to enter the transfer portal, he told ESPN on Thursday. Thomas, a potential top-100 prospect in the 2027 NFL Draft, intends to explore transferring and could use his fifth year of eligibility. He led Houston this season with 73 catches for 971 yards and 10 touchdowns, and he has 3,044 career receiving yards across Houston and UAB. With Thomas headed toward the portal, DraftCaster has moved him out of its active 2027 draft pool.",
+      "prospects": [
+        "Amare Thomas"
+      ],
+      "prospect_links": [
+        {
+          "name": "Amare Thomas",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Amare Thomas",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5077060.png",
+            "alt": "Amare Thomas Houston headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/max_olson/status/2138747830957470022",
+            "author": "@max_olson",
+            "caption": "Max Olson reports Houston wide receiver Amare Thomas plans to enter the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/On3/status/2138743793826586993",
+        "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+      ]
+    },
+    {
+      "id": "2026-12-31-13",
+      "category": "Portal",
+      "headline": "Alabama and Virginia Could Lose These Standout Linemen",
+      "source": "On3 / ESPN",
+      "url": "https://x.com/Hayesfawcett3/status/2138780565730181322",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Alabama starting offensive tackle Jayvin James and Virginia edge rusher Matthew Fobbs-White plan to enter the transfer portal, according to reports Thursday. James told On3 he is entering the portal with one year of eligibility left after earning PFN first-team All-SEC honors in 2026. Fobbs-White, who previously played at Tulane and Baylor, led Virginia this season with 6.5 sacks and 11 tackles for loss. Fobbs-White is now out of DraftCaster's active 2027 draft pool, and James is not in DraftCaster's tracked draft database.",
+      "prospects": [
+        "Matthew Fobbs-White"
+      ],
+      "prospect_links": [
+        {
+          "name": "Matthew Fobbs-White",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Matthew Fobbs-White",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4918427.png",
+            "alt": "Matthew Fobbs-White Virginia headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Hayesfawcett3/status/2138780565730181322",
+            "author": "@Hayesfawcett3",
+            "caption": "Hayes Fawcett reports Alabama offensive tackle Jayvin James is entering the transfer portal."
+          },
+          {
+            "url": "https://x.com/max_olson/status/2138737679030272315",
+            "author": "@max_olson",
+            "caption": "Max Olson reports Virginia edge rusher Matthew Fobbs-White plans to enter the transfer portal."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-31-14",
+      "category": "Injury",
+      "headline": "CJ Carr Just Answered the Rumors About His Health",
+      "source": "ESPN",
+      "url": "https://www.espn.com/college-football/story/_/id/50933078/cj-carr-notre-dame-cfp-quarterfinal-iowa",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Notre Dame quarterback CJ Carr said Thursday he is \"100 percent\" physically ahead of Friday's College Football Playoff quarterfinal against Iowa. Carr and coach Marcus Freeman addressed rumors of a back injury, with Carr saying he has no restrictions and Freeman saying Carr had been practicing fully. Carr has thrown for 2,966 yards, 27 touchdowns and four interceptions this season. He is No. 7 on the DraftCaster board.",
+      "prospects": [
+        "CJ Carr"
+      ],
+      "prospect_links": [
+        {
+          "name": "CJ Carr",
+          "consensus_rank": 7,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "CJ Carr",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079369.png",
+            "alt": "CJ Carr Notre Dame headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-31-15",
+      "category": "Return",
+      "headline": "Iowa's Starting QB Is Not Ready to Leave the Hawkeyes",
+      "source": "ESPN",
+      "url": "https://www.espn.com/college-football/story/_/id/50932454/hank-brown-latest-starter-announce-return-iowa-27",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Iowa quarterback Hank Brown said Thursday that he will return to the Hawkeyes next season. Brown made the announcement ahead of Friday's College Football Playoff quarterfinal against Notre Dame, telling reporters, \"I'm definitely coming back.\" He is 10-1 as Iowa's starter this season, with 1,992 passing yards, 12 passing touchdowns and five interceptions. Brown is not in DraftCaster's tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "Hank Brown",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5089314.png",
+            "alt": "Hank Brown Iowa headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2026-12-31-16",
+      "category": "Declaration",
+      "headline": "Ty Bryant Had Another Year Left. He Chose Differently",
+      "source": "WKYT",
+      "url": "https://www.wkyt.com/2026/12/31/kentucky-defensive-back-ty-bryant-declares-2027-nfl-draft/",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Kentucky safety Ty Bryant declared for the 2027 NFL Draft on Thursday, ending his college career with one year of eligibility remaining. In Wednesday's 27-20 Music City Bowl loss to Penn State, Bryant had six tackles, an interception and a 42-yard fumble return for a touchdown. The Lexington native became a starter as a true freshman and tied for the SEC lead with four interceptions in 2025. Bryant is not in DraftCaster's tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "Ty Bryant",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4966262.png",
+            "alt": "Ty Bryant Kentucky headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.on3.com/sites/kentucky-wildcats/news/ty-bryant-2027-nfl-draft-kentucky-football/"
+      ]
+    },
+    {
+      "id": "2026-12-31-17",
+      "category": "Stock Watch",
+      "headline": "This UCLA Pass Rusher Made Life Miserable for SMU",
+      "source": "UCLA Athletics",
+      "url": "https://uclabruins.com/news/2026/12/31/no-15-ucla-sets-program-record-with-sun-bowl-romp",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "UCLA edge rusher Sahir West recorded three sacks, five tackles and a forced fumble as the No. 15 Bruins shut out SMU 30-0 in Thursday's Sun Bowl. UCLA's defense piled up seven sacks and held SMU to 139 yards from scrimmage as the Bruins finished with a program-record 11 wins. West is No. 128 on the DraftCaster board.",
+      "prospects": [
+        "Sahir West"
+      ],
+      "prospect_links": [
+        {
+          "name": "Sahir West",
+          "consensus_rank": 128,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Sahir West",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5197086.png",
+            "alt": "Sahir West UCLA headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      },
+      "also_verified": [
+        "https://apnews.com/article/smu-ucla-score-sun-bowl-954be74d7a988b4703592f269fdbe96a"
+      ]
+    },
+    {
+      "id": "2026-12-31-18",
+      "category": "Return",
+      "headline": "Missouri's Captain Made His Choice on the 2027 NFL Draft",
+      "source": "KMIZ / On3",
+      "url": "https://abc17news.com/sports/2026/12/31/mizzou-starting-safety-announces-return-for-2027-season/",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Missouri senior safety Santana Banner announced Thursday that he will pass on the 2027 NFL Draft and return to the Tigers for 2027. Banner, a team captain and second-team All-SEC selection, said he wants to finish his degree and continue leading at Missouri. The news came ahead of Missouri's Texas Bowl game against Baylor. Banner is not in DraftCaster's tracked draft database.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": [
+          {
+            "name": "Santana Banner",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5121688.png",
+            "alt": "Santana Banner Missouri headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.on3.com/sites/mizzou-today/news/mizzou-safety-santana-banner-to-return-for-third-year-with-the-tigers/"
+      ]
+    },
+    {
+      "id": "2026-12-31-19",
+      "category": "Stock Watch",
+      "headline": "The Vikings Had Four QBs. Now One Is Available",
+      "source": "ESPN / NFL Network",
+      "url": "https://www.espn.com/nfl/story/_/id/50931510/vikings-glut-qbs-waive-veteran-carson-wentz",
+      "published": "2026-12-31T18:01:28-06:00",
+      "event_date": "2026-12-31",
+      "brief": "The Minnesota Vikings waived quarterback Carson Wentz on Thursday to ease a crowded quarterback room. Kyler Murray and Max Brosmer will back up starter Kirk Cousins, and Wentz could return to Minnesota's practice squad if he clears waivers. Later Thursday, the New York Post's Paul Schwartz reported that the Giants will discuss bringing in Wentz as a backup to Jameis Winston. The Giants are looking for quarterback help after J.J. McCarthy fractured his thumb.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/RapSheet/status/2138706937252622703",
+            "author": "@RapSheet",
+            "caption": "Ian Rapoport reports the Vikings waived quarterback Carson Wentz."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/TomPelissero/status/2138706918151717158",
+        "https://www.profootballrumors.com/2026/12/giants-to-consider-adding-carson-wentz"
+      ]
+    },
     {
       "id": "2026-12-31-05",
       "category": "Stock Watch",
@@ -100,7 +456,7 @@
       "prospect_links": [
         {
           "name": "Cody Sigler",
-          "consensus_rank": 197,
+          "consensus_rank": 196,
           "on_board": true
         }
       ],
@@ -238,7 +594,7 @@
       "prospect_links": [
         {
           "name": "Wayshawn Parker",
-          "consensus_rank": 75,
+          "consensus_rank": 74,
           "on_board": true
         }
       ],
@@ -552,7 +908,7 @@
       "prospect_links": [
         {
           "name": "Rocco Becht",
-          "consensus_rank": 303,
+          "consensus_rank": 302,
           "on_board": true
         }
       ],
@@ -596,12 +952,12 @@
       "prospect_links": [
         {
           "name": "Byrum Brown",
-          "consensus_rank": 469,
+          "consensus_rank": 467,
           "on_board": true
         },
         {
           "name": "Rayshawn Pleasant",
-          "consensus_rank": 381,
+          "consensus_rank": 380,
           "on_board": true
         }
       ],
@@ -648,7 +1004,7 @@
       "prospect_links": [
         {
           "name": "J'Mond Tapp",
-          "consensus_rank": 193,
+          "consensus_rank": 192,
           "on_board": true
         }
       ],
@@ -715,7 +1071,7 @@
       "prospect_links": [
         {
           "name": "Dylan Raiola",
-          "consensus_rank": 445,
+          "consensus_rank": 443,
           "on_board": true
         }
       ],
@@ -761,12 +1117,12 @@
       "prospect_links": [
         {
           "name": "Jacarrius Peak",
-          "consensus_rank": 100,
+          "consensus_rank": 99,
           "on_board": true
         },
         {
           "name": "Jaden Craig",
-          "consensus_rank": 298,
+          "consensus_rank": 297,
           "on_board": true
         }
       ],
@@ -960,7 +1316,7 @@
       "prospect_links": [
         {
           "name": "Wayshawn Parker",
-          "consensus_rank": 75,
+          "consensus_rank": 74,
           "on_board": true
         }
       ],
@@ -1088,7 +1444,7 @@
       "prospect_links": [
         {
           "name": "DeSean Bishop",
-          "consensus_rank": 153,
+          "consensus_rank": 152,
           "on_board": true
         }
       ],
@@ -1480,7 +1836,7 @@
       "prospect_links": [
         {
           "name": "Conner Weigman",
-          "consensus_rank": 112,
+          "consensus_rank": 111,
           "on_board": true
         }
       ],
@@ -1626,7 +1982,7 @@
       "prospect_links": [
         {
           "name": "Mike Matthews",
-          "consensus_rank": 137,
+          "consensus_rank": 136,
           "on_board": true
         }
       ],
@@ -1670,7 +2026,7 @@
       "prospect_links": [
         {
           "name": "Arion Carter",
-          "consensus_rank": 142,
+          "consensus_rank": 141,
           "on_board": true
         }
       ],
@@ -1834,7 +2190,7 @@
       "prospect_links": [
         {
           "name": "Bray Hubbard",
-          "consensus_rank": 96,
+          "consensus_rank": 95,
           "on_board": true
         }
       ],
@@ -1884,7 +2240,7 @@
       "prospect_links": [
         {
           "name": "Brice Pollock",
-          "consensus_rank": 98,
+          "consensus_rank": 97,
           "on_board": true
         }
       ],
@@ -2159,7 +2515,7 @@
       "prospect_links": [
         {
           "name": "Drew Azzopardi",
-          "consensus_rank": 130,
+          "consensus_rank": 129,
           "on_board": true
         }
       ],
@@ -2638,7 +2994,7 @@
       "prospect_links": [
         {
           "name": "Lee Beebe Jr.",
-          "consensus_rank": 282,
+          "consensus_rank": 281,
           "on_board": true
         }
       ],
@@ -2727,7 +3083,7 @@
         },
         {
           "name": "Deshaun Lee",
-          "consensus_rank": 226,
+          "consensus_rank": 225,
           "on_board": true
         },
         {
@@ -2742,7 +3098,7 @@
         },
         {
           "name": "Dejuan Lane",
-          "consensus_rank": 257,
+          "consensus_rank": 256,
           "on_board": true
         }
       ],
@@ -2796,7 +3152,7 @@
         },
         {
           "name": "Luke Montgomery",
-          "consensus_rank": 86,
+          "consensus_rank": 85,
           "on_board": true
         },
         {
@@ -2848,7 +3204,7 @@
         },
         {
           "name": "Deshaun Lee",
-          "consensus_rank": 226,
+          "consensus_rank": 225,
           "on_board": true
         }
       ],
@@ -2918,7 +3274,7 @@
         },
         {
           "name": "Marquise Lightfoot",
-          "consensus_rank": 84,
+          "consensus_rank": 83,
           "on_board": true
         }
       ],
@@ -3252,7 +3608,7 @@
         },
         {
           "name": "Marquise Lightfoot",
-          "consensus_rank": 84,
+          "consensus_rank": 83,
           "on_board": true
         },
         {
