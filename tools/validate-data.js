@@ -24,7 +24,7 @@ const rankErrors = validateRanks(d.prospects);
 if (rankErrors.length) fail(rankErrors.join('; '));
 
 const excluded = sources.draftable_pool.dec25_excluded;
-if (excluded.length !== 33) fail('excluded list must contain 33 players, got ' + excluded.length);
+if (excluded.length !== 37) fail('excluded list must contain 37 players, got ' + excluded.length);
 for (const name of excluded) {
   const p = d.prospects.find(x => x.name === name);
   if (!p) fail('missing excluded prospect ' + name);
@@ -53,8 +53,17 @@ const robertsMs = d.prospects.find(p => p.slug === 'ben-roberts-michigan-state')
 const robertsTt = d.prospects.find(p => p.slug === 'ben-roberts');
 if (!robertsMs || robertsMs.school !== 'Michigan State' || robertsMs.position !== 'DT') fail('Michigan State DT Ben Roberts missing');
 if (!robertsTt || robertsTt.school !== 'Texas Tech' || robertsTt.position !== 'LB') fail('Texas Tech LB Ben Roberts missing');
-if (!jefferson || isOutOfDraft(jefferson)) fail('Jett Jefferson must stay draftable');
-if (!jefferson.draft_status || !/Decision pending/.test(jefferson.draft_status)) fail('Jett Jefferson must stay Decision pending');
+if (!jefferson || jefferson.draft_status !== 'Entering transfer portal (Dec 24, 2026)') fail('Jett Jefferson must be marked entering the transfer portal');
+const harbor = d.prospects.find(p => p.name === 'Nyck Harbor' && p.school === 'South Carolina');
+const wade = d.prospects.find(p => p.name === 'Dylan Wade' && p.school === 'UCF');
+const pierre = d.prospects.find(p => p.name === 'Charles Pierre Jr.' && p.school === 'South Dakota');
+if (!harbor || harbor.draft_status !== 'Entering transfer portal (Jan 1, 2027)') fail('Nyck Harbor must be marked entering the transfer portal');
+if (!wade || wade.draft_status !== 'Entering transfer portal (Dec 28, 2026)') fail('Dylan Wade must be marked entering the transfer portal');
+if (!pierre || pierre.draft_status !== 'Entering transfer portal (Dec 22, 2026)') fail('Charles Pierre Jr. must be marked entering the transfer portal');
+const duff = d.prospects.find(p => p.name === 'KJ Duff' && p.school === 'Rutgers');
+if (!duff || isOutOfDraft(duff) || duff.draft_status !== 'Declared (Jan 1, 2027)') fail('KJ Duff must stay draftable and marked Declared (Jan 1, 2027)');
+const raiola = d.prospects.find(p => p.name === 'Dylan Raiola' && p.school === 'Oregon');
+if (!raiola || isOutOfDraft(raiola) || !/Decision pending/.test(raiola.draft_status || '')) fail('Dylan Raiola must stay draftable and Decision pending');
 const azzopardi = d.prospects.find(p => p.name === 'Drew Azzopardi');
 if (!azzopardi || azzopardi.draft_status !== 'Declared (Dec 26, 2026)') fail('Drew Azzopardi must be marked Declared (Dec 26, 2026)');
 const anthony = d.prospects.find(p => p.name === 'Anthony Smith' && p.school === 'Minnesota' && p.position === 'EDGE');
@@ -65,7 +74,7 @@ const draftable = d.prospects.filter(p => !isOutOfDraft(p));
 if (draftable.length !== d.prospects.length - excluded.length) {
   fail('draftable pool ' + draftable.length + ' != tracked minus excluded ' + (d.prospects.length - excluded.length));
 }
-if (draftable.length !== 519) fail('draftable pool must be 519, got ' + draftable.length);
+if (draftable.length !== 515) fail('draftable pool must be 515, got ' + draftable.length);
 
 const orderSnapPath = sources.sources.find(x => x.id === 'tankathon-order').snapshot;
 if (fs.existsSync(orderSnapPath)) {

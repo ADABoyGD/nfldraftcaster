@@ -55,7 +55,7 @@ const day3 = data.prospects.filter(p => !isOutOfDraft(p) && p.consensus_rank >= 
 assert.ok(day3.filter(p => p.big_boards_counted >= 3).length >= 60, 'Day 3 ranks 101-200 should be driven by live deep boards');
 
 const excluded = sources.draftable_pool.dec25_excluded;
-assert.strictEqual(excluded.length, 33);
+assert.strictEqual(excluded.length, 37);
 for (const name of excluded) {
   const p = data.prospects.find(x => x.name === name);
   assert.ok(p, name + ' should remain in data.json');
@@ -70,13 +70,28 @@ assert.ok(excluded.includes('Sam Leavitt'));
 assert.ok(excluded.includes('Koron Hayward'));
 assert.ok(excluded.includes('Ian Strong'));
 assert.ok(excluded.includes('C.J. Baxter'));
-assert.ok(!excluded.includes('Jett Jefferson'));
+assert.ok(excluded.includes('Jett Jefferson'));
+assert.ok(excluded.includes('Nyck Harbor'));
+assert.ok(excluded.includes('Dylan Wade'));
+assert.ok(excluded.includes('Charles Pierre Jr.'));
 assert.strictEqual(data.prospects.find(p => p.name === 'Kade Pieper').draft_status, 'Returning to school (announced Dec 25, 2026)');
 assert.strictEqual(data.prospects.find(p => p.name === 'Zach Lutmer').draft_status, 'Returning to school (announced Dec 25, 2026)');
 assert.strictEqual(data.prospects.find(p => p.name === 'Drew Azzopardi').draft_status, 'Declared (Dec 26, 2026)');
 const jefferson = data.prospects.find(p => p.name === 'Jett Jefferson');
-assert.ok(jefferson && !isOutOfDraft(jefferson), 'Jett Jefferson must stay draftable');
-assert.match(jefferson.draft_status, /Decision pending/);
+assert.ok(jefferson && isOutOfDraft(jefferson), 'Jett Jefferson must be marked entering the transfer portal');
+assert.strictEqual(jefferson.draft_status, 'Entering transfer portal (Dec 24, 2026)');
+const harbor = data.prospects.find(p => p.name === 'Nyck Harbor' && p.school === 'South Carolina');
+assert.ok(harbor && isOutOfDraft(harbor), 'Nyck Harbor must be marked entering the transfer portal');
+const wade = data.prospects.find(p => p.name === 'Dylan Wade' && p.school === 'UCF');
+assert.ok(wade && isOutOfDraft(wade), 'Dylan Wade must be marked entering the transfer portal');
+const pierre = data.prospects.find(p => p.name === 'Charles Pierre Jr.' && p.school === 'South Dakota');
+assert.ok(pierre && isOutOfDraft(pierre), 'Charles Pierre Jr. must be marked entering the transfer portal');
+const duff = data.prospects.find(p => p.name === 'KJ Duff' && p.school === 'Rutgers');
+assert.ok(duff && !isOutOfDraft(duff), 'KJ Duff must stay draftable');
+assert.strictEqual(duff.draft_status, 'Declared (Jan 1, 2027)');
+const raiola = data.prospects.find(p => p.name === 'Dylan Raiola' && p.school === 'Oregon');
+assert.ok(raiola && !isOutOfDraft(raiola), 'Dylan Raiola must stay draftable');
+assert.match(raiola.draft_status, /Decision pending/);
 
 const anthony = data.prospects.find(p => p.name === 'Anthony Smith' && p.school === 'Minnesota');
 assert.ok(anthony && !isOutOfDraft(anthony), 'Minnesota EDGE Anthony Smith must stay draftable');
@@ -89,9 +104,9 @@ assert.ok(!html.includes('function draftPool(){return (D&&D.prospects||[]).slice
 const draftable = data.prospects.filter(p => !isOutOfDraft(p));
 assert.strictEqual(draftable.length, data.prospects.length - excluded.length);
 assert.deepStrictEqual(validateRanks(data.prospects), []);
-assert.strictEqual(draftable.length, 519);
-assert.ok(draftable.every(p => p.consensus_rank >= 1 && p.consensus_rank <= 519));
-assert.ok(data.prospects.filter(isOutOfDraft).every(p => p.consensus_rank >= 520));
+assert.strictEqual(draftable.length, 515);
+assert.ok(draftable.every(p => p.consensus_rank >= 1 && p.consensus_rank <= 515));
+assert.ok(data.prospects.filter(isOutOfDraft).every(p => p.consensus_rank >= 516));
 const beebe = data.prospects.find(p => p.name === 'Lee Beebe Jr.');
 assert.ok(beebe && isOutOfDraft(beebe), 'Lee Beebe Jr. must be marked returning to school');
 assert.strictEqual(beebe.draft_status, 'Returning to school (announced Dec 31, 2026)');
