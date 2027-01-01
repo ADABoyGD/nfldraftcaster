@@ -305,6 +305,25 @@ async function main() {
     await waitFor(page, 'document.getElementById("startSettings") && !document.getElementById("startSettings").disabled && document.getElementById("startSettings").textContent === "Start Draft" && typeof renderTradeRoom === "function"', 30000);
     await evaluate(page, 'window.__consoleErrors=[]; window.addEventListener("error", e => window.__consoleErrors.push(String(e.message||e.error||e)));');
 
+    await startDraft(page, 'SIM', 1);
+    await evaluate(page, 'document.getElementById("restartBtn").click()');
+    await waitFor(page, 'document.getElementById("startSettings") && !document.getElementById("startSettings").disabled && document.getElementById("startSettings").textContent === "Start Draft"');
+    await evaluate(page, `(() => {
+      const team = document.getElementById('team');
+      team.value = 'DAL';
+      team.dispatchEvent(new Event('change'));
+      return true;
+    })()`);
+    const afterSimAllRestart = await evaluate(page, `(() => {
+      const btn = document.getElementById('proposeBtn');
+      return {
+        team: document.getElementById('team').value,
+        simAll: document.body.classList.contains('sim-all'),
+        pointerEvents: btn ? getComputedStyle(btn).pointerEvents : null
+      };
+    })()`);
+    assert(afterSimAllRestart.team === 'DAL' && !afterSimAllRestart.simAll && afterSimAllRestart.pointerEvents !== 'none', 'after Sim All restart, selecting DAL should make Propose trade clickable: ' + JSON.stringify(afterSimAllRestart));
+
     await startDraft(page, 'DAL', 7);
     await waitUntilClockOrDone(page);
     await pauseDraft(page);
