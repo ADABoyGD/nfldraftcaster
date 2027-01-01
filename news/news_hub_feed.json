@@ -1,8 +1,8 @@
 {
   "hub": "NFL Draft News",
-  "edition": "Dec. 31 Edition",
-  "edition_date": "2026-12-31",
-  "generated_at": "2026-12-31T18:01:28-06:00",
+  "edition": "Jan. 1 Edition",
+  "edition_date": "2027-01-01",
+  "generated_at": "2027-01-01T07:05:00-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -17,10 +17,235 @@
     "Injury"
   ],
   "verification": {
-    "method": "Dec. 31 evening sweep (declarations, returns, portal moves, Sun Bowl and playoff updates, and Carson Wentz waiver) verified against ESPN, CBS Sports, NFL Network, On3, WKYT, KMIZ, UCLA Athletics, and Pro Football Rumors.",
-    "verified_count": 10
+    "method": "Jan. 1 morning sweep (Echoles declaration, LJ Martin NFL plans, Lee Beebe Jr. return, Las Vegas Bowl, and post-TNF Tankathon order) verified against Clarion Ledger, KSL Sports, Deseret News, On3, ESPN, AP, and Tankathon.",
+    "verified_count": 5
   },
   "briefs": [
+    {
+      "id": "2027-01-01-01",
+      "category": "Declaration",
+      "headline": "Ole Miss Just Lost a First-Round Name After Vegas",
+      "source": "Clarion Ledger",
+      "url": "https://www.clarionledger.com/story/sports/college/ole-miss/2027/01/01/will-echoles-nfl-draft-2027-ole-miss-football/93151879007/",
+      "published": "2027-01-01T07:05:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Ole Miss defensive lineman Will Echoles declared for the 2027 NFL Draft on Thursday after the Rebels beat USC 35-24 in the Las Vegas Bowl. Echoles announced the decision on Instagram. The 6-foot-3, 315-pound junior earned All-SEC second-team honors with 7.5 tackles for loss and 3.5 sacks. He is No. 16 on the DraftCaster board.",
+      "prospects": [
+        "Will Echoles"
+      ],
+      "prospect_links": [
+        {
+          "name": "Will Echoles",
+          "consensus_rank": 16,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Will Echoles",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5218778.png",
+            "alt": "Will Echoles Ole Miss headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.hattiesburgamerican.com/story/sports/college/ole-miss/2027/01/01/will-echoles-nfl-draft-2027-ole-miss-football/93151879007/"
+      ]
+    },
+    {
+      "id": "2027-01-01-02",
+      "category": "Declaration Watch",
+      "headline": "BYU's Lead Back Just Made His NFL Plans Clear",
+      "source": "KSL Sports / Deseret News",
+      "url": "https://www.deseret.com/sports/2026/12/31/lj-martin-declaring-nfl-draft-tre-alexander-remaining-at-byu/",
+      "published": "2027-01-01T07:05:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "BYU running back LJ Martin told KSL Sports at Peach Bowl media day that his plan to enter the NFL is pretty much set in stone. Martin could have used a fifth year of eligibility, but said there is not much he could improve by coming back another year. He has 3,239 career rushing yards and 33 total touchdowns. He is No. 94 on the DraftCaster board, and BYU plays Georgia on Friday.",
+      "prospects": [
+        "LJ Martin"
+      ],
+      "prospect_links": [
+        {
+          "name": "LJ Martin",
+          "consensus_rank": 94,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "LJ Martin",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4918126.png",
+            "alt": "LJ Martin BYU headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/kslsports/status/2138711301224559021",
+            "author": "@kslsports",
+            "caption": "KSL Sports reports BYU running back LJ Martin is NFL-bound after the Peach Bowl."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://universe.byu.edu/sports/byus-lj-martin-to-nfl-pretty-much-set-in-stone"
+      ]
+    },
+    {
+      "id": "2027-01-01-03",
+      "category": "Return",
+      "headline": "Indiana's Top Rusher Is Not Leaving Bloomington",
+      "source": "On3 / Pete Nakos",
+      "url": "https://www.on3.com/news/lee-beebe-jr-signs-deal-to-return-to-indiana-for-2027-season/",
+      "published": "2027-01-01T07:05:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Indiana running back Lee Beebe Jr. has re-signed with the Hoosiers for 2027, On3's Pete Nakos reported Thursday. Beebe led the Big Ten with 1,093 rushing yards and scored six touchdowns, and he had accepted a Senior Bowl invite before choosing to return. DraftCaster has moved him out of the active 2027 draft pool.",
+      "prospects": [
+        "Lee Beebe Jr."
+      ],
+      "prospect_links": [
+        {
+          "name": "Lee Beebe Jr.",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Lee Beebe Jr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5091725.png",
+            "alt": "Lee Beebe Jr. Indiana headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteNakos/status/2138708269195575691",
+            "author": "@PeteNakos",
+            "caption": "Pete Nakos reports Indiana running back Lee Beebe Jr. has re-signed with the Hoosiers for 2027."
+          },
+          {
+            "url": "https://x.com/On3/status/2138708054031954059",
+            "author": "@On3",
+            "caption": "On3 reports Indiana RB Lee Beebe Jr. will return in 2027 after 1,093 rushing yards and six touchdowns."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2027-01-01-04",
+      "category": "Stock Watch",
+      "headline": "A Hurt Ole Miss QB Just Closed His Career Loud",
+      "source": "ESPN / AP",
+      "url": "https://www.espn.com/college-football/recap/_/gameId/401874430",
+      "published": "2027-01-01T07:05:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Trinidad Chambliss threw for 345 yards and three touchdowns as Ole Miss beat USC 35-24 in Thursday's Las Vegas Bowl. Chambliss played through a lower-back strain and said sitting out was never a consideration. Deuce Alexander caught six passes for a career-high 164 yards, including a 75-yard touchdown. Chambliss is No. 33 on the DraftCaster board, and Alexander is No. 63.",
+      "prospects": [
+        "Trinidad Chambliss",
+        "Deuce Alexander"
+      ],
+      "prospect_links": [
+        {
+          "name": "Trinidad Chambliss",
+          "consensus_rank": 33,
+          "on_board": true
+        },
+        {
+          "name": "Deuce Alexander",
+          "consensus_rank": 63,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Trinidad Chambliss",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4911529.png",
+            "alt": "Trinidad Chambliss Ole Miss headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Deuce Alexander",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5152158.png",
+            "alt": "Deuce Alexander Ole Miss headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/On3/status/2138794174216388872",
+            "author": "@On3",
+            "caption": "On3 reports Ole Miss beat USC 35-24 in the Las Vegas Bowl."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=aExfoUmUkbQ",
+            "title": "345 passing yards and 3 TDs for Trinidad Chambliss vs. USC",
+            "channel": "ESPN"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=Wta53SojHp4",
+            "title": "HIGHLIGHTS: Football vs. USC (Las Vegas Bowl) (12-31-2026)",
+            "channel": "Ole Miss Rebels"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://www.clarionledger.com/story/sports/college/ole-miss/2026/12/31/trinidad-chambliss-injury-ole-miss-football-las-vegas-bowl/93287440007/",
+        "https://olemisssports.com/news/2026/12/31/football-postgame-notes-vs-usc"
+      ]
+    },
+    {
+      "id": "2027-01-01-05",
+      "category": "Draft Order",
+      "headline": "One Thursday Night Win Just Flipped Two Draft Slots",
+      "source": "ESPN / Tankathon",
+      "url": "https://www.espn.com/nfl/story/_/id/50931670",
+      "published": "2027-01-01T07:05:00-06:00",
+      "event_date": "2026-12-31",
+      "brief": "Cincinnati beat Baltimore 37-30 in overtime Thursday night to clinch the AFC North. The win moved the Bengals to 11-5 and dropped them behind Minnesota in the 2027 draft order. Minnesota now holds No. 25 and Cincinnati holds No. 26, with matching swaps later in the draft. Baltimore stays at No. 10 after falling to 5-10-1. DraftCaster synced the full 7-round Tankathon order and kept Dallas's Round 7 pick via New England at No. 240.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2138860690475532380",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reports the Bengals clinched the AFC North with a win over the Ravens."
+          },
+          {
+            "url": "https://x.com/RapSheet/status/2138857696040272269",
+            "author": "@RapSheet",
+            "caption": "Ian Rapoport reports the Bengals are AFC North champions."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.tankathon.com/nfl/full-draft"
+      ]
+    },
     {
       "id": "2026-12-31-10",
       "category": "Declaration",
@@ -908,7 +1133,7 @@
       "prospect_links": [
         {
           "name": "Rocco Becht",
-          "consensus_rank": 302,
+          "consensus_rank": 301,
           "on_board": true
         }
       ],
@@ -952,12 +1177,12 @@
       "prospect_links": [
         {
           "name": "Byrum Brown",
-          "consensus_rank": 467,
+          "consensus_rank": 466,
           "on_board": true
         },
         {
           "name": "Rayshawn Pleasant",
-          "consensus_rank": 380,
+          "consensus_rank": 379,
           "on_board": true
         }
       ],
@@ -1071,7 +1296,7 @@
       "prospect_links": [
         {
           "name": "Dylan Raiola",
-          "consensus_rank": 443,
+          "consensus_rank": 442,
           "on_board": true
         }
       ],
@@ -1122,7 +1347,7 @@
         },
         {
           "name": "Jaden Craig",
-          "consensus_rank": 297,
+          "consensus_rank": 296,
           "on_board": true
         }
       ],
@@ -2994,8 +3219,8 @@
       "prospect_links": [
         {
           "name": "Lee Beebe Jr.",
-          "consensus_rank": 281,
-          "on_board": true
+          "consensus_rank": null,
+          "on_board": false
         }
       ],
       "embeds": {
