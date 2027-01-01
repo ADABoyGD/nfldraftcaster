@@ -24,7 +24,7 @@ const rankErrors = validateRanks(d.prospects);
 if (rankErrors.length) fail(rankErrors.join('; '));
 
 const excluded = sources.draftable_pool.dec25_excluded;
-if (excluded.length !== 33) fail('excluded list must contain 33 players, got ' + excluded.length);
+if (excluded.length !== 35) fail('excluded list must contain 35 players, got ' + excluded.length);
 for (const name of excluded) {
   const p = d.prospects.find(x => x.name === name);
   if (!p) fail('missing excluded prospect ' + name);
@@ -65,7 +65,7 @@ const draftable = d.prospects.filter(p => !isOutOfDraft(p));
 if (draftable.length !== d.prospects.length - excluded.length) {
   fail('draftable pool ' + draftable.length + ' != tracked minus excluded ' + (d.prospects.length - excluded.length));
 }
-if (draftable.length !== 519) fail('draftable pool must be 519, got ' + draftable.length);
+if (draftable.length !== 517) fail('draftable pool must be 517, got ' + draftable.length);
 
 const orderSnapPath = sources.sources.find(x => x.id === 'tankathon-order').snapshot;
 if (fs.existsSync(orderSnapPath)) {
