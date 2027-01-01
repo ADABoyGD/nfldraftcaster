@@ -103,8 +103,8 @@ assert.ok(html.includes('displayedPickGrade(x)'), 'Haul, copy, export, and My Pi
 
 const veltkamp = data.prospects.find(p => p.name === 'Caden Veltkamp');
 assert.ok(veltkamp, 'Caden Veltkamp missing from data.json');
-assert.strictEqual(veltkamp.consensus_rank, 374);
-assert.strictEqual(veltkamp.expected_draft_slot, 374);
+assert.strictEqual(veltkamp.consensus_rank, 373);
+assert.strictEqual(veltkamp.expected_draft_slot, 373);
 const veltkampPick = (data.picks || []).find(p => p.o === 240);
 assert.ok(veltkampPick && veltkampPick.r === 7, 'Pick 240 should be Round 7 on the current order');
 const veltkampScore = pickScore(240, veltkamp, 0, { bpa: 8, needTier: '', round: veltkampPick.r });

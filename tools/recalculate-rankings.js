@@ -41,16 +41,16 @@ function applyOrder(data, snapshot) {
 function updateBoardMeta(data, sources, before, draftable) {
   const { risers, fallers } = movementLists(before, draftable);
   const held = data.prospects.filter(isOutOfDraft).length;
-  data.updated = 'Dec 31, 2026';
+  data.updated = 'Jan 1, 2027';
   data.board_meta = data.board_meta || {};
-  data.board_meta.updated_label = 'Dec 31, 2026 (4-Tier Recalc)';
+  data.board_meta.updated_label = 'Jan 1, 2027 (4-Tier Recalc)';
   data.board_meta.cycle = 'Pre-Combine Twice-Weekly';
-  data.board_meta.headline = 'Dec 31 evening update: Kingston Lopa and Jyaire Hill declare for the 2027 NFL Draft, Amare Thomas and Matthew Fobbs-White plan portal moves, and Sahir West records three sacks in the Sun Bowl. consensus_rank stays the 4-tier talent board and expected_draft_slot stays mock-driven.';
+  data.board_meta.headline = 'Jan 1 morning update: Will Echoles declares, LJ Martin signals the NFL, Lee Beebe Jr. returns to Indiana, Trinidad Chambliss stars in the Las Vegas Bowl, and Minnesota moves ahead of Cincinnati after Thursday night. consensus_rank stays the 4-tier talent board and expected_draft_slot stays mock-driven.';
   data.board_meta.top_risers = risers;
   data.board_meta.top_fallers = fallers;
   data.board_meta.sources_note = 'consensus_rank is rebuilt by tools/recalculate-rankings.js from data/sources.json. Tier 1 and Tier 2 talent boards set the board. expected_draft_slot is computed separately from the MDDB consensus mock, MDDB consensus board, and latest Tier 1 and Tier 2 analyst mocks. Tankathon is order only. Tier 3 sources are single-job only. Tier 4 sources stay dropped.';
   data.board_meta.methodology_note = 'consensus_rank = weighted average of available Tier 1 and Tier 2 boards, re-normalized over the boards that rank each player, then thin-sample damping: shrunk = (n / (n + 6)) * raw + (1 - n / (n + 6)) * prior. expected_draft_slot = 55% MDDB consensus mock + 20% MDDB consensus board + 25% latest Tier 1 and Tier 2 analyst mocks, re-normalized over the slot inputs that exist for each player. Draftable ranks are contiguous 1..N.';
-  data.board_meta.order_note = 'Full 7-round order follows live Tankathon as of Dec 30, 2026: MIA 1, TEN 2, LAC 3, NYJ via IND 4, PHI 5, ARI 6, ATL 7, NYJ via DAL 8, NO 9, BAL 10, TB 12, CLE 16, CLE via LAR 17, DAL via GB 18, NYG 20, PIT 21, CAR 22, PHI via JAX 27, DET 28, TEN via CHI 30, SF 31, BUF 32. Dallas also holds Round 7 No. 240 via NE from the Aug. 30, 2026 Nathan Thomas trade, which Tankathon still lists as HOU.';
+  data.board_meta.order_note = 'Full 7-round order follows live Tankathon as of Jan 1, 2027: MIA 1, TEN 2, LAC 3, NYJ via IND 4, PHI 5, ARI 6, ATL 7, NYJ via DAL 8, NO 9, BAL 10, MIN 25, CIN 26, PHI via JAX 27, DET 28, TEN via CHI 30, SF 31, BUF 32. Dallas also holds Round 7 No. 240 via NE from the Aug. 30, 2026 Nathan Thomas trade, which Tankathon still lists as HOU.';
   data.board_meta.pool_note = `${draftable.length} draftable prospects. ${held} returning or transfer-portal players stay in data.json and are excluded from draftPool().`;
   data.board_meta.sources_updated = sources.updated;
 }
