@@ -1,8 +1,8 @@
 {
   "hub": "NFL Draft News",
-  "edition": "Jan. 1 Edition",
-  "edition_date": "2027-01-01",
-  "generated_at": "2027-01-01T18:04:31-06:00",
+  "edition": "Jan. 2 Edition",
+  "edition_date": "2027-01-02",
+  "generated_at": "2027-01-02T06:57:05-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -17,10 +17,218 @@
     "Injury"
   ],
   "verification": {
-    "method": "Jan. 1 evening sweep (Notre Dame Cotton Bowl, four NFL Draft declarations, three portal moves, Devin McCuin return, Trevor Lauck decision watch, Brauntae Johnson injury scare, and Wentz and Pearce waiver updates) verified against official Notre Dame Athletics, ESPN, NFL Network, On3, NY Post, WVLT, RotoWire, and local reports.",
-    "verified_count": 11
+    "method": "Jan. 2 morning sweep (Georgia Peach Bowl win, Elijah Griffin injury, Jabari Mack declaration, and Takari Hickle portal move) verified against official Georgia Athletics, ESPN, 247Sports, and OregonLive reports.",
+    "verified_count": 4
   },
   "briefs": [
+    {
+      "id": "2027-01-02-01",
+      "category": "CFP",
+      "headline": "Georgia Finally Broke Its Playoff Quarterfinal Jinx",
+      "source": "Georgia Athletics / ESPN",
+      "url": "https://georgiadogs.com/news/2027/1/1/football-postgame-note-georgia-vs-byu",
+      "published": "2027-01-02T06:57:05-06:00",
+      "event_date": "2027-01-01",
+      "brief": "No. 1 Georgia beat No. 8 BYU 31-15 in Friday's Peach Bowl to reach the College Football Playoff semifinals, ending a run of two straight quarterfinal exits. Gunner Stockton was named offensive MVP after throwing for 167 yards and two touchdowns, and KJ Bolden led the Bulldogs with eight tackles. Georgia held BYU to 257 yards of offense and will face Texas or Wake Forest in the Jan. 14 Orange Bowl.",
+      "prospects": [
+        "Gunner Stockton",
+        "KJ Bolden",
+        "Ellis Robinson IV",
+        "Nate Frazier"
+      ],
+      "prospect_links": [
+        {
+          "name": "Gunner Stockton",
+          "consensus_rank": 177,
+          "on_board": true
+        },
+        {
+          "name": "KJ Bolden",
+          "consensus_rank": 26,
+          "on_board": true
+        },
+        {
+          "name": "Ellis Robinson IV",
+          "consensus_rank": 13,
+          "on_board": true
+        },
+        {
+          "name": "Nate Frazier",
+          "consensus_rank": 113,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Gunner Stockton",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4685578.png",
+            "alt": "Gunner Stockton Georgia headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "KJ Bolden",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079334.png",
+            "alt": "KJ Bolden Georgia headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Ellis Robinson IV",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079698.png",
+            "alt": "Ellis Robinson IV Georgia headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Nate Frazier",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5084047.png",
+            "alt": "Nate Frazier Georgia headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/247Sports/status/2139156109743321584",
+            "author": "@247Sports",
+            "caption": "247Sports reports Georgia's Peach Bowl win over BYU and its advance to the Orange Bowl."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=zAuLY3gcp_U",
+            "title": "CFP Quarterfinal: BYU Cougars vs. Georgia Bulldogs | Full Game Highlights | ESPN College Football",
+            "channel": "ESPN College Football"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://www.espn.com/college-football/story/_/id/50941876/gunner-stockton-no-1-georgia-rout-byu-reach-cfp-semis"
+      ]
+    },
+    {
+      "id": "2027-01-02-02",
+      "category": "Injury",
+      "headline": "Georgia's Big Playoff Win Came With a Heavy Loss",
+      "source": "ESPN",
+      "url": "https://www.espn.com/college-football/story/_/id/50942123/sources-georgia-elijah-griffin-suffers-season-ending-injury",
+      "published": "2027-01-02T06:57:05-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Georgia defensive lineman Elijah Griffin likely suffered a season-ending lower-body injury in Friday's 31-15 Peach Bowl win over BYU, ESPN sources told Pete Thamel. The sophomore was carted off in the third quarter and later left the locker room on crutches with a brace on his right leg. Griffin has 28 tackles and two sacks this season and is set to undergo further testing. He is not currently on DraftCaster's tracked board.",
+      "prospects": [
+        "Elijah Griffin"
+      ],
+      "prospect_links": [
+        {
+          "name": "Elijah Griffin",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Elijah Griffin",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5141464.png",
+            "alt": "Elijah Griffin Georgia headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2139165007212601445",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel reports the preliminary read on Elijah Griffin's injury."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2027-01-02-03",
+      "category": "Declaration",
+      "headline": "Louisville Got This Corner Back. Now He Is Moving On",
+      "source": "247Sports",
+      "url": "https://247sports.com/college/louisville/article/louisville-football-transfer-portal-headquarters-2027-tracker-news-and-updates-294205835/",
+      "published": "2027-01-02T06:57:05-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Louisville cornerback Jabari Mack announced Friday night that he is declaring for the 2027 NFL Draft, ending a college career that included three seasons at Jacksonville State and two at Louisville. Mack had regained his eligibility on Dec. 23 after a legal battle with the NCAA, which allowed him to play in the Gator Bowl. He recorded 29 tackles, four pass breakups, two interceptions and a fumble recovery during the 2026 regular season.",
+      "prospects": [
+        "Jabari Mack"
+      ],
+      "prospect_links": [
+        {
+          "name": "Jabari Mack",
+          "consensus_rank": 169,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Jabari Mack",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4917353.png",
+            "alt": "Jabari Mack Louisville headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/247Louisville/status/2139189158383870424",
+            "author": "@247Louisville",
+            "caption": "247Sports Louisville reports Jabari Mack declared for the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2027-01-02-04",
+      "category": "Portal",
+      "headline": "This Conference's Top Defender Is Shopping Around",
+      "source": "ESPN",
+      "url": "https://x.com/PeteThamel/status/2139193280336130409",
+      "published": "2027-01-02T06:57:05-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Oregon State edge rusher Takari Hickle, the Pac-12 Defensive Player of the Year, is entering the transfer portal, his agency told ESPN's Pete Thamel on Friday. Hickle led the Pac-12 with 17 tackles for loss and tied for the league lead with nine sacks. He has one year of college eligibility remaining and is not currently on DraftCaster's tracked board.",
+      "prospects": [
+        "Takari Hickle"
+      ],
+      "prospect_links": [
+        {
+          "name": "Takari Hickle",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Takari Hickle",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4872750.png",
+            "alt": "Takari Hickle Oregon State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/PeteThamel/status/2139193280336130409",
+            "author": "@PeteThamel",
+            "caption": "Pete Thamel reports Takari Hickle is entering the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.oregonlive.com/beavers/2027/01/pac-12-defensive-player-of-the-year-takari-hickle-transferring-from-oregon-state.html"
+      ]
+    },
     {
       "id": "2027-01-01-13",
       "category": "CFP",
