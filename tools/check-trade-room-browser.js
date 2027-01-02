@@ -440,12 +440,17 @@ async function main() {
       summary: document.getElementById('dcSummary').textContent,
       picks: document.getElementById('dcPickGrades') && document.getElementById('dcPickGrades').innerText,
       capital: document.getElementById('dcFutureCapital') && document.getElementById('dcFutureCapital').innerText,
-      haul: (window.__draftDebug().haul || []).length
+      trades: document.getElementById('dcTrades') && document.getElementById('dcTrades').innerText,
+      tradesHidden: !!(document.getElementById('dcTrades') && document.getElementById('dcTrades').hidden),
+      haul: (window.__draftDebug().haul || []).length,
+      userTrades: (window.__draftDebug().userTrades || []).slice()
     }))()`);
     assert(/^[ABCDF]/.test(recap.grade || ''), 'End-of-draft screen should show an overall grade: ' + recap.grade);
     assert(/Pick-by-Pick Grades/.test(recap.picks || ''), 'End-of-draft screen should show pick-by-pick grades: ' + recap.picks);
     assert(recap.haul >= 1 && (recap.picks.match(/R\d #\d+/g) || []).length >= recap.haul, 'every drafted player should have a pick grade row: ' + recap.picks);
     assert(/2028 Picks Picked Up/.test(recap.capital || ''), 'End-of-draft screen should list 2028 picks picked up: ' + recap.capital);
+    assert(!recap.tradesHidden && /Your trades/.test(recap.trades || ''), 'End-of-draft recap should list accepted user trades: ' + recap.trades);
+    assert((recap.userTrades || []).length >= 1 && recap.userTrades.every(line => (recap.trades || '').includes(line)), 'End-of-draft recap should name every accepted trade: ' + JSON.stringify({ trades: recap.trades, userTrades: recap.userTrades }));
     const futAsset = (await debug(page)).futureAssets.find(a => a.id === recapFut);
     if (futAsset && futAsset.owner === 'DAL') {
       assert(new RegExp('2028 R' + futAsset.round + ' \\(via ' + futAsset.orig + '\\)').test(recap.capital), 'acquired 2028 pick should be named on the recap: ' + recap.capital);
@@ -456,9 +461,12 @@ async function main() {
     await waitFor(page, 'document.getElementById("recapModal").open');
     const modal = await evaluate(page, `({
       picks: document.getElementById('recapPickGrades').innerText,
-      capital: document.getElementById('recapFutureCapital').innerText
+      capital: document.getElementById('recapFutureCapital').innerText,
+      trades: document.getElementById('recapTrades') && document.getElementById('recapTrades').innerText,
+      userTrades: (window.__draftDebug().userTrades || []).slice()
     })`);
     assert(/Pick-by-Pick Grades/.test(modal.picks) && /2028/.test(modal.capital), 'Share/Recap modal should include pick grades and 2028 capital');
+    assert(/Your trades/.test(modal.trades || '') && (modal.userTrades || []).every(line => (modal.trades || '').includes(line)), 'Share/Recap modal should list accepted trades: ' + JSON.stringify(modal));
     await evaluate(page, 'document.getElementById("closeRecapModal").click()');
 
     await setViewport(page, 375, 720, true);
@@ -472,6 +480,7 @@ async function main() {
     })()`);
     assert(mobileRecap.right <= mobileRecap.width + 1, 'End-of-draft recap should not clip at 375px: ' + JSON.stringify(mobileRecap));
     assert(/Pick-by-Pick Grades/.test(mobileRecap.text) && /2028 Picks Picked Up/.test(mobileRecap.text), 'mobile recap should keep pick grades and 2028 picks visible');
+    assert(/Your trades/.test(mobileRecap.text), 'mobile recap should keep accepted trades visible: ' + mobileRecap.text);
     await screenshot(page, 'end-of-draft-grade-recap-375.png');
 
     const cons = await evaluate(page, 'window.__consoleErrors || []');

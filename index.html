@@ -1648,7 +1648,7 @@ body.sim-all .gradecard,body.sim-all .draftcomplete .dcgrade{display:none!import
 </section>
 <section class="lobbylive" id="lobbyLiveBar" hidden aria-live="polite"><div id="lobbyLiveText">Multiplayer lobby</div><button type="button" id="leaveLobbyBtn">Leave Lobby</button></section>
 <section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick any of the 32 teams. The war room is yours.</div><div id="intel" class="small"></div><button type="button" id="pause" hidden disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" hidden aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" hidden style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
-<section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dctopdl" id="dcTopDownloads"><button type="button" id="downloadRecapPngLand">Download Recap PNG</button><button type="button" id="downloadRound1LandBtn" hidden>Round 1</button><button type="button" id="downloadRound2LandBtn" hidden>Round 2</button></div><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="verdictbox" id="verdictBox"><div class="lbl">OUR VERDICT</div><p id="verdictText">Our verdict lands as soon as the last pick is in.</p></div><div class="dchaul" id="dcHaul" hidden></div><div class="dcrecapgrid"><div class="dcpickgrades" id="dcPickGrades"></div><div class="dcfuturecapital" id="dcFutureCapital"></div></div><div class="dcactions"><button type="button" id="downloadRound1Btn">Download Round 1 (PNG)</button><button type="button" id="copyRound1Btn">Copy Round 1 Text</button><button type="button" id="downloadRound2Btn" hidden>Download Round 2 (PNG)</button><button type="button" id="copyRound2Btn" hidden>Copy Round 2 Text</button><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" id="shareRecapBtn">Share Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div><div class="addrounds" id="dcAddRounds" hidden><button type="button" id="dcAddOneRound">Add 1 Round</button><button type="button" id="dcAddToRound7">Continue through Round 7</button></div><p class="inlinestatus" id="shareStatus" aria-live="polite"></p><p class="inlinestatus" id="adpCompleteStatus" aria-live="polite"></p></section>
+<section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dctopdl" id="dcTopDownloads"><button type="button" id="downloadRecapPngLand">Download Recap PNG</button><button type="button" id="downloadRound1LandBtn" hidden>Round 1</button><button type="button" id="downloadRound2LandBtn" hidden>Round 2</button></div><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="verdictbox" id="verdictBox"><div class="lbl">OUR VERDICT</div><p id="verdictText">Our verdict lands as soon as the last pick is in.</p></div><div class="dchaul" id="dcHaul" hidden></div><div class="dchaul" id="dcTrades" hidden></div><div class="dcrecapgrid"><div class="dcpickgrades" id="dcPickGrades"></div><div class="dcfuturecapital" id="dcFutureCapital"></div></div><div class="dcactions"><button type="button" id="downloadRound1Btn">Download Round 1 (PNG)</button><button type="button" id="copyRound1Btn">Copy Round 1 Text</button><button type="button" id="downloadRound2Btn" hidden>Download Round 2 (PNG)</button><button type="button" id="copyRound2Btn" hidden>Copy Round 2 Text</button><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" id="shareRecapBtn">Share Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div><div class="addrounds" id="dcAddRounds" hidden><button type="button" id="dcAddOneRound">Add 1 Round</button><button type="button" id="dcAddToRound7">Continue through Round 7</button></div><p class="inlinestatus" id="shareStatus" aria-live="polite"></p><p class="inlinestatus" id="adpCompleteStatus" aria-live="polite"></p></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD <a class="orderjump" href="/draft-order/" target="_blank" rel="noopener noreferrer">1-32 Order</a></h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll" tabindex="0" aria-label="Live draft board picks, scrollable"></div></aside><section class="panel bestpanel" id="bestPanel"><div class="besthead"><h2>BEST AVAILABLE</h2>
 <div class="weeklypulse" id="weeklyPulse">Updated</div>
@@ -1661,7 +1661,7 @@ body.sim-all .gradecard,body.sim-all .draftcomplete .dcgrade{display:none!import
 </div>
 <canvas id="round1Canvas" width="3200" height="4480" hidden aria-hidden="true"></canvas>
 <dialog id="card"></dialog>
-<dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><div class="recaptopdl" id="recapTopDownloads"><button type="button" id="downloadRecapPngTop">Download Recap PNG</button><button type="button" id="downloadRound1TopBtn" hidden>Round 1</button><button type="button" id="downloadRound2TopBtn" hidden>Round 2</button></div><canvas id="recapCanvas" width="1200" height="675"></canvas><div id="recapTeamPick" hidden><label>Needs team <select id="recapTeamSelect" aria-label="Team for needs filled"></select></label></div><div class="needsfilled" id="needsFilled"></div><div class="recapinsights" id="draftInsights"></div><div class="dchaul" id="recapHaul" hidden></div><div id="recapPickGrades"></div><div id="recapFutureCapital"></div><p class="inlinestatus" id="adpRecapStatus" aria-live="polite"></p><div class="addrounds" id="recapAddRounds" hidden><button type="button" id="recapAddOneRound">Add 1 Round</button><button type="button" id="recapAddToRound7">Continue through Round 7</button></div><div class="recapbtns"><button type="button" id="downloadRound1ModalBtn">Download Round 1 (PNG)</button><button type="button" id="copyRound1ModalBtn">Copy Round 1 Text</button><button type="button" id="downloadRound2ModalBtn" hidden>Download Round 2 (PNG)</button><button type="button" id="copyRound2ModalBtn" hidden>Copy Round 2 Text</button><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" id="shareRecapModalBtn">Share Recap</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div><p class="inlinestatus" id="recapShareStatus" aria-live="polite"></p></dialog>
+<dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><div class="recaptopdl" id="recapTopDownloads"><button type="button" id="downloadRecapPngTop">Download Recap PNG</button><button type="button" id="downloadRound1TopBtn" hidden>Round 1</button><button type="button" id="downloadRound2TopBtn" hidden>Round 2</button></div><canvas id="recapCanvas" width="1200" height="675"></canvas><div id="recapTeamPick" hidden><label>Needs team <select id="recapTeamSelect" aria-label="Team for needs filled"></select></label></div><div class="needsfilled" id="needsFilled"></div><div class="recapinsights" id="draftInsights"></div><div class="dchaul" id="recapHaul" hidden></div><div class="dchaul" id="recapTrades" hidden></div><div id="recapPickGrades"></div><div id="recapFutureCapital"></div><p class="inlinestatus" id="adpRecapStatus" aria-live="polite"></p><div class="addrounds" id="recapAddRounds" hidden><button type="button" id="recapAddOneRound">Add 1 Round</button><button type="button" id="recapAddToRound7">Continue through Round 7</button></div><div class="recapbtns"><button type="button" id="downloadRound1ModalBtn">Download Round 1 (PNG)</button><button type="button" id="copyRound1ModalBtn">Copy Round 1 Text</button><button type="button" id="downloadRound2ModalBtn" hidden>Download Round 2 (PNG)</button><button type="button" id="copyRound2ModalBtn" hidden>Copy Round 2 Text</button><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" id="shareRecapModalBtn">Share Recap</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div><p class="inlinestatus" id="recapShareStatus" aria-live="polite"></p></dialog>
 <dialog id="rankModal" aria-label="Ranking Updates"><div class="rankhead"><h2>Ranking Updates</h2><button type="button" class="rankx" id="rankCloseX" aria-label="Close Ranking Updates">×</button></div><div id="rankBody"></div><button type="button" class="rankclose" id="rankCloseBtn">Close</button></dialog>
 <dialog id="counterModal" aria-label="Counter offer builder"><h2>Counter Offer</h2><p id="counterLead" class="small"></p><div class="countergrid"><div class="countercol"><h3>You Receive</h3><div id="counterReceive"></div></div><div class="countercol"><h3>You Give</h3><div id="counterGive"></div></div></div><div class="countermeta"><div class="counterstat"><div class="small">TRADE CHART</div><div id="counterChart">Select picks to price the deal.</div></div><div class="counterstat"><div class="willrow"><span class="small">GM WILLINGNESS</span><b id="counterWillLabel">-</b></div><div class="willbar" aria-hidden="true"><span id="counterWillBar" style="width:0%"></span></div><div class="small" id="counterWillNote">Live chart math updates as you toggle picks.</div></div></div><div id="counterMsg" aria-live="polite"></div><div class="counteracts"><button type="button" id="sendCounterBtn">Send Counter</button><button type="button" id="acceptRevisedBtn" hidden>Accept Revised Offer</button><button type="button" class="ghost" id="backCounterBtn">Back / Cancel</button></div></dialog>
 <dialog id="tradeUpModal" aria-label="Trade-up builder"><div class="tradeuphead"><h2>Trade-Up Builder</h2><button type="button" class="tradeupx" id="tradeUpCloseX" aria-label="Close Trade-Up Builder">×</button></div><p id="tradeUpLead" class="small"></p><label class="tradeuptargetlbl">Target pick<select id="tradeUpTarget" aria-label="Target pick to trade up for"></select></label><p id="tradeUpAsk" class="small"></p><div class="countergrid"><div class="countercol"><h3>You Receive</h3><div id="tradeUpReceive"></div></div><div class="countercol"><h3>You Give</h3><div id="tradeUpGive"></div></div></div><div class="countermeta"><div class="counterstat"><div class="small">TRADE CHART</div><div id="tradeUpChart">Select picks to price the deal.</div></div><div class="counterstat"><div class="willrow"><span class="small">GM WILLINGNESS</span><b id="tradeUpWillLabel">-</b></div><div class="willbar" aria-hidden="true"><span id="tradeUpWillBar" style="width:0%"></span></div><div class="small" id="tradeUpWillNote">Live chart math updates as you toggle picks.</div></div></div><div id="tradeUpMsg" aria-live="polite"></div><div class="counteracts"><button type="button" id="sendTradeUpBtn" disabled>Send Offer</button><button type="button" id="acceptTradeUpCounterBtn" hidden>Accept Counter</button><button type="button" class="ghost" id="cancelTradeUpBtn">Cancel</button></div></dialog>
@@ -4015,7 +4015,7 @@ function executeRoomTrade(deal){
  st.userTrades=st.userTrades||[];
  let line=`TRADE: ${userTeam} sends ${packageLabel(deal.givePicks,deal.giveFutures,deal.giveVets,userTeam)} to ${deal.from} for ${packageLabel(deal.getPicks,deal.getFutures,deal.getVets,deal.from)}`+acquiredVetNeedNote(userTeam,deal.getVets);
  let acceptedLine=tradeAcceptedSummary(userTeam,deal.from,deal.givePicks,deal.giveFutures,deal.giveVets,deal.getPicks,deal.getFutures,deal.getVets);
- st.userTrades.push({round:pick?pick.r:1,buyer:userTeam,seller:deal.from,pick:deal.getPicks[0]||deal.givePicks[0]||0,givePicks:deal.givePicks.slice(),getPicks:deal.getPicks.slice(),giveFutures:deal.giveFutures.slice(),getFutures:deal.getFutures.slice(),giveVets:deal.giveVets.slice(),getVets:deal.getVets.slice(),line});
+ st.userTrades.push({round:pick?pick.r:1,buyer:userTeam,seller:deal.from,pick:deal.getPicks[0]||deal.givePicks[0]||0,givePicks:deal.givePicks.slice(),getPicks:deal.getPicks.slice(),giveFutures:deal.giveFutures.slice(),getFutures:deal.getFutures.slice(),giveVets:deal.giveVets.slice(),getVets:deal.getVets.slice(),preDraft:!state,line});
  deal.givePicks.forEach(o=>moveCtxPick(st,o,deal.from,isUserTeam));
  deal.getPicks.forEach(o=>moveCtxPick(st,o,userTeam,team=>team===deal.from));
  deal.getFutures.forEach(id=>{let a=futureAssetById(id,st);if(a&&a.owner===deal.from)a.owner=userTeam});
@@ -4133,7 +4133,7 @@ function executeTradeDown(o){
  let giveFutures=resolveFutureIds(deal.giveFutures,host.team),getFutures=resolveFutureIds(deal.getFutures,o.from);
  let line=`TRADE: ${host.team} sends ${packageLabel(givePicks,giveFutures,giveVets,host.team)} to ${o.from} for ${packageLabel(getPicks,getFutures,getVets,o.from)}`+acquiredVetNeedNote(host.team,getVets);
  let acceptedLine=tradeAcceptedSummary(host.team,o.from,givePicks,giveFutures,giveVets,getPicks,getFutures,getVets);
- host.userTrades.push({round:pick.r,buyer:o.from,seller:host.team,pick:o.give,givePicks,getPicks,giveFutures,getFutures,giveVets,getVets,target:o.targetName,targetPos:o.targetPos,line});
+ host.userTrades.push({round:pick.r,buyer:o.from,seller:host.team,pick:o.give,givePicks,getPicks,giveFutures,getFutures,giveVets,getVets,target:o.targetName,targetPos:o.targetPos,preDraft:!state,line});
  givePicks.forEach(n=>moveCtxPick(host,n,o.from));
  getPicks.forEach(n=>moveCtxPick(host,n,host.team));
  transferFutureAssets(getFutures,o.from,host.team);
@@ -4832,7 +4832,7 @@ function executeTradeUp(deal){
  let giveFutures=resolveFutureIds(deal.giveFutures,ctx.team,ctx),getFutures=resolveFutureIds(deal.getFutures||[],deal.from,ctx);
  let line=`TRADE: ${ctx.team} sends ${packageLabel(deal.givePicks,giveFutures,giveVets,ctx.team)} to ${deal.from} for ${packageLabel(deal.getPicks,getFutures,getVets,deal.from)}`+acquiredVetNeedNote(ctx.team,getVets);
  let acceptedLine=tradeAcceptedSummary(ctx.team,deal.from,deal.givePicks,giveFutures,giveVets,deal.getPicks,getFutures,getVets);
- ctx.userTrades.push({round:target.r,buyer:ctx.team,seller:deal.from,pick:deal.targetO,givePicks:deal.givePicks.slice(),getPicks:deal.getPicks.slice(),giveFutures:giveFutures.slice(),getFutures:getFutures.slice(),giveVets:giveVets.slice(),getVets:getVets.slice(),line});
+ ctx.userTrades.push({round:target.r,buyer:ctx.team,seller:deal.from,pick:deal.targetO,givePicks:deal.givePicks.slice(),getPicks:deal.getPicks.slice(),giveFutures:giveFutures.slice(),getFutures:getFutures.slice(),giveVets:giveVets.slice(),getVets:getVets.slice(),preDraft:!state,line});
  deal.givePicks.forEach(o=>moveCtxPick(ctx,o,deal.from));
  deal.getPicks.forEach(o=>moveCtxPick(ctx,o,ctx.team));
  transferFutureAssets(getFutures,deal.from,ctx.team);
@@ -5025,6 +5025,35 @@ function paintHaulRecap(){
   el.hidden=false;el.innerHTML=html;
  });
 }
+function tradeWhenLabel(t){
+ if(t&&t.preDraft)return 'Pre-draft';
+ let bits=[];
+ if(t&&t.round)bits.push('R'+t.round);
+ if(t&&t.pick)bits.push('#'+t.pick);
+ return bits.join(' ');
+}
+function tradeRecapRowHtml(t){
+ let when=tradeWhenLabel(t);
+ let line=(t&&t.line)||(((t&&t.seller)||'')+' sent pick '+((t&&t.pick)||'')+' to '+((t&&t.buyer)||''));
+ return `<div class="haulrecaprow">${when?`<b>${escHtml(when)}</b> `:''}${escHtml(line)}</div>`;
+}
+function tradesRecapHtml(st){
+ st=st||state;if(!st)return '';
+ let user=Array.isArray(st.userTrades)?st.userTrades:[],cpu=Array.isArray(st.cpuTrades)?st.cpuTrades:[];
+ if(!user.length&&!cpu.length)return '';
+ let html='';
+ if(user.length)html+=`<h3>Your trades</h3>`+user.map(tradeRecapRowHtml).join('');
+ if(cpu.length)html+=`<h3>CPU trades</h3>`+cpu.map(t=>tradeRecapRowHtml({round:t.round,pick:t.pick,line:t.line})).join('');
+ return html;
+}
+function paintTradesRecap(){
+ let html=tradesRecapHtml(state);
+ ['dcTrades','recapTrades'].forEach(id=>{
+  let el=$(id);if(!el)return;
+  if(!html){el.hidden=true;el.innerHTML='';return}
+  el.hidden=false;el.innerHTML=html;
+ });
+}
 function futureCapitalSummary(st){
  let m=futureCapitalMoves(st);
  let acq=m.acquired.map(a=>'2028 R'+a.round+' (via '+a.orig+')');
@@ -5111,6 +5140,7 @@ function bindContinueRoundClicks(el){
 function paintGradeRecap(){
  let picks=pickGradeRowsHtml(),cap=futureCapitalHtml();
  paintHaulRecap();
+ paintTradesRecap();
  let heading=state&&state.simAll?'':'<h3>Pick-by-Pick Grades</h3>';
  ['dcPickGrades','recapPickGrades'].forEach(id=>{
   let el=$(id);if(!el)return;
@@ -5184,6 +5214,7 @@ function recapText(){
   if(r1)lines.push(r1,'');
   lines.push('Full draft');
   state.log.forEach(x=>{let via=pickTradeNote(x);lines.push(`R${x.round} #${x.pick} ${x.team} ${x.player.name} (${x.player.position}, ${x.player.school})${via?' '+via:''}`)});
+  if(state.cpuTrades?.length){lines.push('','CPU trades');state.cpuTrades.forEach(t=>lines.push(t.line+(t.blurb?' ('+t.blurb.replace(/[.]$/,'')+')':'')))}
   lines.push('','nfldraftcaster.com');
   return lines.join('\n');
  }
