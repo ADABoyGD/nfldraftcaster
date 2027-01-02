@@ -2,7 +2,7 @@
   "hub": "NFL Draft News",
   "edition": "Jan. 1 Edition",
   "edition_date": "2027-01-01",
-  "generated_at": "2027-01-01T12:05:04-06:00",
+  "generated_at": "2027-01-01T18:04:31-06:00",
   "timezone": "America/Chicago",
   "disclosure": "NFL Draft News aggregates and summarizes public reporting with links to every original source.",
   "categories": [
@@ -17,10 +17,490 @@
     "Injury"
   ],
   "verification": {
-    "method": "Jan. 1 midday sweep (KJ Duff and Andrew Marshall declarations, Amare Campbell NFL plans, Nyck Harbor and TJ Moore portal moves, and Luke Wafle and Jackson Arnold returns) verified against ESPN, On3, CBS Sports, and 247Sports.",
-    "verified_count": 7
+    "method": "Jan. 1 evening sweep (Notre Dame Cotton Bowl, four NFL Draft declarations, three portal moves, Devin McCuin return, Trevor Lauck decision watch, Brauntae Johnson injury scare, and Wentz and Pearce waiver updates) verified against official Notre Dame Athletics, ESPN, NFL Network, On3, NY Post, WVLT, RotoWire, and local reports.",
+    "verified_count": 11
   },
   "briefs": [
+    {
+      "id": "2027-01-01-13",
+      "category": "CFP",
+      "headline": "This Notre Dame Returnee Made a Huge Late Cotton Bowl Play",
+      "source": "Notre Dame Athletics / Irish Sports Daily",
+      "url": "https://fightingirish.com/news/2027/01/01/irish-pull-away-from-iowa-34-21-to-win-cotton-bowl",
+      "published": "2027-01-01T18:04:31-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Notre Dame linebacker Kyngstonn Viliamu-Asa missed the regular-season finale with a knee injury, then intercepted a tipped pass and returned it 32 yards with 4:34 left in Friday's 34-21 Cotton Bowl win over Iowa. Boubacar Traore was named defensive MVP after six tackles and two sacks, while CJ Carr earned offensive MVP honors with 311 passing yards and three touchdowns. Notre Dame advances to the College Football Playoff semifinal against Utah.",
+      "prospects": [
+        "Kyngstonn Viliamu-Asa",
+        "Boubacar Traore",
+        "CJ Carr"
+      ],
+      "prospect_links": [
+        {
+          "name": "Kyngstonn Viliamu-Asa",
+          "consensus_rank": 28,
+          "on_board": true
+        },
+        {
+          "name": "Boubacar Traore",
+          "consensus_rank": 15,
+          "on_board": true
+        },
+        {
+          "name": "CJ Carr",
+          "consensus_rank": 7,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Kyngstonn Viliamu-Asa",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079748.png",
+            "alt": "Kyngstonn Viliamu-Asa Notre Dame headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Boubacar Traore",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4871079.png",
+            "alt": "Boubacar Traore Notre Dame headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "CJ Carr",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5079369.png",
+            "alt": "CJ Carr Notre Dame headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=vSAw7tx7cxc",
+            "title": "Highlights vs Iowa (1.1.27) | Notre Dame Football",
+            "channel": "Notre Dame Fighting Irish"
+          }
+        ]
+      },
+      "also_verified": [
+        "https://irishsportsdaily.com/s/28855/playing-for-his-brothers-kyngstonn-viliamu-asa-makes-impact-in-cotton-bowl"
+      ]
+    },
+    {
+      "id": "2027-01-01-14",
+      "category": "Declaration",
+      "headline": "UCLA's All-American Had Another Year. He Made His Choice",
+      "source": "New York Post / Daily Bruin",
+      "url": "https://nypost.com/2027/01/01/sports/ucla-all-american-sammy-omosigho-declares-for-nfl-draft/",
+      "published": "2027-01-01T18:04:31-06:00",
+      "event_date": "2027-01-01",
+      "brief": "UCLA linebacker Sammy Omosigho declared for the 2027 NFL Draft on Friday, even though he had another season of eligibility available. The Oklahoma transfer was a unanimous All-American and a finalist for the Butkus and Lombardi awards. He led UCLA with 103 tackles, including 14 for loss and 7.5 sacks, and forced six fumbles.",
+      "prospects": [
+        "Samuel Omosigho"
+      ],
+      "prospect_links": [
+        {
+          "name": "Samuel Omosigho",
+          "consensus_rank": 58,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Samuel Omosigho",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4899483.png",
+            "alt": "Samuel Omosigho UCLA headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/dailybruin/status/2139137075370934489",
+            "author": "@dailybruin",
+            "caption": "Daily Bruin reports UCLA linebacker Sammy Omosigho declared for the 2027 NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=2gx-aU0pzxo",
+            "title": "UCLA's Sammy Omosigho takes a strip sack 58 yards to the HOUSE in Big Ten Championship!",
+            "channel": "FOX Sports"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2027-01-01-15",
+      "category": "Declaration",
+      "headline": "Tennessee's Tackling Machine Has Made It Official",
+      "source": "WVLT",
+      "url": "https://www.wvlt.tv/2027/01/01/amare-campbell-declares-2027-nfl-draft/",
+      "published": "2027-01-01T18:04:31-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Tennessee linebacker Amare Campbell officially declared for the 2027 NFL Draft on Friday, confirming the morning reports that he was expected to turn pro. In his only season with the Volunteers, Campbell led the team with 12 tackles for loss, finished second with 81 tackles and recorded six sacks.",
+      "prospects": [
+        "Amare Campbell"
+      ],
+      "prospect_links": [
+        {
+          "name": "Amare Campbell",
+          "consensus_rank": 266,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Amare Campbell",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5093333.png",
+            "alt": "Amare Campbell Tennessee headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/CollegeFBToday/status/2139139299325198637",
+            "author": "@CollegeFBToday",
+            "caption": "Report that Tennessee linebacker Amare Campbell announced his entry into the 2027 NFL Draft."
+          }
+        ],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=v774CEr-rVg",
+            "title": "AMARE CAMPBELL - Junior Highlights (2025)",
+            "channel": "Arc-Lite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2027-01-01-16",
+      "category": "Declaration",
+      "headline": "After Six Seasons, This Michigan Captain Is Moving On",
+      "source": "Detroit Sports Nation",
+      "url": "https://sports.yahoo.com/college-football/articles/michigan-rod-moore-jr-announces-215935966.html",
+      "published": "2027-01-01T18:04:31-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Michigan safety Rod Moore Jr. announced Friday that he is declaring for the 2027 NFL Draft after six years with the Wolverines. The three-time team captain is remembered for his game-clinching interception against Ohio State during Michigan's 2023 national championship season. He has accepted an invitation to the Senior Bowl.",
+      "prospects": [
+        "Rod Moore Jr."
+      ],
+      "prospect_links": [
+        {
+          "name": "Rod Moore Jr.",
+          "consensus_rank": 381,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Rod Moore Jr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4603101.png",
+            "alt": "Rod Moore Jr. Michigan headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/CollegeFBToday/status/2139139538874171694",
+            "author": "@CollegeFBToday",
+            "caption": "Report that Michigan safety Rod Moore Jr. declared for the 2027 NFL Draft."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.michigandaily.com/sports/football/six-year-veteran-rod-moore-declares-for-2027-nfl-draft/"
+      ]
+    },
+    {
+      "id": "2027-01-01-17",
+      "category": "Declaration",
+      "headline": "Ole Miss Just Lost Another Starter to the NFL",
+      "source": "The Rebel Walk",
+      "url": "https://therebelwalk.com/2027/01/antonio-kite-ole-miss-2027-nfl-draft/",
+      "published": "2027-01-01T18:04:31-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Ole Miss cornerback Antonio Kite announced Friday that he will enter the 2027 NFL Draft, a day after Rebels defensive lineman Will Echoles made the same announcement. Kite played at Alabama and Auburn before starting two seasons at Ole Miss. He recorded 42 tackles and an interception against Vanderbilt during the 2026 regular season. Kite is not currently on DraftCaster's tracked board.",
+      "prospects": [
+        "Antonio Kite"
+      ],
+      "prospect_links": [
+        {
+          "name": "Antonio Kite",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Antonio Kite",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4708488.png",
+            "alt": "Antonio Kite Ole Miss headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "2027-01-01-18",
+      "category": "Injury",
+      "headline": "Notre Dame's Cotton Bowl Win Came With a Worrying Sight",
+      "source": "Slap the Sign",
+      "url": "https://slapthesign.com/notre-dame-football-brauntae-johnson-injury-cotton-bowl-iowa-utah-sugar-bowl-cfp-semifinal",
+      "published": "2027-01-01T18:04:31-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Notre Dame safety Brauntae Johnson limped off the field with an apparent lower-body injury during the Irish's final defensive possession against Iowa in Friday's Cotton Bowl. Johnson had missed most of the season with a broken foot suffered in the opener. The report raised concern ahead of the semifinal against Utah but did not include a diagnosis or an official severity update.",
+      "prospects": [
+        "Brauntae Johnson"
+      ],
+      "prospect_links": [
+        {
+          "name": "Brauntae Johnson",
+          "consensus_rank": 47,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Brauntae Johnson",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5218506.png",
+            "alt": "Brauntae Johnson Notre Dame headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=JMrtXr6jeT4",
+            "title": "Tae Johnson | 2025 Notre Dame Highlights",
+            "channel": "JDINGER CLIPZ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2027-01-01-19",
+      "category": "Declaration Watch",
+      "headline": "Iowa's Season Is Over. Its Top Tackle Still Has to Choose",
+      "source": "Hawk Central / Des Moines Register",
+      "url": "https://www.hawkcentral.com/story/sports/college/iowa/football/2027/01/01/iowa-football-trevor-lauck-nfl-decision-hawkeyes-cotton-bowl/93450440007/",
+      "published": "2027-01-01T18:04:31-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Iowa left tackle Trevor Lauck said after Friday's Cotton Bowl loss to Notre Dame that he remains undecided about entering the 2027 NFL Draft. Lauck has college eligibility remaining and is a projected first-round pick according to ESPN. He said he hopes to decide within the next couple of days or weeks.",
+      "prospects": [
+        "Trevor Lauck"
+      ],
+      "prospect_links": [
+        {
+          "name": "Trevor Lauck",
+          "consensus_rank": 18,
+          "on_board": true
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Trevor Lauck",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4920139.png",
+            "alt": "Trevor Lauck Iowa headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [],
+        "videos": [
+          {
+            "url": "https://www.youtube.com/watch?v=i0pXB8sZpiU",
+            "title": "2027 NFL Draft Prospect Profile: OT Trevor Lauck (Iowa)",
+            "channel": "The Draft Hub"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2027-01-01-20",
+      "category": "Portal",
+      "headline": "Three Draft Board Players Are Looking for a New College",
+      "source": "On3 / RotoWire",
+      "url": "https://x.com/Hayesfawcett3/status/2139119512452555049",
+      "published": "2027-01-01T18:04:31-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Three players tracked by DraftCaster are headed to the transfer portal, according to Friday reports based on On3 reporting. TCU starting cornerback Vernon Glover Jr., an honorable mention All-Big 12 selection this season, plans to enter, per his representatives. Nebraska wide receiver Nyziah Hunter and Virginia Tech running back Marcellous Hawkins Jr. are also set to enter. All three are now out of DraftCaster's active 2027 draft pool.",
+      "prospects": [
+        "Vernon Glover Jr.",
+        "Nyziah Hunter",
+        "Marcellous Hawkins Jr."
+      ],
+      "prospect_links": [
+        {
+          "name": "Vernon Glover Jr.",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Nyziah Hunter",
+          "consensus_rank": null,
+          "on_board": false
+        },
+        {
+          "name": "Marcellous Hawkins Jr.",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Vernon Glover Jr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/4870705.png",
+            "alt": "Vernon Glover Jr. TCU headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Nyziah Hunter",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5078312.png",
+            "alt": "Nyziah Hunter Nebraska headshot",
+            "credit": "ESPN"
+          },
+          {
+            "name": "Marcellous Hawkins Jr.",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5260847.png",
+            "alt": "Marcellous Hawkins Jr. Virginia Tech headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Hayesfawcett3/status/2139119512452555049",
+            "author": "@Hayesfawcett3",
+            "caption": "Hayes Fawcett reports TCU cornerback Vernon Glover Jr. plans to enter the transfer portal."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://www.rotowire.com/cfootball/headlines/nyziah-hunter-news-set-to-leave-nebraska-243886",
+        "https://www.rotowire.com/cfootball/headlines/marcellous-hawkins-news-entering-portal-243899"
+      ]
+    },
+    {
+      "id": "2027-01-01-21",
+      "category": "Return",
+      "headline": "Ohio State Just Locked Up This Receiver for Next Season",
+      "source": "On3",
+      "url": "https://x.com/Hayesfawcett3/status/2139113534243881300",
+      "published": "2027-01-01T18:04:31-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Ohio State wide receiver Devin McCuin has re-signed with the Buckeyes for the 2027 season, a source told On3's Hayes Fawcett on Friday. McCuin caught 35 passes for 433 yards and three touchdowns this season. He is now out of DraftCaster's active 2027 draft pool.",
+      "prospects": [
+        "Devin McCuin"
+      ],
+      "prospect_links": [
+        {
+          "name": "Devin McCuin",
+          "consensus_rank": null,
+          "on_board": false
+        }
+      ],
+      "media": {
+        "headshots": [
+          {
+            "name": "Devin McCuin",
+            "url": "https://a.espncdn.com/i/headshots/college-football/players/full/5076952.png",
+            "alt": "Devin McCuin Ohio State headshot",
+            "credit": "ESPN"
+          }
+        ]
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/Hayesfawcett3/status/2139113534243881300",
+            "author": "@Hayesfawcett3",
+            "caption": "Hayes Fawcett reports Ohio State wide receiver Devin McCuin re-signed for 2027."
+          }
+        ],
+        "videos": []
+      }
+    },
+    {
+      "id": "2027-01-01-22",
+      "category": "Stock Watch",
+      "headline": "The Giants Found Another Quarterback a Day After He Was Cut",
+      "source": "ESPN / NFL Network",
+      "url": "https://x.com/AdamSchefter/status/2139105432836669638",
+      "published": "2027-01-01T18:04:31-06:00",
+      "event_date": "2027-01-01",
+      "brief": "The New York Giants claimed quarterback Carson Wentz off waivers from the Minnesota Vikings on Friday, a day after Minnesota waived him. Wentz adds quarterback depth behind Jameis Winston. The Giants placed J.J. McCarthy on injured reserve to make room, and McCarthy is out for at least four games.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2139105432836669638",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reports the Giants claimed Carson Wentz off waivers from the Vikings."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/TomPelissero/status/2139117659820114063"
+      ]
+    },
+    {
+      "id": "2027-01-01-23",
+      "category": "Stock Watch",
+      "headline": "Nobody Claimed This Former First-Round Pass Rusher",
+      "source": "ESPN / Pro Football Talk",
+      "url": "https://x.com/AdamSchefter/status/2139114477060567456",
+      "published": "2027-01-01T18:04:31-06:00",
+      "event_date": "2027-01-01",
+      "brief": "Former Atlanta Falcons first-round edge rusher James Pearce Jr. cleared waivers Friday and is now a free agent, Adam Schefter reported. Atlanta released Pearce on Thursday after two fights with teammate Za'Darius Smith. Schefter reported that Pearce will now be looking for a one-year deal, whereas a team claiming him would have taken on two years and $5 million remaining on his contract.",
+      "prospects": [],
+      "prospect_links": [],
+      "media": {
+        "headshots": []
+      },
+      "embeds": {
+        "tweets": [
+          {
+            "url": "https://x.com/AdamSchefter/status/2139114477060567456",
+            "author": "@AdamSchefter",
+            "caption": "Adam Schefter reports former Falcons edge rusher James Pearce Jr. cleared waivers and became a free agent."
+          }
+        ],
+        "videos": []
+      },
+      "also_verified": [
+        "https://x.com/AdamSchefter/status/2139115547644047597"
+      ]
+    },
     {
       "id": "2027-01-01-06",
       "category": "Declaration",
@@ -1476,7 +1956,7 @@
       "prospect_links": [
         {
           "name": "Byrum Brown",
-          "consensus_rank": 462,
+          "consensus_rank": 460,
           "on_board": true
         },
         {
@@ -1595,7 +2075,7 @@
       "prospect_links": [
         {
           "name": "Dylan Raiola",
-          "consensus_rank": 438,
+          "consensus_rank": 437,
           "on_board": true
         }
       ],
